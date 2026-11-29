@@ -1160,7 +1160,6 @@ Action ObjectGeneric_ClotTakeDamage(int victim, int &attacker, int &inflictor, f
 	int BuildingOwner = GetEntPropEnt(victim, Prop_Send, "m_hOwnerEntity");
 	if(IsPlayerSideBuilding(victim, BuildingOwner))
 	{
-
 		if(Rogue_Mode()) //buildings are refunded alot, so they shouldnt last long.
 		{
 			int scale = Waves_GetRoundScale();
@@ -1768,7 +1767,7 @@ bool IsPlayerSideBuilding(int building, int owner)
 			return true;
 	}
 	ObjectGeneric objstats = view_as<ObjectGeneric>(building);
-	if(objstats.m_bConstructBuilding)
+	if(!Dungeon_Mode() && objstats.m_bConstructBuilding)
 		return true;
 	if(owner == -1)
 		return false;
