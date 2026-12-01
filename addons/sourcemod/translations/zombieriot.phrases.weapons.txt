@@ -4499,11 +4499,11 @@
 		"ru"		"Нестабильная Смесь"
 		"ko"		"불안정한 혼합물"
 	}
-	"Lead to Australium"
+	"Lead to Irlnaium"
 	{
-		"en"		"Lead to Australium"
+		"en"		"Lead to Irlnaium"
 		"ru"		"Путь к Австралию"
-		"ko"		"오스트레일륨의 손길"
+		"ko"		"에릴레나이움의 손길"
 	}
 	"Stronger Stimulant"
 	{
@@ -4517,11 +4517,11 @@
 		"ru"		"Преобразующий Тоник"
 		"ko"		"변형 강장제"
 	}
-	"Skin to Australium"
+	"Skin to Irlnaium"
 	{
 		"en"		"Skin to Australium"
 		"ru"		"Кожа из Австралия"
-		"ko"		"오스트레일륨 코팅"
+		"ko"		"에릴레나이움 코팅"
 	}
 	"Permanent Brew"
 	{
