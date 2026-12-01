@@ -192,6 +192,7 @@ methodmap VestanSignaller < CClotBody
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.m_flChangeMovement = 0.0;
 		npc.m_flNextMeleeAttack = 0.0;
+		npc.m_flNextRangedAttack = GetGameTime(npc.index) + 0.1;
 		npc.m_iChanged_WalkCycle = -1;
 		npc.WhatWaves = 0;
 		npc.InWaves = 0;
@@ -224,7 +225,7 @@ methodmap VestanSignaller < CClotBody
 			}
 			else if(StrContains(data, "lost_my_job_wave") != -1)
 			{
-				ReplaceString(countext[0], 64, "lost_my_job_wave", "");
+				ReplaceString(countext[0], 512, "lost_my_job_wave", "");
 				npc.WhatWaves = StringToInt(countext[0]);
 				npc.InWaves = Waves_GetRoundScale()+1+npc.WhatWaves;
 				AddNpcToAliveList(npc.index, 1);
@@ -328,8 +329,9 @@ static void VestanSignaller_ClotThink(int iNPC)
 		npc.m_blPlayHurtAnimation = false;
 	}
 
-	if(!npc.IsRobot)
+	if(!npc.IsRobot && gameTime > npc.m_flNextRangedAttack)
 	{
+		npc.m_flNextRangedAttack = gameTime + 0.2;
 		SignallerRingEffect(npc.index, npc.m_flBuffRange);
 	}
 	

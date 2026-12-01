@@ -447,6 +447,6 @@ void IronborusQuantum(AlminanIronBorus npc)
 		npc.m_flSpeed = 300.0;
 		npc.m_iBleedType = BLEEDTYPE_METAL;
 		npc.m_iStepNoiseType = STEPSOUND_GIANT;	
-		npc.m_iNpcStepVariation = STEPTYPE_PANZER;
+		npc.m_iNpcStepVariation = STEPTYPE_ROBOT;
 	}
 }
