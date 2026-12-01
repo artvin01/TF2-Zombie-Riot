@@ -17,8 +17,12 @@ static const char g_ExplosionSounds[][]= {
 
 static const char g_RageAttackSounds[] = "weapons/doom_rocket_launcher.wav";
 
+static float AntiSoundSpam;
+
 void VestaArtillerist_OnMapStart_NPC()
 {
+	AntiSoundSpam = 0.0;
+	
 	NPCData data;
 	strcopy(data.Name, sizeof(data.Name), "Vestan Artillerist");
 	strcopy(data.Plugin, sizeof(data.Plugin), "npc_vestan_artillerist");
@@ -198,6 +202,20 @@ methodmap VestaArtillerist < CClotBody
 				case 3:
 				{
 					//todo code on what to do if random teleport is disabled
+				}
+			}
+			if(AntiSoundSpam < GetGameTime())
+			{
+				EmitSoundToAll("items/powerup_pickup_precision.wav", _, _, _, _, 0.5);	
+				EmitSoundToAll("items/powerup_pickup_precision.wav", _, _, _, _, 1.0);
+			}
+			AntiSoundSpam = GetGameTime() + 15.0;
+
+			for(int client_check=1; client_check<=MaxClients; client_check++)
+			{
+				if(IsClientInGame(client_check) && !IsFakeClient(client_check))
+				{
+					ShowGameText(client_check, "voice_player", 1, "%s", "Roving Artillerists!");
 				}
 			}
 		}

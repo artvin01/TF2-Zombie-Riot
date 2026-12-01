@@ -197,6 +197,7 @@ methodmap VestanSignaller < CClotBody
 		npc.InWaves = 0;
 		npc.m_flBuffRange = 750.0;
 		
+		/*
 		if(StrContains(data, "lost_my_job_wave") != -1)
 		{
 			char buffers[3][64];
@@ -207,8 +208,8 @@ methodmap VestanSignaller < CClotBody
 			AddNpcToAliveList(npc.index, 1);
 			npc.IsRobot=true;
 		}
-		else if(StrContains(data, "lost_my_job") != -1)
-			npc.IsRobot=true;
+		*/
+		
 		
 		//Maybe used for special waves
 		static char countext[5][512];
@@ -221,8 +222,17 @@ methodmap VestanSignaller < CClotBody
 				ReplaceString(countext[i], sizeof(countext[]), "buffrange", "");
 				npc.m_flBuffRange = StringToFloat(countext[i]);
 			}
+			else if(StrContains(data, "lost_my_job_wave") != -1)
+			{
+				ReplaceString(countext[0], 64, "lost_my_job_wave", "");
+				npc.WhatWaves = StringToInt(countext[0]);
+				npc.InWaves = Waves_GetRoundScale()+1+npc.WhatWaves;
+				AddNpcToAliveList(npc.index, 1);
+				npc.IsRobot=true;
+			}
+			else if(StrContains(data, "lost_my_job") != -1)
+				npc.IsRobot=true;
 		}
-
 		npc.m_iWearable7 = ParticleEffectAt_Parent(vecPos, "utaunt_aestheticlogo_teamcolor_blue", npc.index, "m_vecAbsOrigin", {0.0,0.0,0.0});
 		
 		npc.m_iWearable1 = npc.EquipItem("head", "models/weapons/c_models/c_battalion_bugle/c_battalion_bugle.mdl");
@@ -495,7 +505,7 @@ static void SignallerRingEffect(int entity, float range)
 {
 	float ProjectileLoc[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", ProjectileLoc);
-	spawnRing_Vectors(ProjectileLoc, range * 2.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 100, 150, 255, 175, 1, 0.1, 5.0, 0.1, 3);	
+	spawnRing_Vectors(ProjectileLoc, range * 2.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 100, 150, 255, 150, 1, 0.1, 5.0, 0.1, 3);	
 }
 
 static int VestanSignaller_Work(VestanSignaller npc, float gameTime, float distance)
