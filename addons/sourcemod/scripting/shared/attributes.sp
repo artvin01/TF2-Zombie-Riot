@@ -271,7 +271,7 @@ stock void Attributes_SetMulti(int entity, int attrib, float amount)
 		if(entity <= MaxClients)
 			owner = entity;
 		else
-			owner = GetEntPropEnt(owner, Prop_Send, "m_hOwnerEntity");
+			owner = GetEntPropEnt(entity, Prop_Send, "m_hOwnerEntity");
 		if(owner > 0 && owner <= MaxClients)
 		{
 			SDKCall_SetSpeed(owner);

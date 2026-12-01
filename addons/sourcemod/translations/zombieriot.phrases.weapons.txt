@@ -5550,6 +5550,7 @@
 		"en" "Zealot"
 		"ru"	"Фанатик"
 		"ko" "광전사"
+		"it"	"Zelota."
 	}
 	"Braced Pistol"
 	{
@@ -6036,5 +6037,10 @@
 	{
 		"en"		"Killing Order"
 		"ko"		"살상 명령"
+	}
+	"Icicle Staff"
+	{
+		"en"		"Icicle Staff"
+		"ko"		"고드름 스태프"
 	}
 }

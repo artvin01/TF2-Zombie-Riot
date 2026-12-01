@@ -4,6 +4,7 @@
 #define MIN_FADE_DISTANCE	9999.9
 #define MAX_FADE_DISTANCE	9999.9
 #define STARTER_WEAPON_LEVEL	5
+#define ROLE_UNLOCK_LEVEL	100
 #define MAX_TARGETS_HIT 10
 
 #define MVM_CLASS_FLAG_NONE				0			// Show Nothing
@@ -772,6 +773,7 @@ char s_MissionClient[64]; // Who hired us for the current job
 
 // Custom patches.
 #include "custom/addons/weapon_flare.sp"
+#include "custom/addons/weapon_wand_freeze.sp"
 
 void ZR_PluginLoad()
 {
@@ -1794,8 +1796,9 @@ public Action Command_SetXp(int client, int args)
 		if(money > 0)
 		{
 			PrintToChat(targets[target], "Your XP got set to %i from the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 1);
+			Native_ZR_OnGetXP(targets[target], money, 1);
 			XP[targets[target]] = money;
+			XP_LevelFollowsDirectChange(targets[target]);
 		}
 	}
 	
@@ -1832,15 +1835,16 @@ public Action Command_GiveXp(int client, int args)
 		if(money > 0)
 		{
 			PrintToChat(targets[target], "You got %i XP from the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 0);
+			Native_ZR_OnGetXP(targets[target], money, 0);
 			XP[targets[target]] += money;
 		}
 		else
 		{
 			PrintToChat(targets[target], "You lost %i XP due to the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 0);
+			Native_ZR_OnGetXP(targets[target], money, 0);
 			XP[targets[target]] += money;			
 		}
+		XP_LevelFollowsDirectChange(targets[target]);
 	}
 	
 	return Plugin_Handled;
@@ -3219,6 +3223,8 @@ void Frame_ReviveAll(DataPack pack)
 	delete pack;
 }
 
+#define XP_GAIN_SCALE	2.0
+
 float XpFloatGive[MAXPLAYERS];
 
 void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilently = false)
@@ -3247,7 +3253,7 @@ void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilentl
 		}
 	}
 	
-	XpFloatGive[client] += DecimalXp;
+	DecimalXp *= XP_GAIN_SCALE;
 	
 	int XpGive = 0;
 	XpGive = RoundToFloor(DecimalXp);
@@ -3289,6 +3295,10 @@ void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilentl
 					{
 						CPrintToChat(client, "%t", "All Weapons Unlocked");
 					}
+					if(Level[client] == ROLE_UNLOCK_LEVEL && CvarStoreRoles.BoolValue)
+					{
+						CPrintToChat(client, "%t", "Store Role Unlocked");
+					}
 					
 					Store_PrintLevelItems(client, Level[client]);
 				}
@@ -3301,6 +3311,18 @@ void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilentl
 			}
 		}
 	}
+}
+
+void XP_LevelFollowsDirectChange(int client)
+{
+	if(XP[client] < 0)
+		XP[client] = 0;
+
+	int newLevel = XpToLevel(XP[client]);
+	if(newLevel < Level[client])
+		Level[client] = newLevel;
+	else if(newLevel > Level[client])
+		GiveXP(client, 0, true);
 }
 
 void PlayerApplyDefaults(int client)

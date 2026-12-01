@@ -40,6 +40,122 @@ enum
 	WHITEOUT_ONLYLOADOUTAUTO = 2,
 	WHITEOUT_ONLYLOADOUTAUTO_BLOCKBEFORE = 3
 }
+
+enum
+{
+	ROLE_NONE = 0,
+	ROLE_RANGED_DPS,
+	ROLE_MELEE_DPS,
+	ROLE_MAGE,
+	ROLE_MELEE_TANK,
+	ROLE_RANGED_TANK,
+	ROLE_MAGE_TANK,
+	ROLE_HEALER,
+	ROLE_BUILDER,
+	ROLE_MAX
+}
+
+enum
+{
+	SUBROLE_NONE = 0,
+	SUBROLE_SINGLE,
+	SUBROLE_AOE,
+	SUBROLE_MAX
+}
+
+enum
+{
+	ROLESTAGE_NONE = 0,
+	ROLESTAGE_UPGRADE,
+	ROLESTAGE_GEAR
+}
+
+enum
+{
+	ROLEMENU_NONE = 0,
+	ROLEMENU_RANGED,
+	ROLEMENU_MELEE,
+	ROLEMENU_MAGE
+}
+
+enum
+{
+	RNODE_DPS = 1,
+	RNODE_DPS_RANGED,
+	RNODE_DPS_MELEE,
+	RNODE_DPS_RANGED_ST,
+	RNODE_DPS_RANGED_AOE,
+	RNODE_DPS_MELEE_ST,
+	RNODE_DPS_MELEE_AOE,
+	RNODE_TANK,
+	RNODE_TANK_MELEE,
+	RNODE_TANK_RANGED,
+	RNODE_HEALER,
+	RNODE_BUILDER,
+	RNODE_MAGE,
+	RNODE_MAGE_ST,
+	RNODE_MAGE_AOE,
+	RNODE_KITS,
+	RNODE_KITS_DPS,
+	RNODE_KITS_TANK,
+	RNODE_KITS_HEALER,
+	RNODE_KITS_BUILDER,
+	RNODE_KITS_MAGE,
+	RNODE_STAGE,
+	RNODE_MAX
+}
+
+#define ROLEMENU_FIRST	(-6000)
+#define ROLESUB_FIRST	(-100000)
+#define ROLESUB_LAST	(-900000)
+
+static const char RoleNames[][] =
+{
+	"",
+	"ranged_dps",
+	"melee_dps",
+	"mage",
+	"melee_tank",
+	"ranged_tank",
+	"mage_tank",
+	"healer",
+	"builder"
+};
+
+static int ClientRole[MAXPLAYERS];
+static int ClientSubRole[MAXPLAYERS];
+static int ClientRoleExtra[MAXPLAYERS];
+static int ClientRoleItem[MAXPLAYERS];
+static int ClientRoleLock[MAXPLAYERS];
+static int RoleMenuReturn[MAXPLAYERS];
+
+static int RoleSkipNode[MAXPLAYERS];
+static bool RoleGearPhase[MAXPLAYERS];
+
+static int RoleWeaponNode[MAXPLAYERS];
+static bool RoleStepHold[MAXPLAYERS];
+
+static bool RoleDefaultDone[MAXPLAYERS];
+static bool RoleQuietBuy;
+
+static int RoleCountRole[ROLE_MAX];
+static int RoleCountSub[SUBROLE_MAX];
+static int RoleStarterDefiner;
+static bool RoleStarterKit;
+static bool RoleStarterGear;
+static int RoleStarterRole;
+static bool RoleStarterReopen;
+static bool RoleListLocked;
+static int RoleListRole;
+static int RoleListNode;
+static int RoleListMenu;
+static int RoleListCat;
+static int RoleListSub;
+static bool RoleListCanBuy;
+static bool RoleListUpgradeLeft;
+
+#define ROLE_SORT_MAX	256
+static ArrayList RoleOrder;
 enum struct ItemInfo
 {
 	int Cost;
@@ -165,6 +281,8 @@ enum struct ItemInfo
 	Function FuncOnUnequipOrSell;
 	int PackBranches;
 	int PackSkip;
+	int Role;
+	int SubRole;
 
 	void Self(ItemInfo info)
 	{
@@ -320,10 +438,10 @@ enum struct ItemInfo
 	//	kv.GetString(buffer, this.WeaponSoundOverrideString, sizeof(buffer));
 
 		Format(buffer, sizeof(buffer), "%smodel_weapon_override", prefix);
-		kv.GetString(buffer, this.WeaponModelOverride, sizeof(buffer));
+		kv.GetString(buffer, this.WeaponModelOverride, sizeof(this.WeaponModelOverride));
 
 		Format(buffer, sizeof(buffer), "%sweapon_hud_extra", prefix);
-		kv.GetString(buffer, this.WeaponHudExtra, sizeof(buffer));
+		kv.GetString(buffer, this.WeaponHudExtra, sizeof(this.WeaponHudExtra));
 		
 		Format(buffer, sizeof(buffer), "%sweapon_vmt_setting", prefix);
 		this.WeaponVMTExtraSetting	= view_as<bool>(kv.GetNum(buffer, -1));
@@ -510,6 +628,10 @@ enum struct ItemInfo
 
 		Format(buffer, sizeof(buffer), "%sweapon_archetype", prefix);
 		this.WeaponArchetype			= kv.GetNum(buffer, 0);
+		if(this.WeaponArchetype < 0 || this.WeaponArchetype >= sizeof(ItemArchetype))
+		{
+			this.WeaponArchetype = 0;
+		}
 
 		Format(buffer, sizeof(buffer), "%sweapon_faction", prefix);
 		this.WeaponFaction1 = kv.GetNum(buffer);
@@ -544,6 +666,14 @@ enum struct ItemInfo
 		
 		Format(buffer, sizeof(buffer), "%scannotbesaved", prefix);
 		this.CannotBeSavedByCookies = view_as<bool>(kv.GetNum(buffer));
+
+		Format(buffer, sizeof(buffer), "%srole", prefix);
+		kv.GetString(buffer, buffer, sizeof(buffer));
+		this.Role = buffer[0] ? Store_RoleFromName(buffer) : -1;
+
+		Format(buffer, sizeof(buffer), "%ssubrole", prefix);
+		kv.GetString(buffer, buffer, sizeof(buffer));
+		this.SubRole = buffer[0] ? Store_SubRoleFromName(buffer) : -1;
 
 		Format(buffer, sizeof(buffer), "%spappaths", prefix);
 		this.PackBranches = kv.GetNum(buffer, 1);
@@ -609,6 +739,21 @@ enum struct Item
 	bool StaleCost;
 	int GregOnlySell;
 	bool RogueAlwaysSell;
+
+	int RoleMask;
+	int CatRoleMask;
+	int CatRoleMaskHeld;
+	bool RoleMulti;
+	bool RoleAddon;
+	bool RoleDefault;
+	bool RoleFree;
+	int RoleCountExtra;
+	int RoleAutoEquip;
+	int RoleStage;
+	int RoleMenu;
+	bool RoleReplaced;
+
+	int StarterCost;
 	
 	bool GetItemInfo(int index, ItemInfo info)
 	{
@@ -691,6 +836,8 @@ static int NextAutoBuy[MAXPLAYERS + 1];
 
 void Store_OnCached(int client)
 {
+	Store_RoleDefaultItems(client);
+
 	if(!Store_HasNamedItem(client, "ZR Contest Nominator [???] Cash"))
 	{
 		int amount;
@@ -777,6 +924,8 @@ void Store_WeaponSwitch(int client, int weapon)
 			}
 		}
 	}
+
+	Store_RoleUpdate(client, weapon);
 }
 
 stock bool Store_ActiveCanMulti(int client)
@@ -923,6 +1072,7 @@ void Store_OpenItemPage(int client)
 		if(item.Owned[client] && (!item.Hidden || item.ChildKit))
 		{
 			NPCOnly[client] = 0;
+			RoleMenuReturn[client] = 0;
 			LastMenuPage[client] = 0;
 			MenuPage(client, StoreWeapon[weapon]);
 		}
@@ -940,6 +1090,7 @@ stock void Store_OpenItemThis(int client, int index)
 	//if(ItemBuyable(item))
 	{
 		NPCOnly[client] = 0;
+		RoleMenuReturn[client] = 0;
 		LastMenuPage[client] = 0;
 		MenuPage(client, index);
 	}
@@ -1188,6 +1339,8 @@ void Store_ConfigSetup()
 	if(buffer[0])
 		whitecount = ExplodeString(buffer, ",", whitelist, sizeof(whitelist), sizeof(whitelist[]));
 	
+	HasBlacklistOrWhitelist = (whitecount > 0 || blackcount > 0);
+	
 	kv.GotoFirstSubKey();
 	do
 	{
@@ -1195,6 +1348,8 @@ void Store_ConfigSetup()
 	} while(kv.GotoNextKey());
 
 	delete kv;
+
+	Store_RoleSetup();
 
 //	BuildPath(Path_SM, buffer, sizeof(buffer), CONFIG_CFG, "weapons_usagelog");
 //	StoreBalanceLog = new KeyValues("UsageLog");
@@ -1209,7 +1364,7 @@ static Action AutoSaveTime(Handle timer, int client)
 {
 	int user = client + 1;
 	if(user > MaxClients)
-		user = client;
+		user = 1;
 	
 	AutoSaveTimer = CreateTimer(10.0, AutoSaveTime, user);
 
@@ -1226,8 +1381,6 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 	
 	char buffer[128], buffers[12][32];
 	
-	HasBlacklistOrWhitelist = false;
-
 	Item item;
 	item.Section = section;
 	item.Level = kv.GetNum("level");
@@ -1277,8 +1430,6 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 				}
 			}
 		}
-		
-		HasBlacklistOrWhitelist = true;
 	}
 
 	item.Starter = view_as<bool>(kv.GetNum("starter"));
@@ -1289,6 +1440,7 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 	item.ForceAllowWithKit = view_as<bool>(kv.GetNum("forcewithkits"));
 	item.Internal_ClickEnhance = view_as<bool>(kv.GetNum("enhanceweapon_click"));
 	item.ViewTeutonOnly = kv.GetNum("teuton_only", VIEW_TEUTON_NONE);
+	Store_RoleReadItemKeys(kv, item);
 	kv.GetString("textstore", item.Name, sizeof(item.Name));
 	item.GiftId = item.Name[0] ? Items_NameToId(item.Name) : -1;
 	kv.GetSectionName(item.Name, sizeof(item.Name));
@@ -1310,6 +1462,7 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 		item.Slot = kv.GetNum("slot", -1);
 		item.GregBlockSell = view_as<bool>(kv.GetNum("greg_block_sell"));
 		item.StaleCost = view_as<bool>(kv.GetNum("stale_cost"));
+		item.StarterCost = kv.GetNum("starter_cost");
 		item.GregOnlySell = kv.GetNum("greg_only_sell");
 		item.NPCWeapon = kv.GetNum("npc_type", -1);
 		item.NPCWeaponAlways = item.NPCWeapon > 9;
@@ -1338,6 +1491,9 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 		
 		ItemInfo info;
 		info.SetupKV(kv, item.Name);
+		Store_RoleResolveLevel(info, ROLE_NONE, SUBROLE_NONE);
+		int baseRole = info.Role;
+		int baseSub = info.SubRole;
 		item.ItemInfos.PushArray(info);
 
 		if(item.ParentKit)
@@ -1362,6 +1518,7 @@ static void ConfigSetup(int section, KeyValues kv, int hiddenType, bool noKits, 
 				if(!info.SetupKV(kv, item.Name, info.Custom_Name))
 					break;
 				
+				Store_RoleResolveLevel(info, baseRole, baseSub);
 				item.ItemInfos.PushArray(info);
 			}
 
@@ -1718,6 +1875,8 @@ int Store_TryToPapWeapon(int client, Item item, int index, int level, int descTy
 		Call_Finish();
 	}
 
+	Store_RoleUpdate(client, -2, true);
+
 	CheckClientLateJoin(client);
 	return BUY_RESULT_SUCCESS;
 }
@@ -1791,6 +1950,8 @@ void Store_Reset()
 		CashSpent[c] = 0;
 		CashSpentTotal[c] = 0;
 		CashSpentLoadout[c] = 0;
+		Store_RoleResetClient(c);
+		Store_RoleDefaultItems(c);
 	}
 	static Item item;
 	int length = StoreItems.Length;
@@ -1895,6 +2056,8 @@ void Store_SetNamedItem(int client, const char[] name, int amount)
 
 void Store_SetClientItem(int client, int index, int owned, int scaled, int equipped, int sell)
 {
+	RoleDefaultDone[client] = true;
+
 	static Item item;
 	StoreItems.GetArray(index, item);
 	
@@ -1948,7 +2111,7 @@ void Store_BuyNamedItem(int client, const char name[64], bool free)
 		StoreItems.GetArray(a, item);
 		if(StrEqual(name, item.Name))
 		{
-			if(ItemBuyable(item))
+			if(ItemBuyable(item) && Store_RoleCanBuy(client, a, item))
 			{
 				static ItemInfo info;
 				item.GetItemInfo(0, info);
@@ -2132,6 +2295,8 @@ void Store_BuyClientItem(int client, int index, Item item, const ItemInfo info)
 		Call_PushCell(client);
 		Call_Finish();
 	}
+
+	Store_RoleOnBuy(client, index, item, info);
 }
 
 void Store_ClientDisconnect(int client)
@@ -2148,6 +2313,7 @@ void Store_ResetClient(int client)
 	CashSpentGivePostSetupWarning[client] = false;
 	CashSpentTotal[client] = 0;
 	CashSpentLoadout[client] = 0;
+	Store_RoleResetClient(client);
 	StarterCashMode[client] = true;
 	if(CvarInfiniteCash.BoolValue || PapModeDo == PAP_MODE_BUILDING_ONLY)
 	{
@@ -2379,6 +2545,34 @@ public void ReShowSettingsHud(int client)
 	Format(buffer, sizeof(buffer), "%T", "Fix First Sound Play Manually", client);
 	Format(buffer, sizeof(buffer), "%s", buffer);
 	menu2.AddItem("-86", buffer);
+
+	if(CvarStoreRoles.BoolValue && Level[client] >= ROLE_UNLOCK_LEVEL)
+	{
+		Format(buffer, sizeof(buffer), "%T", "Use Beginner Store", client);
+		if(b_UseBeginnerStore[client])
+		{
+			Format(buffer, sizeof(buffer), "%s %s", buffer, "[X]");
+		}
+		else
+		{
+			Format(buffer, sizeof(buffer), "%s %s", buffer, "[ ]");
+		}
+		menu2.AddItem("-98", buffer);
+	}
+
+	if(!Store_RoleBelowUnlock(client))
+	{
+		Format(buffer, sizeof(buffer), "%T", "Unequip Wrench By Default", client);
+		if(b_UnequipWrenchDefault[client])
+		{
+			Format(buffer, sizeof(buffer), "%s %s", buffer, "[X]");
+		}
+		else
+		{
+			Format(buffer, sizeof(buffer), "%s %s", buffer, "[ ]");
+		}
+		menu2.AddItem("-94", buffer);
+	}
 
 	Format(buffer, sizeof(buffer), "%T", "See Tutorial Again", client);
 	Format(buffer, sizeof(buffer), "%s", buffer);
@@ -2787,6 +2981,20 @@ public int Settings_MenuPage(Menu menu, MenuAction action, int client, int choic
 				case -86:
 				{
 					Manual_SoundcacheFixTest(client, 1);
+				}
+				case -98:
+				{
+					if(Level[client] >= ROLE_UNLOCK_LEVEL)
+						b_UseBeginnerStore[client] = !b_UseBeginnerStore[client];
+					
+					ReShowSettingsHud(client);
+				}
+				case -94:
+				{
+					if(!Store_RoleBelowUnlock(client))
+						b_UnequipWrenchDefault[client] = !b_UnequipWrenchDefault[client];
+					
+					ReShowSettingsHud(client);
 				}
 				case -95:
 				{
@@ -3278,7 +3486,7 @@ public Action Access_StoreViaCommand(int client, int args)
 		PrintToChat(client,"%t", "Opened store via command");
 		NPCOnly[client] = 0;
 		LastMenuPage[client] = 0;
-		MenuPage(client, -1);
+		MenuPage(client, Store_RoleOpenSection(client));
 	}
 	return Plugin_Continue;
 }
@@ -3315,7 +3523,7 @@ void Store_Menu(int client)
 		}
 		
 		LastMenuPage[client] = 0;
-		MenuPage(client, -1);
+		MenuPage(client, Store_RoleOpenSection(client));
 	}
 }
 void HideMenuInstantly(int client)
@@ -3415,6 +3623,38 @@ static void MenuPage(int client, int section)
 		starterPlayer = false;
 	}
 	CheckClientLateJoin(client);
+
+	Store_RoleDefaultItems(client);
+	bool roleSystem = Store_RolesEnabled();
+	bool roleFlow = Store_RoleStarterFlow(client);
+	bool roleWide;
+	if(roleSystem)
+	{
+		Store_RoleUpdate(client, -2, true);
+		if(roleFlow)
+		{
+			Store_RoleStarterScan(client);
+		}
+		else if(!StarterCashMode[client])
+		{
+			RoleSkipNode[client] = 0;
+			RoleGearPhase[client] = false;
+			RoleWeaponNode[client] = 0;
+			RoleStepHold[client] = false;
+		}
+		
+		int roleSection = Store_RoleCheckSection(client, section, roleFlow);
+		if(roleSection != section)
+		{
+			section = roleSection;
+			LastMenuPage[client] = 0;
+		}
+	}
+	else if(Store_RoleIsNode(section) || Store_RoleIsSubList(section))
+	{
+		section = -1;
+		LastMenuPage[client] = 0;
+	}
 	
 	if(CurrentMenuItem[client] != section)
 	{
@@ -3610,7 +3850,7 @@ static void MenuPage(int client, int section)
 					if(item.Equipped[client] && item.GregOnlySell != 2)
 					{
 						Format(buffer, sizeof(buffer), "%T", "Unequip", client);
-						menu.AddItem(buffer2, buffer, item.ChildKit ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);	// 2
+						menu.AddItem(buffer2, buffer, (item.ChildKit || Store_RoleKeepsItem(client, item)) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);	// 2
 						Repeat_Filler ++;
 					}
 					else if(canSell)
@@ -3812,18 +4052,23 @@ static void MenuPage(int client, int section)
 			}
 		}
 		
-		if(!UsingChoosenTags[client] && !NPCOnly[client] && section == -1)
+		if(!UsingChoosenTags[client] && !NPCOnly[client] && (section == -1 || (roleFlow && Store_RoleIsNode(section))))
 		{
 			char buffer[32];
 			if(StarterCashMode[client])
 			{
 				Format(buffer, sizeof(buffer), "%T\n ", "Confirm Loadout", client);
+				int roleProgress = roleFlow ? Store_RoleProgressEntry(client, section) : 0;
+				if(roleProgress == 1 || roleProgress == 2 || roleProgress == 9)
+					Format(buffer, sizeof(buffer), "%T", "Confirm Loadout", client);
+				
 				int ConfirmAllow = ITEMDRAW_DISABLED;
 				if(CvarInfiniteCash.BoolValue)
 				{
 					ConfirmAllow = ITEMDRAW_DEFAULT;
 				}
-				if((CashSpentTotal[client] > 1/*|| Level[client] >= 10*/))
+				bool roleSteps = (roleFlow && !AutoLoadouts_IsClientUsing(client));
+				if(roleSteps ? (Store_RoleStarterStage() >= 2) : (CashSpentTotal[client] > 1/*|| Level[client] >= 10*/))
 				{
 					ConfirmAllow = ITEMDRAW_DEFAULT;
 				}
@@ -3831,7 +4076,18 @@ static void MenuPage(int client, int section)
 				{
 					ConfirmAllow = ITEMDRAW_DEFAULT;
 				}
-				menu.AddItem("-26", buffer, ConfirmAllow);
+				if(!roleFlow)
+				{
+					menu.AddItem("-26", buffer, ConfirmAllow);
+				}
+				else if(ConfirmAllow != ITEMDRAW_DISABLED)
+				{
+					Store_RoleAddExit(menu, client, section, buffer);
+					if(section == -1)
+						roleWide = true;
+				}
+				if(roleProgress)
+					Store_RoleAddProgress(menu, client, roleProgress);
 			}
 			else
 			{
@@ -3857,6 +4113,12 @@ static void MenuPage(int client, int section)
 	else if(!CvarLeveling.BoolValue)
 	{
 		ClientLevel = 999;
+	}
+	if(roleSystem)
+	{
+		Store_RoleBeginList(client, section, roleFlow);
+		if(Store_RoleAddEntries(menu, client, section, roleFlow))
+			found = true;
 	}
 	if(section == -2)
 	{
@@ -3903,10 +4165,21 @@ static void MenuPage(int client, int section)
 	}
 	else
 	{
-		for(int i; i<length; i++)
+		bool roleSorted = (roleFlow && RoleListNode == RNODE_STAGE && Store_RoleStarterStage() >= 1);
+		if(roleSorted)
+			Store_RoleSortUpgrades(client);
+		
+		for(int roleWalk; roleWalk<length; roleWalk++)
 		{
+			int i = roleWalk;
+			if(roleSorted)
+				i = RoleOrder.Get(roleWalk);
+			
 			StoreItems.GetArray(i, item);
 			item.GetItemInfo(0, info);
+			if(roleSystem && section != -2 && !Store_RoleAllows(client, item, RoleListLocked, RoleListRole))
+				continue;
+			
 			if(NPCOnly[client] == 1)	// Greg Store Menu
 			{
 				if(!item.ItemInfos)
@@ -3943,11 +4216,11 @@ static void MenuPage(int client, int section)
 				if((!item.Starter && item.Hidden) || (!item.Owned[client] && !item.Scaled[client]))
 					continue;
 			}
-			else if(item.Section != section)
+			else if(!Store_RoleListsItem(client, section, i, item, info, roleFlow))
 			{
 				continue;
 			}
-			else if(starterPlayer && !Rogue_UnlockStore())
+			else if(starterPlayer && !roleSystem && !Rogue_UnlockStore())
 			{
 				if(!item.Starter)
 					continue;
@@ -4048,6 +4321,9 @@ static void MenuPage(int client, int section)
 				IntToString(i, info.Classname, sizeof(info.Classname));
 				//do not have custom name here, its in the menu and thus the custom names never apear. this isnt even for weapons.
 				TranslateItemName(client, item.Name, info.Custom_Name, buffer, sizeof(buffer));
+				if(roleSystem && (item.RoleMenu || item.RoleCountExtra) && !roleFlow && !RoleListLocked && !NPCOnly[client] && !UsingChoosenTags[client])
+					Format(buffer, sizeof(buffer), "%s [%d]", buffer, item.RoleMenu ? Store_RoleMenuCount(item.RoleMenu) : RoleCountRole[item.RoleCountExtra]);
+				
 				if(item.NPCSeller_WaveStart > 0)
 				{
 					Format(buffer, sizeof(buffer), "%s {$$}", buffer);
@@ -4149,6 +4425,23 @@ static void MenuPage(int client, int section)
 								Format(buffer, sizeof(buffer), "%s [$%d]", info.Custom_Name, info.Cost);
 							}
 						}
+
+						if(item.RoleFree && !info.Cost && style == ITEMDRAW_DEFAULT)
+							StrCat(buffer, sizeof(buffer), " [FREE]");
+
+						if(roleFlow && style == ITEMDRAW_DEFAULT && Store_RoleSellFirst(client, i, item))
+							style = ITEMDRAW_DISABLED;
+
+						if(style == ITEMDRAW_DEFAULT && info.Cost <= cash)
+						{
+							RoleListCanBuy = true;
+							if(item.RoleStage == ROLESTAGE_UPGRADE)
+								RoleListUpgradeLeft = true;
+						}
+						else if(roleFlow && info.Cost > cash)
+						{
+							style = ITEMDRAW_DISABLED;
+						}
 					}
 					
 					if(Store_EquipSlotSuffix(client, item.Slot, buffer, sizeof(buffer)))
@@ -4183,10 +4476,35 @@ static void MenuPage(int client, int section)
 						}
 					}
 
+					if(roleSystem && item.Internal_ClickEnhance && style == ITEMDRAW_DEFAULT && Level[client] < ROLE_UNLOCK_LEVEL && Store_RoleCanAffordEnhance(client, cash))
+						StrCat(buffer, sizeof(buffer), " [!]");
+					
 					menu.AddItem(info.Classname, buffer, style);
 					found = true;
 				}
 			}
+		}
+	}
+
+	if(roleFlow && RoleListNode == RNODE_STAGE)
+	{
+		if(Store_RoleStarterStage() == 1)
+		{
+			if(!RoleListUpgradeLeft && !RoleStepHold[client])
+			{
+				delete menu;
+				RoleGearPhase[client] = true;
+				CurrentMenuPage[client] = 0;
+				MenuPage(client, section);
+				return;
+			}
+		}
+		else if(!RoleListCanBuy)
+		{
+			delete menu;
+			StarterCashMode[client] = false;
+			MenuPage(client, -1);
+			return;
 		}
 	}
 
@@ -4211,6 +4529,9 @@ static void MenuPage(int client, int section)
 	{
 		Format(buffer, sizeof(buffer), "%T", "Loadouts", client);
 		menu.AddItem("-22", buffer);
+
+		Format(buffer, sizeof(buffer), "%T", "Settings", client);
+		menu.AddItem("-23", buffer);
 
 		if(Rogue_ArtifactEnabled())
 		{
@@ -4242,9 +4563,6 @@ static void MenuPage(int client, int section)
 		}
 		else
 		{
-			Format(buffer, sizeof(buffer), "%T", "Settings", client); //Settings
-			menu.AddItem("-23", buffer);
-
 			Format(buffer, sizeof(buffer), "%T", "Encyclopedia", client);
 			menu.AddItem("-13", buffer);
 
@@ -4252,7 +4570,7 @@ static void MenuPage(int client, int section)
 			menu.AddItem("-100", buffer);
 		}
 
-		if(DisplayMenuAtCustom(menu, client, CurrentMenuPage[client]))
+		if(DisplayMenuAtCustom(menu, client, CurrentMenuPage[client], roleWide))
 		{
 			SetStoreMenuLogic(client);
 		}
@@ -4314,6 +4632,13 @@ public int Store_MenuPage(Menu menu, MenuAction action, int client, int choice)
 					return 0;
 				}
 				
+				int roleBack;
+				if(Store_RoleBackSection(client, CurrentMenuItem[client], roleBack))
+				{
+					MenuPage(client, roleBack);
+					return 0;
+				}
+				
 				static Item item;
 				menu.GetItem(0, item.Name, sizeof(item.Name));
 				int index = StringToInt(item.Name);
@@ -4342,6 +4667,14 @@ public int Store_MenuPage(Menu menu, MenuAction action, int client, int choice)
 						StarterCashMode[client] = false;
 						CurrentMenuItem[client] = -1;
 						MenuPage(client, CurrentMenuItem[client]);
+					}
+					case -27:
+					{
+						Store_RoleProgress(client, false);
+					}
+					case -28:
+					{
+						Store_RoleProgress(client, true);
 					}
 					case -25:
 					{
@@ -4706,6 +5039,13 @@ public int Store_MenuPage(Menu menu, MenuAction action, int client, int choice)
 						{
 							StoreItems.GetArray(index, item);
 							
+							if(Store_RoleSellFirst(client, index, item))
+							{
+								SPrintToChat(client, "%t", "Store Role Sell First");
+								MenuPage(client, RoleMenuReturn[client] ? RoleMenuReturn[client] : item.Section);
+								return 0;
+							}
+							
 							if(item.Internal_ClickEnhance)
 							{
 								int index1;
@@ -4848,7 +5188,7 @@ public int Store_MenuItemInt(Menu menu, MenuAction action, int client, int choic
 				Item item;
 				menu.GetItem(0, item.Name, sizeof(item.Name));
 				StoreItems.GetArray(StringToInt(item.Name), item);
-				MenuPage(client, item.Section);
+				MenuPage(client, RoleMenuReturn[client] ? RoleMenuReturn[client] : item.Section);
 			}
 			/*
 			else if(choice != MenuCancel_Disconnected)
@@ -4881,6 +5221,7 @@ public int Store_MenuItemInt(Menu menu, MenuAction action, int client, int choic
 			{
 				case 0:
 				{
+					int buyResult = BUY_RESULT_FAILURE;
 					
 					int level = item.Owned[client] - 1;
 					if(item.ParentKit || level < 0)
@@ -4941,7 +5282,7 @@ public int Store_MenuItemInt(Menu menu, MenuAction action, int client, int choic
 							SPrintToChat(client, "%t", "Auto Purchase Deselected");
 							NextAutoBuy[client] = 0;
 						}
-						else if (Store_TryToBuyItem(client, index, false) == BUY_RESULT_CANT_AFFORD)
+						else if ((buyResult = Store_TryToBuyItem(client, index, false)) == BUY_RESULT_CANT_AFFORD)
 						{
 							// Couldn't afford, queue instead
 							if (NextAutoBuy[client] == 0)
@@ -4974,6 +5315,12 @@ public int Store_MenuItemInt(Menu menu, MenuAction action, int client, int choic
 							Store_ApplyAttribs(client);
 							Store_GiveAll(client, GetClientHealth(client), _, !kit);
 						}
+					}
+
+					if(buyResult == BUY_RESULT_SUCCESS && Store_RoleStarterFlow(client))
+					{
+						Store_RoleAfterBuy(client);
+						return 0;
 					}
 				}
 				case 1:	 // Ammo x10
@@ -5149,6 +5496,9 @@ int Store_TryToBuyItem(int client, int index, bool autoLoadout)
 	if(item.GregOnlySell && !item.NPCSeller) //cannot autobuy hidden items.
 		return BUY_RESULT_FAILURE;
 	
+	if(!Store_RoleCanBuy(client, index, item))
+		return BUY_RESULT_FAILURE;
+	
 	int cash = Store_GetPlayerCash(client, false);
 	
 	ItemInfo info;
@@ -5244,12 +5594,15 @@ int Store_TryToBuyItem(int client, int index, bool autoLoadout)
 			//	StoreBalanceLog.SetNum(item.Name, StoreBalanceLog.GetNum(item.Name) + 1);
 			}
 			
-			if (!autoLoadout && AutoLoadouts_IsClientUsing(client))
-				AutoLoadouts_RemoveEnhancementsFromClientList(client);
-			
-			ClientCommand(client, "playgamesound \"mvm/mvm_bought_upgrade.wav\"");
-			
-			LastBoughtWeapon[client] = item;
+			if(!RoleQuietBuy)
+			{
+				if (!autoLoadout && AutoLoadouts_IsClientUsing(client))
+					AutoLoadouts_RemoveEnhancementsFromClientList(client);
+				
+				ClientCommand(client, "playgamesound \"mvm/mvm_bought_upgrade.wav\"");
+				
+				LastBoughtWeapon[client] = item;
+			}
 		}
 		
 		if(item.Owned[client] && !item.Equipped[client])	// Equip Weapon
@@ -5922,6 +6275,7 @@ void Store_ApplyAttribs(int client)
 
 void Store_GiveAll(int client, int health, bool removeWeapons = false, bool switchToPreviousWeapon = true)
 {
+	Store_RoleDefaultItems(client);
 //	Profiler profiler = new Profiler();
 //	profiler.Start();		
 	Store_GiveAllInternal(client, health, removeWeapons, switchToPreviousWeapon);		
@@ -7286,6 +7640,19 @@ void ItemCost(int client, Item item, int &cost)
 	//NEVER GO ON SALE, ALWAYS SAME COST.
 	if(StarterCashMode[client])
 	{
+		if(item.StarterCost > 0 && info.Cost > 0 && StartCash < 750)
+		{
+			if(cost == info.Cost)
+			{
+				cost = item.StarterCost;
+			}
+			else
+			{
+				cost = RoundToCeil(float(cost) * float(item.StarterCost) / float(info.Cost));
+			}
+			return;
+		}
+
 		if(!item.StaleCost)
 		{
 			if(StartCash < 750 && (cost <= 1000 || info.Cost_Unlock <= 1000)) //give super discount for normal waves
@@ -7554,23 +7921,38 @@ void Store_TryRefreshMenu(int client)
 	}
 }
 
-bool DisplayMenuAtCustom(Menu menu, int client, int item)
+bool DisplayMenuAtCustom(Menu menu, int client, int item, bool wideFirst = false)
 {
 	int count = menu.ItemCount;
 	int base = (item / 7 * 7);
+	int last = 6;
+	if(wideFirst)
+	{
+		if(base > 0)
+		{
+			base++;
+		}
+		else
+		{
+			last = 7;
+		}
+	}
 	char data[16], buffer[64];
-	bool next = count > (base + 7);
+	bool next = count > (base + last + 1);
 	int info;
 
 	// Add a newline to the item before Back/Previous
-	if(menu.GetItem(base + 6, data, sizeof(data), info, buffer, sizeof(buffer)))
+	if(menu.GetItem(base + last, data, sizeof(data), info, buffer, sizeof(buffer)))
 	{
 		StrCat(buffer, sizeof(buffer), "\n ");
-		if(menu.InsertItem(base + 6, data, buffer, info))
-			menu.RemoveItem(base + 7);
+		if(menu.InsertItem(base + last, data, buffer, info))
+			menu.RemoveItem(base + last + 1);
 	}
 
-	if(base > 0)
+	if(last == 7)
+	{
+	}
+	else if(base > 0)
 	{
 		Format(buffer, sizeof(buffer), "%T", "Previous", client);
 
@@ -7882,6 +8264,14 @@ void TryAndSellOrUnequipItem(int index, Item item, int client, bool ForceUneqip,
 {
 	if(!item.Owned[client])
 		return;
+	
+	if(Store_RoleKeepsItem(client, item))
+	{
+		if(PlaySound)
+			ClientCommand(client, "playgamesound items/medshotno1.wav");
+		
+		return;
+	}
 		
 	ItemInfo info;
 	int level = item.Owned[client] - 1;
@@ -7911,6 +8301,7 @@ void TryAndSellOrUnequipItem(int index, Item item, int client, bool ForceUneqip,
 				
 				Store_ApplyAttribs(client);
 				Store_GiveAll(client, GetClientHealth(client));	
+				Store_RoleUpdate(client, -2, true);
 			}
 			else
 			{
@@ -7968,6 +8359,7 @@ void TryAndSellOrUnequipItem(int index, Item item, int client, bool ForceUneqip,
 					Store_ApplyAttribs(client);
 					Store_GiveAll(client, GetClientHealth(client));
 				}
+				Store_RoleUpdate(client, -2, true);
 			}
 			else
 			{
@@ -8331,4 +8723,1679 @@ int Store_GetClientWeaponEntityFromStoreIndex(int client, int index)
 bool Store_HasBlacklistOrWhitelist()
 {
 	return HasBlacklistOrWhitelist;
+}
+
+
+static bool Store_RolesEnabled()
+{
+	return CvarStoreRoles.BoolValue;
+}
+
+static int Store_RoleFromName(const char[] name)
+{
+	if(!name[0])
+		return ROLE_NONE;
+	
+	for(int i = 1; i < ROLE_MAX; i++)
+	{
+		if(StrEqual(name, RoleNames[i], false))
+			return i;
+	}
+
+	LogMessage("Unknown store role '%s' in weapons.cfg", name);
+	return ROLE_NONE;
+}
+
+static int Store_SubRoleFromName(const char[] name)
+{
+	if(StrEqual(name, "single", false))
+		return SUBROLE_SINGLE;
+	
+	if(StrEqual(name, "aoe", false))
+		return SUBROLE_AOE;
+	
+	return SUBROLE_NONE;
+}
+
+static int Store_RoleMaskFromList(const char[] list)
+{
+	int mask;
+	char parts[ROLE_MAX][24];
+	int count = ExplodeString(list, ";", parts, sizeof(parts), sizeof(parts[]));
+	for(int i; i < count; i++)
+	{
+		TrimString(parts[i]);
+		int role = Store_RoleFromName(parts[i]);
+		if(role)
+			mask |= (1 << role);
+	}
+	return mask;
+}
+
+static void Store_RoleReadItemKeys(KeyValues kv, Item item)
+{
+	char buffer[128];
+
+	kv.GetString("role_also", buffer, sizeof(buffer));
+	item.RoleMask = Store_RoleMaskFromList(buffer);
+
+	kv.GetString("role", buffer, sizeof(buffer));
+	int role = Store_RoleFromName(buffer);
+	if(role)
+		item.RoleMask |= (1 << role);
+
+	kv.GetString("role_count", buffer, sizeof(buffer));
+	item.RoleCountExtra = Store_RoleFromName(buffer);
+
+	kv.GetString("role_autoequip", buffer, sizeof(buffer));
+	item.RoleAutoEquip = Store_RoleFromName(buffer);
+
+	item.RoleAddon = view_as<bool>(kv.GetNum("role_addon"));
+	item.RoleDefault = view_as<bool>(kv.GetNum("role_default"));
+	item.RoleFree = view_as<bool>(kv.GetNum("role_free"));
+	item.RoleReplaced = view_as<bool>(kv.GetNum("role_replace"));
+
+	kv.GetString("role_stage", buffer, sizeof(buffer));
+	if(StrEqual(buffer, "upgrade", false))
+	{
+		item.RoleStage = ROLESTAGE_UPGRADE;
+	}
+	else if(StrEqual(buffer, "gear", false))
+	{
+		item.RoleStage = ROLESTAGE_GEAR;
+	}
+	else
+	{
+		item.RoleStage = ROLESTAGE_NONE;
+	}
+
+	kv.GetString("role_menu", buffer, sizeof(buffer));
+	if(StrEqual(buffer, "ranged", false))
+	{
+		item.RoleMenu = ROLEMENU_RANGED;
+	}
+	else if(StrEqual(buffer, "melee", false))
+	{
+		item.RoleMenu = ROLEMENU_MELEE;
+	}
+	else if(StrEqual(buffer, "mage", false))
+	{
+		item.RoleMenu = ROLEMENU_MAGE;
+	}
+	else
+	{
+		item.RoleMenu = ROLEMENU_NONE;
+	}
+}
+
+static void Store_RoleResolveLevel(ItemInfo info, int baseRole, int baseSub)
+{
+	if(info.Role == -1)
+	{
+		info.Role = baseRole;
+		if(info.SubRole == -1)
+			info.SubRole = baseSub;
+	}
+	else if(info.SubRole == -1)
+	{
+		info.SubRole = SUBROLE_NONE;
+	}
+}
+
+static void Store_RoleSetup()
+{
+	static Item item;
+	static Item parent;
+	static ItemInfo info;
+
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+
+		bool top = item.Section < 0;
+		if(!top)
+			StoreItems.GetArray(item.Section, parent);
+		
+		item.CatRoleMask = 0;
+		item.CatRoleMaskHeld = 0;
+		if(!top)
+		{
+			if(!item.RoleStage)
+				item.RoleStage = parent.RoleStage;
+			
+			if(parent.RoleReplaced)
+				item.RoleReplaced = true;
+		}
+
+		if(item.ItemInfos)
+		{
+			int levels = item.ItemInfos.Length;
+			int first;
+			bool multi;
+			for(int a; a < levels; a++)
+			{
+				item.ItemInfos.GetArray(a, info);
+				if(!info.Role)
+					continue;
+				
+				item.RoleMask |= (1 << info.Role);
+				if(!first)
+				{
+					first = info.Role;
+				}
+				else if(info.Role != first)
+				{
+					multi = true;
+				}
+			}
+
+			if(!first && item.ChildKit && !top && parent.GetItemInfo(0, info) && info.Role)
+			{
+				int role = info.Role;
+				int sub = info.SubRole;
+				for(int a; a < levels; a++)
+				{
+					item.ItemInfos.GetArray(a, info);
+					info.Role = role;
+					info.SubRole = sub;
+					item.ItemInfos.SetArray(a, info);
+				}
+
+				item.RoleMask |= (1 << role);
+			}
+
+			item.RoleMulti = multi;
+		}
+
+		if(!item.RoleMask && !top)
+			item.RoleMask = parent.RoleMask;
+		
+		StoreItems.SetArray(i, item);
+	}
+
+	for(int i = length - 1; i >= 0; i--)
+	{
+		StoreItems.GetArray(i, item);
+		if(item.Section < 0 || item.Hidden)
+			continue;
+		
+		int add, addHeld;
+		if(item.ItemInfos)
+		{
+			if(item.ChildKit || item.WhiteOut == WHITEOUT_ENABLE)
+				continue;
+			
+			if(item.GetItemInfo(0, info) && info.Cost >= 999999)
+				continue;
+			
+			add = item.RoleMask ? item.RoleMask : 1;
+
+			addHeld = item.RoleDefault ? 0 : add;
+		}
+		else
+		{
+			add = item.CatRoleMask;
+			addHeld = item.CatRoleMaskHeld;
+		}
+
+		if(!add)
+			continue;
+		
+		StoreItems.GetArray(item.Section, parent);
+		parent.CatRoleMask |= add;
+		parent.CatRoleMaskHeld |= addHeld;
+		StoreItems.SetArray(item.Section, parent);
+	}
+
+	for(int client; client < MAXPLAYERS; client++)
+	{
+		ClientRoleItem[client] = 0;
+		RoleMenuReturn[client] = 0;
+		RoleDefaultDone[client] = false;
+	}
+}
+
+static void Store_RoleResetClient(int client)
+{
+	ClientRole[client] = ROLE_NONE;
+	ClientSubRole[client] = SUBROLE_NONE;
+	ClientRoleExtra[client] = ROLE_NONE;
+	ClientRoleItem[client] = 0;
+	ClientRoleLock[client] = ROLE_NONE;
+	RoleMenuReturn[client] = 0;
+	RoleSkipNode[client] = 0;
+	RoleGearPhase[client] = false;
+	RoleWeaponNode[client] = 0;
+	RoleStepHold[client] = false;
+	RoleDefaultDone[client] = false;
+}
+
+static void Store_RoleDefaultItems(int client)
+{
+	if(client < 1 || client > MaxClients || RoleDefaultDone[client] || !StoreItems)
+		return;
+	
+	if(!IsClientInGame(client) || IsFakeClient(client) || !IsPlayerAlive(client) || !Database_IsCached(client))
+		return;
+	
+	RoleDefaultDone[client] = true;
+	if(b_UnequipWrenchDefault[client] && !Store_RoleBelowUnlock(client))
+		return;
+	
+	RequestFrame(Store_RoleDefaultFrame, GetClientUserId(client));
+}
+
+static void Store_RoleDefaultFrame(int userid)
+{
+	int client = GetClientOfUserId(userid);
+	if(!client || !StoreItems || !IsClientInGame(client))
+		return;
+	
+	if(!IsPlayerAlive(client))
+	{
+		RoleDefaultDone[client] = false;
+		return;
+	}
+	
+	static Item item;
+	static ItemInfo info;
+
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+		if(!item.RoleDefault || !item.ItemInfos || item.Owned[client] || item.Hidden)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		if(info.Cost > 0)
+			continue;
+		
+		RoleQuietBuy = true;
+		Store_TryToBuyItem(client, i, false);
+		RoleQuietBuy = false;
+	}
+}
+
+static bool Store_RoleStarterFlow(int client)
+{
+	return (StarterCashMode[client] && Store_RolesEnabled() && !NPCOnly[client] && !UsingChoosenTags[client]);
+}
+
+static bool Store_RoleLocked(int client)
+{
+	if(!Store_RolesEnabled() || CvarInfiniteCash.BoolValue || !CvarLeveling.BoolValue || !Database_IsCached(client))
+		return false;
+	
+	if(Level[client] >= ROLE_UNLOCK_LEVEL)
+		return b_UseBeginnerStore[client];
+	
+	return true;
+}
+
+static bool Store_RoleIsNode(int section)
+{
+	return (section < ROLEMENU_FIRST && section > (ROLEMENU_FIRST - RNODE_MAX));
+}
+
+static bool Store_RoleIsSubList(int section)
+{
+	return (section < ROLESUB_FIRST && section > ROLESUB_LAST);
+}
+
+static int Store_RoleNodeParent(int node)
+{
+	switch(node)
+	{
+		case RNODE_DPS_RANGED, RNODE_DPS_MELEE:
+		{
+			return RNODE_DPS;
+		}
+		case RNODE_DPS_RANGED_ST, RNODE_DPS_RANGED_AOE:
+		{
+			return RNODE_DPS_RANGED;
+		}
+		case RNODE_DPS_MELEE_ST, RNODE_DPS_MELEE_AOE:
+		{
+			return RNODE_DPS_MELEE;
+		}
+		case RNODE_TANK_MELEE, RNODE_TANK_RANGED:
+		{
+			return RNODE_TANK;
+		}
+		case RNODE_MAGE_ST, RNODE_MAGE_AOE:
+		{
+			return RNODE_MAGE;
+		}
+		case RNODE_KITS_DPS, RNODE_KITS_TANK, RNODE_KITS_HEALER, RNODE_KITS_BUILDER, RNODE_KITS_MAGE:
+		{
+			return RNODE_KITS;
+		}
+	}
+	return 0;
+}
+
+static bool Store_RoleNodeFilter(int node, int &mask, int &sub, bool &kits)
+{
+	mask = 0;
+	sub = SUBROLE_NONE;
+	kits = false;
+	switch(node)
+	{
+		case RNODE_DPS_RANGED_ST:
+		{
+			mask = (1 << ROLE_RANGED_DPS);
+			sub = SUBROLE_SINGLE;
+		}
+		case RNODE_DPS_RANGED_AOE:
+		{
+			mask = (1 << ROLE_RANGED_DPS);
+			sub = SUBROLE_AOE;
+		}
+		case RNODE_DPS_MELEE_ST:
+		{
+			mask = (1 << ROLE_MELEE_DPS);
+			sub = SUBROLE_SINGLE;
+		}
+		case RNODE_DPS_MELEE_AOE:
+		{
+			mask = (1 << ROLE_MELEE_DPS);
+			sub = SUBROLE_AOE;
+		}
+		case RNODE_TANK_MELEE:
+		{
+			mask = (1 << ROLE_MELEE_TANK);
+		}
+		case RNODE_TANK_RANGED:
+		{
+			mask = (1 << ROLE_RANGED_TANK);
+		}
+		case RNODE_HEALER:
+		{
+			mask = (1 << ROLE_HEALER);
+		}
+		case RNODE_BUILDER:
+		{
+			mask = (1 << ROLE_BUILDER);
+		}
+		case RNODE_MAGE_ST:
+		{
+			mask = (1 << ROLE_MAGE);
+			sub = SUBROLE_SINGLE;
+		}
+		case RNODE_MAGE_AOE:
+		{
+			mask = (1 << ROLE_MAGE);
+			sub = SUBROLE_AOE;
+		}
+		case RNODE_KITS_DPS:
+		{
+			mask = (1 << ROLE_RANGED_DPS) | (1 << ROLE_MELEE_DPS);
+			kits = true;
+		}
+		case RNODE_KITS_TANK:
+		{
+			mask = (1 << ROLE_MELEE_TANK) | (1 << ROLE_RANGED_TANK) | (1 << ROLE_MAGE_TANK);
+			kits = true;
+		}
+		case RNODE_KITS_HEALER:
+		{
+			mask = (1 << ROLE_HEALER);
+			kits = true;
+		}
+		case RNODE_KITS_BUILDER:
+		{
+			mask = (1 << ROLE_BUILDER);
+			kits = true;
+		}
+		case RNODE_KITS_MAGE:
+		{
+			mask = (1 << ROLE_MAGE);
+			kits = true;
+		}
+		default:
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static int Store_RoleNodeRole(int node)
+{
+	int mask, sub;
+	bool kits;
+	if(!Store_RoleNodeFilter(node, mask, sub, kits) || kits)
+		return ROLE_NONE;
+	
+	for(int i = 1; i < ROLE_MAX; i++)
+	{
+		if(mask == (1 << i))
+			return i;
+	}
+	return ROLE_NONE;
+}
+
+static void Store_RoleMenuRoles(int kind, int &dps, int &tank)
+{
+	switch(kind)
+	{
+		case ROLEMENU_RANGED:
+		{
+			dps = ROLE_RANGED_DPS;
+			tank = ROLE_RANGED_TANK;
+		}
+		case ROLEMENU_MELEE:
+		{
+			dps = ROLE_MELEE_DPS;
+			tank = ROLE_MELEE_TANK;
+		}
+		case ROLEMENU_MAGE:
+		{
+			dps = ROLE_MAGE;
+			tank = ROLE_MAGE_TANK;
+		}
+		default:
+		{
+			dps = ROLE_NONE;
+			tank = ROLE_NONE;
+		}
+	}
+}
+
+static bool Store_RoleDefines(Item item, ItemInfo info)
+{
+	return (item.ItemInfos && !item.ChildKit && !item.RoleAddon && info.Role != ROLE_NONE);
+}
+
+static int Store_RoleOfOwned(int client, int index, int &sub = 0, int &extra = 0, bool &addon = false)
+{
+	static Item item;
+	static ItemInfo info;
+	
+	sub = SUBROLE_NONE;
+	extra = ROLE_NONE;
+	addon = false;
+	if(index < 0 || index >= StoreItems.Length)
+		return ROLE_NONE;
+	
+	StoreItems.GetArray(index, item);
+	if(!item.ItemInfos)
+		return ROLE_NONE;
+	
+	int level = item.Owned[client] - 1;
+	if(level < 0)
+		level = 0;
+	
+	if(!item.GetItemInfo(level, info) && !item.GetItemInfo(0, info))
+		return ROLE_NONE;
+	
+	sub = info.SubRole;
+	extra = item.RoleCountExtra;
+	addon = item.RoleAddon;
+	return info.Role;
+}
+
+static int Store_RoleOwnedDefiner(int client, int except = -1)
+{
+	static Item item;
+	static ItemInfo info;
+
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		if(i == except)
+			continue;
+		
+		StoreItems.GetArray(i, item);
+		if(!item.ItemInfos || !item.Owned[client] || item.Hidden || item.ChildKit || item.RoleAddon)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		if(info.Role)
+			return i;
+	}
+	return -1;
+}
+
+static int Store_RoleFirstEquipped(int client)
+{
+	static Item item;
+	static ItemInfo info;
+
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+		if(!item.ItemInfos || !item.Owned[client] || !item.Equipped[client] || item.RoleAddon)
+			continue;
+		
+		if(item.Hidden || item.ChildKit)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		if(info.Role)
+			return i;
+	}
+	return 0;
+}
+
+static bool Store_RoleStillEquipped(int client, int index)
+{
+	static Item item;
+	if(index <= 0 || index >= StoreItems.Length)
+		return false;
+	
+	StoreItems.GetArray(index, item);
+	return (item.ItemInfos && item.Owned[client] > 0 && item.Equipped[client]);
+}
+
+static void Store_RoleUpdate(int client, int weapon = -2, bool rescan = false)
+{
+	if(!StoreItems || !Store_RolesEnabled())
+		return;
+	
+	if(weapon == -2)
+		weapon = GetEntPropEnt(client, Prop_Send, "m_hActiveWeapon");
+	
+	int role, sub, extra, source;
+	bool addon;
+	if(weapon > MaxClients && weapon < MAXENTITIES && StoreWeapon[weapon] > 0 && Store_RoleStillEquipped(client, StoreWeapon[weapon]))
+	{
+		source = StoreWeapon[weapon];
+		role = Store_RoleOfOwned(client, source, sub, extra, addon);
+		if(addon)
+			role = ROLE_NONE;
+	}
+
+	if(!role && ClientRoleItem[client] > 0)
+	{
+		source = ClientRoleItem[client];
+		if(Store_RoleStillEquipped(client, source))
+		{
+			role = Store_RoleOfOwned(client, source, sub, extra, addon);
+			if(addon)
+				role = ROLE_NONE;
+		}
+	}
+
+	if(!role && (rescan || ClientRoleItem[client] > 0))
+	{
+		source = Store_RoleFirstEquipped(client);
+		if(source > 0)
+			role = Store_RoleOfOwned(client, source, sub, extra, addon);
+	}
+
+	if(role)
+	{
+		ClientRole[client] = role;
+		ClientSubRole[client] = sub;
+		ClientRoleExtra[client] = extra;
+		ClientRoleItem[client] = source;
+
+		if(!ClientRoleLock[client] || !Store_RoleLocked(client))
+			ClientRoleLock[client] = role;
+	}
+	else
+	{
+		ClientRole[client] = ROLE_NONE;
+		ClientSubRole[client] = SUBROLE_NONE;
+		ClientRoleExtra[client] = ROLE_NONE;
+		ClientRoleItem[client] = 0;
+	}
+}
+
+static void Store_RoleCountAll()
+{
+	for(int i; i < ROLE_MAX; i++)
+	{
+		RoleCountRole[i] = 0;
+	}
+
+	for(int i; i < SUBROLE_MAX; i++)
+	{
+		RoleCountSub[i] = 0;
+	}
+
+	for(int client = 1; client <= MaxClients; client++)
+	{
+		if(!ClientRole[client] || !IsClientInGame(client) || GetClientTeam(client) != 2)
+			continue;
+		
+		RoleCountRole[ClientRole[client]]++;
+		if(ClientRoleExtra[client] && ClientRoleExtra[client] != ClientRole[client])
+			RoleCountRole[ClientRoleExtra[client]]++;
+		
+		RoleCountSub[ClientSubRole[client]]++;
+	}
+}
+
+static bool Store_RoleAllows(int client, Item item, bool locked, int role)
+{
+	if(!locked || item.Owned[client])
+		return true;
+	
+	if(item.ItemInfos)
+	{
+		if(item.RoleMulti && Level[client] < ROLE_UNLOCK_LEVEL)
+			return false;
+		
+		if(!role || !item.RoleMask)
+			return true;
+		
+		return view_as<bool>(item.RoleMask & (1 << role));
+	}
+
+	if(!role)
+		return true;
+	
+	int mask = (Level[client] < ROLE_UNLOCK_LEVEL) ? item.CatRoleMaskHeld : item.CatRoleMask;
+	return view_as<bool>(mask & (1 | (1 << role)));
+}
+
+static bool Store_RoleBelowUnlock(int client)
+{
+	return (Level[client] < ROLE_UNLOCK_LEVEL && Store_RoleLocked(client));
+}
+
+static bool Store_RoleKeepsItem(int client, Item item)
+{
+	return (item.RoleDefault && item.ItemInfos && item.Owned[client] > 0 && Store_RoleBelowUnlock(client));
+}
+
+static bool Store_RoleSellFirst(int client, int index, Item item)
+{
+	static ItemInfo info;
+
+	if(!item.ItemInfos || item.Owned[client] || !Store_RoleLocked(client))
+		return false;
+	
+	item.GetItemInfo(0, info);
+	if(!Store_RoleDefines(item, info))
+		return false;
+	
+	int other = Store_RoleOwnedDefiner(client, index);
+	if(other == -1)
+		return false;
+	
+	if(info.Role == ROLE_HEALER && Store_RoleOfOwned(client, other) == ROLE_HEALER)
+		return false;
+	
+	return true;
+}
+
+static bool Store_RoleCanBuy(int client, int index, Item item)
+{
+	if(!Store_RolesEnabled())
+		return true;
+	
+	if(!Store_RoleAllows(client, item, Store_RoleLocked(client), ClientRoleLock[client]) || Store_RoleSellFirst(client, index, item))
+	{
+		return false;
+	}
+	return true;
+}
+
+static void Store_RoleOnBuy(int client, int index, Item item, const ItemInfo info)
+{
+	if(!Store_RolesEnabled() || item.ChildKit || item.RoleAddon || info.Role == ROLE_NONE)
+		return;
+	
+	ClientRole[client] = info.Role;
+	ClientSubRole[client] = info.SubRole;
+	ClientRoleExtra[client] = item.RoleCountExtra;
+	ClientRoleItem[client] = index;
+
+	RoleWeaponNode[client] = 0;
+
+	if(!ClientRoleLock[client] || StarterCashMode[client] || !Store_RoleLocked(client))
+		ClientRoleLock[client] = info.Role;
+	
+	RequestFrame(Store_RoleAutoEquip, GetClientUserId(client));
+}
+
+static void Store_RoleAutoEquip(int userid)
+{
+	int client = GetClientOfUserId(userid);
+	if(!client || !StoreItems || !IsClientInGame(client) || !ClientRole[client])
+		return;
+	
+	static Item item;
+	static ItemInfo info;
+
+	int role = ClientRole[client];
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+		if(item.RoleAutoEquip != role || !item.ItemInfos || item.Owned[client] || item.Hidden)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		if(info.Cost > 0)
+			continue;
+		
+		Store_TryToBuyItem(client, i, false);
+	}
+}
+
+static void Store_RoleStarterScan(int client)
+{
+	static Item item;
+	static ItemInfo info;
+
+	RoleStarterDefiner = -1;
+	RoleStarterKit = false;
+	RoleStarterRole = ROLE_NONE;
+	RoleStarterReopen = false;
+
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+		if(!item.ItemInfos || !item.Owned[client] || item.RoleStage == ROLESTAGE_UPGRADE)
+			continue;
+		
+		if(item.Hidden || item.ChildKit || item.RoleAddon)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		if(info.Role)
+		{
+			RoleStarterDefiner = i;
+			RoleStarterKit = item.ParentKit;
+			RoleStarterRole = info.Role;
+			break;
+		}
+	}
+
+	ClientRoleLock[client] = RoleStarterRole;
+
+	if(RoleStarterDefiner != -1)
+	{
+		RoleSkipNode[client] = 0;
+
+		if(RoleWeaponNode[client])
+		{
+			RoleStarterReopen = true;
+			RoleGearPhase[client] = false;
+		}
+	}
+	else
+	{
+		RoleWeaponNode[client] = 0;
+		if(RoleSkipNode[client])
+		{
+			RoleStarterRole = Store_RoleNodeRole(RoleSkipNode[client]);
+			if(!RoleStarterRole)
+				RoleSkipNode[client] = 0;
+		}
+	}
+
+	if(!RoleStarterRole || RoleStarterReopen)
+	{
+		RoleGearPhase[client] = false;
+		RoleStepHold[client] = false;
+	}
+	
+	RoleStarterGear = RoleGearPhase[client];
+}
+
+static int Store_RoleStarterStage()
+{
+	if(RoleStarterRole == ROLE_NONE || RoleStarterReopen)
+		return 0;
+	
+	if(RoleStarterKit)
+		return 3;
+	
+	return RoleStarterGear ? 2 : 1;
+}
+
+static int Store_RoleProgressEntry(int client, int section)
+{
+	if(section == -1)
+		return 3;
+	
+	if(!Store_RoleIsNode(section))
+		return 0;
+	
+	bool held = Store_RoleBelowUnlock(client);
+	int node = ROLEMENU_FIRST - section;
+	switch(node)
+	{
+		case RNODE_STAGE:
+		{
+			if(Store_RoleStarterStage() != 1)
+				return 0;
+			
+			return (held && !RoleStepHold[client]) ? 8 : 2;
+		}
+		case RNODE_KITS:
+		{
+			return 4;
+		}
+		case RNODE_DPS, RNODE_TANK:
+		{
+			return 5;
+		}
+		case RNODE_DPS_RANGED, RNODE_DPS_MELEE, RNODE_MAGE:
+		{
+			return 6;
+		}
+	}
+
+	if(RoleStarterReopen && node == RoleWeaponNode[client])
+		return Store_RoleNodeRole(node) ? 1 : 9;
+	
+	if(!Store_RoleNodeRole(node))
+		return 0;
+	
+	return held ? 7 : 1;
+}
+
+static void Store_RoleAddProgress(Menu menu, int client, int kind)
+{
+	char buffer[128];
+	switch(kind)
+	{
+		case 2:
+		{
+			Format(buffer, sizeof(buffer), "%T\n \n%T", "Store Role Progress Gear", client, "Store Role Pick Upgrades", client);
+			menu.AddItem("-28", buffer);
+		}
+		case 3:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Hint Role", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 4:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Hint Kit", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 5:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Hint Sub Role", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 6:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Hint Archetype", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 7:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Pick Weapon", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 8:
+		{
+			Format(buffer, sizeof(buffer), "%T", "Store Role Pick Upgrades", client);
+			menu.AddItem("-29", buffer, ITEMDRAW_DISABLED);
+		}
+		case 9:
+		{
+			Format(buffer, sizeof(buffer), "%T\n ", "Store Role Progress Upgrades", client);
+			menu.AddItem("-27", buffer);
+		}
+		default:
+		{
+			Format(buffer, sizeof(buffer), "%T\n \n%T", "Store Role Progress Upgrades", client, "Store Role Pick Weapon", client);
+			menu.AddItem("-27", buffer);
+		}
+	}
+}
+
+static void Store_RoleAddExit(Menu menu, int client, int section, const char[] label)
+{
+	if(Store_RoleIsNode(section) && (ROLEMENU_FIRST - section) == RNODE_STAGE && Store_RoleStarterStage() == 2)
+	{
+		char buffer[128];
+		Format(buffer, sizeof(buffer), "%T\n \n%T", "Confirm Loadout", client, "Store Role Pick Gear", client);
+		menu.AddItem("-26", buffer);
+		return;
+	}
+
+	menu.AddItem("-26", label);
+}
+
+static void Store_RoleProgress(int client, bool gear)
+{
+	if(Store_RoleStarterFlow(client))
+	{
+		bool held = Store_RoleBelowUnlock(client);
+		if(gear)
+		{
+			if(!held || RoleStepHold[client])
+				RoleGearPhase[client] = true;
+		}
+		else
+		{
+			RoleWeaponNode[client] = 0;
+
+			int node = Store_RoleIsNode(RoleMenuReturn[client]) ? (ROLEMENU_FIRST - RoleMenuReturn[client]) : 0;
+			if(node && Store_RoleNodeRole(node) && !held)
+			{
+				RoleSkipNode[client] = node;
+				RoleGearPhase[client] = false;
+			}
+		}
+		RoleStepHold[client] = false;
+	}
+
+	LastMenuPage[client] = 0;
+	MenuPage(client, ROLEMENU_FIRST - RNODE_STAGE);
+}
+
+static void Store_RoleAfterBuy(int client)
+{
+	RoleStepHold[client] = false;
+
+	Store_RoleStarterScan(client);
+
+	int target = ROLEMENU_FIRST - RNODE_STAGE;
+	if(!Store_RoleStarterStage() && Store_RoleIsNode(RoleMenuReturn[client]))
+		target = RoleMenuReturn[client];
+	
+	if(RoleMenuReturn[client] != target)
+		LastMenuPage[client] = 0;
+	
+	MenuPage(client, target);
+}
+
+static void Store_RoleSortUpgrades(int client)
+{
+	static Item item;
+	static ItemInfo info;
+	static int slot[ROLE_SORT_MAX];
+	static int sorted[ROLE_SORT_MAX];
+	static int price[ROLE_SORT_MAX];
+
+	if(!RoleOrder)
+		RoleOrder = new ArrayList();
+	
+	RoleOrder.Clear();
+
+	int count;
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		RoleOrder.Push(i);
+		if(count >= ROLE_SORT_MAX)
+			continue;
+		
+		StoreItems.GetArray(i, item);
+		if(!item.ItemInfos || item.RoleStage != ROLESTAGE_UPGRADE)
+			continue;
+		
+		item.GetItemInfo(0, info);
+		ItemCost(client, item, info.Cost);
+
+		int pos = count;
+		while(pos > 0 && price[pos - 1] > info.Cost)
+		{
+			price[pos] = price[pos - 1];
+			sorted[pos] = sorted[pos - 1];
+			pos--;
+		}
+
+		price[pos] = info.Cost;
+		sorted[pos] = i;
+		slot[count++] = i;
+	}
+
+	for(int i; i < count; i++)
+	{
+		RoleOrder.Set(slot[i], sorted[i]);
+	}
+
+	if(Store_RoleStarterStage() < 2)
+		return;
+	
+	int front;
+	for(int pos; pos < length; pos++)
+	{
+		int moved = RoleOrder.Get(pos);
+		StoreItems.GetArray(moved, item);
+		if(!item.ItemInfos || item.RoleStage != ROLESTAGE_GEAR || item.WhiteOut != WHITEOUT_ENABLE)
+			continue;
+		
+		if(pos != front)
+		{
+			RoleOrder.Erase(pos);
+			RoleOrder.ShiftUp(front);
+			RoleOrder.Set(front, moved);
+		}
+		front++;
+	}
+}
+
+static bool Store_RoleCanAffordEnhance(int client, int cash)
+{
+	static Item item;
+	static ItemInfo info;
+
+	int weapon = GetEntPropEnt(client, Prop_Send, "m_hActiveWeapon");
+	if(weapon <= MaxClients || weapon >= MAXENTITIES)
+		return false;
+	
+	int index = StoreWeapon[weapon];
+	if(index <= 0 || index >= StoreItems.Length)
+		return false;
+	
+	StoreItems.GetArray(index, item);
+	int owned = item.Owned[client];
+	if(owned < 1 || !item.GetItemInfo(owned - 1, info) || info.PackBranches < 1)
+		return false;
+	
+	int skip = info.PackSkip;
+	int count = info.PackBranches + skip;
+	for(int i = skip; i < count; i++)
+	{
+		if(!item.GetItemInfo(owned + i, info) || !info.Cost)
+			continue;
+		
+		int cost = info.Cost;
+		ItemCostPap(item, cost);
+		if(cost > 0 && cost <= 900000 && cost <= cash)
+			return true;
+	}
+	return false;
+}
+
+static int Store_RoleCheckSection(int client, int section, bool roleFlow)
+{
+	if(section >= 0)
+	{
+		if(roleFlow && section < StoreItems.Length)
+		{
+			static Item item;
+			StoreItems.GetArray(section, item);
+			if(!item.ItemInfos && item.RoleReplaced)
+				return -1;
+		}
+		return section;
+	}
+
+	if(Store_RoleIsNode(section))
+	{
+		if(!roleFlow)
+			return -1;
+		
+		int stage = Store_RoleStarterStage();
+		if(RoleStarterReopen)
+			return (ROLEMENU_FIRST - RoleWeaponNode[client]);
+		
+		if((ROLEMENU_FIRST - section) == RNODE_STAGE)
+			return stage ? section : -1;
+		
+		return stage ? (ROLEMENU_FIRST - RNODE_STAGE) : section;
+	}
+
+	if(Store_RoleIsSubList(section))
+	{
+		if(roleFlow || NPCOnly[client] || UsingChoosenTags[client])
+			return -1;
+		
+		int cat = (ROLESUB_FIRST - section) / 4;
+		if(cat >= StoreItems.Length)
+			return -1;
+		
+		static Item category;
+		StoreItems.GetArray(cat, category);
+		if(category.ItemInfos || !category.RoleMenu)
+			return -1;
+	}
+	return section;
+}
+
+static int Store_RoleOpenSection(int client)
+{
+	RoleMenuReturn[client] = 0;
+	if(Store_RoleStarterFlow(client) && !AutoLoadouts_IsClientUsing(client) && (RoleSkipNode[client] || Store_RoleOwnedDefiner(client) != -1))
+		return (ROLEMENU_FIRST - RNODE_STAGE);
+	
+	return -1;
+}
+
+static void Store_RoleBeginList(int client, int section, bool roleFlow)
+{
+	RoleListLocked = Store_RoleLocked(client);
+	RoleListRole = ClientRoleLock[client];
+	RoleListNode = 0;
+	RoleListMenu = ROLEMENU_NONE;
+	RoleListCat = -1;
+	RoleListSub = 0;
+	RoleListCanBuy = false;
+	RoleListUpgradeLeft = false;
+	RoleMenuReturn[client] = 0;
+	Store_RoleCountAll();
+
+	if(NPCOnly[client] || UsingChoosenTags[client])
+		return;
+	
+	if(roleFlow)
+	{
+		if(Store_RoleIsNode(section))
+		{
+			RoleListNode = ROLEMENU_FIRST - section;
+			RoleMenuReturn[client] = section;
+		}
+		return;
+	}
+
+	int cat = section;
+	if(Store_RoleIsSubList(section))
+	{
+		cat = (ROLESUB_FIRST - section) / 4;
+		RoleListSub = (ROLESUB_FIRST - section) % 4;
+		RoleMenuReturn[client] = section;
+	}
+
+	if(cat >= 0 && cat < StoreItems.Length)
+	{
+		static Item category;
+		StoreItems.GetArray(cat, category);
+		if(!category.ItemInfos && category.RoleMenu)
+		{
+			RoleListMenu = category.RoleMenu;
+			RoleListCat = cat;
+		}
+	}
+}
+
+static int Store_RoleMenuEntries()
+{
+	if(!RoleListLocked || !RoleListRole)
+		return 3;
+	
+	int dps, tank;
+	Store_RoleMenuRoles(RoleListMenu, dps, tank);
+	return (RoleListRole == dps) ? 1 : 0;
+}
+
+static void Store_RoleListKey(int client, Item item, ItemInfo info, int &role, int &sub)
+{
+	role = info.Role;
+	sub = info.SubRole;
+	if(item.Owned[client] > 1 && !item.ParentKit)
+	{
+		static ItemInfo owned;
+		if(item.GetItemInfo(item.Owned[client] - 1, owned))
+		{
+			role = owned.Role;
+			sub = owned.SubRole;
+		}
+	}
+	else if(item.RoleMulti && !item.Owned[client] && RoleListLocked && RoleListRole && role != RoleListRole && (item.RoleMask & (1 << RoleListRole)))
+	{
+		static ItemInfo other;
+		int levels = item.ItemInfos.Length;
+		for(int a = 1; a < levels; a++)
+		{
+			item.ItemInfos.GetArray(a, other);
+			if(other.Role == RoleListRole)
+			{
+				role = other.Role;
+				sub = other.SubRole;
+				break;
+			}
+		}
+	}
+}
+
+static int Store_RoleSubOf(int client, Item item, ItemInfo info)
+{
+	int role, sub;
+	Store_RoleListKey(client, item, info, role, sub);
+	if(!role)
+		return 0;
+	
+	int dps, tank;
+	Store_RoleMenuRoles(RoleListMenu, dps, tank);
+	if(role == tank)
+		return 3;
+	
+	if(role == dps)
+	{
+		if(sub == SUBROLE_SINGLE)
+			return 1;
+		
+		if(sub == SUBROLE_AOE)
+			return 2;
+	}
+	return 0;
+}
+
+static bool Store_RoleNodeListsItem(int client, int index, Item item, ItemInfo info)
+{
+	if(!item.ItemInfos)
+		return false;
+	
+	bool addon = (item.RoleAddon && !item.ParentKit && !item.ChildKit);
+
+	if(RoleListNode == RNODE_STAGE)
+	{
+		switch(Store_RoleStarterStage())
+		{
+			case 1:
+			{
+				if(item.RoleStage == ROLESTAGE_UPGRADE)
+					return (item.Owned[client] > 0 || !item.RoleMask || (item.RoleMask & (1 << RoleStarterRole)));
+			}
+			case 2:
+			{
+				if(item.RoleStage == ROLESTAGE_GEAR)
+					return (item.Owned[client] > 0 || !item.RoleMask || (item.RoleMask & (1 << RoleStarterRole)));
+			}
+			case 3:
+			{
+				if(item.RoleStage == ROLESTAGE_GEAR)
+					return (item.Owned[client] > 0 || !item.RoleMask || (item.RoleMask & (1 << RoleStarterRole)));
+				
+				if(item.RoleStage == ROLESTAGE_UPGRADE)
+					return !item.RoleMask;
+			}
+		}
+		return false;
+	}
+
+	int mask, sub;
+	bool kits;
+	if(!Store_RoleNodeFilter(RoleListNode, mask, sub, kits))
+		return false;
+	
+	if(!item.RoleReplaced)
+		return false;
+	
+	if(addon)
+		return (!kits && (item.RoleMask & mask) != 0);
+	
+	if(item.ParentKit != kits || !Store_RoleDefines(item, info))
+		return false;
+	
+	if(!(mask & (1 << info.Role)))
+		return false;
+	
+	return (!sub || info.SubRole == sub);
+}
+
+static int Store_RoleAddonLists(Item item)
+{
+	if(!RoleListMenu || !item.RoleAddon || !item.ItemInfos || item.ParentKit || item.ChildKit)
+		return 0;
+	
+	int dps, tank;
+	Store_RoleMenuRoles(RoleListMenu, dps, tank);
+
+	int lists;
+	if(item.RoleMask & (1 << dps))
+		lists |= 1;
+	
+	if(item.RoleMask & (1 << tank))
+		lists |= 2;
+	
+	return lists;
+}
+
+static bool Store_RoleListsItem(int client, int section, int index, Item item, ItemInfo info, bool roleFlow)
+{
+	if(!Store_RolesEnabled())
+		return (item.Section == section);
+	
+	if(RoleListNode)
+		return Store_RoleNodeListsItem(client, index, item, info);
+	
+	if(RoleListSub)
+	{
+		if(item.Section != RoleListCat || !item.ItemInfos)
+			return false;
+		
+		int lists = Store_RoleAddonLists(item);
+		if(lists)
+			return view_as<bool>(lists & (RoleListSub == 3 ? 2 : 1));
+		
+		return (Store_RoleSubOf(client, item, info) == RoleListSub);
+	}
+
+	if(item.Section != section)
+		return false;
+	
+	if(roleFlow)
+		return !(section == -1 && item.RoleReplaced);
+	
+	if(RoleListMenu && item.ItemInfos)
+	{
+		int entries = Store_RoleMenuEntries();
+		int sub = Store_RoleSubOf(client, item, info);
+		if(sub && (entries & (sub == 3 ? 2 : 1)))
+			return false;
+		
+		if(Store_RoleAddonLists(item) & entries)
+			return false;
+	}
+	return true;
+}
+
+static void Store_RoleAddEntry(Menu menu, int client, int section, const char[] phrase, int count, int style = ITEMDRAW_DEFAULT)
+{
+	char data[16], buffer[64];
+	IntToString(section, data, sizeof(data));
+	if(count >= 0)
+	{
+		Format(buffer, sizeof(buffer), "%T [%d]", phrase, client, count);
+	}
+	else
+	{
+		Format(buffer, sizeof(buffer), "%T", phrase, client);
+	}
+	menu.AddItem(data, buffer, style);
+}
+
+static int Store_RoleMenuCount(int kind)
+{
+	int dps, tank;
+	Store_RoleMenuRoles(kind, dps, tank);
+	return RoleCountRole[dps] + RoleCountRole[tank];
+}
+
+static bool Store_RoleAddEntries(Menu menu, int client, int section, bool roleFlow)
+{
+	if(NPCOnly[client] || UsingChoosenTags[client])
+		return false;
+	
+	if(!roleFlow)
+	{
+		if(!RoleListMenu || RoleListSub)
+			return false;
+		
+		int entries = Store_RoleMenuEntries();
+		if(!entries)
+			return false;
+		
+		int base = ROLESUB_FIRST - (RoleListCat * 4);
+		if(entries & 1)
+		{
+			Store_RoleAddEntry(menu, client, base - 1, "Store Role Single Target", RoleCountSub[SUBROLE_SINGLE]);
+			Store_RoleAddEntry(menu, client, base - 2, "Store Role AOE", RoleCountSub[SUBROLE_AOE]);
+		}
+
+		if(entries & 2)
+		{
+			switch(RoleListMenu)
+			{
+				case ROLEMENU_RANGED:
+				{
+					Store_RoleAddEntry(menu, client, base - 3, "Store Role Ranged Tank", RoleCountRole[ROLE_RANGED_TANK]);
+				}
+				case ROLEMENU_MELEE:
+				{
+					Store_RoleAddEntry(menu, client, base - 3, "Store Role Melee Tank", RoleCountRole[ROLE_MELEE_TANK]);
+				}
+				case ROLEMENU_MAGE:
+				{
+					Store_RoleAddEntry(menu, client, base - 3, "Store Role Mage Tank", RoleCountRole[ROLE_MAGE_TANK]);
+				}
+			}
+		}
+		return true;
+	}
+
+	int style = ITEMDRAW_DEFAULT;
+	if(Level[client] < STARTER_WEAPON_LEVEL && (IsClientInBuyTutorial(client) || AutoLoadouts_IsClientUsing(client)))
+		style = ITEMDRAW_DISABLED;
+	
+	int dps = RoleCountRole[ROLE_RANGED_DPS] + RoleCountRole[ROLE_MELEE_DPS];
+	int tank = RoleCountRole[ROLE_MELEE_TANK] + RoleCountRole[ROLE_RANGED_TANK] + RoleCountRole[ROLE_MAGE_TANK];
+	if(section == -1)
+	{
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS, "Store Role DPS", dps, style);
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_TANK, "Store Role Tank", tank, style);
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_HEALER, "Store Role Healer", RoleCountRole[ROLE_HEALER], style);
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_BUILDER, "Store Role Builder", RoleCountRole[ROLE_BUILDER], style);
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_MAGE, "Store Role Mage", RoleCountRole[ROLE_MAGE], style);
+		Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS, "Store Role Weapon Kits", -1, style);
+		return true;
+	}
+
+	if(!Store_RoleIsNode(section))
+		return false;
+	
+	switch(ROLEMENU_FIRST - section)
+	{
+		case RNODE_DPS:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_RANGED, "Store Role Ranged DPS", RoleCountRole[ROLE_RANGED_DPS], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_MELEE, "Store Role Melee DPS", RoleCountRole[ROLE_MELEE_DPS], style);
+		}
+		case RNODE_DPS_RANGED:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_RANGED_ST, "Store Role Single Target", RoleCountSub[SUBROLE_SINGLE], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_RANGED_AOE, "Store Role AOE", RoleCountSub[SUBROLE_AOE], style);
+		}
+		case RNODE_DPS_MELEE:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_MELEE_ST, "Store Role Single Target", RoleCountSub[SUBROLE_SINGLE], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_DPS_MELEE_AOE, "Store Role AOE", RoleCountSub[SUBROLE_AOE], style);
+		}
+		case RNODE_TANK:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_TANK_MELEE, "Store Role Melee Tank", RoleCountRole[ROLE_MELEE_TANK], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_TANK_RANGED, "Store Role Ranged Tank", RoleCountRole[ROLE_RANGED_TANK], style);
+		}
+		case RNODE_MAGE:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_MAGE_ST, "Store Role Single Target", RoleCountSub[SUBROLE_SINGLE], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_MAGE_AOE, "Store Role AOE", RoleCountSub[SUBROLE_AOE], style);
+		}
+		case RNODE_KITS:
+		{
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS_DPS, "Store Role DPS", dps, style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS_TANK, "Store Role Tank", tank, style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS_HEALER, "Store Role Healer", RoleCountRole[ROLE_HEALER], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS_BUILDER, "Store Role Builder", RoleCountRole[ROLE_BUILDER], style);
+			Store_RoleAddEntry(menu, client, ROLEMENU_FIRST - RNODE_KITS_MAGE, "Store Role Mage", RoleCountRole[ROLE_MAGE], style);
+		}
+		default:
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+static int Store_RoleNodeOfItem(int index)
+{
+	static Item item;
+	static ItemInfo info;
+
+	if(index < 0 || index >= StoreItems.Length)
+		return 0;
+	
+	StoreItems.GetArray(index, item);
+	if(!item.ItemInfos || !item.GetItemInfo(0, info) || info.Role == ROLE_NONE)
+		return 0;
+	
+	int mask, sub;
+	bool kits;
+	for(int node = 1; node < RNODE_MAX; node++)
+	{
+		if(!Store_RoleNodeFilter(node, mask, sub, kits))
+			continue;
+		
+		if(kits == item.ParentKit && (mask & (1 << info.Role)) && (!sub || info.SubRole == sub))
+			return node;
+	}
+	return 0;
+}
+
+static bool Store_RoleSellStep(int client, int step)
+{
+	static Item item;
+	static ItemInfo info;
+
+	int sold;
+	bool left;
+	int length = StoreItems.Length;
+	for(int i; i < length; i++)
+	{
+		StoreItems.GetArray(i, item);
+		if(!item.ItemInfos || !item.Owned[client] || item.Hidden || item.ChildKit)
+			continue;
+		
+		bool part = false;
+		switch(step)
+		{
+			case 0:
+			{
+				item.GetItemInfo(0, info);
+				part = (item.RoleStage != ROLESTAGE_UPGRADE && (item.RoleAddon || info.Role != ROLE_NONE));
+			}
+			case 1:
+			{
+				part = (item.RoleStage == ROLESTAGE_UPGRADE);
+			}
+			case 2:
+			{
+				part = (item.RoleStage == ROLESTAGE_GEAR);
+			}
+			case 3:
+			{
+				part = (item.RoleStage == ROLESTAGE_UPGRADE || item.RoleStage == ROLESTAGE_GEAR);
+			}
+		}
+
+		if(!part || Store_RoleKeepsItem(client, item))
+			continue;
+		
+		for(int tries; tries < 2 && item.Owned[client]; tries++)
+		{
+			TryAndSellOrUnequipItem(i, item, client, false, false, true);
+			StoreItems.GetArray(i, item);
+		}
+
+		if(item.Owned[client])
+		{
+			left = true;
+		}
+		else
+		{
+			sold++;
+		}
+	}
+
+	if(sold)
+	{
+		Store_ApplyAttribs(client);
+		Store_GiveAll(client, GetClientHealth(client));
+		ClientCommand(client, "playgamesound \"mvm/mvm_money_pickup.wav\"");
+	}
+
+	if(left)
+		ClientCommand(client, "playgamesound items/medshotno1.wav");
+	
+	return !left;
+}
+
+static bool Store_RoleStepBack(int client, int node, int &back)
+{
+	Store_RoleStarterScan(client);
+	int stage = Store_RoleStarterStage();
+
+	if(node == RNODE_STAGE)
+	{
+		if(!stage)
+			return false;
+		
+		int weapon = RoleStarterDefiner;
+		back = ROLEMENU_FIRST - RNODE_STAGE;
+		if(!Store_RoleSellStep(client, stage))
+			return true;
+		
+		CurrentMenuPage[client] = 0;
+		LastMenuPage[client] = 0;
+		if(stage == 2)
+		{
+			RoleGearPhase[client] = false;
+			RoleStepHold[client] = true;
+			return true;
+		}
+
+		RoleStepHold[client] = false;
+		if(weapon == -1)
+		{
+			back = RoleSkipNode[client] ? (ROLEMENU_FIRST - RoleSkipNode[client]) : -1;
+			RoleSkipNode[client] = 0;
+			return true;
+		}
+
+		int page = Store_RoleNodeOfItem(weapon);
+		if(page)
+		{
+			RoleWeaponNode[client] = page;
+			back = ROLEMENU_FIRST - page;
+			return true;
+		}
+
+		if(Store_RoleSellStep(client, 0))
+			back = -1;
+		
+		return true;
+	}
+
+	int mask, sub;
+	bool kits;
+	if(!Store_RoleNodeFilter(node, mask, sub, kits))
+		return false;
+	
+	if(!Store_RoleSellStep(client, 0))
+	{
+		back = ROLEMENU_FIRST - node;
+		return true;
+	}
+
+	RoleWeaponNode[client] = 0;
+	return false;
+}
+
+static bool Store_RoleBackSection(int client, int section, int &back)
+{
+	if(Store_RoleIsNode(section))
+	{
+		int node = ROLEMENU_FIRST - section;
+
+		if(Store_RoleStarterFlow(client) && Store_RoleStepBack(client, node, back))
+			return true;
+		
+		if(node == RNODE_STAGE && RoleSkipNode[client])
+		{
+			back = ROLEMENU_FIRST - RoleSkipNode[client];
+			RoleSkipNode[client] = 0;
+			return true;
+		}
+
+		int parent = Store_RoleNodeParent(node);
+		back = parent ? (ROLEMENU_FIRST - parent) : -1;
+		return true;
+	}
+
+	if(Store_RoleIsSubList(section))
+	{
+		back = (ROLESUB_FIRST - section) / 4;
+		return true;
+	}
+
+	if(section >= 0 && section < StoreItems.Length && Store_RolesEnabled())
+	{
+		static Item item;
+		StoreItems.GetArray(section, item);
+		if(!item.ItemInfos && item.RoleMenu)
+		{
+			back = item.Section;
+			return true;
+		}
+	}
+	return false;
 }

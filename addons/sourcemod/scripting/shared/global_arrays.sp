@@ -420,6 +420,8 @@ bool b_HudHitMarker[MAXPLAYERS] = {true, ...};
 float fl_ruina_battery[MAXENTITIES];
 float fl_ruina_battery_max[MAXENTITIES];
 bool b_DisplayDamageHudSettingInvert[MAXPLAYERS] = {false, ...};
+bool b_UseBeginnerStore[MAXPLAYERS] = {false, ...};
+bool b_UnequipWrenchDefault[MAXPLAYERS] = {false, ...};
 
 bool b_HudScreenShake[MAXPLAYERS] = {true, ...};
 bool b_HudLowHealthShake_UNSUED[MAXPLAYERS] = {true, ...};

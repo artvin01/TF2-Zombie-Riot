@@ -2720,12 +2720,6 @@
 		"ko"	"수정을 공허석으로 변환하는 구조물입니다."
 	}
 
-	"Omega and Vhxis Title"
-	{
-		"en"	"You spot two people in the distance that appear to be eerily familiar to you, they seem to be fighting off a massive horde of W.F soldiers.\nThey don't seem to be having trouble, but maybe we could help them regardless?"
-		"it"	"Scorgete in lontananza due persone che vi sembrano stranamente familiari, che sembrano combattere contro un'enorme orda di soldati W.F. Non sembrano avere problemi, ma forse potremmo aiutarli comunque?"
-		"ko"	"저 멀리에서 대량의 W.F. 병사들과 싸우고 있는... 당신의 눈에 낯익은 두 인물이 보인다.\n딱히 힘들어하는 것처럼 보이진 않지만, 그래도 도와주면 좋지 않을까?"
-	}
 	"Omega's Assistance"
 	{
 		"en"	"Omega's Assistance"

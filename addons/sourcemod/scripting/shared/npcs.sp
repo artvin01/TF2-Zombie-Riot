@@ -1295,7 +1295,7 @@ public Action NPC_OnTakeDamage(int victim, int &attacker, int &inflictor, float 
 	//	return Plugin_Handled;
 	}
 	//a triggerhurt can never deal more then 10% of a raids health as damage.
-	if(b_IsATriggerHurt[attacker] && b_thisNpcIsARaid[victim])
+	if(attacker >= 0 && b_IsATriggerHurt[attacker] && b_thisNpcIsARaid[victim])
 	{
 		if(damage >= float(ReturnEntityMaxHealth(victim)) * 0.1)
 		{

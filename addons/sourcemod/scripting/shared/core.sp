@@ -105,6 +105,7 @@ ConVar zr_downloadconfig;
 ConVar CvarSkillPoints;
 ConVar CvarRogueSpecialLogic;
 ConVar CvarLeveling;
+ConVar CvarStoreRoles;
 ConVar CvarDisableAutoLoadouts;
 ConVar CvarAutoSelectWave;
 ConVar CvarAutoSelectDiff;
@@ -1760,6 +1761,8 @@ public void OnClientDisconnect(int client)
 	b_HudLowHealthShake_UNSUED[client] = true;
 	b_HudHitMarker[client] = true;
 	b_DisplayDamageHudSettingInvert[client] = false;
+	b_UseBeginnerStore[client] = false;
+	b_UnequipWrenchDefault[client] = false;
 	f_ZombieVolumeSetting[client] = 0.0;
 }
 

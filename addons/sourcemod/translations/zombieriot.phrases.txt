@@ -2791,15 +2791,10 @@
 	}
 	"tutorial_fail_map"
 	{
-		"en"		"It seems that this map prevents the tutorial from playing right....\nHard to explain, but you have to buy weapons from the store on the left\nWait till next map for the tutorial to be correct."
-		"ko"		"아무래도 이 맵이 튜토리얼의 실행을 방해하는 것 같습니다...\n설명하기 어렵지만, 왼쪽의 상점(탭, Tab)에서 무기를 구매하셔야 합니다.\n올바른 튜토리얼을 위해 다음 맵까지 기다려주세요." 
-		"ru"		"Похоже Эта карта не даёт начать обучение...\nТрудно объяснить, но пока что тебе нужно покупать оружие в магазине слева\nПодожди пока карта поменяется что бы обучение прошло правильно."
-		"pl"		"Dobrze! Tutaj możesz wybrać przygotowany zestaw wyposażenia.\nKliknij na ten którym chcesz grać!"
-	}
-	"tutorial_fail_map"
-	{
 		"en"		"It seems that this map prevents the tutorial from playing right....\nHard to explain, but you have to buy weapons from the store on the left(TAB)\nWait till next map for the tutorial to be correct."
 		"pl"		"Wygląda na to, że aktulana mapa blokuje tutorial od poprawnego działania...\nTrudno wytłumaczyć, ale musisz kupować bronie w skelepie po lewo(TAB)\nPoczekaj na następną mapę aby tutorial działał poprawnie."
+		"ko"		"아무래도 이 맵이 튜토리얼의 실행을 방해하는 것 같습니다...\n설명하기 어렵지만, 왼쪽의 상점(탭, Tab)에서 무기를 구매하셔야 합니다.\n올바른 튜토리얼을 위해 다음 맵까지 기다려주세요." 
+		"ru"		"Похоже Эта карта не даёт начать обучение...\nТрудно объяснить, но пока что тебе нужно покупать оружие в магазине слева\nПодожди пока карта поменяется что бы обучение прошло правильно."
 	}
 	"tutorial_Storelocation"
 	{
@@ -6192,5 +6187,109 @@
 	{
 		"en"	"The Ultra Rapid Fire mode.\nEverybody gains the ''Dimensional Turbulance'' buff and massive budget."
 		"ko"	"초고속 연사 모드.\n전원이 ''차원 난기류'' 버프를 얻고 대량의 자금을 획득합니다."
+	}
+	"Store Role DPS"
+	{
+		"en"		"DPS"
+	}
+	"Store Role Tank"
+	{
+		"en"		"TANK"
+	}
+	"Store Role Healer"
+	{
+		"en"		"HEALER"
+	}
+	"Store Role Builder"
+	{
+		"en"		"BUILDER"
+	}
+	"Store Role Mage"
+	{
+		"en"		"MAGE"
+	}
+	"Store Role Weapon Kits"
+	{
+		"en"		"WEAPON KITS"
+	}
+	"Store Role Ranged DPS"
+	{
+		"en"		"Ranged DPS"
+	}
+	"Store Role Melee DPS"
+	{
+		"en"		"Melee DPS"
+	}
+	"Store Role Single Target"
+	{
+		"en"		"Single Target"
+	}
+	"Store Role AOE"
+	{
+		"en"		"AOE"
+	}
+	"Store Role Melee Tank"
+	{
+		"en"		"Melee Tank"
+	}
+	"Store Role Ranged Tank"
+	{
+		"en"		"Ranged Tank"
+	}
+	"Store Role Mage Tank"
+	{
+		"en"		"Mage Tank"
+	}
+	"Store Role Sell First"
+	{
+		"en"		"You must sell your current weapon in order to buy a new one, please select your current weapon in the weapons menu which should give you the option to sell it."
+	}
+	"Store Role Unlocked"
+	{
+		"en"		"You can now access weapons and upgrades from other roles! you can use the prior system by toggling it in settings under \"Use Beginner Store\"."
+	}
+	"Use Beginner Store"
+	{
+		"en"		"Use Beginner Store"
+	}
+	"Store Role Progress Upgrades"
+	{
+		"en"		"Progress to Upgrades"
+	}
+	"Store Role Progress Gear"
+	{
+		"en"		"Progress to extra Gear"
+	}
+	"Store Role Hint Role"
+	{
+		"en"		"Chose a role for your weapon"
+	}
+	"Store Role Hint Kit"
+	{
+		"en"		"Chose a role for your weapon kit"
+	}
+	"Store Role Hint Sub Role"
+	{
+		"en"		"Chose a sub-role for your weapon"
+	}
+	"Store Role Hint Archetype"
+	{
+		"en"		"Chose your weapon archetype"
+	}
+	"Unequip Wrench By Default"
+	{
+		"en"		"Unequip wrench by default"
+	}
+	"Store Role Pick Weapon"
+	{
+		"en"		"Pick a weapon to start with"
+	}
+	"Store Role Pick Upgrades"
+	{
+		"en"		"Pick some upgrades to start with"
+	}
+	"Store Role Pick Gear"
+	{
+		"en"		"Pick an extra gear to start with"
 	}
 }

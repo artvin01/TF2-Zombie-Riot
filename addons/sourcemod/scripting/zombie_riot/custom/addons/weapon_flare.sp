@@ -71,11 +71,16 @@ public void KillingOrder_Fire(int client, int weapon, bool crit)
 				damage = 0.0;
 			}
 			else
+			{
 				DisplayCritAboveNpc(target, client, true);
+				damage *= f_HeadshotDamageMultiNpc[target];
+				damage *= Attributes_Get(weapon, Attrib_HeadshotBonus, 1.0);
+			}
 			
 			if(i_HeadshotAffinity[client] == 1)
 			{
 				damage *= 1.42;
+				DoCalcReduceHeadshotFalloff = true;
 			}
 			else
 			{
@@ -90,8 +95,6 @@ public void KillingOrder_Fire(int client, int weapon, bool crit)
 			{
 				damage *= 1.35;
 			}
-			
-			DoCalcReduceHeadshotFalloff = true;
 		}
 		else
 		{

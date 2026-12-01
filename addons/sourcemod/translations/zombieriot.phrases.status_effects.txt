@@ -3530,11 +3530,6 @@
 	}
 	"Rage Prefix Text 76"
 	{
-		"en"	"The zombies actually heal you when they hit you."
-		"ko"	"사실 좀비가 널 때리면 힐을 해줘"
-	}
-	"Rage Prefix Text 76"
-	{
 		"en"	"MY ASS [$$]"
 		"ko"	"내 엉덩이 [$$]"
 	}
