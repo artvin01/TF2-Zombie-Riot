@@ -5095,6 +5095,7 @@
 	"Reconstructive Teleporter Desc"
 	{
 		"en"	"Teleports Most Allied units to you that belong to you\n-Teleport Heals units\n-Gives resistance on use to units for 1 second"
+		"ko"	"자신에게 속하는 아군 유닛들을 자신에게 텔레포트 시킵니다.\n-텔레포트된 유닛들을 과치료하고 1초동안 높은 저항력을 제공합니다."
 	}
 	"Bubble Wand Desc"
 	{
