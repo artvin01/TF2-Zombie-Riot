@@ -390,7 +390,7 @@ void AlminanIronborusSelfDefense(AlminanIronBorus npc, float gameTime, int targe
 				} 
 			}
 			delete swingTrace;
-			npc.m_flNextRangedAttack = GetGameTime(npc.index);
+			//npc.m_flNextRangedAttack = GetGameTime(npc.index); it makes Ironborus reset its quantum suit cd on attack. Who added this???
 		}
 	}
 
