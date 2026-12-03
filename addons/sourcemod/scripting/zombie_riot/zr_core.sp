@@ -4,7 +4,7 @@
 #define MIN_FADE_DISTANCE	9999.9
 #define MAX_FADE_DISTANCE	9999.9
 #define STARTER_WEAPON_LEVEL	5
-#define ROLE_UNLOCK_LEVEL	100
+#define ROLE_UNLOCK_LEVEL	35
 #define MAX_TARGETS_HIT 10
 
 #define MVM_CLASS_FLAG_NONE				0			// Show Nothing
@@ -511,6 +511,9 @@ int CashSpentTotal[MAXPLAYERS];
 int CashSpentLoadout[MAXPLAYERS];
 int CashReceivedNonWave[MAXPLAYERS];
 bool StarterCashMode[MAXPLAYERS] = {true, ...};
+bool b_ClassicStarterStore[MAXPLAYERS];
+bool b_ClassicMainStore[MAXPLAYERS];
+bool b_SkipSubRoles[MAXPLAYERS];
 int Scrap[MAXPLAYERS];
 int PlayStreak[MAXPLAYERS];
 int Ammo_Count_Ready;
@@ -1394,6 +1397,9 @@ void ZR_ClientDisconnect(int client)
 	UnequipDispenser(client, true);
 	//reeset to 0
 	Leper_ClientDisconnect(client);
+	b_ClassicStarterStore[client] = false;
+	b_ClassicMainStore[client] = false;
+	b_SkipSubRoles[client] = false;
 }
 
 public void OnMapInit_ZR()
@@ -2823,7 +2829,6 @@ stock int MaxArmorCalculation(int ArmorLevel = -1, int client, float multiplyier
 	if(ZR_Get_Modifier() == NOSTALGICA)
 		Armor_Max = RoundToCeil(float(Armor_Max) * 0.75);
 		
-	multiplyier *= GLOBAL_ELEMENTAL_NERF_PLAYER;
 	return (RoundToCeil(float(Armor_Max) * multiplyier));
 	
 }

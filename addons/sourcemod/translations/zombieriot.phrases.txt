@@ -6292,4 +6292,123 @@
 	{
 		"en"		"Pick an extra gear to start with"
 	}
+	"Store Role Ranged"
+	{
+		"en"		"RANGED"
+	}
+	"Store Role Melee"
+	{
+		"en"		"MELEE"
+	}
+	"Store Role Debuffer"
+	{
+		"en"		"DEBUFFER"
+	}
+	"Store Role Buffer"
+	{
+		"en"		"BUFFER"
+	}
+	"Store Role Single Target DPS"
+	{
+		"en"		"Single Target DPS"
+	}
+	"Store Role AOE DPS"
+	{
+		"en"		"AOE DPS"
+	}
+	"Store Role Weapons"
+	{
+		"en"		"Weapons"
+	}
+	"Store Role All Weapons"
+	{
+		"en"		"All Weapons"
+	}
+	"Store Role Vulnerability"
+	{
+		"en"		"Vulnerability"
+	}
+	"Store Role Mitigation"
+	{
+		"en"		"Damage Mitigation"
+	}
+	"Store Role Crowd Control"
+	{
+		"en"		"Crowd Control"
+	}
+	"Store Role Survivability"
+	{
+		"en"		"Survivability"
+	}
+	"Store Role Player Count"
+	{
+		"#format"	"{1:d}"
+		"en"		"[{1} Players]"
+	}
+	"Store Role Player Count One"
+	{
+		"#format"	"{1:d}"
+		"en"		"[{1} Player]"
+	}
+	"Team Composition"
+	{
+		"en"		"Team Composition"
+	}
+	"Return To Starter Store"
+	{
+		"en"		"Return To Starter Store"
+	}
+	"Return To Starter Store Confirm"
+	{
+		"en"		"Are you sure you want to return to starter store"
+	}
+	"Use Classic Starter Store"
+	{
+		"en"		"Use Classic Starter Store"
+	}
+	"Use Classic Main Store"
+	{
+		"en"		"Use Classic Main Store"
+	}
+	"Store Role Line"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"{1} - {2}"
+	}
+	"Store Role Name Ranged"
+	{
+		"en"		"Ranged"
+	}
+	"Store Role Name Melee"
+	{
+		"en"		"Melee"
+	}
+	"Store Role Name Mage"
+	{
+		"en"		"Mage"
+	}
+	"Store Role Name Healer"
+	{
+		"en"		"Healer"
+	}
+	"Store Role Name Builder"
+	{
+		"en"		"Builder"
+	}
+	"Grigori Sales"
+	{
+		"en"		"Grigori Sales"
+	}
+	"Store Role Loadouts"
+	{
+		"en"		"LOADOUTS"
+	}
+	"Skip Sub-Roles in store"
+	{
+		"en"		"Skip Sub-Roles in store"
+	}
+	"Fire Sale Wave"
+	{
+		"en"		"Fire sale! Every Item is 10％ off in the store during this wave."
+	}
 }

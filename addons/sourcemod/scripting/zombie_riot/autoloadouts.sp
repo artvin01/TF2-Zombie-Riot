@@ -5,6 +5,7 @@ enum struct AutoLoadout
 {
 	char name[128];
 	ArrayList itemList;
+	int role;
 }
 
 enum struct AutoLoadoutItem
@@ -17,6 +18,75 @@ enum struct AutoLoadoutItem
 
 static ArrayList AutoLoadoutList;
 static AutoLoadout ClientAutoLoadout[MAXPLAYERS + 1];
+
+enum
+{
+	AUTOROLE_NONE = -1,
+	AUTOROLE_RANGED_DPS,
+	AUTOROLE_MELEE_DPS,
+	AUTOROLE_TANK,
+	AUTOROLE_HEALER,
+	AUTOROLE_BUILDER,
+	AUTOROLE_MAGE,
+	AUTOROLE_MAX
+}
+
+static const char AutoRoleNames[][] =
+{
+	"ranged_dps",
+	"melee_dps",
+	"tank",
+	"healer",
+	"builder",
+	"mage"
+};
+
+static const char AutoRolePhrases[][] =
+{
+	"Autoloadout Role Ranged DPS",
+	"Autoloadout Role Melee DPS",
+	"Autoloadout Role Tank",
+	"Autoloadout Role Healer",
+	"Autoloadout Role Builder",
+	"Autoloadout Role Mage"
+};
+
+static int AutoLoadouts_RoleFromName(const char[] name)
+{
+	for(int i; i < sizeof(AutoRoleNames); i++)
+	{
+		if(StrEqual(name, AutoRoleNames[i], false))
+			return i;
+	}
+
+	return AUTOROLE_NONE;
+}
+
+static int AutoLoadouts_RoleCount(int autoRole)
+{
+	switch(autoRole)
+	{
+		case AUTOROLE_RANGED_DPS:
+			return Store_RoleCountOf(ROLE_RANGED_DPS);
+
+		case AUTOROLE_MELEE_DPS:
+			return Store_RoleCountOf(ROLE_MELEE_DPS);
+
+		case AUTOROLE_TANK:
+			return Store_RoleCountOf(ROLE_MELEE_TANK) + Store_RoleCountOf(ROLE_RANGED_TANK) + Store_RoleCountOf(ROLE_MAGE_TANK);
+
+		case AUTOROLE_HEALER:
+			return Store_RoleCountOf(ROLE_HEALER);
+
+		case AUTOROLE_BUILDER:
+			return Store_RoleCountOf(ROLE_BUILDER);
+
+		case AUTOROLE_MAGE:
+			return Store_RoleCountOf(ROLE_MAGE);
+	}
+
+	return 0;
+}
 
 void AutoLoadouts_ConfigSetup()
 {
@@ -36,6 +106,18 @@ void AutoLoadouts_ConfigSetup()
 		if(kv.GetSectionName(loadout.name, sizeof(loadout.name)))
 		{
 			loadout.itemList = new ArrayList(sizeof(AutoLoadoutItem));
+			char autoRole[32];
+			kv.GetString("role", autoRole, sizeof(autoRole));
+			loadout.role = AutoLoadouts_RoleFromName(autoRole);
+			if(loadout.role == AUTOROLE_NONE)
+			{
+				LogError("The Auto Loadout entry %s has no valid \"role\" (\"%s\") and will not be listed!", loadout.name, autoRole);
+			}
+			else if(!TranslationPhraseExists(loadout.name))
+			{
+				LogError("The Auto Loadout entry %s has no translation for its name and will not be listed!", loadout.name);
+				loadout.role = AUTOROLE_NONE;
+			}
 			kv.GotoFirstSubKey();
 			
 			do
@@ -289,31 +371,37 @@ void AutoLoadouts_DisplayLoadouts(int client)
 {
 	char buffer[256];
 	Menu menu2 = new Menu(AutoLoadouts_DisplayLoadouts_Page);
-	
+
 	Format(buffer, sizeof(buffer), "%T", "Autoloadout Select Header", client);
 	Autoloadout_DisplayCurrentAuto(client, buffer, sizeof(buffer));
 	menu2.SetTitle("%s", buffer, client);
-	
+
 	Format(buffer, sizeof(buffer), "%T", "Autoloadout Store Page", client);
 	menu2.AddItem("-2", buffer);
-	
-	Format(buffer, sizeof(buffer), "%T \n ", "Autoloadout CancelLoadout", client);
+
+	Format(buffer, sizeof(buffer), "%T \n%T\n ", "Autoloadout CancelLoadout", client, "Autoloadout Role Header", client);
 	if (!AutoLoadouts_IsClientUsing(client))
 		menu2.AddItem("-3", buffer, ITEMDRAW_DISABLED);
 	else
 		menu2.AddItem("-3", buffer, ITEMDRAW_DEFAULT);
 
-	
-	int mainLength = AutoLoadoutList.Length;
-	for (int i = 0; i < mainLength; i++)
+	bool counts = Store_RoleCountRefresh();
+	char data[16];
+	for (int i = 0; i < AUTOROLE_MAX; i++)
 	{
-		//Get all auto loadouts
-		AutoLoadout loadout;
-		AutoLoadoutList.GetArray(i, loadout);
-		Format(buffer, sizeof(buffer), "%T", loadout.name, client);
-		menu2.AddItem(loadout.name, buffer);
+		Format(buffer, sizeof(buffer), "%T", AutoRolePhrases[i], client);
+		if (counts)
+		{
+			int count = AutoLoadouts_RoleCount(i);
+			Format(buffer, sizeof(buffer), "%s %T", buffer, count == 1 ? "Store Role Player Count One" : "Store Role Player Count", client, count);
+		}
+
+		IntToString(-10 - i, data, sizeof(data));
+		menu2.AddItem(data, buffer);
 	}
 
+	menu2.Pagination = MENU_NO_PAGINATION;
+	menu2.ExitButton = true;
 	menu2.Display(client, MENU_TIME_FOREVER);
 	AnyMenuOpen[client] = 2;
 }
@@ -338,22 +426,85 @@ public int AutoLoadouts_DisplayLoadouts_Page(Menu menu, MenuAction action, int c
 			AnyMenuOpen[client] = 0;
 			char buffer[64];
 			menu.GetItem(choice, buffer, sizeof(buffer));
-			if(!AutoLoadouts_SpecificNameToPlayer(client, buffer))
+			int id = StringToInt(buffer);
+			switch(id)
 			{
-				int id = StringToInt(buffer);
-				switch(id)
+				case -2:
 				{
-					case -2:
-					{
-						RequestFrame(RequestFrameStoreOpen, EntIndexToEntRef(client));
-					}
-					case -3:
-					{
-						AutoLoadouts_RemovePlayerLoadout(client);
-						AutoLoadouts_DisplayLoadouts(client);
-					}
+					RequestFrame(RequestFrameStoreOpen, EntIndexToEntRef(client));
+				}
+				case -3:
+				{
+					AutoLoadouts_RemovePlayerLoadout(client);
+					AutoLoadouts_DisplayLoadouts(client);
+				}
+				default:
+				{
+					int autoRole = -10 - id;
+					if(autoRole >= 0 && autoRole < AUTOROLE_MAX)
+						AutoLoadouts_DisplayRole(client, autoRole);
 				}
 			}
+		}
+	}
+	return 0;
+}
+
+void AutoLoadouts_DisplayRole(int client, int autoRole)
+{
+	char buffer[256];
+	Menu menu2 = new Menu(AutoLoadouts_DisplayRole_Page);
+
+	Format(buffer, sizeof(buffer), "%T", "Autoloadout Select Header", client);
+	Autoloadout_DisplayCurrentAuto(client, buffer, sizeof(buffer));
+	Format(buffer, sizeof(buffer), "%s\n \n%T", buffer, AutoRolePhrases[autoRole], client);
+	menu2.SetTitle("%s", buffer);
+
+	bool found;
+	int mainLength = AutoLoadoutList.Length;
+	for (int i = 0; i < mainLength; i++)
+	{
+		AutoLoadout loadout;
+		AutoLoadoutList.GetArray(i, loadout);
+		if (loadout.role != autoRole)
+			continue;
+
+		Format(buffer, sizeof(buffer), "%T", loadout.name, client);
+		menu2.AddItem(loadout.name, buffer);
+		found = true;
+	}
+
+	if (!found)
+	{
+		Format(buffer, sizeof(buffer), "%T", "None", client);
+		menu2.AddItem("", buffer, ITEMDRAW_DISABLED);
+	}
+
+	menu2.ExitBackButton = true;
+	menu2.Display(client, MENU_TIME_FOREVER);
+	AnyMenuOpen[client] = 2;
+}
+
+public int AutoLoadouts_DisplayRole_Page(Menu menu, MenuAction action, int client, int choice)
+{
+	switch(action)
+	{
+		case MenuAction_End:
+		{
+			delete menu;
+		}
+		case MenuAction_Cancel:
+		{
+			AnyMenuOpen[client] = 0;
+			if(choice == MenuCancel_ExitBack)
+				AutoLoadouts_DisplayLoadouts(client);
+		}
+		case MenuAction_Select:
+		{
+			AnyMenuOpen[client] = 0;
+			char buffer[64];
+			menu.GetItem(choice, buffer, sizeof(buffer));
+			AutoLoadouts_SpecificNameToPlayer(client, buffer);
 		}
 	}
 	return 0;

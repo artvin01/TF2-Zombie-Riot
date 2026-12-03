@@ -184,7 +184,7 @@ methodmap GrimReaper < CClotBody
 		func_NPCThink[npc.index] = view_as<Function>(Reaper_Think);
 		
 		b_thisNpcIsAMiniboss[npc.index] = true;
-		float wave = float(Waves_GetRound()+1);
+		float wave = float(Waves_ScaleRound(Waves_GetRound())+1);
 		wave *= 0.1;
 		npc.m_flWaveScale = wave;
 		
@@ -685,17 +685,17 @@ static char[] GetReaperHealth()
 	
 	float temp_float_hp = float(health);
 	
-	if(Waves_GetRound()+1 < 20)
+	if(Waves_ScaleRound(Waves_GetRound())+1 < 20)
 	{
-		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_GetRound()+1)) * float(Waves_GetRound()+1)), GRIMREAPER_HEALTH_EXPONENT_PREWAVE20));
+		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_ScaleRound(Waves_GetRound())+1)) * float(Waves_ScaleRound(Waves_GetRound())+1)), GRIMREAPER_HEALTH_EXPONENT_PREWAVE20));
 	}
-	else if(Waves_GetRound()+1 < 30)
+	else if(Waves_ScaleRound(Waves_GetRound())+1 < 30)
 	{
-		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_GetRound()+1)) * float(Waves_GetRound()+1)), GRIMREAPER_HEALTH_EXPONENT_PREWAVE30));
+		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_ScaleRound(Waves_GetRound())+1)) * float(Waves_ScaleRound(Waves_GetRound())+1)), GRIMREAPER_HEALTH_EXPONENT_PREWAVE30));
 	}
 	else
 	{
-		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_GetRound()+1)) * float(Waves_GetRound()+1)), GRIMREAPER_HEALTH_EXPONENT_LATEGAME));
+		health = RoundToCeil(Pow(((temp_float_hp + float(Waves_ScaleRound(Waves_GetRound())+1)) * float(Waves_ScaleRound(Waves_GetRound())+1)), GRIMREAPER_HEALTH_EXPONENT_LATEGAME));
 	}
 	
 	health = RoundFloat((health * GRIMREAPER_HEALTH_MULTIPLIER) / GRIMREAPER_HEALTH_DIVIDER);

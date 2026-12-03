@@ -12421,7 +12421,7 @@ void ApplyNothingThereBuff(int victim)
 #if defined ZR
 	if(!HasNTOnServer())
 		return;
-	if(CurrentRound[Rounds_Default] <= 20)
+	if(Waves_ScaleRound(CurrentRound[Rounds_Default]) <= 20)
 		return;
 	int AverageLevel = Waves_AverageLevelGet(120);
 	if(AverageLevel <= 75) //dontn spawn if too many noobs

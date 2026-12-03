@@ -90,7 +90,7 @@ void ConVar_PluginStart()
 	zr_disable_barney_rename = CreateConVar("zr_disable_barney_rename", "0", "Disables Corrupted Barney's renaming (boring)");
 	CvarRogueSpecialLogic = CreateConVar("zr_roguespeciallogic", "0", "Incase your server wants to remove some restrictions off the roguemode.");
 	CvarLeveling = CreateConVar("zr_playerlevels", "1", "If player levels are enabled");
-	CvarStoreRoles = CreateConVar("zr_storeroles", "1", "If the store uses roles: starter store by role, role lock below level 100, player counts per role");
+	CvarStoreRoles = CreateConVar("zr_storeroles", "1", "If the store uses roles: starter store by role, role lock below level 35, player counts per role");
 	CvarAutoSelectWave = CreateConVar("zr_autoselectwave", "0", "If to automatically set a wave on map start instead of running a vote");
 	CvarAutoSelectDiff = CreateConVar("zr_autoselectdiff", "0", "If to automatically set a difficulty on map start instead of running a vote");
 	CvarVoteLimit = CreateConVar("zr_wavevotelimit", "0", "Max amount of options to put in waveset voting, 0 to disable");

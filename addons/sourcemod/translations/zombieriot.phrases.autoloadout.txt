@@ -24,7 +24,7 @@
 	}
 	"Autoloadout Store Page"
 	{
-		"en" 		"Back to the store"
+		"en" 		"Back To Store"
 		"ko"		"상점으로 돌아가기"
 		"ru"		"Назад в магазин"
 		"pl"		"Wróć do sklepu"
@@ -63,40 +63,72 @@
 		"ru"		"Куплен предмет: {1} - {2}"
 		"ko"		"구매한 아이템: {1} - {2}"
 	}
+	"Autoloadout Role Header"
+	{
+		"en" 		"Chose a Role for your Autoloadout"
+	}
+	"Autoloadout Role Ranged DPS"
+	{
+		"en" 		"RANGED DPS"
+	}
+	"Autoloadout Role Melee DPS"
+	{
+		"en" 		"MELEE DPS"
+	}
+	"Autoloadout Role Tank"
+	{
+		"en" 		"TANK"
+	}
+	"Autoloadout Role Healer"
+	{
+		"en" 		"HEALER"
+	}
+	"Autoloadout Role Builder"
+	{
+		"en" 		"BUILDER"
+	}
+	"Autoloadout Role Mage"
+	{
+		"en" 		"MAGE"
+	}
 	"Ranged 1"
 	{
-		"en" 		"Ranger: Fast Fire [Easy]"
+		"en" 		"Single Target: Fast Fire [Easy]"
 		"ko"		"원거리: 속사 (쉬움)"
 		"ru"		"Стрелок: Скорострел [Легко]"
 		"pl"		"Daleki Zasięg: Szybko szczelny [łatwy]"
 	}
 	"Ranged 2"
 	{
-		"en" 		"Ranger: Shotgun [Easy]"
+		"en" 		"Single Target: Close Range [Medium]"
 		"ko"		"원거리: 산탄총 (쉬움)"
 		"ru"		"Стрелок: Дробовик [Легко]"
 		"pl"		"Daleki Zasięg: Shotgun [łatwy]"
 	}
 	"Medic 1"
 	{
-		"en" 		"Medic: Medigun [Normal]"
+		"en" 		"Single Target: Medigun [Normal]"
 		"ko"		"치유: 메디건 (보통)"
 		"ru"		"Медик: Лечебная пушка [Нормально]"
 		"pl"		"Medyk: Medigun [Normalny]"
 	}
 	"Mage 1"
 	{
-		"en" 		"Mage: Explosive Spell [Normal]"
+		"en" 		"AOE: Long Range [Easy]"
 		"ko"		"마법: 폭발 마법 (보통)"
 		"ru"		"Маг: Взрывные заклинания [Нормально]"
 		"pl"		"Mag: Eksplodujące zaklęcie [Normalny]"
 	}
 	"Melee 1"
 	{
-		"en" 		"Melee: Scythe [Hard]"
+		"en" 		"Single Target: Ranged-Melee Hybrid [Very Hard]"
 		"ko"		"근접: 낫 (어려움)"
 		"ru"		"Ближний бой: Коса [Сложно]"
 		"pl"		"walka wręcz: Kosa [Trudny]"
+	}
+	"Builder 1"
+	{
+		"en" 		"Single Target: Fast Fire [Easy]"
 	}
 	
 	// ITEM MINI DESCRIPTIONS

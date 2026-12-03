@@ -345,7 +345,7 @@ void Elemental_AddNervousDamage(int victim, int attacker, int damagebase, bool s
 	{
 		damage = RoundToNearest(float(damage) * 1.3);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -497,7 +497,7 @@ void Elemental_AddChaosDamage(int victim, int attacker, int damagebase, bool sou
 	{
 		damage = RoundToNearest(float(damage) * 1.3);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -643,7 +643,7 @@ void Elemental_AddVoidDamage(int victim, int attacker, int damagebase, bool soun
 	{
 		damage = RoundToNearest(float(damage) * 1.3);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -875,7 +875,7 @@ void Elemental_AddNecrosisDamage(int victim, int attacker, int damagebase, int w
 	{
 		damage = RoundToNearest(float(damage) * 1.25);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -1103,7 +1103,7 @@ void Elemental_AddCorruptionDamage(int victim, int attacker, int damagebase, boo
 	{
 		damage = RoundToNearest(float(damage) * 1.3);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -1303,7 +1303,7 @@ void Elemental_AddBurgerDamage(int victim, int attacker, int damagebase)
 		return;
 	
 	int damage = RoundFloat(damagebase * fl_Extra_Damage[attacker]);
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -1357,7 +1357,7 @@ void Elemental_AddPlasmicDamage(int victim, int attacker, int damagebase, int we
 	{
 		damage = RoundToNearest(float(damage) * 1.3);
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -1552,7 +1552,7 @@ void Elemental_AddWarpedDamage(int victim, int attacker, int damagebase, bool so
 	if(NpcStats_ElementalAmp(victim))
 		damage = RoundToNearest(float(damage) * 1.3);
 	
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);
@@ -1859,7 +1859,7 @@ void Elemental_AddStaggerDamage(int victim, int attacker, int damagebase)
 			damage = RoundToNearest(float(damage) * 1.3);
 		}
 	}
-	if(victim <= MaxClients || Arena_Mode())
+	if(victim > MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * GLOBAL_ELEMENTAL_NERF_PLAYER);
 	if(victim <= MaxClients && Arena_Mode())
 		damage = RoundFloat(damage * ARENA_ELEMENTAL_NERF_PLAYER);

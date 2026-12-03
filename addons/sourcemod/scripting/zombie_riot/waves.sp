@@ -125,6 +125,7 @@ void Waves_ApplyCooldown(float fl)
 }
 static bool InSetup;
 static int FakeMaxWaves;
+static int WaveScaling = 1;
 static bool NoBarneySpawn;
 static int WaveLevel;
 static int MapSeed;
@@ -221,6 +222,18 @@ bool Waves_InSetup()
 	return (InSetup || !Waves_Started());
 }
 
+bool Waves_FireSale()
+{
+	if(Rogue_Mode() || Construction_Mode() || Dungeon_Mode() || BetWar_Mode() || Arena_Mode())
+		return false;
+
+	if(!Waves_Started() || Waves_InFreeplay())
+		return false;
+
+	int wave = Waves_GetRoundScale() + 1;
+	return (wave == 10 || wave == 20 || wave == 30 || wave == 40);
+}
+
 void Waves_MapStart()
 {
 	for(int DeleteLoop ; DeleteLoop < sizeof(Rounds); DeleteLoop++)
@@ -231,6 +244,7 @@ void Waves_MapStart()
 	delete g_AllocPooledStringCache;
 	SkyNameRestore[0] = 0;
 	FakeMaxWaves = 0;
+	WaveScaling = 1;
 	NoBarneySpawn = true;
 	Freeplay_Info = 0;
 	FirstMapRound = true;
@@ -257,6 +271,42 @@ void Waves_PlayerSpawn(int client)
 	ShowCustomFogToClient(client);
 }
 
+int Waves_ScaleRound(int roundIndex)
+{
+	if(WaveScaling > 1 && roundIndex > 0)
+		return ((roundIndex + 1) * WaveScaling) - 1;
+	
+	return roundIndex;
+}
+
+int Waves_ScaleDuration(int waveCount)
+{
+	if(WaveScaling > 1 && waveCount > 0)
+		return (waveCount + WaveScaling - 1) / WaveScaling;
+	
+	return waveCount;
+}
+
+static int Waves_DefaultRoundCash(int roundIndex)
+{
+	int total;
+	int stop = (roundIndex + 1) * WaveScaling;
+	for(int i = roundIndex * WaveScaling; i < stop; i++)
+	{
+		if(i < sizeof(DefaultWaveCash))
+			total += DefaultWaveCash[i];
+	}
+	return total;
+}
+
+static int Waves_FirstMinibossRound()
+{
+	if(WaveScaling > 1)
+		return RoundToCeil(8.0 / float(WaveScaling)) - 1;
+	
+	return RoundToNearest(7.0 * (1.0 / MinibossScalingReturn()));
+}
+
 float MinibossScalingReturn()
 {
 	if(Rogue_Mode())
@@ -268,6 +318,9 @@ float MinibossScalingReturn()
 	if(Dungeon_Mode())
 		return 1.0;
 	if(Arena_Mode())
+		return 1.0;
+
+	if(WaveScaling > 1)
 		return 1.0;
 
 	return MinibossScalingHandle;
@@ -1387,6 +1440,9 @@ void Waves_SetupWaves(KeyValues kv, bool start, int ArrayDo = Rounds_Default)
 		autoNPCCash = view_as<bool>(kv.GetNum("auto_raid_cash"));
 		defaultCash = view_as<bool>(kv.GetNum("auto_wave_cash"));
 		FakeMaxWaves = kv.GetNum("fakemaxwaves");
+		WaveScaling = kv.GetNum("wave_scaling", 1);
+		if(WaveScaling < 1)
+			WaveScaling = 1;
 		NoBarneySpawn = view_as<bool>(kv.GetNum("no_barney", 0));
 		kv.GetString("relay_send_start", buffer, sizeof(buffer));
 		if(buffer[0])
@@ -1479,7 +1535,7 @@ void Waves_SetupWaves(KeyValues kv, bool start, int ArrayDo = Rounds_Default)
 		}
 		round.music_setup.SetupKv("override_setup", kv);
 
-		round.Cash = kv.GetNum("cash", (defaultCash && waves < sizeof(DefaultWaveCash)) ? DefaultWaveCash[waves] : 0);
+		round.Cash = kv.GetNum("cash", defaultCash ? Waves_DefaultRoundCash(waves) : 0);
 		round.AmmoBoxExtra = kv.GetNum("ammobox_extra");
 		round.Custom_Refresh_Npc_Store = view_as<bool>(kv.GetNum("grigori_refresh_store"));
 		round.medival_difficulty = kv.GetNum("Medieval_research_level");
@@ -2419,6 +2475,8 @@ bool Waves_Progress(bool donotAdvanceRound = false,
 			}
 			if(CurrentRound[WaveWhich] != length && WaveWhich == Rounds_Default)
 			{
+				if(Waves_FireSale())
+					CPrintToChatAll("{green}%t", "Fire Sale Wave");
 				char ExecuteRelayThings[64];
 
 				// 60 Wave Scaling
@@ -2603,13 +2661,13 @@ bool Waves_Progress(bool donotAdvanceRound = false,
 				Zombies_Currently_Still_Ongoing = 0;
 				Zombies_Currently_Still_Ongoing = Zombies_alive_still;
 
-				if(CurrentRound[WaveWhich] == (RoundToNearest(7.0 * (1.0 / MinibossScalingReturn()))) && !round.NoMiniboss)
+				if(CurrentRound[WaveWhich] == (Waves_FirstMinibossRound()) && !round.NoMiniboss)
 				{
 					panzer_spawn = true;
 					panzer_sound = true;
 					panzer_chance = 10;
 				}
-				else if((CurrentRound[WaveWhich] > RoundToNearest(7.0 * (1.0 / MinibossScalingReturn())) && round.Setup <= 30.0 && !round.NoMiniboss))
+				else if((CurrentRound[WaveWhich] > Waves_FirstMinibossRound() && round.Setup <= 30.0 && !round.NoMiniboss))
 				{
 					bool chance = (panzer_chance == 10 ? false : !GetRandomInt(0, panzer_chance));
 					if(panzer_chance != 10)
@@ -3412,7 +3470,7 @@ bool Waves_Started()
 	return (CurrentRound[Rounds_Default] || CurrentWave[Rounds_Default] != -1);
 }
 
-int Waves_GetRoundScale()
+int Waves_GetRoundScale(bool unscaled = false)
 {
 	if(Dungeon_Mode())
 		return Dungeon_GetRound();
@@ -3439,7 +3497,10 @@ int Waves_GetRoundScale()
 		return RoundGive;
 	}
 
-	return CurrentRound[Rounds_Default];
+	if(unscaled)
+		return CurrentRound[Rounds_Default];
+
+	return Waves_ScaleRound(CurrentRound[Rounds_Default]);
 }
 
 int Waves_GetMaxRound(bool real = false)
