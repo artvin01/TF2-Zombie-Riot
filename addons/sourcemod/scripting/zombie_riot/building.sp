@@ -81,6 +81,17 @@ int GetCarryingObject(int client)
 {
 	return Player_BuildingBeingCarried[client] == 0 ? -1 : EntRefToEntIndex(Player_BuildingBeingCarried[client]);
 }
+
+bool IsPlayerCarringOrMounted(int client, int obj)
+{
+	if(EntRefToEntIndex(Building_Mounted[obj]) == client)
+		return true;
+	int Building = GetCarryingObject(client);
+	if(IsValidEntity(Building) && Building==obj && IsPlayerCarringObject(client))
+		return true;
+	return false;
+}
+
 bool BuildingIsBeingCarried(int buildingindx)
 {
 	if(IsValidEntity(Building_BuildingBeingCarried[buildingindx]))
