@@ -289,7 +289,7 @@ static void VestaIgniter_Rocket_Particle_StartTouch(int entity, int target)
 
 		SDKHooks_TakeDamage(target, owner, inflictor, DamageDeal, DMG_BULLET|DMG_PREVENT_PHYSICS_FORCE, -1);
 		
-		NPC_Ignite(target, owner, (NpcStats_VestanCallToArms(owner) ? 7.5 : 5.0), -1, 4.0);
+		NPC_Ignite(target, owner, (NpcStats_VestanCallToArms(owner) ? 3.0 : 2.0), -1, 2.5);
 
 		int particle = EntRefToEntIndex(i_WandParticle[entity]);
 		if(IsValidEntity(particle))
