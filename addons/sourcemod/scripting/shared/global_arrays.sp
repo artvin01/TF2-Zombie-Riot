@@ -832,7 +832,7 @@ float f_ModifThirdPersonAttackspeed[MAXENTITIES]={1.0, ...};
 //Death
 
 //PluginBot SDKCalls
-Handle g_hGetSolidMask;
+int g_SolidMaskOffset = -1;
 //DHooks
 //Handle g_hGetCurrencyValue;
 DynamicHook g_DHookRocketExplode; //from mikusch but edited

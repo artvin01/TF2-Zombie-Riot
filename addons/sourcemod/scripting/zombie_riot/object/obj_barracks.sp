@@ -1216,7 +1216,7 @@ void Barracks_BuildingThink(int entity)
 			{
 				ArrowDamage *= 1.25;
 			}
-			if(IsPlayerCarringOrMounted(client, entity)) //mounted its half as strong.
+			if(mounted) //mounted its half as strong.
 			{
 				ArrowDamage *= 0.5;
 			}

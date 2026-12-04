@@ -5550,6 +5550,7 @@
 		"en" "Zealot"
 		"ru"	"Фанатик"
 		"ko" "광전사"
+		"it"	"Zelota."
 	}
 	"Braced Pistol"
 	{

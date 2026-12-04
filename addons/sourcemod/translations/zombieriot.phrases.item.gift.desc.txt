@@ -908,12 +908,6 @@
 		"en"		"-Deals high melee damage and knockback\n-The lower hp, the more stats"
 		"ko"		"-높은 근접 피해량과 넉백 보유\n-체력이 감소할 수록 능력치 증가"
 	}
-	"Basic Bones Desc"
-	{
-		"en"		"Weakest of the spook master gang."
-		"it"		"Il più debole della banda dei maestri del terrore."
-		"ko"		"스푸크마스터 무리 중에서 가장 약해빠진 존재입니다."
-	}
 	"Mecha Engineer Desc"
 	{
 		"en"		"-Deals high Building damages"
@@ -2254,10 +2248,6 @@
 	}
 	"Xeno Ouroboros Ekas Desc"
 	{
-		"en"	"-Buffs all enemies on the field massively\n-If last alive (or any of itself left only), it gains 5x speed, 2x res.\n-On death, summons the W.F. piloteer"
-	}
-	"Xeno Ouroboros Ekas Desc"
-	{
 		"en"	"-Buffs all enemies on the field massively\n-If last alive (or any of itself left only), it gains 5x speed, 2x res."
 		"it"	"Buffs tutti i nemici sul campo in modo massiccio, se è l'ultimo in vita, guadagna 5x velocità, 2x res."
 		"ko"	"-전장 위에 있는 모든 적에게 매우 강력한 버프를 부여합니다.\n-만약 이 적이 혼자, 혹은 이 적 계열만이 남았다면, 이 적의 속도가 5배 증가하고 저항력이 2배로 증가합니다."
@@ -2597,6 +2587,7 @@
 	{
 		"en"		"An average resident of Necropolis, who decided to join the Necropolain Armed Forces as an excuse to see the mortal realm one last time."
 		"ko"		"네크로폴리스의 평범한 주민이었던 그는, 인간 세상을 마지막으로 한 번 더 보고 싶은 마음에 네크로폴리스인 군대에 입대하기로 결심했습니다."
+		"it"		"Il più debole della banda dei maestri del terrore."
 	}
 	"Buffed Basic Bones Desc"
 	{
@@ -3045,102 +3036,57 @@
 	}
 	"Dweller Metro Raider Desc"
 	{
-		"en"		"Looks like these guys did not forget their SMG grenades."
-		"it"		"Sembra che questi ragazzi non abbiano dimenticato le loro granate SMG."
-		"ko"		"아무래도 이 특공대들이 기관단총의 유탄을 확실히 챙겨온 것 같습니다."
-	}
-	"Dweller W.F. Rifler Desc"
-	{
-		"en"		"Throws a grenade, has increased firing speed."
-		"it"		"Lancia una granata, con velocità di fuoco aumentata."
-		"ko"		"사격 공격의 속도가 증가했으며, 수류탄을 투척합니다."
-	}
-	"Dweller W.F. Elite Desc"
-	{
-		"en"		"Increased Energy Ball Fire Rate."
-		"it"		"Aumento della velocità di fuoco delle sfere di energia."
-		"ko"		"코어 에너지볼 사격 속도가 빨라졌습니다."
-	}
-	"Dweller W.F. Shotgunner Desc"
-	{
-		"en"		"Will shove you if you get too close."
-		"it"		"Ti spinge se ti avvicini troppo."
-		"ko"		"자신과 너무 가까이 근접한 대상에게 총을 휘둘러 대상을 밀쳐냅니다."
-	}
-	"Voided Metro Cop Desc"
-	{
-		"en"		"Increased ammo capacity, applies the Cripple debuff with his stunstick."
-		"it"		"Aumenta la capacità delle munizioni, applica il debuff 'Cripple' con il suo stunstick."
-		"ko"		"최대 장탄수가 증가했으며, 진압봉 적중시, 대상에게 신경 쇠약 디버프를 부여합니다."
-	}
-	"Voided Metro Raider Desc"
-	{
-		"en"		"Increased range. Inflicts Void with bullets."
-		"it"		"Aumento del raggio d'azione. Infligge il Vuoto con i proiettili."
-		"ko"		"사거리가 증가했으며, 사격 공격 적중 시 대상에게 공허 원소 피해를 부여합니다."
-	}
-	"Voided W.F. Rifler Desc"
-	{
-		"en"		"One reload, and afterwards they keep firing infinitely. Don't ask them where the ammo comes from."
-		"it"		"Una sola ricarica e poi continuano a sparare all'infinito. Non chiedete loro da dove vengono le munizioni."
-		"ko"		"한 번 재장전하면, 그 이후 장탄수가 무한이 되어 계속해서 사격합니다. 총알이 어디서 나오는지에 대해서는 묻지 마세요."
-	}
-	"Voided W.F. Elite Desc"
-	{
-		"en"		"Fires 3 Energy Balls one after another with increased damage."
-		"it"		"Spara 3 sfere di energia una dopo l'altra con un aumento dei danni."
-		"ko"		"피해량이 증가한 코어 에너지볼 3개를 연속으로 발사합니다."
-	}
-	"Voided W.F. Shotgunner Desc"
-	{
-		"it"		"Si affonda verso di voi per colmare la distanza."
-		"en"		"A Metro Cop corrupted by the sea. \n-Has a ranged attack and reloads."
-		"ko"		"공허에 침식된 시민 보호 기동대입니다.\n-원거리 공격을 사용하며 재장전함"
-	}
-	"Dweller Metro Raider Desc"
-	{
 		"en"		"A Metro Raider corrupted by the sea. \nMelee resistances will not help against this enemy.\n-Has a ranged attack. \n-Throws a gernade when close enough."
 		"ko"		"드웰러에 감염된 시민 보호 특공대입니다. \n근접 저항은 이 적을 상대로 도움이 되지 않습니다.\n-원거리 공격을 보유\n-근접시 수류탄 투척"
+		"it"		"Sembra che questi ragazzi non abbiano dimenticato le loro granate SMG."
 	}
 	"Dweller W.F. Rifler Desc"
 	{
 		"en"		"A W.F. Rifler corrupted by the sea. \n-Has a ranged attack and reloads. \n-Throws a gernade when close enough."
 		"ko"		"드웰러에 감염된 W.F. 소총수입니다. \n-원거리 공격을 사용하며 재장전함\n-근접시 수류탄 투척."
+		"it"		"Lancia una granata, con velocità di fuoco aumentata."
 	}
 	"Dweller W.F. Elite Desc"
 	{
 		"en"		"A W.F. Elite corrupted by the sea. \n-Has a ranged attack and reloads.\n-Shoots explosive projectiles."
 		"ko"		"드웰러에 감염된 W.F. 엘리트입니다. \n-원거리 공격을 사용하며 재장전함\n-폭발성 투사체를 발사."
+		"it"		"Aumento della velocità di fuoco delle sfere di energia."
 	}
 	"Dweller W.F. Shotgunner Desc"
 	{
 		"en"		"A W.F. Shotgunner corrupted by the sea. Deals Ranged damage \n-Shoves you away if your to close. \n-Very Fast"
 		"ko"		"드웰러에 감염된 W.F. 산탄총병입니다. 원거리 피해 공격을 가합니다.\n-너무 근접할 경우 대상을 밀쳐서 날려버림\n-매우 빠름"
+		"it"		"Ti spinge se ti avvicini troppo."
 	}
 	"Voided Metro Cop Desc"
 	{
 		"en"		"A Metro Cop controled by the void. \n-Has a ranged attack and reloads. \n-Stunstick applies cripple debuff"
 		"ko"		"공허에 침식된 시민 보호 기동대.\n-원거리 공격을 사용하며 재장전함\n-진압봉 적중시, 대상에게 신경 쇠약 디버프를 부여합니다."
+		"it"		"Aumenta la capacità delle munizioni, applica il debuff 'Cripple' con il suo stunstick."
 	}
 	"Voided Metro Raider Desc"
 	{
 		"en"		"A Metro Raider controled by the void. \nMelee resistances will not help against this enemy.\n-Has a ranged attack.\n-Attacks inflict void elemental damage"
 		"ko"		"공허에 침식된 시민 보호 특공대. 근접 저항은 이 적을 상대로 도움이 되지 않습니다. \n-적중 시 대상에게 공허 원소 피해를 부여합니다."
+		"it"		"Aumento del raggio d'azione. Infligge il Vuoto con i proiettili."
 	}
 	"Voided W.F. Rifler Desc"
 	{
 		"en"		"A W.F. Rifler controled by the void. \n-Has a ranged attack. \n-Once they reload once they wont have to again."
 		"ko"		"공허에 침식된 W.F. 소총수입니다.\n-원거리 공격을 보유\n-한 번 재장전하면, 그 이후 장탄수가 무한이 되어 계속해서 사격합니다."
+		"it"		"Una sola ricarica e poi continuano a sparare all'infinito. Non chiedete loro da dove vengono le munizioni."
 	}
 	"Voided W.F. Elite Desc"
 	{
 		"en"		"A W.F. Elite controled by the void.\n-Has a ranged attack and reloads. \n-Shoots 3 explosive projectiles one after another."
 		"ko"		"공허에 침식된 W.F. 엘리트입니다. \n-원거리 공격을 사용하며 재장전함\n-폭발성 투사체 3개를 연속으로 발사합니다."
+		"it"		"Spara 3 sfere di energia una dopo l'altra con un aumento dei danni."
 	}
 	"Voided W.F. Shotgunner Desc"
 	{
 		"en"		"A W.F. Shotgunner controled by the void. Deals only Ranged damage. \n-Lunges at you to close the distance. \n-Very Fast"
 		"ko"		"공허에 침식된 W.F. 산탄총병입니다. 원거리 피해만을 가합니다. \n-대상에게 돌진하여 거리를 순식간에 좁힙니다.\n-매우 빠름"
+		"it"		"Si affonda verso di voi per colmare la distanza."
 	}
 	"Hunter Desc"
 	{

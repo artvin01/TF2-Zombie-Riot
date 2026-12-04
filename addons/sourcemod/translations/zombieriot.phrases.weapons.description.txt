@@ -652,7 +652,6 @@
 	{
 		"en"	"Weapon changes:\n-increaced very heavily massively more damage (high damage), better pierce\n-No clip, cannot charge its shots\n-The further away you are, the more damage it does."
 		"it"	"Cambiamenti dell'arma:\nMaggior danno, miglior perforazione\nNessun caricatore, non può caricare i colpi\nPiù ci si allontana, più danno fa."
-		"pi" 	"fuck you i spend like 2 hours on changing all names, this was more boring then workign in retail as a cashier"
 		"ko"	"무기 사양 변경:\n-막대한 피해량과 더 높은 적 관통력 보유\-n장탄이 없으며, 충전이 불가능\n-대상과 멀리 떨어져 있을수록 더 높은 피해를 가함"
 	}
 	
@@ -1576,14 +1575,6 @@
 		"it"	"Premi il tasto MEDIC per selezionare un punto in cui il mortaio possa sganciare una granata.\nDanneggia massicciamente il gruppo, ottimo contro le masse."
 		"ko"	"E를 눌러 박격포 발사 위치를 지정\n-높은 범위 피해를 주므로, 다수의 적 처리에 적합."
 	}
-	"Railgun Desc"
-	{
-		"en"	"Use it with MEDIC to make it shoot a giant laser.\nDeals huge damage to the first enemy hit, good against single bosses."
-		"es"	"Usalo llamando al MEDICO para disparar un gran laser.\nHace MUCHO daño al primer enemigo que golpea."
-		"fr"	"Appuyez MEDIC pour le faire tirer un rayon laser massif.\nInflige beaucoup de dégats au premier ennemi frappé. Bon pour les Boss."
-		"it"	"Usalo con MEDIC per fargli sparare un laser gigante.\nDanneggia enormemente il primo nemico colpito, ottimo contro i boss singoli."
-		"ko"	"E를 누르면 거대한 레이저를 발사\n처음으로 적중한 대상에게 매우 높은 피해를 줌. 단일 보스에게 적합."
-	}
 	"Food Fridge Desc"
 	{
 		"en"	"Heals for 60 Health, scales with medic upgrades."
@@ -2394,14 +2385,6 @@
 		"ko"	"-히트스캔형 무기로 변경되며 조준 가능\n-대상에게 최대 체력의 15％까지 과치료 부여 가능\n-R키 능력으로 치료킷을 생성 가능\n-배치된 치료킷을 획득한 대상에게 버프를 부여하며 전투중 치료 패널티가 적음\n-설치 후 2초가 지나야 사용 가능\n-능력 사용 당 치료킷 최대 설치 상한 : 2개"
 	}
 
-	"Barracks Desc"
-	{
-		"en"	"Allows training allies to fight for you.\nRepair upgrades provides more resources.\nBuilding upgrades provides stronger allies.\nPress R on your troops to give more commands."
-		"fr"	"Forme des unités pour vous aider dans le combat.\nLes améliorations de réparation vous donne plus de ressources.\nLes améliorations de construction donne accès à des unités plus fortes.\nAppuyez sur R pour donner des commandes manuelles à vos unités."
-		"chi"	"兵营内可以训练出你的私人军队！\n建筑升级加强兵营NPC，修复升级提供更多资源。\n对NPC按装弹键命令他们。"
-		"it"	"Permette di addestrare gli alleati a combattere per voi.\nIl potenziamento delle riparazioni fornisce più risorse.\nIl potenziamento della costruzione fornisce alleati più forti.\nPremere R sulle truppe per impartire più comandi."
-		"ko"	"이 구조물은 당신을 위해 싸우는 아군 NPC를 생산할 수 있습니다.\n-수리 효율 증가 개선은 배럭 전용 자원 획득량을 증가\n-구조물 개선은 더 강력한 유닛을 생산할 수 있게 합니다.\n-R키로 유닛에게 더 많은 명령을 내릴 수 있습니다."
-	}
 	"Barracks Desc Extra"
 	{
 		"en"	"Perks work on your minions!"
@@ -3193,12 +3176,6 @@
 		"it"	"Colpisce fino a 2 bersagli."
 		"ko"	"-공격이 최대 2명의 적을 타격할 수 있습니다."
 	}
-	"Zealot"
-	{
-		"en"	"Zealot."
-		"it"	"Zelota."
-		"ko"	"광전사."
-	}
 	"Zealot Desc"
 	{
 		"en"	"Become a workshipper of sigmar!\nRapier: m2 blocks with a healthbar.\nR: Dashes in any direction except forwards.\nHold R with revolver for rapid fire\nHitting reduces cooldowns (headshots more).\nLess backwalk penalty (0.9)\nSlow immunity."
@@ -3933,7 +3910,7 @@
 		"it"	"Simile a una chiave inglese standard, ma oscilla più lentamente, tuttavia ha la capacità di oscillare molto più velocemente per un momento."
 		"ko"	"일반 렌치와 비슷하지만, 공격 속도가 더 느립니다. 대신 잠깐 동안 공격 속도가 빨라지는 능력을 보유합니다."
 	}
-	"Tinker's Texan Mounter"
+	"Tinker's Texan Mounter Desc"
 	{
 		"en"	"Similar to the Mounter but able to deal damage."
 		"fr"	"Monteur qui peut faire des dégats."
@@ -4049,6 +4026,7 @@
 		"chi"	"发射威力强大的激光，扛起时伤害降低。"
 		"it"	"Spara un forte laser, indebolito quando è montato."
 		"ko"	"강력한 레이저를 발사. 들고 있는 상태라면 위력 감소."
+		"es"	"Usalo llamando al MEDICO para disparar un gran laser.\nHace MUCHO daño al primer enemigo que golpea."
 	}
 	"Barracks"
 	{

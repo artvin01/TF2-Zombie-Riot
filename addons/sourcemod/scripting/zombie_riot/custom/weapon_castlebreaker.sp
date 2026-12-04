@@ -356,9 +356,8 @@ void WeaponCastleBreaker_OnTakeDamageNpc(int attacker, int victim, float &damage
 		float Dmg_Force[3]; CalculateDamageForce(vecForward, 10000.0, Dmg_Force);
 
 		Explode_Logic_Custom(BaseDMG, attacker, attacker, weapon, position, _, Falloff);
-		float attackspeedcustom = Attributes_Get(weapon, 6, 1.0);
-		SetEntPropFloat(weapon, Prop_Send, "m_flNextPrimaryAttack", GetGameTime(weapon)+(1.2 * attackspeedcustom));
-		SetEntPropFloat(attacker, Prop_Send, "m_flNextAttack", GetGameTime(attacker)+(1.2 * attackspeedcustom));
+		SetEntPropFloat(weapon, Prop_Send, "m_flNextPrimaryAttack", GetGameTime(weapon)+1.2);
+		SetEntPropFloat(attacker, Prop_Send, "m_flNextAttack", GetGameTime(attacker)+1.2);
 		
 		EmitAmbientSound(SOUND_VIC_IMPACT, spawnLoc, victim, 70,_, 0.9, 70);
 		ParticleEffectAt(position, "rd_robot_explosion_smoke_linger", 1.0);

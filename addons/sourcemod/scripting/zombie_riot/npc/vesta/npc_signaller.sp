@@ -130,11 +130,6 @@ methodmap VestanSignaller < CClotBody
 		public get()							{ return fl_AbilityOrAttack[this.index][3]; }
 		public set(float TempValueForProperty) 	{ fl_AbilityOrAttack[this.index][3] = TempValueForProperty; }
 	}
-	property float m_flBuffRange
-	{
-		public get()							{ return fl_AbilityOrAttack[this.index][4]; }
-		public set(float TempValueForProperty) 	{ fl_AbilityOrAttack[this.index][4] = TempValueForProperty; }
-	}
 	
 	property bool IsRobot
 	{
@@ -192,13 +187,10 @@ methodmap VestanSignaller < CClotBody
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.m_flChangeMovement = 0.0;
 		npc.m_flNextMeleeAttack = 0.0;
-		npc.m_flNextRangedAttack = GetGameTime(npc.index) + 0.1;
 		npc.m_iChanged_WalkCycle = -1;
 		npc.WhatWaves = 0;
 		npc.InWaves = 0;
-		npc.m_flBuffRange = 750.0;
 		
-		/*
 		if(StrContains(data, "lost_my_job_wave") != -1)
 		{
 			char buffers[3][64];
@@ -209,31 +201,9 @@ methodmap VestanSignaller < CClotBody
 			AddNpcToAliveList(npc.index, 1);
 			npc.IsRobot=true;
 		}
-		*/
+		else if(StrContains(data, "lost_my_job") != -1)
+			npc.IsRobot=true;
 		
-		
-		//Maybe used for special waves
-		static char countext[5][512];
-		int count = ExplodeString(data, ";", countext, sizeof(countext), sizeof(countext[]));
-		for(int i = 0; i < count; i++)
-		{
-			if(i>=count)break;
-			else if(StrContains(countext[i], "buffrange") != -1)
-			{
-				ReplaceString(countext[i], sizeof(countext[]), "buffrange", "");
-				npc.m_flBuffRange = StringToFloat(countext[i]);
-			}
-			else if(StrContains(data, "lost_my_job_wave") != -1)
-			{
-				ReplaceString(countext[0], 512, "lost_my_job_wave", "");
-				npc.WhatWaves = StringToInt(countext[0]);
-				npc.InWaves = Waves_GetRoundScale()+1+npc.WhatWaves;
-				AddNpcToAliveList(npc.index, 1);
-				npc.IsRobot=true;
-			}
-			else if(StrContains(data, "lost_my_job") != -1)
-				npc.IsRobot=true;
-		}
 		npc.m_iWearable7 = ParticleEffectAt_Parent(vecPos, "utaunt_aestheticlogo_teamcolor_blue", npc.index, "m_vecAbsOrigin", {0.0,0.0,0.0});
 		
 		npc.m_iWearable1 = npc.EquipItem("head", "models/weapons/c_models/c_battalion_bugle/c_battalion_bugle.mdl");
@@ -275,14 +245,6 @@ methodmap VestanSignaller < CClotBody
 			SetEntityRenderMode(npc.m_iWearable8, RENDER_TRANSCOLOR);
 			SetEntityRenderColor(npc.m_iWearable8, 80, 50, 50, 125);
 			TeleportDiversioToRandLocation(npc.index,_,1250.0, 750.0);
-
-			for(int client_check=1; client_check<=MaxClients; client_check++)
-			{
-				if(IsClientInGame(client_check) && !IsFakeClient(client_check))
-				{
-					ShowGameText(client_check, "voice_player", 1, "%s", "Indestructable Signaller appeared");
-				}
-			}
 		}
 		else
 		{
@@ -328,12 +290,6 @@ static void VestanSignaller_ClotThink(int iNPC)
 		npc.PlayHurtSound();
 		npc.m_blPlayHurtAnimation = false;
 	}
-
-	if(!npc.IsRobot && gameTime > npc.m_flNextRangedAttack)
-	{
-		npc.m_flNextRangedAttack = gameTime + 0.2;
-		SignallerRingEffect(npc.index, npc.m_flBuffRange);
-	}
 	
 	if(npc.m_flNextThinkTime > gameTime)
 		return;
@@ -373,8 +329,29 @@ static void VestanSignaller_ClotThink(int iNPC)
 		npc.m_flNextMeleeAttack = gameTime + 7.50;
 	}
 
-	float vecTarget[3], VecSelfNpc[3]; WorldSpaceCenter(npc.index, VecSelfNpc);
 	int team = GetTeam(npc.index);
+	if(team == 2)
+	{
+		for(int client = 1; client <= MaxClients; client++)
+		{
+			if(IsClientInGame(client) && IsEntityAlive(client))
+			{
+				ApplyStatusEffect(npc.index, client, "Call To Vesta", 2.0);
+			}
+		}
+	}
+	for(int i; i < i_MaxcountNpcTotal; i++)
+	{
+		int entity = EntRefToEntIndexFast(i_ObjectsNpcsTotal[i]);
+		if(entity != npc.index && entity != INVALID_ENT_REFERENCE && IsEntityAlive(entity))
+		{
+			if(GetTeam(entity) == team)
+			{
+				ApplyStatusEffect(npc.index, entity, "Call To Vesta", 0.5);
+			}
+		}
+	}
+	
 	if(npc.IsRobot)
 	{
 		npc.StopPathing();
@@ -382,97 +359,61 @@ static void VestanSignaller_ClotThink(int iNPC)
 		npc.m_bAllowBackWalking = false;
 		npc.m_flSpeed = 0.0;
 		npc.m_iChanged_WalkCycle = -1;
-		for(int i; i < i_MaxcountNpcTotal; i++)
-		{
-			int entity = EntRefToEntIndexFast(i_ObjectsNpcsTotal[i]);
-			if(entity != npc.index && entity != INVALID_ENT_REFERENCE && IsValidAlly(npc.index, entity))
-				ApplyStatusEffect(npc.index, entity, "Call To Vesta", 0.5);
-		}
-		if(team == 2 || Arena_Mode())
-		{
-			for(int client = 1; client <= MaxClients; client++)
-			{
-				if(IsClientInGame(client) && IsValidAlly(npc.index, client))
-					ApplyStatusEffect(npc.index, client, "Call To Vesta", 2.0);
-			}
-		}
 	}
-	else
+	else if(npc.m_iTargetAlly > 0)
 	{
-		for(int i; i < i_MaxcountNpcTotal; i++)
+		float vecTarget[3]; WorldSpaceCenter(npc.m_iTargetAlly, vecTarget);
+		float VecSelfNpc[3]; WorldSpaceCenter(npc.index, VecSelfNpc);
+		float flDistanceToTarget = GetVectorDistance(vecTarget, VecSelfNpc, true);
+		switch(VestanSignaller_Work(npc, gameTime, flDistanceToTarget))
 		{
-			int entity = EntRefToEntIndexFast(i_ObjectsNpcsTotal[i]);
-			if(entity != npc.index && entity != INVALID_ENT_REFERENCE && IsValidAlly(npc.index, entity))
+			case 0:
 			{
-				WorldSpaceCenter(entity, vecTarget);
-				if(GetVectorDistance(vecTarget, VecSelfNpc, true) < npc.m_flBuffRange * npc.m_flBuffRange)
-					ApplyStatusEffect(npc.index, entity, "Call To Vesta", 4.0);
+				if(npc.m_iChanged_WalkCycle != 0)
+				{
+					npc.StartPathing();
+					npc.m_bisWalking = true;
+					npc.m_bAllowBackWalking = false;
+					npc.m_flSpeed = 200.0;
+					npc.m_iChanged_WalkCycle = 0;
+				}
+				if(flDistanceToTarget < npc.GetLeadRadius())
+				{
+					float vPredictedPos[3]; PredictSubjectPosition(npc, npc.m_iTargetAlly,_,_, vPredictedPos);
+					npc.SetGoalVector(vPredictedPos);
+				}
+				else
+					npc.SetGoalEntity(npc.m_iTargetAlly);
 			}
-		}
-		if(team == 2 || Arena_Mode())
-		{
-			for(int client = 1; client <= MaxClients; client++)
+			case 1:
 			{
-				WorldSpaceCenter(client, vecTarget);
-				if(IsClientInGame(client) && IsValidAlly(npc.index, client)
-				 && GetVectorDistance(vecTarget, VecSelfNpc, true) < npc.m_flBuffRange * npc.m_flBuffRange)
-					ApplyStatusEffect(npc.index, client, "Call To Vesta", 4.0);
+				if(npc.m_iChanged_WalkCycle != 1)
+				{
+					npc.StopPathing();
+					npc.m_bisWalking = false;
+					npc.m_bAllowBackWalking = false;
+					npc.m_flSpeed = 0.0;
+					npc.m_iChanged_WalkCycle = 1;
+				}
 			}
-		}
-		if(npc.m_iTargetAlly > 0)
-		{
-			WorldSpaceCenter(npc.m_iTargetAlly, vecTarget);
-			float flDistanceToTarget = GetVectorDistance(vecTarget, VecSelfNpc, true);
-			switch(VestanSignaller_Work(npc, gameTime, flDistanceToTarget))
+			case 2:
 			{
-				case 0:
+				if(npc.m_iChanged_WalkCycle != 2)
 				{
-					if(npc.m_iChanged_WalkCycle != 0)
-					{
-						npc.StartPathing();
-						npc.m_bisWalking = true;
-						npc.m_bAllowBackWalking = false;
-						npc.m_flSpeed = 200.0;
-						npc.m_iChanged_WalkCycle = 0;
-					}
-					if(flDistanceToTarget < npc.GetLeadRadius())
-					{
-						float vPredictedPos[3]; PredictSubjectPosition(npc, npc.m_iTargetAlly,_,_, vPredictedPos);
-						npc.SetGoalVector(vPredictedPos);
-					}
-					else
-						npc.SetGoalEntity(npc.m_iTargetAlly);
+					npc.StartPathing();
+					npc.m_bisWalking = true;
+					npc.m_bAllowBackWalking = true;
+					npc.m_flSpeed = 200.0;
+					npc.m_iChanged_WalkCycle = 2;
 				}
-				case 1:
+				if(flDistanceToTarget < npc.GetLeadRadius())
 				{
-					if(npc.m_iChanged_WalkCycle != 1)
-					{
-						npc.StopPathing();
-						npc.m_bisWalking = false;
-						npc.m_bAllowBackWalking = false;
-						npc.m_flSpeed = 0.0;
-						npc.m_iChanged_WalkCycle = 1;
-					}
+					float vPredictedPos[3];
+					npc.LoadTreePos(vPredictedPos);
+					npc.SetGoalVector(vPredictedPos);
 				}
-				case 2:
-				{
-					if(npc.m_iChanged_WalkCycle != 2)
-					{
-						npc.StartPathing();
-						npc.m_bisWalking = true;
-						npc.m_bAllowBackWalking = true;
-						npc.m_flSpeed = 200.0;
-						npc.m_iChanged_WalkCycle = 2;
-					}
-					if(flDistanceToTarget < npc.GetLeadRadius())
-					{
-						float vPredictedPos[3];
-						npc.LoadTreePos(vPredictedPos);
-						npc.SetGoalVector(vPredictedPos);
-					}
-					else
-						npc.SetGoalEntity(npc.m_iTargetAlly);
-				}
+				else
+					npc.SetGoalEntity(npc.m_iTargetAlly);
 			}
 		}
 	}
@@ -501,13 +442,6 @@ static void VestanSignaller_NPCDeath(int entity)
 		RemoveEntity(npc.m_iWearable2);
 	if(IsValidEntity(npc.m_iWearable1))
 		RemoveEntity(npc.m_iWearable1);
-}
-
-static void SignallerRingEffect(int entity, float range)
-{
-	float ProjectileLoc[3];
-	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", ProjectileLoc);
-	spawnRing_Vectors(ProjectileLoc, range * 2.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 100, 150, 255, 150, 1, 0.1, 5.0, 0.1, 3);	
 }
 
 static int VestanSignaller_Work(VestanSignaller npc, float gameTime, float distance)
