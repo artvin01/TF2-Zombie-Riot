@@ -5,7 +5,6 @@
 
 #define RAILGUN_SHOOT	"ambient/explosions/explode_7.wav"
 
-
 #define RAILGUN_START_CHARGE	"vehicles/apc/apc_shutdown.wav"
 
 #define RAILGUN_END	"vehicles/apc/apc_slowdown_fast_loop5.wav"
@@ -16,26 +15,19 @@
 
 #define RAILGUN_ACTIVATED	"buttons/button1.wav"
 
-static int Beam_Laser;
-static int Beam_Glow;
-
-static char g_ShootingSound[][] = {
-	"weapons/sentry_shoot_mini.wav",
-};
+#define RAILGUN_FIRE "weapons/sentry_shoot_mini.wav"
 
 void ObjectRailgun_MapStart()
 {
-	PrecacheSoundArray(g_ShootingSound);
 	PrecacheModel("models/zombie_riot/buildings/mortar_2.mdl");
-	PrecacheSound(RAILGUN_PREPARE_SHOOT); 
+	PrecacheSound(RAILGUN_PREPARE_SHOOT);
 	PrecacheSound(RAILGUN_SHOOT);
 	PrecacheSound(RAILGUN_START_CHARGE);
 	PrecacheSound(RAILGUN_END);
 	PrecacheSound(RAILGUN_READY);
 	PrecacheSound(RAILGUN_ACTIVATED);
 	PrecacheSound(RAILGUN_READY_ALARM);
-	Beam_Laser = PrecacheModel("materials/sprites/laser.vmt", false);
-	Beam_Glow = PrecacheModel("sprites/glow02.vmt", true);
+	PrecacheSound(RAILGUN_FIRE);
 
 	NPCData data;
 	strcopy(data.Name, sizeof(data.Name), "Railgun");
@@ -66,7 +58,7 @@ methodmap ObjectRailgun < ObjectGeneric
 {
 	public void PlayShootSound() 
 	{
-		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(RAILGUN_FIRE, this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
 	}
 	public ObjectRailgun(int client, const float vecPos[3], const float vecAng[3])
 	{
@@ -107,6 +99,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 		return false;
 	
 	if(f_MedicCallIngore[client] < GetGameTime())
+		return false;
+		
+	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
 		return false;
 
 	BuildingRailgunShot(client, npc.index);
@@ -231,29 +226,27 @@ public Action RailgunFire_DeleteSound(Handle timer, int obj)
 
 static void Railgun_Boom(int client, int obj)
 {
-	bool IsBuildingCarried;
-	if(EntRefToEntIndex(Building_Mounted[obj]) == client)
-		IsBuildingCarried = true;
-
+	bool IsBuildingCarried = IsPlayerCarringOrMounted(client, obj);
+	
 	int BEAM_BeamRadius = 40;
 	float Strength = 13.0;
 	if(IsBuildingCarried)
 		Strength *= 0.9;
-
+	
 	Strength *= 20.0;
-
+	
 	if(Arena_Mode())
 		Strength *= 0.75;
 	float attack_speed;
 
 	attack_speed = 1.0 / Attributes_GetOnPlayer(client, 343, true, true); //Sentry attack speed bonus
-			
+	
 	Strength = attack_speed * Strength * Attributes_GetOnPlayer(client, 287, true);			//Sentry damage bonus
 	
 	float sentry_range;
-		
+	
 	sentry_range = Attributes_GetOnPlayer(client, 344, true, true);			//Sentry Range bonus
-				
+	
 	float BEAM_CloseBuildingDPT = Strength;
 	float BEAM_FarBuildingDPT = Strength;
 	int BEAM_MaxDistance = RoundToCeil(1500.0 * sentry_range);
@@ -378,17 +371,17 @@ static void Railgun_Boom(int client, int obj)
 		SetColorRGBA(colorLayer2, colorLayer4[0] * 6 + 510 / 8, colorLayer4[1] * 6 + 510 / 8, colorLayer4[2] * 6 + 510 / 8, 60);
 		int colorLayer1[4];
 		SetColorRGBA(colorLayer1, colorLayer4[0] * 5 + 765 / 8, colorLayer4[1] * 5 + 765 / 8, colorLayer4[2] * 5 + 765 / 8, 60);
-		TE_SetupBeamPoints(belowBossEyes, endPoint, Beam_Laser, 0, 0, 0, 0.11, ClampBeamWidth(diameter * 0.3 * 1.28), ClampBeamWidth(diameter * 0.3 * 1.28), 0, 1.0, colorLayer1, 3);
+		TE_SetupBeamPoints(belowBossEyes, endPoint, g_Ruina_BEAM_Laser, 0, 0, 0, 0.11, ClampBeamWidth(diameter * 0.3 * 1.28), ClampBeamWidth(diameter * 0.3 * 1.28), 0, 1.0, colorLayer1, 3);
 		TE_SendToAll(0.0);
-		TE_SetupBeamPoints(belowBossEyes, endPoint, Beam_Laser, 0, 0, 0, 0.22, ClampBeamWidth(diameter * 0.5 * 1.28), ClampBeamWidth(diameter * 0.5 * 1.28), 0, 1.0, colorLayer2, 3);
+		TE_SetupBeamPoints(belowBossEyes, endPoint, g_Ruina_BEAM_Laser, 0, 0, 0, 0.22, ClampBeamWidth(diameter * 0.5 * 1.28), ClampBeamWidth(diameter * 0.5 * 1.28), 0, 1.0, colorLayer2, 3);
 		TE_SendToAll(0.0);
-		TE_SetupBeamPoints(belowBossEyes, endPoint, Beam_Laser, 0, 0, 0, 0.33, ClampBeamWidth(diameter * 0.8 * 1.28), ClampBeamWidth(diameter * 0.8 * 1.28), 0, 1.0, colorLayer3, 3);
+		TE_SetupBeamPoints(belowBossEyes, endPoint, g_Ruina_BEAM_Laser, 0, 0, 0, 0.33, ClampBeamWidth(diameter * 0.8 * 1.28), ClampBeamWidth(diameter * 0.8 * 1.28), 0, 1.0, colorLayer3, 3);
 		TE_SendToAll(0.0);
-		TE_SetupBeamPoints(belowBossEyes, endPoint, Beam_Laser, 0, 0, 0, 0.44, ClampBeamWidth(diameter * 1.28), ClampBeamWidth(diameter * 1.28), 0, 1.0, colorLayer4, 3);
+		TE_SetupBeamPoints(belowBossEyes, endPoint, g_Ruina_BEAM_Laser, 0, 0, 0, 0.44, ClampBeamWidth(diameter * 1.28), ClampBeamWidth(diameter * 1.28), 0, 1.0, colorLayer4, 3);
 		TE_SendToAll(0.0);
 		int glowColor[4];
 		SetColorRGBA(glowColor, r, g, b, 60);
-		TE_SetupBeamPoints(belowBossEyes, endPoint, Beam_Glow, 0, 0, 0, 0.55, ClampBeamWidth(diameter * 1.28), ClampBeamWidth(diameter * 1.28), 0, 5.0, glowColor, 0);
+		TE_SetupBeamPoints(belowBossEyes, endPoint, g_Ruina_BEAM_Glow, 0, 0, 0, 0.55, ClampBeamWidth(diameter * 1.28), ClampBeamWidth(diameter * 1.28), 0, 5.0, glowColor, 0);
 		TE_SendToAll(0.0);
 		endPoint[2] -= 15.0;
 		ParticleEffectAt(endPoint, "ExplosionCore_MidAir_Flare", 0.25);

@@ -278,7 +278,7 @@ static void VestaBreachcart_Work(VestaBreachcart npc, float gameTime, float dist
 				
 				npc.PlaSpawnBombCartSound();
 				npc.AddGesture("ACT_RIDER_CHEER");
-				float Cooldown = 5.0;
+				float Cooldown = 7.0;
 				if(NpcStats_VestanCallToArms(npc.index))
 					Cooldown *= 0.75;
 				npc.m_flBombCartSpawnTime = gameTime + Cooldown;
