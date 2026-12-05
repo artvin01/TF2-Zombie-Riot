@@ -10358,6 +10358,9 @@ stock void ResolvePlayerCollisions_Npc(int iNPC, float damage, bool CauseKnockba
 		hullcheckmaxs = view_as<float>( { 24.0, 24.0, 82.0 } );
 		hullcheckmins = view_as<float>( { -24.0, -24.0, 0.0 } );			
 	}
+	ScaleVector(hullcheckmaxs, 1.15);
+	ScaleVector(hullcheckmins, 1.15);
+	
 	
 	float flPosEnd[3];
 	flPosEnd = flMyPos;
