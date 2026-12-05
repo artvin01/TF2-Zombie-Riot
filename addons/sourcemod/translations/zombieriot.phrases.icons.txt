@@ -688,6 +688,21 @@
 		"it"	"Il Radiomast vittoriano è arrivato! Rompilo per porre fine all'onda infinita."
 		"ko"	"베스타 방송탑이 여기에 있습니다! 파괴하여 무한 웨이브를 중단시키세요!"
 	}
+	"Indestructable Signaller appeared"
+	{
+		"en"	"Indestructable Signaller arrived! All enemies will receive Signal Buff!"
+		"ko"	"파괴 불가능한 전령병이 도착했습니다! 모든 적들이 전령병 버프를 받습니다!"
+	}
+	"Ambush!"
+	{
+		"en"	"Ambush!"
+		"ko"	"매복입니다!"
+	}
+	"Roving Artillerists!"
+	{
+		"en"	"Roving Artillerists!"
+		"ko"	"기습 포격입니다"
+	}
 	"Atomizer Arrived"
 	{
 		"en" 		"Leatherboots Scoutsquad's elite, Incoming Atomizer."

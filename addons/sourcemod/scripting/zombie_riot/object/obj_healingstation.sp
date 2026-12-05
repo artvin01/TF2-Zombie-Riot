@@ -86,6 +86,12 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 		return true;
 	}
 
+	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
+	{
+		ClientCommand(client, "playgamesound items/medshotno1.wav");
+		return true;
+	}
+
 	int owner;
 	owner = GetEntPropEnt(npc.index, Prop_Send, "m_hOwnerEntity");
 	ApplyBuildingCollectCooldown(npc.index, client, 90.0);

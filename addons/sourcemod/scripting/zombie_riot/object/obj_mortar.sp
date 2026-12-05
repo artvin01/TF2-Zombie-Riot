@@ -111,6 +111,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	
 	if(f_MedicCallIngore[client] < GetGameTime())
 		return false;
+		
+	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
+		return false;
 
 	BuildingMortarAction(client, npc.index);
 	return true;
@@ -148,12 +151,11 @@ public void BuildingMortarAction(int client, int mortar)
 		color[0] = 0;
 	}
 	GetAttachment(client, "effect_hand_R", eyePos, eyeAng);
-	int SPRITE_INT = PrecacheModel("materials/sprites/laserbeam.vmt", false);
 	float amp = 0.2;
 	float life = 0.1;
-	TE_SetupBeamPoints(eyePos, spawnLoc, SPRITE_INT, 0, 0, 0, life, 2.0, 2.2, 1, amp, color, 0);
+	TE_SetupBeamPoints(eyePos, spawnLoc, g_Ruina_BEAM_Laser, 0, 0, 0, life, 2.0, 2.2, 1, amp, color, 0);
 	TE_SendToAll();
-								
+	
 	delete trace;
 	EmitSoundToAll("weapons/drg_wrench_teleport.wav", client, SNDCHAN_AUTO, 70);
 	static float pos[3];
@@ -169,7 +171,7 @@ public void BuildingMortarAction(int client, int mortar)
 	position[0] = spawnLoc[0];
 	position[1] = spawnLoc[1];
 	position[2] = spawnLoc[2];
-				
+	
 	position[2] += 3000.0;
 
 	int particle = ParticleEffectAt(position, "kartimpacttrail", 2.0);

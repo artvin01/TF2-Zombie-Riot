@@ -26,9 +26,12 @@ static const char g_RangeAttackSounds[] = "weapons/ar2/fire1.wav";
 
 static const char g_charge_sound[] = "misc/halloween/spell_blast_jump.wav";
 
+static float AntiSoundSpam;
 
 void VestanAmbusher_OnMapStart_NPC()
 {
+	AntiSoundSpam = 0.0;
+
 	NPCData data;
 	strcopy(data.Name, sizeof(data.Name), "Brassbunker Ambusher");
 	strcopy(data.Plugin, sizeof(data.Plugin), "npc_ambusher");
@@ -178,6 +181,21 @@ methodmap VestanAmbusher < CClotBody
 		SetEntProp(npc.m_iWearable3, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable4, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable5, Prop_Send, "m_nSkin", skin);
+
+		if(AntiSoundSpam < GetGameTime())
+		{
+			EmitSoundToAll("weapons/shotgun_cock_forward.wav", _, _, _, _, 0.5);	
+			EmitSoundToAll("weapons/shotgun_cock_forward.wav", _, _, _, _, 1.0);
+		}
+		AntiSoundSpam = GetGameTime() + 15.0;
+
+		for(int client_check=1; client_check<=MaxClients; client_check++)
+		{
+			if(IsClientInGame(client_check) && !IsFakeClient(client_check))
+			{
+				ShowGameText(client_check, "voice_player", 1, "%s", "Ambush!");
+			}
+		}
 
 		TeleportDiversioToRandLocation(npc.index,_,1250.0, 750.0);
 
