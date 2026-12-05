@@ -1791,8 +1791,9 @@ public Action Command_SetXp(int client, int args)
 		if(money > 0)
 		{
 			PrintToChat(targets[target], "Your XP got set to %i from the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 1);
+			Native_ZR_OnGetXP(targets[target], money, 1);
 			XP[targets[target]] = money;
+			XP_LevelFollowsDirectChange(targets[target]);
 		}
 	}
 	
@@ -1829,15 +1830,16 @@ public Action Command_GiveXp(int client, int args)
 		if(money > 0)
 		{
 			PrintToChat(targets[target], "You got %i XP from the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 0);
+			Native_ZR_OnGetXP(targets[target], money, 0);
 			XP[targets[target]] += money;
 		}
 		else
 		{
 			PrintToChat(targets[target], "You lost %i XP due to the admin %N!", money, client);
-			Native_ZR_OnGetXP(client, money, 0);
+			Native_ZR_OnGetXP(targets[target], money, 0);
 			XP[targets[target]] += money;			
 		}
+		XP_LevelFollowsDirectChange(targets[target]);
 	}
 	
 	return Plugin_Handled;
@@ -3216,6 +3218,8 @@ void Frame_ReviveAll(DataPack pack)
 	delete pack;
 }
 
+#define XP_GAIN_SCALE	2.0
+
 float XpFloatGive[MAXPLAYERS];
 
 void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilently = false)
@@ -3244,7 +3248,7 @@ void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilentl
 		}
 	}
 	
-	XpFloatGive[client] += DecimalXp;
+	DecimalXp *= XP_GAIN_SCALE;
 	
 	int XpGive = 0;
 	XpGive = RoundToFloor(DecimalXp);
@@ -3298,6 +3302,18 @@ void GiveXP(int client, int xp, bool freeplay = false, bool SetXpAndLevelSilentl
 			}
 		}
 	}
+}
+
+void XP_LevelFollowsDirectChange(int client)
+{
+	if(XP[client] < 0)
+		XP[client] = 0;
+
+	int newLevel = XpToLevel(XP[client]);
+	if(newLevel < Level[client])
+		Level[client] = newLevel;
+	else if(newLevel > Level[client])
+		GiveXP(client, 0, true);
 }
 
 void PlayerApplyDefaults(int client)

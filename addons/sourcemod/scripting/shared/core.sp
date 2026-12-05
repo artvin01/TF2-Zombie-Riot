@@ -1601,6 +1601,12 @@ public void OnClientPutInServer(int client)
 			We will abuse mvm bot spawn logic!
 			Only allow 2 bots!
 		*/	
+		// Don't let killfeed bots take the last free slot from humans.
+		if(GetClientCount(false) >= MaxClients)
+		{
+			KickClient(client);
+			return;
+		}
 		int botcount;
 		for(int clientloop = 1; clientloop <= MaxClients; clientloop++)
 		{

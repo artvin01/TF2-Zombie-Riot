@@ -2791,15 +2791,10 @@
 	}
 	"tutorial_fail_map"
 	{
-		"en"		"It seems that this map prevents the tutorial from playing right....\nHard to explain, but you have to buy weapons from the store on the left\nWait till next map for the tutorial to be correct."
-		"ko"		"아무래도 이 맵이 튜토리얼의 실행을 방해하는 것 같습니다...\n설명하기 어렵지만, 왼쪽의 상점(탭, Tab)에서 무기를 구매하셔야 합니다.\n올바른 튜토리얼을 위해 다음 맵까지 기다려주세요." 
-		"ru"		"Похоже Эта карта не даёт начать обучение...\nТрудно объяснить, но пока что тебе нужно покупать оружие в магазине слева\nПодожди пока карта поменяется что бы обучение прошло правильно."
-		"pl"		"Dobrze! Tutaj możesz wybrać przygotowany zestaw wyposażenia.\nKliknij na ten którym chcesz grać!"
-	}
-	"tutorial_fail_map"
-	{
 		"en"		"It seems that this map prevents the tutorial from playing right....\nHard to explain, but you have to buy weapons from the store on the left(TAB)\nWait till next map for the tutorial to be correct."
 		"pl"		"Wygląda na to, że aktulana mapa blokuje tutorial od poprawnego działania...\nTrudno wytłumaczyć, ale musisz kupować bronie w skelepie po lewo(TAB)\nPoczekaj na następną mapę aby tutorial działał poprawnie."
+		"ko"		"아무래도 이 맵이 튜토리얼의 실행을 방해하는 것 같습니다...\n설명하기 어렵지만, 왼쪽의 상점(탭, Tab)에서 무기를 구매하셔야 합니다.\n올바른 튜토리얼을 위해 다음 맵까지 기다려주세요." 
+		"ru"		"Похоже Эта карта не даёт начать обучение...\nТрудно объяснить, но пока что тебе нужно покупать оружие в магазине слева\nПодожди пока карта поменяется что бы обучение прошло правильно."
 	}
 	"tutorial_Storelocation"
 	{
