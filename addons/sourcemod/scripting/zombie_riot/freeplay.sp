@@ -2581,7 +2581,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain +25% Extra Attackspeed!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain +35% Extra Attackspeed!");
 				PerkMachine = 2;
 			}
 			case 18: // YOUR ATTEMPTS AT DEATH ARE IN, VAIN
