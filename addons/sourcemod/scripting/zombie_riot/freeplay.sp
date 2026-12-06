@@ -2067,19 +2067,20 @@ void Freeplay_SpawnEnemy(int entity)
 			{
 				fl_Extra_MeleeArmor[entity] *= 0.8;
 				fl_Extra_RangedArmor[entity] *= 0.8;
-				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(GetEntProp(entity, Prop_Data, "m_iHealth") * 1.15));
+				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(GetEntProp(entity, Prop_Data, "m_iHealth") * 1.20));
 			}
 			case 2:
 			{
-				fl_Extra_Damage[entity] *= 1.35;
+				f_AttackSpeedNpcIncrease[entity] *= (1.0 / 1.35);
 			}
 			case 3:
 			{
-				fl_Extra_Damage[entity] *= 1.15;
+				fl_Extra_Damage[entity] *= 1.25;
 			}
 			case 4:
 			{
-				ApplyStatusEffect(entity, entity, "Fluid Movement", 999999.0);		
+				ApplyStatusEffect(entity, entity, "Fluid Movement", 999999.0);
+				fl_Extra_Speed[entity] *= 1.25;
 			}
 		}
 		fl_Extra_Speed[entity] *= SpeedMult;
@@ -2291,7 +2292,7 @@ void Freeplay_OnEndWave(int &cash)
 	}
 
 	Freeplay_SetRemainingCash(550.0);
-	Freeplay_SetCashTime(GetGameTime() + 20.0);
+	Freeplay_SetCashTime(GetGameTime() + 26.0);
 }
 
 float Freeplay_SetupValues()
@@ -2362,6 +2363,8 @@ void Freeplay_SetupStart(bool extra = false)
 		CPrintToChatAll("{strange}--==({gold}RAID ROULETTE!!{strange})==--");
 		CPrintToChatAll("{gold}--==({strange}LET THOU FATE BE RANDOMIZED!{gold})==--");
 		CPrintToChatAll("{green}-=({lime}Winning this wave will reward you with 5000 extra credits.{green})=-");
+		CPrintToChatAll("{yellow}-(An extra skull will be added after this wave!)-");
+		ExtraSkulls++;
 		CreateTimer(5.0, Freeplay_RouletteMessage, _, TIMER_FLAG_NO_MAPCHANGE);
 
 		switch(GetRandomInt(1, 12))
@@ -2567,7 +2570,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Obsidian Oaf perk, And thus gain +20% resist and +15% HP!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Obsidian Oaf perk, And thus gain +20% resist and +20% HP!");
 				PerkMachine = 1;
 			}
 			case 17:
@@ -2578,7 +2581,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain 35% Extra Damage!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain +25% Extra Attackspeed!");
 				PerkMachine = 2;
 			}
 			case 18: // YOUR ATTEMPTS AT DEATH ARE IN, VAIN
@@ -2589,7 +2592,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Marksman Beer perk, and thus gain 15% Extra Damage!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Marksman Beer perk, and thus gain +25% Extra Damage!");
 				PerkMachine = 3;
 			}
 			case 19:
@@ -2600,7 +2603,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Hasty Hops perk, and thus cannot be slowed!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Hasty Hops perk, and thus cannot be slowed and gain +25% extra speed!");
 				PerkMachine = 4;
 			}
 			case 20:
