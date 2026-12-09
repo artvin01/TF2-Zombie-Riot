@@ -2149,7 +2149,7 @@ bool NemalSummonSilvester(Nemal npc)
 			music.Volume = 2.0;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Expidonsa Training Montage");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);
 		}
 		npc.m_iChanged_WalkCycle = 0;

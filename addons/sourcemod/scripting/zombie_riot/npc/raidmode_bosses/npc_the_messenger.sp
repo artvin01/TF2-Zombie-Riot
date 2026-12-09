@@ -373,7 +373,7 @@ methodmap TheMessenger < CClotBody
 		music.Volume = 1.6;
 		music.Custom = true;
 		strcopy(music.Name, sizeof(music.Name), "Ultimatum");
-		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 		Music_SetRaidMusic(music);
 		
 		npc.m_iChanged_WalkCycle = -1;

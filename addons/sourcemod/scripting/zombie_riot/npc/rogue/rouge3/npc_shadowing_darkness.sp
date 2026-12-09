@@ -126,8 +126,7 @@ public void Shadowing_Darkness_Boss_OnMapStart_NPC()
 
 static void ClotPrecache()
 {
-	PrecacheSoundCustom("#zombiesurvival/rogue3/shadowing_darkness.mp3");
-	PrecacheSoundCustom("#zombiesurvival/rogue3/shadowing_darkness_intro.mp3");
+	PrecacheSoundCustom("#zombiesurvival/rogue3/shadowing_darkness_raid.mp3");
 	NPC_GetByPlugin("npc_umbral_koulm");
 	NPC_GetByPlugin("npc_void_unspeakable");
 	NPC_GetByPlugin("npc_torn_umbral_gate");
@@ -422,12 +421,12 @@ methodmap Shadowing_Darkness_Boss < CClotBody
 			npc.m_flSpawnStatueUmbrals = GetGameTime() + 52.0;
 			i_khamlCutscene = 15;				
 			MusicEnum music;
-			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness_intro.mp3");
+			strcopy(music.Path, sizeof(music.Path), "null/empty.mp3");
 			music.Time = 52;
 			music.Volume = 1.65;
 			music.Custom = true;
-			strcopy(music.Name, sizeof(music.Name), "Burnt Light");
-			strcopy(music.Artist, sizeof(music.Artist), "NeboScrub");
+			strcopy(music.Name, sizeof(music.Name), "");
+			strcopy(music.Artist, sizeof(music.Artist), "");
 			Music_SetRaidMusic(music);
 			NPCTalkMessage(npc.index, "Oh it's you lot, finally you actually prevailed.");
 		}
@@ -437,12 +436,12 @@ methodmap Shadowing_Darkness_Boss < CClotBody
 			f_khamlCutscene = 0.0;
 			RaidModeTime = GetGameTime() + (350.0);
 			MusicEnum music;
-			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness.mp3");
-			music.Time = 210;
-			music.Volume = 1.35;
+			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness_raid.mp3");
+			music.Time = 140;
+			music.Volume = 1.0;
 			music.Custom = true;
-			strcopy(music.Name, sizeof(music.Name), "Burnt Light");
-			strcopy(music.Artist, sizeof(music.Artist), "NeboScrub");
+			strcopy(music.Name, sizeof(music.Name), "Shadowing Darkness's Unspeakable Acts");
+			strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);
 			npc.m_flSpawnStatueUmbrals = 1.0;
 			ApplyStatusEffect(npc.index, npc.index, "Extreamly Defensive Backup", 10.0);
@@ -1850,12 +1849,12 @@ bool Shadowing_Darkness_TalkStart(Shadowing_Darkness_Boss npc)
 			if(TimeLeft < 47.0)
 			{
 				MusicEnum music;
-				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness.mp3");
-				music.Time = 210;
-				music.Volume = 1.35;
+				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness_raid.mp3");
+				music.Time = 140;
+				music.Volume = 1.0;
 				music.Custom = true;
-				strcopy(music.Name, sizeof(music.Name), "Burnt Light");
-				strcopy(music.Artist, sizeof(music.Artist), "NeboScrub");
+				strcopy(music.Name, sizeof(music.Name), "Shadowing Darkness's Unspeakable Acts");
+				strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");
 				Music_SetRaidMusic(music, false);
 				i_khamlCutscene = 13;
 				NPCTalkMessage(npc.index, "How many umbrals did you piss off?");
