@@ -35,8 +35,8 @@ function set_audio_resource(obj) {
     document.getElementsByTagName("audio")[0].volume = last_vol;
 
     navigator.mediaSession.metadata = new MediaMetadata({
-        title: obj.dataset.title,
-        artist: obj.dataset.artist.replace(" - ","").replace("- ",""),
+        title: remove_morecolors(obj.dataset.title),
+        artist: remove_morecolors(obj.dataset.artist.replace(" - ","").replace("- ","")),
     });
 }
 

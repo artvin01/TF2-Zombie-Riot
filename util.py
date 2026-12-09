@@ -74,8 +74,9 @@ def musicmodal_to_html(modal: dict[str,str]) -> str:
     """
     context=modal.copy()
     file_exists = context.pop("file_exists")
-    context["musictitle"] = apply_morecolors(context["musictitle"].replace(" | ","")) # remove pipes (only the case for red sun songs)
-    context["musicartist"] = apply_morecolors(context["musicartist"])
+    # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
+    context["d_title"] = apply_morecolors(context["musictitle"])
+    context["d_artist"] = apply_morecolors(context["musicartist"])
     return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"),context)
 
 def cfgtoint(val: str, default: int=0) -> int:
