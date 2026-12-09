@@ -5,6 +5,8 @@ import subprocess
 import json
 from gamedata import modelmapping
 from typing import Any
+from dotenv import load_dotenv
+
 type WeaponData = dict[str,str]
 
 def read(filename:str) -> str:
@@ -23,8 +25,9 @@ def write(filename:str, val:str):
     return True
 
 CFG_WEAPONS: dict[str,Any] = vdf.loads(read("./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/weapons.cfg"))["Weapons"]
-
 DECOMPILED_MDLS:list[str]=[]
+load_dotenv()
+
 def decompile_model(path:str):
     pure_filename = path.split("/")[-1].split(".")[0]
     if (path not in DECOMPILED_MDLS):
@@ -40,7 +43,7 @@ def decompile_model(path:str):
             return
 
         os.environ["WINEDEBUG"] = "-all" # Cleaner logs when decompiling on linux
-        print(f"Decompiling {path}")
+        print(f"Attempting decompile: {path}")
         subprocess.run(["./CrowbarDecompiler(1.1).exe",path,f"{prefix}decompiled/"])
 
         # Generate bodygroup mappings for model

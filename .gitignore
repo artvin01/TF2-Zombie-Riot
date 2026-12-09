@@ -32,3 +32,4 @@ logs.txt
 /*.json
 *.cfg
 *.exe
+.env
