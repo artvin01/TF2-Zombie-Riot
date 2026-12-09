@@ -1483,7 +1483,7 @@
 	}
 	"Nail Gun Trap Pap Desc"
 	{
-		"en"	"-Increased attackspeed and damage.\n-SUCTION TRAP: Throws a trap which arms after a second.\n-When armed, enemies inside get damaged and sucked in.\n-Enemies below 15％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down."
+		"en"	"-Increased attackspeed, clipsize and damage.\n-SUCTION TRAP: Throws a trap that damages and sucks enemies in.\n-Enemies below 15％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down."
 	}
 	"Expidonsan Repair Device Desc"
 	{

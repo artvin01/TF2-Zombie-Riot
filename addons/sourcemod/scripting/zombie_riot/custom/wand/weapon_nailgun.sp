@@ -3,12 +3,11 @@
 
 #define SYRINGE_MODEL	"models/weapons/w_models/w_nail.mdl"
 static int Nailgun_Trap_Entity[MAXPLAYERS];
-static int Trap_LaserEntityIndex[MAXENTITIES]={-1, ...};
 static float Nailgun_Trap_Damage = 5.0;
 static float Nailgun_Trap_Duration = 6.0;
 static float Nailgun_Trap_Threshold = 0.15;
 static float Nailgun_Trap_Range = 200.0;
-static float Nailgun_Trap_SuctionStrength = 400.0;
+static float Nailgun_Trap_SuctionStrength = 450.0;
 
 
 void Nailgun_Map_Precache()
@@ -162,13 +161,7 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 		{
 			if(!IsValidEntity(Nailgun_Trap_Entity[client]))
 			{
-				for(int EnemyLoop; EnemyLoop < MAXENTITIES; EnemyLoop ++)
-				{
-					if(IsValidEntity(Trap_LaserEntityIndex[EnemyLoop]))
-						RemoveEntity(Trap_LaserEntityIndex[EnemyLoop]);
-				}
-				
-				float speed = 600.0;
+				float speed = 500.0;
 				speed *= Attributes_Get(weapon, 103, 1.0);
 				
 				float ang[3];
@@ -180,10 +173,10 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 				int entity = Wand_Projectile_Spawn(client, speed, 20.0, 0.0, 0, weapon, particle, ang, false);
 				if(entity > MaxClients)
 				{
-					SetEntityGravity(entity, 1.25);
+					SetEntityGravity(entity, 1.3);
 					SetEntityMoveType(entity, MOVETYPE_FLYGRAVITY);
 
-					int model = ApplyCustomModelToWandProjectile(entity, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.35, "");
+					int model = ApplyCustomModelToWandProjectile(entity, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.5, "");
 					int team = 0;
 					if(GetTeam(client) != 2)
 						team = 1;
@@ -238,12 +231,13 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 
 	float pos1[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos1);
+	pos1[2] += 20.0;
 
 	float duration = Nailgun_Trap_Duration + 1.0; // +1 extra second for arm time
 	int bubble1 = Wand_Projectile_Spawn(owner, 0.0, duration, 0.0, 0, weapon, "", _, _, pos1);
 	if(bubble1 > MaxClients)
 	{
-		int model = ApplyCustomModelToWandProjectile(bubble1, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.35, "");
+		int model = ApplyCustomModelToWandProjectile(bubble1, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.5, "");
 		int team = 0;
 		if(GetTeam(owner) != 2)
 			team = 1;
@@ -262,7 +256,7 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 	SetEntityMoveType(bubble1, MOVETYPE_NONE);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(bubble1, 1.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 1.0, 10.0, actualrange, 10);
+	spawnRing(bubble1, 1.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 1.0, 10.0, 0.0, 10, actualrange);
 	
 	if(IsValidEntity(particle))
 	{
@@ -283,11 +277,6 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 	int weapon = EntRefToEntIndex(i_WandWeapon[entity]);
 	if(!IsValidEntity(weapon))
 	{
-		for(int EnemyLoop; EnemyLoop < MAXENTITIES; EnemyLoop ++)
-		{
-			if(IsValidEntity(Trap_LaserEntityIndex[EnemyLoop]))
-				RemoveEntity(Trap_LaserEntityIndex[EnemyLoop]);
-		}
 		RemoveEntity(EntRefToEntIndex(Nailgun_Trap_Entity[owner]));
 		Nailgun_Trap_Entity[owner] = -1;
 		return Plugin_Stop;
@@ -304,11 +293,12 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 
 	float position[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", position);
-	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, _, _, _, Nailgun_Trap_Logic);
+	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 0.1, 10.0, 2.5, 10);
-	
+	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, 0.1, 2.0, 0.0, 10, 1.0, true);
+
 	float tickrateSend = 0.1;
 	DataPack pack;
 	CreateDataTimer(0.1, Weapon_Nailgun_TrapCheckLoop, pack, TIMER_FLAG_NO_MAPCHANGE|TIMER_REPEAT);
@@ -331,11 +321,6 @@ static Action Weapon_Nailgun_TrapCheckLoop(Handle timer, DataPack pack)
 	int weapon = EntRefToEntIndex(i_WandWeapon[entity]);
 	if(!IsValidEntity(weapon))
 	{
-		for(int EnemyLoop; EnemyLoop < MAXENTITIES; EnemyLoop ++)
-		{
-			if(IsValidEntity(Trap_LaserEntityIndex[EnemyLoop]))
-				RemoveEntity(Trap_LaserEntityIndex[EnemyLoop]);
-		}
 		RemoveEntity(EntRefToEntIndex(Nailgun_Trap_Entity[owner]));
 		Nailgun_Trap_Entity[owner] = -1;
 		return Plugin_Stop;
@@ -354,10 +339,11 @@ static Action Weapon_Nailgun_TrapCheckLoop(Handle timer, DataPack pack)
 
 	float position[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", position);
-	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, _, _, _, Nailgun_Trap_Logic);
+	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, tickrate, 10.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, tickrate, 2.0, 0.0, 10, 1.0, true);
 
 	return Plugin_Continue;
 }
@@ -401,33 +387,11 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 				else
 					TeleportEntity(enemy, NULL_VECTOR, NULL_VECTOR, velocity);
 			}
-		}
-		for(int EnemyLoop; EnemyLoop < MAXENTITIES; EnemyLoop ++)
-		{
-			if(IsValidEntity(Trap_LaserEntityIndex[EnemyLoop]))
-				RemoveEntity(Trap_LaserEntityIndex[EnemyLoop]);
-		}
-		if(!IsValidEntity(Trap_LaserEntityIndex[enemy]))
-		{
-			int red = 255;
-			int green = 100;
-			int blue = 100;
-			if(IsValidEntity(Trap_LaserEntityIndex[enemy]))
-				RemoveEntity(Trap_LaserEntityIndex[enemy]);
-			int laser;
-			if(HasSpecificBuff(enemy, "Solid Stance"))
+			else
 			{
-				red = 50;
-				green = 50;
-				blue = 50;
+				ApplyStatusEffect(entity, enemy, "Suction Slowdown", 0.2);
 			}
-							
-			laser = ConnectWithBeam(EntRefToEntIndex(Nailgun_Trap_Entity[entity]), enemy, red, green, blue, 1.75, 1.75, 1.0, "materials/sprites/laserbeam.vmt");
-				
-			Trap_LaserEntityIndex[enemy] = EntIndexToEntRef(laser);
-			//Im seeing a new target, relocate laser particle.
 		}
-
 		if(!b_thisNpcIsARaid[enemy])
 		{
 			float health = float(GetEntProp(enemy, Prop_Data, "m_iHealth"));
@@ -437,11 +401,6 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 				SDKHooks_TakeDamage(enemy, entity, entity, health, DMG_TRUEDAMAGE, weapon, _, _, _, ZR_DAMAGE_LASER_NO_BLAST);
 			}
 		}
-	}
-	else
-	{
-		if(IsValidEntity(Trap_LaserEntityIndex[enemy]))
-			RemoveEntity(Trap_LaserEntityIndex[enemy]);
 	}
 }
 

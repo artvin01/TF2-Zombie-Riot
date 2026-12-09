@@ -4183,4 +4183,12 @@
 		"en"	"Becomes a new host for The Mercenary on death."
 		"ko"	"사망 시 ''용병''의 새로운 숙주가 됩니다."
 	}
+	"Suction Slowdown"
+	{
+		"en"	"Suction Slowdown"
+	}
+	"Suction Slowdown Desc"
+	{
+		"en"	"Slows NPCs by 12％."
+	}
 }
