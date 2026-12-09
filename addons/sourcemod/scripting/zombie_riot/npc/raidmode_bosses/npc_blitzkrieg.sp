@@ -563,7 +563,7 @@ methodmap Blitzkrieg < CClotBody
 				music.Volume = 1.6;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Great Machine from the big Three");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 			}
 		}
@@ -576,7 +576,7 @@ methodmap Blitzkrieg < CClotBody
 			music.Volume = 1.6;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Great Machine from the big Three");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);
 		}
 

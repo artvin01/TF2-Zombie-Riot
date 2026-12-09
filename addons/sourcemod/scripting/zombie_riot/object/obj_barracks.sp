@@ -291,7 +291,7 @@ methodmap ObjectBarracks < ObjectGeneric
 		ObjectBarracks npc = view_as<ObjectBarracks>(ObjectGeneric(client, vecPos, vecAng, SUMMONER_MODEL, "0.11","50", {18.0, 18.0, 40.0}, _, false));
 
 		npc.SentryBuilding = true;
-		npc.FuncCanBuild = ObjectGeneric_CanBuildSentry;
+		npc.FuncCanBuild = ObjectGeneric_CanBuildSentryBarracks;
 		func_NPCThink[npc.index] = Barracks_BuildingThink;
 		func_NPCInteract[npc.index] = ClotInteract;
 		SetRotateByDefaultReturn(npc.index, 180.0);

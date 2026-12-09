@@ -1778,3 +1778,22 @@ bool IsPlayerSideBuilding(int building, int owner)
 
 	return false;
 }
+
+
+void ObjShared_KitEquipDestroyUnique(int owner)
+{
+	int entity = -1;
+	while((entity=FindEntityByClassname(entity, "obj_building")) != -1)
+	{
+		int BuildingOwner = GetEntPropEnt(entity, Prop_Send, "m_hOwnerEntity");
+		if(BuildingOwner == owner)
+		{
+			if(FuncCanBuild[entity] == ObjectGeneric_CanBuildSentry ||
+			FuncCanBuild[entity] == ObjectGeneric_CanBuildBomb)
+			{
+				DestroyBuildingDo(entity);
+			}
+		}
+	}
+
+}

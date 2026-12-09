@@ -72,6 +72,7 @@ void Merchant_Enable(int client, int weapon)
 {
 	if(i_CustomWeaponEquipLogic[weapon] == WEAPON_MERCHANT)
 	{
+		ObjShared_KitEquipDestroyUnique(client);
 		MerchantLevel[client] = RoundFloat(Attributes_Get(weapon, 868, 0.0));
 
 		if(MerchantLevel[client] >= sizeof(SupportBuildings))

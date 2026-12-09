@@ -315,7 +315,7 @@ methodmap Whiteflower_Boss < CClotBody
 		music.Volume = 1.0;
 		music.Custom = true;
 		strcopy(music.Name, sizeof(music.Name), "Almina's Last Stand");
-		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 		Music_SetRaidMusic(music);
 
 		char buffers[3][64];
