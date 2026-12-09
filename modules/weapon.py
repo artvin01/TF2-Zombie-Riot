@@ -57,6 +57,9 @@ def generate_weapon_icon(weapon_data: WeaponData, weapon_name:str, pure_filename
     mdl_bodygroup = "1" if (key_bodygroup:=f"{bodygroup_prefix}weapon_bodygroup") not in weapon_data else weapon_data[key_bodygroup]
 
     if (bodygroupmap_path:=f"{prefix}decompiled/{pure_filename}.json") not in BODYGROUP_MAPPINGS:
+        if not os.path.isfile(bodygroupmap_path): # TODO: temp
+            util.log(f"[weaponicon] Bodygroup mapping {bodygroupmap_path} is missing!", "FAIL")
+            return ""
         BODYGROUP_MAPPINGS[bodygroupmap_path] = json.loads(util.read(bodygroupmap_path))
     smd_path = f"{prefix}decompiled/{BODYGROUP_MAPPINGS[bodygroupmap_path][mdl_bodygroup]}"
 

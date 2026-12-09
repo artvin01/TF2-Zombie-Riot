@@ -40,6 +40,7 @@ def decompile_model(path:str):
             return
 
         os.environ["WINEDEBUG"] = "-all" # Cleaner logs when decompiling on linux
+        print(f"Decompiling {path}")
         subprocess.run(["./CrowbarDecompiler(1.1).exe",path,f"{prefix}decompiled/"])
 
         # Generate bodygroup mappings for model
