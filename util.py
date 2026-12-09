@@ -74,7 +74,7 @@ def musicmodal_to_html(modal: dict[str,str]) -> str:
     """
     context=modal.copy()
     file_exists = context.pop("file_exists")
-    context["musictitle"] = apply_morecolors(context["musictitle"]).replace("|","") # remove pipes (only the case for red sun songs)
+    context["musictitle"] = apply_morecolors(context["musictitle"].replace(" | ","")) # remove pipes (only the case for red sun songs)
     context["musicartist"] = apply_morecolors(context["musicartist"])
     return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"),context)
 
@@ -354,16 +354,11 @@ def apply_morecolors(string:str):
     Applies CSS MoreColors classes to a given string.
     e.g. {white}foobar -> <span class="mc_white">foobar</span>
     """
-    new=f"<span>{string}</span>"
-    has_replaced = False
+    new=f"<span>{normalize_whitespace(string)}</span>"
     for colorname in MORECOLORS_JSON.keys():
         new=new.replace(f"{{{colorname}}}", f'</span><span class="mc_{colorname}">')
-        if f"{{{colorname}}}" in string:
-            has_replaced=True
     new=new.replace("<span></span>","") # remove empty divs
-    if has_replaced:
-        return new.replace("-"," - ")
-    return string
+    return new
 
 def divfornewline(string:str):
     """

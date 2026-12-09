@@ -107,8 +107,8 @@ class BaseNPC:
                     file_exists = os.path.isfile(f"./TF2-Zombie-Riot/sound/{mfilename}")
                     music_entry = {
                         "musicpre": "",
-                        "musictitle": self._get_music_val(code,"Name"),
-                        "musicartist": self._get_music_val(code,"Artist"),
+                        "musictitle": self._get_music_val(code,"Name").lstrip(),
+                        "musicartist": self._get_music_val(code,"Artist").lstrip(),
                         "filepath": filepath,
                         "filename": mfilename,
                         "file_exists": file_exists

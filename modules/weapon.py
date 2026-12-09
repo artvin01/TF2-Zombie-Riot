@@ -42,7 +42,7 @@ opt["render.grid.enable"] = False
 
 # Slightly stronger lighting so assets read well at small sizes
 opt["render.light.intensity"] = 1.2
-opt["model.color.rgb"] = (.7,.7,.7)
+opt["model.color.rgb"] = (.8,.8,.8)
 
 # Post-processing: AA + AO for better thumbnails
 opt["render.effect.antialiasing.mode"] = "fxaa"
