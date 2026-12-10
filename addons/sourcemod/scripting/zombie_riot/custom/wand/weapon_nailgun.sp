@@ -301,7 +301,7 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 
 	float position[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", position);
-	EmitSoundToAll(SOUND_TRAP_SUCK, entity, _, _, _, _, _, _, position)
+	EmitSoundToAll(SOUND_TRAP_SUCK, entity, _, _, _, _, _, _, position);
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
