@@ -2,14 +2,14 @@
 #pragma newdecls required
 #define SOUND_TRAP_DEPLOY  "weapons/sentry_finish.wav"
 #define SOUND_TRAP_THROW "player/taunt_yeti_standee_demo_swing.wav"
-#define SOUND_TRAP_SUCK "sound/weapons/medi_shield_deploy.wav"
+#define SOUND_TRAP_SUCK "weapons/medi_shield_deploy.wav"
 #define SYRINGE_MODEL	"models/weapons/w_models/w_nail.mdl"
 static int Nailgun_Trap_Entity[MAXPLAYERS];
 static float Nailgun_Trap_Damage = 5.0;
 static float Nailgun_Trap_Duration = 7.5;
 static float Nailgun_Trap_Threshold = 0.15;
-static float Nailgun_Trap_Range = 235.0;
-static float Nailgun_Trap_SuctionStrength = 450.0;
+static float Nailgun_Trap_Range = 250.0;
+static float Nailgun_Trap_SuctionStrength = 700.0;
 
 
 void Nailgun_Map_Precache()

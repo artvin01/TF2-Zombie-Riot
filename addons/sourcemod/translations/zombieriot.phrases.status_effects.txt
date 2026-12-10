@@ -4189,6 +4189,6 @@
 	}
 	"Suction Slowdown Desc"
 	{
-		"en"	"Slows NPCs by 12％."
+		"en"	"Slows NPCs by 18％."
 	}
 }
