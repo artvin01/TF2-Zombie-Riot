@@ -9,7 +9,7 @@ static float Nailgun_Trap_Damage = 5.0;
 static float Nailgun_Trap_Duration = 7.5;
 static float Nailgun_Trap_Threshold = 0.15;
 static float Nailgun_Trap_Range = 250.0;
-static float Nailgun_Trap_SuctionStrength = 700.0;
+static float Nailgun_Trap_SuctionStrengthBase = 300.0;
 
 
 void Nailgun_Map_Precache()
@@ -182,7 +182,7 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 					SetEntityGravity(entity, 1.3);
 					SetEntityMoveType(entity, MOVETYPE_FLYGRAVITY);
 
-					int model = ApplyCustomModelToWandProjectile(entity, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.5, "");
+					int model = ApplyCustomModelToWandProjectile(entity, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.35, "");
 					int team = 0;
 					if(GetTeam(client) != 2)
 						team = 1;
@@ -192,7 +192,7 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 					SetEntProp(entity, Prop_Send, "m_nBody", i_WeaponBodygroup[weapon]);
 					for(int i; i < 4; i++)
 					{
-						
+
 						SetEntProp(entity, Prop_Send, "m_nModelIndexOverrides", model, _, i);
 					}
 
@@ -232,6 +232,9 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 	{
 		if(GetTeam(target) == GetTeam(owner))
 			return;
+
+		if(i_IsABuilding[target])
+			return;
 	}
 
 	WandProjectile_ApplyFunctionToEntity(entity,INVALID_FUNCTION);
@@ -239,14 +242,13 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 
 	float pos1[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos1);
-	EmitSoundToAll(SOUND_TRAP_DEPLOY, entity, _, _, _, 1.25, _, _, pos1);
-	pos1[2] += 20.0;
+	pos1[2] += 15.0;
 
 	float duration = Nailgun_Trap_Duration + 1.0; // +1 extra second for arm time
 	int bubble1 = Wand_Projectile_Spawn(owner, 0.0, duration, 0.0, 0, weapon, "", _, _, pos1);
 	if(bubble1 > MaxClients)
 	{
-		int model = ApplyCustomModelToWandProjectile(bubble1, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.5, "");
+		int model = ApplyCustomModelToWandProjectile(bubble1, "models/weapons/c_models/c_toolbox/c_toolbox.mdl", 1.35, "");
 		int team = 0;
 		if(GetTeam(owner) != 2)
 			team = 1;
@@ -264,8 +266,10 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 	b_NoKnockbackFromSources[bubble1] = true;
 	SetEntityMoveType(bubble1, MOVETYPE_NONE);
 
+	GetEntPropVector(bubble1, Prop_Data, "m_vecAbsOrigin", pos1);
+	EmitSoundToAll(SOUND_TRAP_DEPLOY, bubble1, _, _, _, 2.0, _, _, pos1);
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(bubble1, 1.0, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 1.0, 10.0, 0.0, 10, actualrange);
+	spawnRing(bubble1, 1.0, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 1.0, 10.0, 0.0, 10, actualrange);
 	
 	if(IsValidEntity(particle))
 	{
@@ -306,8 +310,8 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, 0.25, 2.5, 0.0, 10, 1.0);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, 0.25, 2.5, 0.0, 10, 1.0);
 
 	float tickrateSend = 0.1;
 	DataPack pack;
@@ -352,8 +356,8 @@ static Action Weapon_Nailgun_TrapCheckLoop(Handle timer, DataPack pack)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, tickrate+0.15, 2.5, 0.0, 10, 1.0);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, tickrate+0.15, 2.5, 0.0, 10, 1.0);
 
 	return Plugin_Continue;
 }
@@ -388,7 +392,37 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 								
 				MakeVectorFromPoints(VecSelfNpc, cpos, velocity);
 				NormalizeVector(velocity, velocity);
-				ScaleVector(velocity, -Nailgun_Trap_SuctionStrength);
+
+				float totalstrength = Nailgun_Trap_SuctionStrengthBase;
+				float strength_construct_add = 40.0;
+				float strength_repair_add = 25.0;
+				if(Store_HasNamedItem(entity, "Construction Novice"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Construction Apprentice"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Construction Worker"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Construction Expert"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Construction Master"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Construction Killer"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Wildingen's Elite Building Components"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Building Dummies"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Dubious Cheesy Ideas"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Messed Up Cheesy Brain"))
+					totalstrength += strength_construct_add;
+				if(Store_HasNamedItem(entity, "Engineering Repair Handling book"))
+					totalstrength += strength_repair_add;
+				if(Store_HasNamedItem(entity, "Alien Repair Handling book"))
+					totalstrength += strength_repair_add;
+				if(Store_HasNamedItem(entity, "Cosmic Repair Handling book"))
+					totalstrength += strength_repair_add;
+				ScaleVector(velocity, -totalstrength);
 				if(b_ThisWasAnNpc[enemy])
 				{
 					CClotBody npc1 = view_as<CClotBody>(enemy);
