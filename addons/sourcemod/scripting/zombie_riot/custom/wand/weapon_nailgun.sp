@@ -1,17 +1,23 @@
 #pragma semicolon 1
 #pragma newdecls required
-
+#define SOUND_TRAP_DEPLOY  "weapons/sentry_finish.wav"
+#define SOUND_TRAP_THROW "player/taunt_yeti_standee_demo_swing.wav"
+#define SOUND_TRAP_SUCK "sound/weapons/medi_shield_deploy.wav"
 #define SYRINGE_MODEL	"models/weapons/w_models/w_nail.mdl"
 static int Nailgun_Trap_Entity[MAXPLAYERS];
 static float Nailgun_Trap_Damage = 5.0;
-static float Nailgun_Trap_Duration = 6.0;
+static float Nailgun_Trap_Duration = 7.5;
 static float Nailgun_Trap_Threshold = 0.15;
-static float Nailgun_Trap_Range = 200.0;
+static float Nailgun_Trap_Range = 235.0;
 static float Nailgun_Trap_SuctionStrength = 450.0;
 
 
 void Nailgun_Map_Precache()
 {
+	PrecacheSound(SOUND_TRAP_THROW);
+	PrecacheSound(SOUND_TRAP_DEPLOY);
+	PrecacheSound(SOUND_TRAP_SUCK);
+	
 	PrecacheSound(SOUND_AUTOAIM_IMPACT_FLESH_1);
 	PrecacheSound(SOUND_AUTOAIM_IMPACT_FLESH_2);
 	PrecacheSound(SOUND_AUTOAIM_IMPACT_FLESH_3);
@@ -147,7 +153,7 @@ public void Weapon_Nailgun_TrapVersion(DataPack pack)
 		Attributes_Set(weapon, 6, attack_speed);
 		float Extra_Clip;
 		
-		Extra_Clip = 2.0 / Attributes_GetOnPlayer(client, 343, true); 
+		Extra_Clip = 2.25 / Attributes_GetOnPlayer(client, 343, true); 
 		Attributes_Set(weapon, 4, Extra_Clip);
 	}
 	delete pack;
@@ -191,7 +197,8 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 
 					WandProjectile_ApplyFunctionToEntity(entity, Weapon_Nailgun_TrapOnTouch);
 				}
-				Ability_Apply_Cooldown(client, slot, 36.0);
+				EmitSoundToClient(client, SOUND_TRAP_THROW);
+				Ability_Apply_Cooldown(client, slot, 37.5);
 			}
 			else
 			{
@@ -231,6 +238,7 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 
 	float pos1[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos1);
+	EmitSoundToAll(SOUND_TRAP_DEPLOY, entity, _, _, _, 1.25, _, _, pos1);
 	pos1[2] += 20.0;
 
 	float duration = Nailgun_Trap_Duration + 1.0; // +1 extra second for arm time
@@ -293,11 +301,12 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 
 	float position[3];
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", position);
+	EmitSoundToAll(SOUND_TRAP_SUCK, entity, _, _, _, _, _, _, position)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, 0.1, 2.0, 0.0, 10, 1.0, true);
+	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, 0.25, 2.5, 0.0, 10, 1.0);
 
 	float tickrateSend = 0.1;
 	DataPack pack;
@@ -342,8 +351,8 @@ static Action Weapon_Nailgun_TrapCheckLoop(Handle timer, DataPack pack)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, tickrate, 2.0, 0.0, 10, 1.0, true);
+	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, -5.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, tickrate+0.15, 2.5, 0.0, 10, 1.0);
 
 	return Plugin_Continue;
 }
