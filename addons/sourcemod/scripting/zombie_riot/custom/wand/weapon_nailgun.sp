@@ -192,13 +192,14 @@ public void Weapon_Nailgun_CreateTrap(int client, int weapon, bool &result, int 
 					SetEntProp(entity, Prop_Send, "m_nBody", i_WeaponBodygroup[weapon]);
 					for(int i; i < 4; i++)
 					{
+						
 						SetEntProp(entity, Prop_Send, "m_nModelIndexOverrides", model, _, i);
 					}
 
 					WandProjectile_ApplyFunctionToEntity(entity, Weapon_Nailgun_TrapOnTouch);
 				}
 				EmitSoundToClient(client, SOUND_TRAP_THROW);
-				Ability_Apply_Cooldown(client, slot, 37.5);
+				Ability_Apply_Cooldown(client, slot, 30.0);
 			}
 			else
 			{
