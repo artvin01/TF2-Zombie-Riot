@@ -4525,7 +4525,7 @@
 	}
 	"Skin to Irlnaium"
 	{
-		"en"		"Skin to Australium"
+		"en"		"Skin to Irlnaium"
 		"ru"		"Кожа из Австралия"
 		"ko"		"에릴레나이움 코팅"
 	}
