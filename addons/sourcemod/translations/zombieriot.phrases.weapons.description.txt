@@ -1483,8 +1483,8 @@
 	}
 	"Nail Gun Trap Pap Desc"
 	{
-		"en"	"-Increased attackspeed, clipsize and damage.\n-SUCTION TRAP: Throws a trap that damages and sucks enemies in.\n-Enemies below 15％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down.\n-Suction strength scales with builder upgrades."
-		"ko"	"-공격 속도, 장탄수, 피해량 증가\n-흡입 함정: 적을 빨아들이고 피해를 주는 함정을 투척\n-현재 체력이 최대 체력의 15％ 이하인 적을 즉시 처치\n-레이드 보스 및 보스는 대신 속도 감소\n-흡입력은 건축가 개선에 따라 증가"
+		"en"	"-Increased attackspeed, clipsize and damage.\n-SUCTION TRAP: Throws a trap that damages and sucks enemies in.\n-Enemies below 12％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down.\n-Suction strength scales with builder upgrades."
+		"ko"	"-공격 속도, 장탄수, 피해량 증가\n-흡입 함정: 적을 빨아들이고 피해를 주는 함정을 투척\n-현재 체력이 최대 체력의 12％ 이하인 적을 즉시 처치\n-레이드 보스 및 보스는 대신 속도 감소\n-흡입력은 건축가 개선에 따라 증가"
 	}
 	"Expidonsan Repair Device Desc"
 	{

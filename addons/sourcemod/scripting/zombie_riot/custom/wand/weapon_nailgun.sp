@@ -5,12 +5,11 @@
 #define SOUND_TRAP_SUCK "weapons/medi_shield_deploy.wav"
 #define SYRINGE_MODEL	"models/weapons/w_models/w_nail.mdl"
 static int Nailgun_Trap_Entity[MAXPLAYERS];
-static float Nailgun_Trap_Damage = 5.0;
+static float Nailgun_Trap_Damage = 3.0;
 static float Nailgun_Trap_Duration = 7.5;
-static float Nailgun_Trap_Threshold = 0.15;
+static float Nailgun_Trap_Threshold = 0.12;
 static float Nailgun_Trap_Range = 250.0;
 static float Nailgun_Trap_SuctionStrengthBase = 300.0;
-
 
 void Nailgun_Map_Precache()
 {
@@ -310,8 +309,8 @@ static Action Weapon_Nailgun_TrapFirstCheck(Handle timer, int ref)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, 0.1, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, 0.25, 2.5, 0.0, 10, 1.0);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 130, 10, 0.1, 8.0, 2.5, 10); // ring effect
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, 0.25, 2.5, 0.0, 10, 1.0, true, owner); // ring "suck" effect
 
 	float tickrateSend = 0.1;
 	DataPack pack;
@@ -356,8 +355,8 @@ static Action Weapon_Nailgun_TrapCheckLoop(Handle timer, DataPack pack)
 	Explode_Logic_Custom(damage, owner, owner, weapon, position, Nailgun_Trap_Range, 1.0, 1.0, _, 8, _, _, Nailgun_Trap_Logic);
 
 	float actualrange = Nailgun_Trap_Range * 2.0;
-	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 150, 10, tickrate, 8.0, 2.5, 10);
-	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 40, 10, tickrate+0.15, 2.5, 0.0, 10, 1.0);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 130, 10, tickrate, 8.0, 2.5, 10);
+	spawnRing(entity, actualrange, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 50, 10, tickrate+0.15, 2.5, 0.0, 10, 1.0, true, owner);
 
 	return Plugin_Continue;
 }
@@ -394,8 +393,8 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 				NormalizeVector(velocity, velocity);
 
 				float totalstrength = Nailgun_Trap_SuctionStrengthBase;
-				float strength_construct_add = 40.0;
-				float strength_repair_add = 25.0;
+				float strength_construct_add = 50.0;
+				float strength_repair_add = 35.0;
 				if(Store_HasNamedItem(entity, "Construction Novice"))
 					totalstrength += strength_construct_add;
 				if(Store_HasNamedItem(entity, "Construction Apprentice"))
@@ -422,21 +421,40 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 					totalstrength += strength_repair_add;
 				if(Store_HasNamedItem(entity, "Cosmic Repair Handling book"))
 					totalstrength += strength_repair_add;
+
+				if(i_NpcWeight[enemy] > 1)
+				{
+					/*
+						Weight 1 npcs should get fully sucked,
+						so the weight 2 npcs (most normal units) only get a bit less suck,
+						weight 3 (most giants and some bosses) npcs get even less suck and
+						so on. weight 4+ npcs are mostly raids or special enemies.
+					*/
+					float weightscale = 125.0 * float(i_NpcWeight[enemy] - 1);
+					totalstrength -= weightscale;
+					if(totalstrength < 0.0)
+					{
+						totalstrength = 0.0;
+					}
+				}
+
 				ScaleVector(velocity, -totalstrength);
 				if(b_ThisWasAnNpc[enemy])
 				{
 					CClotBody npc1 = view_as<CClotBody>(enemy);
 					npc1.SetVelocity(velocity);
 				}
-				else
+				else			
+				{
 					TeleportEntity(enemy, NULL_VECTOR, NULL_VECTOR, velocity);
+				}
 			}
 			else
 			{
 				ApplyStatusEffect(entity, enemy, "Suction Slowdown", 0.2);
 			}
 		}
-		if(!b_thisNpcIsARaid[enemy])
+		if(!b_thisNpcIsARaid[enemy] && !b_thisNpcIsABoss[enemy])
 		{
 			float health = float(GetEntProp(enemy, Prop_Data, "m_iHealth"));
 			float maxhealth = float(GetEntProp(enemy, Prop_Data, "m_iMaxHealth"));
