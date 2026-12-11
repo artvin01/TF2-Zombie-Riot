@@ -1484,6 +1484,7 @@
 	"Nail Gun Trap Pap Desc"
 	{
 		"en"	"-Increased attackspeed, clipsize and damage.\n-SUCTION TRAP: Throws a trap that damages and sucks enemies in.\n-Enemies below 15％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down.\n-Suction strength scales with builder upgrades."
+		"ko"	"-공격 속도, 장탄수, 피해량 증가\n-흡입 함정: 적을 빨아들이고 피해를 주는 함정을 투척\n-현재 체력이 최대 체력의 15％ 이하인 적을 즉시 처치\n-레이드 보스 및 보스는 대신 속도 감소\n-흡입력은 건축가 개선에 따라 증가"
 	}
 	"Expidonsan Repair Device Desc"
 	{
@@ -5076,6 +5077,7 @@
 	"Reconstructive Teleporter Desc"
 	{
 		"en"	"Teleports Most Allied units to you that belong to you\n-Teleport Heals units\n-Gives resistance on use to units for 1 second"
+		"ko"	"자신에게 속하는 아군 유닛들을 자신에게 텔레포트 시킵니다.\n-텔레포트된 유닛들을 과치료하고 1초동안 높은 저항력을 제공합니다."
 	}
 	"Bubble Wand Desc"
 	{

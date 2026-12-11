@@ -4186,9 +4186,11 @@
 	"Suction Slowdown"
 	{
 		"en"	"Suction Slowdown"
+		"ko"	"흡입 감속"
 	}
 	"Suction Slowdown Desc"
 	{
 		"en"	"Slows NPCs by 18％."
+		"ko"	"NPC의 이동 속도가 18％ 감소합니다."
 	}
 }
