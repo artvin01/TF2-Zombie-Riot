@@ -432,6 +432,10 @@ public void Nailgun_Trap_Logic(int entity, int enemy, float damage, int weapon)
 					*/
 					float weightscale = 125.0 * float(i_NpcWeight[enemy] - 1);
 					totalstrength -= weightscale;
+					if(totalstrength < 0.0)
+					{
+						totalstrength = 0.0;
+					}
 				}
 
 				ScaleVector(velocity, -totalstrength);
