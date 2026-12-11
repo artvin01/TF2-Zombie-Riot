@@ -665,6 +665,7 @@
 	{
 		"en"		"Suction Trap"
 		"es"		"Trampa de Succion"
+		"ko"		"흡입 함정"
 	}
 	"Builders Axe"
 	{
