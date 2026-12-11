@@ -508,7 +508,7 @@ methodmap Huscarls < CClotBody
 				music.Volume = 1.7;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Unstoppable Force");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 			}
 

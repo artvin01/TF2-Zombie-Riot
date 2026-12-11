@@ -109,9 +109,8 @@ static void ClotPrecache()
 	
 	PrecacheParticleSystem("gas_can_impact_blue");
 	//you cant do this lol
-	PrecacheSoundCustom("#zombiesurvival/aperture/vincent_loop.mp3");
-	PrecacheSoundCustom("#zombiesurvival/aperture/vincent_intro.mp3");
-	PrecacheSoundCustom("#zombiesurvival/aperture/vincent_angry.mp3");
+	PrecacheSoundCustom("#zombiesurvival/aperture/vincent_normal_raid.mp3");
+	PrecacheSoundCustom("#zombiesurvival/aperture/vincent_mad_raid.mp3");
 	
 }
 
@@ -384,7 +383,7 @@ methodmap Vincent < CClotBody
 			VincentSpawnBeacons(npc.index);
 
 			npc.m_flMeleeArmor = 1.25;	
-			npc.m_flOverrideMusicNow = GetGameTime() + 5.0;
+			npc.m_flOverrideMusicNow = GetGameTime() + 0.0;
 			npc.m_flSpeed = 320.0;
 			if(npc.Anger)
 			{
@@ -398,29 +397,18 @@ methodmap Vincent < CClotBody
 				npc.m_flMeleeArmor *= 0.95;	
 				npc.m_flOverrideMusicNow = 0.0;
 				MusicEnum music;
-				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_angry.mp3");
-				music.Time = 112;
-				music.Volume = 1.0;
+				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_mad_raid.mp3");
+				music.Time = 210;
+				music.Volume = 1.2;
 				music.Custom = true;
-				strcopy(music.Name, sizeof(music.Name), "CREATION OF HATRED");
-				strcopy(music.Artist, sizeof(music.Artist), "Exedious");
+				strcopy(music.Name, sizeof(music.Name), "Infernal Machina");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 				RaidModeTime = GetGameTime() + 220.0;
 			}
 			else
 			{
 				NPCTalkMessage(npc.index, "Not gonna leave? I'll make you leave myself.");
-				Format(c_NpcName[npc.index], sizeof(c_NpcName[]), "Vincent");
-				EmitSoundToAll("mvm/giant_heavy/giant_heavy_entrance.wav", _, _, _, _, 1.0, 100);	
-				EmitSoundToAll("mvm/giant_heavy/giant_heavy_entrance.wav", _, _, _, _, 1.0, 100);	
-				MusicEnum music;
-				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_intro.mp3");
-				music.Time = 51;
-				music.Volume = 1.2;
-				music.Custom = true;
-				strcopy(music.Name, sizeof(music.Name), "System Corruption (Intro)");
-				strcopy(music.Artist, sizeof(music.Artist), "Harry Callaghan");
-				Music_SetRaidMusic(music);
 			}
 			
 			npc.m_flNextMeleeAttack = 0.0;
@@ -1184,13 +1172,13 @@ static bool Vincent_LoseConditions(int iNPC)
 		{
 			npc.m_flOverrideMusicNow = 0.0;
 			MusicEnum music;
-			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_loop.mp3");
-			music.Time = 77;
-			music.Volume = 1.2;
+			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_normal_raid.mp3");
+			music.Time = 170;
+			music.Volume = 1.15;
 			music.Custom = true;
-			strcopy(music.Name, sizeof(music.Name), "System Corruption");
-			strcopy(music.Artist, sizeof(music.Artist), "Harry Callaghan");
-			Music_SetRaidMusic(music, false);
+			strcopy(music.Name, sizeof(music.Name), "Hardwired (Shortened Version)");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
+			Music_SetRaidMusic(music);
 		}
 	}	
 	if(IsValidEntity(RaidBossActive) && i_RaidGrantExtra[npc.index] == RAIDITEM_INDEX_WIN_COND)

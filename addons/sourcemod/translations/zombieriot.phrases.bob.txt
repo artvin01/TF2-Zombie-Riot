@@ -424,7 +424,7 @@
 		"ru"	"Стою прямо здесь!"
 		"de"	"Stehe genau hier!"
 		"pl"    "Stoje właśnie tutaj!"
-		"pat"	"Ficarei bem aqui!"
+		"pt"	"Ficarei bem aqui!"
 		"nl"	"Ik sta hier wel!"
 		"chi"   "就站在这里!"
 		"it"	"Sono proprio qui!"

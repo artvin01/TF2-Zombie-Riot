@@ -401,7 +401,12 @@ static void DoMultiScalingTest(int InPutPlayer, int InPutRebel, float OutPut[9])
 	playercount *= 0.88;
 	playercount *= GetScaledPlayerCountMulti(InPutPlayer);
 
+	if(Dungeon_Mode() || Rogue_Mode())
+		playercount *= GetScaledPlayerCountMulti(InPutPlayer, 0.125);
+
 	float multi = playercount / 4.0;
+
+	Rogue_Rift_MultiScale(multi);
 	
 	//raids or super bosses health
 	float TmpeMultiGlobalHighHealthBoss = playercount * 0.34;
@@ -461,18 +466,18 @@ static void DoMultiScalingTest(int InPutPlayer, int InPutRebel, float OutPut[9])
 	if(TmpePlayerCountBuffScaling > 1.0)
 		TmpePlayerCountBuffScaling = 1.0;
 	
-	//Shouldnt be lower then 0.35
-	if(TmpePlayerCountBuffScaling < 0.35)
-		TmpePlayerCountBuffScaling = 0.35;
+	//Shouldnt be lower then 0.25
+	if(TmpePlayerCountBuffScaling < 0.25)
+		TmpePlayerCountBuffScaling = 0.25;
 	OutPut[6]=TmpePlayerCountBuffScaling;
 
 	float TmpePlayerCountBuffAttackspeedScaling = 6.0 / playercount;
 	if(TmpePlayerCountBuffAttackspeedScaling > 1.0)
 		TmpePlayerCountBuffAttackspeedScaling = 1.0;
 	
-	//Shouldnt be lower then 0.65
-	if(TmpePlayerCountBuffAttackspeedScaling < 0.65)
-		TmpePlayerCountBuffAttackspeedScaling = 0.65;
+	//Shouldnt be lower then 0.5
+	if(TmpePlayerCountBuffAttackspeedScaling < 0.5)
+		TmpePlayerCountBuffAttackspeedScaling = 0.5;
 	OutPut[7]=TmpePlayerCountBuffAttackspeedScaling;
 
 	float TmpePlayerCountResBuffScaling = (1.0 - (playercount / 48.0)) + 0.1;

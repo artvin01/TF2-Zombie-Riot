@@ -661,6 +661,11 @@
 		"ru"		"Дробовик Кэмпера"
 		"ko"		"캠퍼의 산탄총"
 	}
+	"Suction Trap"
+	{
+		"en"		"Suction Trap"
+		"es"		"Trampa de Succion"
+	}
 	"Builders Axe"
 	{
 		"en"		"Builders Axe"
@@ -5550,6 +5555,7 @@
 		"en" "Zealot"
 		"ru"	"Фанатик"
 		"ko" "광전사"
+		"it"	"Zelota."
 	}
 	"Braced Pistol"
 	{

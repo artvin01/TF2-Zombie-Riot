@@ -71,10 +71,13 @@ void KillFeed_ClientPutInServer(int client)
 	if(IsFakeClient(client))
 	{
 		ForceTeam[client] = IsClientSourceTV(client) ? TFTeam_Spectator : TFTeam_Blue;
+		// Renaming SourceTV spams name-change messages
+		if(IsClientSourceTV(client))
+			return;
 	
 		for(int i; i < sizeof(Bots); i++)
 		{
-			if(!Bots[i] || IsClientSourceTV(Bots[i]))
+			if(!Bots[i])
 			{
 				Bots[i] = client;
 				break;
@@ -119,14 +122,14 @@ void KillFeed_ClientDisconnect(int client)
 					bool found;
 					for(int a; a < (sizeof(Bots) - 1); a++)
 					{
-						if(target == Bots[i])
+						if(target == Bots[a])
 						{
 							found = true;
 							break;
 						}
 					}
 
-					if(!found && IsClientInGame(target) && IsFakeClient(target))
+					if(!found && IsClientInGame(target) && IsFakeClient(target) && !IsClientSourceTV(target))
 					{
 						Bots[sizeof(Bots) - 1] = target;
 						break;
