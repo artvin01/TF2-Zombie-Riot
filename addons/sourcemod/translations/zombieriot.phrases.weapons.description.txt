@@ -1481,7 +1481,10 @@
 		"it"	"Fucile a bassa cadenza di fuoco, con elevato potere di infliggere danni."
 		"ko"	"-공격 속도가 느리지만, 피해량이 높은 산탄총"
 	}
-	
+	"Nail Gun Trap Pap Desc"
+	{
+		"en"	"-Increased attackspeed, clipsize and damage.\n-SUCTION TRAP: Throws a trap that damages and sucks enemies in.\n-Enemies below 15％ of their max HP get instakilled.\n-Raids/bosses are instead slowered down.\n-Suction strength scales with builder upgrades."
+	}
 	"Expidonsan Repair Device Desc"
 	{
 		"en"	"-Repair buildings from far away."

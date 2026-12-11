@@ -284,6 +284,8 @@ void InitStatusEffects()
 	StatusEffects_Barracks();
 	StatusEffects_ManaRecharge();
 	StatusEffects_NothingThere();
+
+	StatusEffects_NailgunTrap();
 }
 
 static int CategoryPage[MAXPLAYERS];
@@ -6844,7 +6846,6 @@ stock void NpcStats_PrimalFearChange(int victim, float AddBuff)
 	
 }
 
-
 void StatusEffects_XenoLab()
 {
 	StatusEffect data;
@@ -12391,6 +12392,24 @@ static void NTTimerSpawnWarn(int entity, StatusEffect Apply_MasterStatusEffect, 
 
 	//spray particles
 }
+
+void StatusEffects_NailgunTrap()
+{
+	StatusEffect data;
+	strcopy(data.BuffName, sizeof(data.BuffName), "Suction Slowdown");
+	strcopy(data.HudDisplay, sizeof(data.HudDisplay), "");
+	strcopy(data.AboveEnemyDisplay, sizeof(data.AboveEnemyDisplay), ""); //dont display above head, so empty
+	//-1.0 means unused
+	data.DamageTakenMulti 			= -1.0;
+	data.DamageDealMulti			= -1.0;
+	data.MovementspeedModif			= 0.18;
+	data.Positive 					= false;
+	data.ShouldScaleWithPlayerCount = true;
+	data.Slot						= 0; //0 means ignored
+	data.SlotPriority				= 0; //if its higher, then the lower version is entirely ignored.
+	StatusEffect_AddGlobal(data);
+}
+
 bool GurannteedForce;
 void ApplyNothingThereBuff(int victim)
 {
