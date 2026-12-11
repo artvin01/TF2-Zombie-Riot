@@ -6197,10 +6197,31 @@ stock int IsSpaceOccupiedOnlyPlayers(const float pos[3], const float mins[3], co
 }
 
 bool NpcGotStuck = false;
+static int StuckCandidates[MAXPLAYERS];
+static int StuckCandidateCount;
+
 stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float mins[3], const float maxs[3],int entity=-1,int &ref=-1)
 {
 	NpcGotStuck = false;
-	TR_TraceHullFilter(pos, pos, mins, maxs, MASK_NPCSOLID, TraceRayHitPlayersOnly_Cleave, entity);
+	StuckCandidateCount = 0;
+	TR_EnumerateEntitiesHull(pos, pos, mins, maxs, PARTITION_SOLID_EDICTS, EnumeratePlayersOnly_Cleave, entity);
+	for(int i; i < StuckCandidateCount; i++)
+	{
+		int client = StuckCandidates[i];
+		if(!IsPlayerStuckAgainstNpc(client, entity))
+			continue;
+
+		NpcGotStuck = true;
+		if(f_AntiStuckPhaseThroughFirstCheck[client] < GetGameTime() + 1.0)
+		{
+			f_AntiStuckPhaseThrough[client] = GetGameTime() + 1.0;
+			ApplyStatusEffect(client, client, "Intangible", 1.0);
+		}
+		if(f_AntiStuckPhaseThroughFirstCheck[client] < GetGameTime())
+		{
+			f_AntiStuckPhaseThroughFirstCheck[client] = GetGameTime() + 2.0;
+		}
+	}
 	//they got stuck, try to unstuck ONCE.
 	static float PosFiller[3];
 	static float MinsSave[3];
@@ -6215,30 +6236,27 @@ stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float min
 	}
 }
 //Should only try to collide with players.
-public bool TraceRayHitPlayersOnly_Cleave(int entity,int mask,any iExclude)
+public bool EnumeratePlayersOnly_Cleave(int entity, any iExclude)
 {
-	if(!TraceRayHitPlayersOnly(entity,mask,iExclude))
-	{
-		return false;
-	}
-	NpcGotStuck = true;
-	if(entity)
-	{
-		//first recorded instance of getting stuck after 2 seconds of nnot being stuck.
-		if(f_AntiStuckPhaseThroughFirstCheck[entity] < GetGameTime() + 1.0)
-		{
-			//if still stuck after 1 second...
-			f_AntiStuckPhaseThrough[entity] = GetGameTime() + 1.0;
-			ApplyStatusEffect(entity, entity, "Intangible", 1.0);
-			//give them 2 seconds to unstuck themselves
-		}
-		if(f_AntiStuckPhaseThroughFirstCheck[entity] < GetGameTime())
-		{
-			f_AntiStuckPhaseThroughFirstCheck[entity] = GetGameTime() + 2.0;
-		}
-	}
+	if(!TraceRayHitPlayersOnly(entity, MASK_NPCSOLID, iExclude))
+		return true;
 
-	return false;
+	if(StuckCandidateCount < sizeof(StuckCandidates))
+		StuckCandidates[StuckCandidateCount++] = entity;
+
+	return true;
+}
+
+bool IsPlayerStuckAgainstNpc(int client, int npc)
+{
+	float pos[3], mins[3], maxs[3];
+	GetEntPropVector(client, Prop_Data, "m_vecAbsOrigin", pos);
+	GetEntPropVector(client, Prop_Data, "m_vecMins", mins);
+	GetEntPropVector(client, Prop_Data, "m_vecMaxs", maxs);
+	Handle trace = TR_ClipRayHullToEntityEx(pos, pos, mins, maxs, MASK_PLAYERSOLID, npc);
+	bool stuck = TR_StartSolid(trace) || TR_DidHit(trace);
+	delete trace;
+	return stuck;
 }
 
 public bool TraceRayHitPlayers(int entity,int mask,any data)
@@ -6817,13 +6835,12 @@ public void NpcOutOfBounds(CClotBody npc, int iNPC)
 				hullcheckmaxs_Player = view_as<float>( { 24.0, 24.0, 82.0 } );
 				hullcheckmins_Player = view_as<float>( { -24.0, -24.0, 0.0 } );			
 			}
-			hullcheckmins_Player[0] += 2.0;
-			hullcheckmins_Player[1] += 2.0;
+			hullcheckmins_Player[0] -= 1.0;
+			hullcheckmins_Player[1] -= 1.0;
 
-			hullcheckmaxs_Player[0] -= 2.0;
-			hullcheckmaxs_Player[1] -= 2.0;
-			hullcheckmaxs_Player[2] -= 2.0;
-			//only if they are outright stuck inside them !!
+			hullcheckmaxs_Player[0] += 1.0;
+			hullcheckmaxs_Player[1] += 1.0;
+			hullcheckmaxs_Player[2] += 1.0;
 
 			//this unstucks all players that are inside npcs, instead of just one!
 			IsSpaceOccupiedOnlyPlayers_Cleave(flMyPos, hullcheckmins_Player, hullcheckmaxs_Player, iNPC);
