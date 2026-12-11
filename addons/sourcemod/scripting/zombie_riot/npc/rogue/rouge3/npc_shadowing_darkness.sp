@@ -438,7 +438,7 @@ methodmap Shadowing_Darkness_Boss < CClotBody
 			MusicEnum music;
 			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness_raid.mp3");
 			music.Time = 140;
-			music.Volume = 1.0;
+			music.Volume = 1.3;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Shadowing Darkness's Unspeakable Acts");
 			strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");
@@ -1851,7 +1851,7 @@ bool Shadowing_Darkness_TalkStart(Shadowing_Darkness_Boss npc)
 				MusicEnum music;
 				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/rogue3/shadowing_darkness_raid.mp3");
 				music.Time = 140;
-				music.Volume = 1.0;
+				music.Volume = 1.3;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Shadowing Darkness's Unspeakable Acts");
 				strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");

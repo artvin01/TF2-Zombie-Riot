@@ -114,7 +114,7 @@ static void ClotPrecache()
 	for (int i = 0; i < (sizeof(g_DefaultMeleeMissSounds));        i++) { PrecacheSound(g_DefaultMeleeMissSounds[i]);        }
 	for (int i = 0; i < (sizeof(g_SlamSounds));        i++) { PrecacheSound(g_SlamSounds[i]);        }
 	for (int i = 0; i < (sizeof(g_SummonSounds));        i++) { PrecacheSound(g_SummonSounds[i]);        }
-	PrecacheSoundCustom("#zombiesurvival/medieval_raid/kazimierz_boss.mp3");
+	PrecacheSoundCustom("#zombiesurvival/medieval_raid/god_alaxios_1.mp3");
 	PrecacheSoundCustom("zombiesurvival/medieval_raid/arkantos_scream_buff.mp3");
 	for (int i = 0; i < (sizeof(g_PullSounds));   i++) { PrecacheSound(g_PullSounds[i]);   }
 	
@@ -485,14 +485,13 @@ methodmap GodAlaxios < CClotBody
 		}
 		else
 		{
-			
 			MusicEnum music;
-			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/medieval_raid/kazimierz_boss.mp3");
-			music.Time = 189;
+			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/medieval_raid/god_alaxios_1.mp3");
+			music.Time = 211;
 			music.Volume = 2.0;
 			music.Custom = true;
-			strcopy(music.Name, sizeof(music.Name), "Arknights - Putrid");
-			strcopy(music.Artist, sizeof(music.Artist), "Arknights");
+			strcopy(music.Name, sizeof(music.Name), "God of Atlantis");
+			strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);
 		}
 		Citizen_MiniBossSpawn();
