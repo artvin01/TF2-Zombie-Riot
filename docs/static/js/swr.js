@@ -264,8 +264,8 @@ function parse_main(data,px,py,angle,sw_id) {
       "args": [data],
       "func": function(data) {
         // copy link
-        let source_url = window.location.href.split('?')[0]; // get url w/o params
-        navigator.clipboard.writeText(`${source_url}?wid=${swr_item.wid}&swid=${sw_id}`);
+        let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
+        navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}+${sw_id}`);
         particles.push({
           "pos": [mousepos[0]-campos[0], mousepos[1]-32-campos[1]],
           "start": Date.now(),

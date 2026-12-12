@@ -281,8 +281,8 @@ function iter_item(parent_element, item, sw_opt) {
         /* Item selector clipboard shortcut (disable if in search modal) */
         item_el.addEventListener("contextmenu", (event) => {
             event.preventDefault();
-            let source_url = window.location.href.split('?')[0]; // get url w/o params
-            navigator.clipboard.writeText(`${source_url}?wid=${event.target.dataset.id}`);
+            let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
+            navigator.clipboard.writeText(`${source_url}/embed/${event.target.dataset.id}`);
 
             let notification = create_element("div","notify_copied","Link copied!");
             notification.style.setProperty("--top",`${event.clientY + window.scrollY - 32}px`);
