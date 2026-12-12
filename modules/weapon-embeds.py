@@ -4,6 +4,7 @@
 
 import util
 import json
+import re
 
 
 ITEMS = json.loads(util.read("gh-pages/data/items.json"))
@@ -20,38 +21,81 @@ def item_block(block_item_list, parent_data):
             for item in data:
                 if "subweapons" in item: # Trophies have no subweapons key
                     if "items" in item["subweapons"]:
-                        block_item_list.extend(_swexplore(item["subweapons"]["items"], item["wid"]+">", []))
+                        block_item_list.extend(_swexplore(item["subweapons"]["items"], item["wid"]+"+", [], int(item["rawcost"]), item["type"]=="weaponkit"))
                     del item["subweapons"]
                 item["embed_path"] = item["wid"]
                 block_item_list.append(item)
     
     return block_item_list
 
-def _swexplore(item_data, swpath, sw_flat): # flattens subweapon list
+def _swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flattens subweapon list
     for idx, subwep in enumerate(item_data):
         new_path = swpath + "abcd"[idx]
+        new_cumulative_cost = cumulative_cost + int(subwep["rawcost"])
         if "items" in subwep["subweapons"]:
-            sw_flat = _swexplore(subwep["subweapons"]["items"], new_path, sw_flat)
+            sw_flat = _swexplore(subwep["subweapons"]["items"], new_path, sw_flat, new_cumulative_cost, iskit)
         del subwep["subweapons"]
         subwep["embed_path"] = new_path
+        subwep["cost_total"] = cumulative_cost # will be shown as: Additional enhancement path cost: 
+        if iskit: subwep["type"] += "_sub"
         sw_flat.append(subwep)
     return sw_flat
 
 ITEM_LIST = item_block([], ITEMS)
+#util.write("debug_embed.json", json.dumps(ITEM_LIST,indent=2))
 del ITEMS
 
+typemap = {
+    "weapon": "Item",
+    "weaponkit": "Weapon Kit",
+    "weapon_sub": "Weapon Kit Item",
+    "weaponpap": "Weapon Enhancement",
+    "weaponpap_sub": "Weapon Kit Enhancement",
+    "upgrade": "Upgrade",
+    "perk": "Level Perk",
+    "barrack": "Barrack",
+    "trophy": "Trophy",
+}
+
+def url(url:str, label:str=""):
+    return {
+        "type": 2,
+        "style": 5,
+        "url": f"{util.HOSTNAME}{url}",
+        "label": label
+    }
+
 for item in ITEM_LIST:
-    pass
     filename = item["embed_path"] + ".html"
+
     item_url = f"{util.HOSTNAME}items{util.FILEEND}"
-    embed_parts = item["embed_path"].split(">")
+    embed_parts = item["embed_path"].split("+")
     item_url += f"?wid={embed_parts[0]}"
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
+    
+    desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
+    
+    extra_info = ""
+    if "cost" in item and item["cost"]:
+        extra_info += f"{item["cost"]} | "
+    if "cost_total" in item:
+        extra_info += f"Enhancement path cost: ${item["cost_total"]} | "
+    if "faction" in item and item["faction"]:
+        extra_info += f"Faction: {item["faction"]} | "
+    if "archetype" in item and item["archetype"]:
+        extra_info += f"Archetype: {item["archetype"]} | "
+    extra_info = extra_info.strip(" |")
+
+    item_actions = [url(item_url, "Weapon" if "weapon" in item["type"] else "Item")]
+    if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
+        item_actions.append(url(item_url.split("&")[0], "Weapon Kit"))
+    if item["type"] == "weaponpap":
+        item_actions.append(url(item_url.split("&")[0], "Base Weapon"))
+
     component = {
       "component": {
         "type": 17,
-        #"spoiler": False,
         "accent_color": 16054761, # F4F9E9, website accent color
         "components": [
           {
@@ -59,19 +103,26 @@ for item in ITEM_LIST:
             "components": [
               {
                 "type": 10,
-                "content": f"# {item["name"]}\n{item["description"]}"
+                "content": f"# {item["name"]}"
               }
-            ],
-            "accessory": {
-              "type": 2,
-              "style": 5,
-              "url": item_url,
-              "label": "Open"
-            }
+            ]
+          }, 
+          {
+            "type": 10,
+            "content": f"*{typemap[item["type"]]} | {extra_info}*\n{desc_md}"
+          },
+          {
+            "type": 1,
+            "components": item_actions
           }
         ]
       }
     }
+    if "icon" in item and item["icon"]: # todo icons based on type
+        component["component"]["components"][0]["accessory"] = {
+            "type": 11,
+            "media": {"url": f"{util.HOSTNAME}{item["icon"]}"},
+        }
     context = {
         "WEAPON_NAME": item["name"],
         "METADATA": json.dumps(component),
