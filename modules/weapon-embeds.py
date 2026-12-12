@@ -73,19 +73,28 @@ for item in ITEM_LIST:
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
     
-    desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
-    
+
+    tags = " ".join([f"#{tag}" for tag in item["tags"]])
+
+    author = ""
+    if "author" in item and item["author"]:
+        author = util.remove_morecolors(item["author"])
+
     extra_info = ""
+    if "lvl" in item and item["lvl"]:
+        extra_info += f"Level {item["lvl"]} |"
     if "cost" in item and item["cost"]:
         extra_info += f"{item["cost"]} | "
     if "cost_total" in item:
-        extra_info += f"Enhancement path cost: ${item["cost_total"]} | "
+        extra_info += f"Enhancement Path: ${item["cost_total"]} | "
     if "faction" in item and item["faction"]:
         extra_info += f"Faction: {item["faction"]} | "
     if "archetype" in item and item["archetype"]:
         extra_info += f"Archetype: {item["archetype"]} | "
     extra_info = extra_info.strip(" |")
 
+    desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
+    
     item_actions = [url(item_url, "Weapon" if "weapon" in item["type"] else "Item")]
     if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
         item_actions.append(url(item_url.split("&")[0], "Weapon Kit"))
@@ -102,13 +111,13 @@ for item in ITEM_LIST:
             "components": [
               {
                 "type": 10,
-                "content": f"# {item["name"]}"
+                "content": f"# {item["name"]}\n*{tags}*\n*{author}*"
               }
             ]
           }, 
           {
             "type": 10,
-            "content": f"*{typemap[item["type"]]} | {extra_info}*\n{desc_md}"
+            "content": f"{typemap[item["type"]]} | {extra_info}\n{desc_md}"
           },
           {
             "type": 1,
@@ -125,6 +134,6 @@ for item in ITEM_LIST:
     context = {
         "WEAPON_NAME": item["name"],
         "METADATA": json.dumps(component),
-        "SRCURL": item_url,
+        "SRCURL": f"{util.HOSTNAME}{item_url}",
     }
     util.write(f"gh-pages/embed/{filename}", util.fill_template(util.read("templates/embed/item.html"), context))    

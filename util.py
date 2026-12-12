@@ -366,6 +366,11 @@ def apply_morecolors(string:str):
     new=new.replace("<span></span>","") # remove empty divs
     return new
 
+def remove_morecolors(string:str):
+    for colorname in MORECOLORS_JSON.keys():
+        string = string.replace(f"{{{colorname}}}","")
+    return string
+
 def divfornewline(string:str):
     """
     Separates strings into divs by line.
