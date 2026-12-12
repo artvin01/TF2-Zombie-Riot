@@ -1,9 +1,11 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
+dotenv==0.9.9
 f3d==4.0.1
-idna==3.21
+idna==3.22
 pillow==13.0.0
 pyassimp==5.2.5
+python-dotenv==1.2.4
 requests==2.34.2
 ruamel.yaml==0.19.1
 setuptools==84.2.1

@@ -6,3 +6,4 @@ ruamel.yaml
 pyassimp
 setuptools
 f3d
+dotenv
