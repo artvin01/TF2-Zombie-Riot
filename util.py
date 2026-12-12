@@ -27,6 +27,7 @@ DEBUG = [x.lower() for x in os.environ["DEBUG"].split(",")] if "DEBUG" in os.env
 WAVESETS_FILESCOPE = [x.lower() for x in os.environ["FILESCOPE"].split(",")] if "FILESCOPE" in os.environ else []
 WAVESETS_TYPESCOPE = [x.title() for x in os.environ["TYPESCOPE"].split(",")] if "TYPESCOPE" in os.environ else ["Setup", "Custom", "Rogue", "Betting", "Construction"]
 FILEEND = ".html" if "LOCAL" in os.environ else ""
+#assert "HOSTNAME" in os.environ
 HOSTNAME = "https://artvin01.github.io/TF2-Zombie-Riot/" if "HOSTNAME" not in os.environ else os.environ["HOSTNAME"] # temp default, this should not be hardcoded here!
 
 print("DEBUG",DEBUG)
@@ -145,7 +146,7 @@ def normalize_whitespace(string: str) -> str:
 def absolute_link(filename: str, waveset: str) -> str:
     """
     Generates a name for a filename+waveset.
-    absolute_link(".../classic.cfg", "Blitz's Army") -> "classic_blitz-s-army"
+    absolute_link(".../classic.cfg", "Blitzkrieg's Army") -> "classic_blitzkriegsarmy"
     """
     return f"{filename.split("/")[-1].replace(".cfg","")}{"_"*int(waveset!="")}{to_section_link(waveset)}"
 
@@ -165,8 +166,8 @@ def format_num(num: str) -> str:
 
 def to_section_link(string: str) -> str:
     """
-    Replaces everything outside of A-Z a-z 0-9 to "-"
-    "Blitz's Army" -> "blitz-s-army"
+    Removes everything outside of A-Z a-z 0-9
+    "Blitzkrieg's Army" -> "blitzkriegsarmy"
     """
     return sub(r'[^a-z0-9]', '', string.lower())
 

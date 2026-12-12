@@ -273,7 +273,7 @@ function iter_item(parent_element, item, sw_opt) {
 
             item_el.addEventListener("click", (event) => {
                 item = item_by_id[event.target.dataset.id];
-                let url = `waveset_viewer.html?w=${item.to_obtain.file}`
+                let url = `waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item.to_obtain.file}` // local: http ci: https
                 window.open(url, "_blank");
             });
         }

@@ -39,6 +39,11 @@ MODULES = {
         ],
         "paths": ["gh-pages/data"]
     },
+    "items-embed": {
+        "file": "modules.weapon-embeds",
+        "dependencies": ["items"],
+        "paths": ["gh-pages/embed"]
+    },
     "skilltree": {
         "file": "modules.skilltree",
         "dependencies": [
