@@ -39,8 +39,8 @@ MODULES = {
         ],
         "paths": ["gh-pages/data"]
     },
-    "items-embed": {
-        "file": "modules.weapon-embeds",
+    "embeds": {
+        "file": "modules.embeds",
         "dependencies": ["items"],
         "paths": ["gh-pages/embed"]
     },

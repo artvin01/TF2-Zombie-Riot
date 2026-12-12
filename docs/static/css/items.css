@@ -447,14 +447,13 @@ select { /* made with gtag class in mind */
 }
 .atfx_instance {
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
     width: unset;
     height: unset;
-    padding: unset;
     margin: 10px;
-    border-radius: unset;
-    border: unset;
-    background-color: unset;
+    padding: 15px;
 
     /* Tooltips */
     position: relative;
@@ -463,16 +462,17 @@ select { /* made with gtag class in mind */
 .atfx_instance:hover {
     background-color: unset;
 }
-.atfx_instance .item_tooltip {
-    text-align: left;
+
+.atfx_instance > h2 {
+    margin: 0;
 }
 
-.atfx_instance:focus .item_tooltip {
-    opacity: 1;
-    top: 115;
-    pointer-events: all;
+.atfx_instance .info_container {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline; /* font is weirdly aligned this should not be messed with */
 }
 
-.inspectmode .atfx_name {
-    pointer-events: all;
+.atfx_instance .info_container .secondary:not(:first-child) {
+    margin-left: 10px;
 }

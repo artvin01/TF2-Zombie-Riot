@@ -36,17 +36,18 @@ async function parse_items(goto = true) {
 function atfxobject(parent_element, artifact, root) {
     let atfxitem = parent_element.appendChild(create_element("li", "item_instance atfx_instance"));
     atfxitem.tabIndex = "0";
-    atfxitem.appendChild(create_element_adv("span", {"innerHTML": artifact.name, "class": "atfx_name"}));
-    let atfxtooltip = atfxitem.appendChild(create_element("div", "item_tooltip"));
-    atfxtooltip.appendChild(create_element("div", "secondary", `From ${artifact.from}`));
+    atfxitem.appendChild(create_element_adv("h2", {"innerHTML": artifact.name, "class": "atfx_name"}));
+    let info_container = create_element("div", "info_container");
     if ("shopcost" in artifact) {
-        atfxtooltip.appendChild(create_element("div", "secondary", `Cost △ ${artifact.shopcost}`));
+        info_container.appendChild(create_element("div", "secondary", `△ ${artifact.shopcost}`));
     }
     if ("dropchance" in artifact) {
-        atfxtooltip.appendChild(create_element("div", "secondary", `Dropchance ${artifact.dropchance}`));
+        info_container.appendChild(create_element("div", "secondary", `dropchance ${artifact.dropchance}`));
     }
+    info_container.appendChild(create_element("div", "secondary", `in ${artifact.from}`));
+    atfxitem.appendChild(info_container);
     artifact.description.split("\n").forEach(line => {
-        atfxtooltip.appendChild(create_element_adv("div", {"innerHTML": apply_morecolors(line)}))
+        atfxitem.appendChild(create_element_adv("div", {"innerHTML": apply_morecolors(line)}))
     });
 
     atfxitem.dataset.id = artifact.id;
@@ -72,35 +73,6 @@ function atfxobject(parent_element, artifact, root) {
             }, 1000, notification)
         });
     }
-
-    /* Prevent tooltips from going outside of viewport */
-    /* TODO unified lib */
-    atfxitem.addEventListener("mouseover", event => {
-        if (event.target.classList.contains("item_instance")) {
-            let item_tooltip = event.target.getElementsByClassName("item_tooltip")[0];
-
-            /* do not switch sides every time */
-            item_tooltip.classList.remove("item_tooltip_toright");
-            item_tooltip.classList.remove("item_tooltip_toleft");
-            item_tooltip.offsetHeight;
-
-            tooltip_bbox = item_tooltip.getBoundingClientRect();
-
-            // absolute jank
-            if (tooltip_bbox.left < 0) {
-                item_tooltip.classList.add("notr-right");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-right");
-                item_tooltip.classList.add("item_tooltip_toright");
-            } else if (tooltip_bbox.right > window.innerWidth) {
-                item_tooltip.classList.add("notr-left");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-left");
-                item_tooltip.classList.add("item_tooltip_toleft");
-            } else {
-                item_tooltip.classList.add("notr-default");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-default");
-                item_tooltip.classList.remove("item_tooltip_toright");
-                item_tooltip.classList.remove("item_tooltip_toleft");
-            }
-            item_tooltip.offsetHeight;
-        }
-    })
     return atfxitem
 }
 
@@ -218,7 +190,7 @@ async function search(event) {
 
         // order is a double-indirection array (a re-order of the passed-in idxs)
         // this allows corresponding info to be grabbed directly by idx, if needed
-        let order = uf.sort(info, haystack, needle).slice(0,30);
+        let order = uf.sort(info, haystack, needle).slice(0,5);
 
         // render post-filtered & ordered matches
         order.forEach((element, element_index) => {
@@ -227,10 +199,8 @@ async function search(event) {
             let idx = info.idx[element];
             let item = artifact_by_contents[haystack[idx]];
             const item_el = atfxobject(results_container, item, false);
-            // tooltip text
+
             item_el.style["cursor"] = "pointer";
-            const item_tooltip = item_el.getElementsByClassName("item_tooltip")[0]
-            item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to artifact`));
             item_el.addEventListener("click", (event) => {
                 document.getElementById("search_modal").remove();
                 interface_goto(event.target.dataset.id);

@@ -1,6 +1,6 @@
-# Discord component embed generation based on data available through items.json
+# Discord component embed generation for items on the wiki
 # https://docs.discord.com/developers/link-previews/component-embeds
-# This is written as a separate module to weapon.py to keep the code clean.
+# This is written as a separate module to keep the code clean.
 
 import util
 import json
@@ -11,29 +11,29 @@ ITEMS = json.loads(util.read("gh-pages/data/items.json"))
 ITEM_LIST = [] # Flat item list
 
 # see file://./../docs/static/js/items.js impl
-def item_block(block_item_list, parent_data):
+def modwep_item_block(block_item_list, parent_data):
     # str, dict
     for category, data in parent_data.items():
         if category[0].isupper():
-            block_item_list = item_block(block_item_list, data)
+            block_item_list = modwep_item_block(block_item_list, data)
         
         if category == "$items":
             for item in data:
                 if "subweapons" in item: # Trophies have no subweapons key
                     if "items" in item["subweapons"]:
-                        block_item_list.extend(_swexplore(item["subweapons"]["items"], item["wid"]+"+", [], int(item["rawcost"]), item["type"]=="weaponkit"))
+                        block_item_list.extend(modwep_swexplore(item["subweapons"]["items"], item["wid"]+"+", [], int(item["rawcost"]), item["type"]=="weaponkit"))
                     del item["subweapons"]
                 item["embed_path"] = item["wid"]
                 block_item_list.append(item)
     
     return block_item_list
 
-def _swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flattens subweapon list
+def modwep_swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flattens subweapon list
     for idx, subwep in enumerate(item_data):
         new_path = swpath + "abcd"[idx]
         new_cumulative_cost = cumulative_cost + int(subwep["rawcost"])
         if "items" in subwep["subweapons"]:
-            sw_flat = _swexplore(subwep["subweapons"]["items"], new_path, sw_flat, new_cumulative_cost, iskit)
+            sw_flat = modwep_swexplore(subwep["subweapons"]["items"], new_path, sw_flat, new_cumulative_cost, iskit)
         del subwep["subweapons"]
         subwep["embed_path"] = new_path
         subwep["cost_total"] = cumulative_cost # will be shown as: Additional enhancement path cost: 
@@ -41,8 +41,7 @@ def _swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flattens s
         sw_flat.append(subwep)
     return sw_flat
 
-ITEM_LIST = item_block([], ITEMS)
-#util.write("debug_embed.json", json.dumps(ITEM_LIST,indent=2))
+ITEM_LIST = modwep_item_block([], ITEMS)
 del ITEMS
 
 typemap = {
@@ -112,13 +111,16 @@ for item in ITEM_LIST:
             "components": [
               {
                 "type": 10,
-                "content": f"# {item["name"]}{tags}{author}"
+                "content": f"-# tf2_zr_wikigen\n# {item["name"]}{tags}{author}"
               }
             ]
           }, 
           {
             "type": 10,
             "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
+          },
+          {
+            "type": 14
           },
           {
             "type": 1,
