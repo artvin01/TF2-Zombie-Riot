@@ -68,9 +68,8 @@ def url(url:str, label:str=""):
 for item in ITEM_LIST:
     filename = item["embed_path"] + ".html"
 
-    item_url = f"{util.HOSTNAME}items{util.FILEEND}"
     embed_parts = item["embed_path"].split("+")
-    item_url += f"?wid={embed_parts[0]}"
+    item_url = f"items?wid={embed_parts[0]}"
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
     
