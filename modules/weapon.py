@@ -27,6 +27,7 @@ import pyassimp # noqa: E402
 
 # https://github.com/f3d-app/f3d/blob/master/examples/libf3d/python/offscreen-thumbnail/offscreen_thumbnail.py
 f3d.Engine.autoload_plugins()
+f3d.Log.set_verbose_level(f3d.Log.QUIET)
 eng = f3d.Engine.create(True)
 eng.window.size = 128,128
 opt = eng.options
