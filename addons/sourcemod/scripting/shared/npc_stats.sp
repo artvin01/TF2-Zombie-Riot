@@ -6208,6 +6208,8 @@ stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float min
 	for(int i; i < StuckCandidateCount; i++)
 	{
 		int client = StuckCandidates[i];
+		if(client <= 0)
+			continue;
 		if(!IsPlayerStuckAgainstNpc(client, entity))
 			continue;
 
