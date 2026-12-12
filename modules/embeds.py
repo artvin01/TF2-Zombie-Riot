@@ -125,15 +125,15 @@ for item in ITEM_LIST:
     if ("icon" not in item) or ("icon" in item and not item["icon"]):
         match item["type"]:
             case "trophy":
-                icon_path = "static/img/award.svg"
+                icon_path = "static/img/award.png"
             case "barrack":
-                icon_path = "static/img/users.svg"
+                icon_path = "static/img/users.png"
             case "perk":
-                icon_path = "static/img/arrow-up-circle.svg"
+                icon_path = "static/img/arrow-up-circle.png"
             case "upgrade":
-                icon_path = "static/img/chevrons-up.svg"
+                icon_path = "static/img/chevrons-up.png"
             case _:
-                icon_path = "static/img/missing_item.svg"
+                icon_path = "static/img/missing_item.png"
     else:
         icon_path = item["icon"]
 
