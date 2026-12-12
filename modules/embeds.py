@@ -107,19 +107,39 @@ for item in ITEM_LIST:
     if "to_obtain" in item:
         obtain_parts = item["to_obtain"]["name"].split("|")
         if len(obtain_parts) == 3:
-            obtain_str = f"beating {obtain_parts[2]} in the waveset [{obtain_parts[1]}]({util.HOSTNAME}/waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+            obtain_str = f"beating {obtain_parts[2]} in the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
         elif len(obtain_parts) == 2:
-            obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}/waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+            obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
         elif len(obtain_parts) == 1:
             obtain_str = f"beating ${item["to_obtain"]}."
         else: 
             print(item["to_obtain"]["name"])
             raise NotImplementedError("obtain_parts should always be of length 1-3")
 
+        trophy_obtain_components.append({"type": 14})
         trophy_obtain_components.append({
             "type": 10,
             "content": f"Obtained by ||{obtain_str}||"
         })
+    
+    if ("icon" not in item) or ("icon" in item and not item["icon"]):
+        match item["type"]:
+            case "trophy":
+                icon_path = "static/img/award.svg"
+                break
+            case "barrack":
+                icon_path = "static/img/users.svg"
+                break
+            case "perk":
+                icon_path = "static/img/arrow-up-circle.svg"
+                break
+            case "upgrade":
+                icon_path = "static/img/chevrons-up.svg"
+                break
+            case _:
+                icon_path = "static/img/missing_item.svg"
+    else:
+        icon_path = item["icon"]
 
     component = {
       "component": {
@@ -129,11 +149,19 @@ for item in ITEM_LIST:
           {
             "type": 9,
             "components": [
-              {
+                {
+                    "type": 10,
+                    "content": "-# tf2_zr_wikigen"
+                },
+                {
                 "type": 10,
                 "content": f"# {item["name"]}{tags}{author}"
-              }
-            ]
+                }
+            ],
+            "accessory": {
+                "type": 11,
+                "media": {"url": f"{util.HOSTNAME}{icon_path}"},
+            }
           }, 
           {
             "type": 10,
@@ -142,21 +170,12 @@ for item in ITEM_LIST:
           *trophy_obtain_components,
           {"type": 14}, # divider
           {
-            "type": 10,
-            "content": "-# tf2_zr_wikigen"
-          },
-          {
             "type": 1,
             "components": item_actions
           }
         ]
       }
     }
-    if "icon" in item and item["icon"]: # todo icons based on type
-        component["component"]["components"][0]["accessory"] = {
-            "type": 11,
-            "media": {"url": f"{util.HOSTNAME}{item["icon"]}"},
-        }
     context = {
         "WEAPON_NAME": item["name"],
         "METADATA": json.dumps(component),
