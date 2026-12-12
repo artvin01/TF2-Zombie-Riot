@@ -482,7 +482,7 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
                 if obt["item"] not in COMPLETE_ITEM_MAP:
                     COMPLETE_ITEM_MAP[obt["item"]] = {
                         "name": f"{util.abslink_to_display(abslink,name)}|{obt["npc_name"]}",
-                        "file": f"{abslink}.json&wv={wave_idx}",
+                        "file": f"{abslink}&wv={wave_idx}",
                         "context": {
                             "match": abslink+obt["npc_name"],
                             "wave_idx": wave_idx
@@ -493,7 +493,7 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
                     if item_context["match"]==(abslink+obt["npc_name"]) and item_context["wave_idx"] < wave_idx:
                         COMPLETE_ITEM_MAP[obt["item"]] = {
                             "name": f"{util.abslink_to_display(abslink,name)}|{obt["npc_name"]}",
-                            "file": f"{abslink}.json&wv={wave_idx}",
+                            "file": f"{abslink}&wv={wave_idx}",
                             "context": {
                                 "match": abslink+obt["npc_name"],
                                 "wave_idx": wave_idx
@@ -578,8 +578,7 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
         # Outline
         wavesetlist_html += "<ul>\n"
         for waveset_name in wavesets:
-            link = f"{util.absolute_link(filename,waveset_name)}.json"
-            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={link}\">{waveset_name}</a></li>\n"
+            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}\">{waveset_name}</a></li>\n"
         wavesetlist_html += "</ul>\n"
         if map_mode:
             n = filename.split("/")[-1].replace(".cfg","")
@@ -797,7 +796,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
         output["name"]=fullname
         util.write(f"gh-pages/wavesets/{absl}.json",json.dumps(output,indent=2))
         context = {
-            "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}.json">{sname}</a>',
+            "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}">{sname}</a>',
             "desc": f'{key_text}\n{sdesc}'
         }
     else:
@@ -838,7 +837,7 @@ def parse_const_stage(info_html: str, cfgfile: str, keyonwin: str, attacknum: st
     output["name"]=fullname
     util.write(f"gh-pages/wavesets/{absl}.json",json.dumps(output,indent=2))
     context = {
-        "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}.json">{cfgfile.replace("construction/","").replace("construction_rift/","")}</a>',
+        "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}">{cfgfile.replace("construction/","").replace("construction_rift/","")}</a>',
         "desc": f'{key_text}'
     }
 

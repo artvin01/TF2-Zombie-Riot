@@ -253,7 +253,11 @@ function updateURLParameter(url, param, paramVal){
 async function check_url_params() {
     let queryString = new URLSearchParams(window.location.href.split('?')[1]);
     if (queryString.has("w")) {
-        await parse_waveset(queryString.get("w"));
+        let file = queryString.get("w");
+        if (!file.endsWith(".json")) {
+            file += ".json";
+        }
+        await parse_waveset(file);
     }
     if (queryString.has("wv")) {
         set_wave(queryString.get("wv"));

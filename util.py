@@ -27,6 +27,7 @@ DEBUG = [x.lower() for x in os.environ["DEBUG"].split(",")] if "DEBUG" in os.env
 WAVESETS_FILESCOPE = [x.lower() for x in os.environ["FILESCOPE"].split(",")] if "FILESCOPE" in os.environ else []
 WAVESETS_TYPESCOPE = [x.title() for x in os.environ["TYPESCOPE"].split(",")] if "TYPESCOPE" in os.environ else ["Setup", "Custom", "Rogue", "Betting", "Construction"]
 FILEEND = ".html" if "LOCAL" in os.environ else ""
+HOSTNAME = "https://artvin01.github.io/TF2-Zombie-Riot/" if "HOSTNAME" not in os.environ else os.environ["HOSTNAME"] # temp default, this should not be hardcoded here!
 
 print("DEBUG",DEBUG)
 print("wavesets:FILESCOPE",WAVESETS_FILESCOPE)
@@ -167,7 +168,7 @@ def to_section_link(string: str) -> str:
     Replaces everything outside of A-Z a-z 0-9 to "-"
     "Blitz's Army" -> "blitz-s-army"
     """
-    return sub(r'[^a-z0-9]', '-', string.lower())
+    return sub(r'[^a-z0-9]', '', string.lower())
 
 
 def remove_multiline_comments(code: str, newline:bool=False) -> str:
