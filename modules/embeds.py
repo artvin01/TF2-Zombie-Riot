@@ -72,6 +72,7 @@ for item in ITEM_LIST:
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
     
+    # General weapon info
 
     tags = f"\n*{" ".join([f"#{tag}" for tag in item["tags"]])}*"
     if tags=="\n**": tags=""
@@ -100,18 +101,37 @@ for item in ITEM_LIST:
         item_actions.append(url(item_url.split("&")[0], "Weapon Kit"))
     if item["type"] == "weaponpap":
         item_actions.append(url(item_url.split("&")[0], "Base Weapon"))
+    
+    # Trophy obtain info
+    trophy_obtain_components = []
+    if "to_obtain" in item:
+        obtain_parts = item["to_obtain"]["name"].split("|")
+        if len(obtain_parts) == 3:
+            obtain_str = f"beating {obtain_parts[2]} in the waveset [{obtain_parts[1]}]({util.HOSTNAME}/waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+        elif len(obtain_parts) == 2:
+            obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}/waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+        elif len(obtain_parts) == 1:
+            obtain_str = f"beating ${item["to_obtain"]}."
+        else: 
+            print(item["to_obtain"]["name"])
+            raise NotImplementedError("obtain_parts should always be of length 1-3")
+
+        trophy_obtain_components.append({
+            "type": 10,
+            "content": f"Obtained by ||{obtain_str}||"
+        })
 
     component = {
       "component": {
         "type": 17,
-        "accent_color": 16054761, # F4F9E9, website accent color
+        "accent_color": int("CCC8C1",16), # website accent color
         "components": [
           {
             "type": 9,
             "components": [
               {
                 "type": 10,
-                "content": f"-# tf2_zr_wikigen\n# {item["name"]}{tags}{author}"
+                "content": f"# {item["name"]}{tags}{author}"
               }
             ]
           }, 
@@ -119,8 +139,11 @@ for item in ITEM_LIST:
             "type": 10,
             "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
           },
+          *trophy_obtain_components,
+          {"type": 14}, # divider
           {
-            "type": 14
+            "type": 10,
+            "content": "-# tf2_zr_wikigen"
           },
           {
             "type": 1,
