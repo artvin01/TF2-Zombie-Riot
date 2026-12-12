@@ -126,16 +126,12 @@ for item in ITEM_LIST:
         match item["type"]:
             case "trophy":
                 icon_path = "static/img/award.svg"
-                break
             case "barrack":
                 icon_path = "static/img/users.svg"
-                break
             case "perk":
                 icon_path = "static/img/arrow-up-circle.svg"
-                break
             case "upgrade":
                 icon_path = "static/img/chevrons-up.svg"
-                break
             case _:
                 icon_path = "static/img/missing_item.svg"
     else:
