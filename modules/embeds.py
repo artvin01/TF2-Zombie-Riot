@@ -107,9 +107,9 @@ for item in ITEM_LIST:
     if "to_obtain" in item:
         obtain_parts = item["to_obtain"]["name"].split("|")
         if len(obtain_parts) == 3:
-            obtain_str = f"beating {obtain_parts[2]} in the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+            obtain_str = f"beating {obtain_parts[2]} in the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer?w={item["to_obtain"]["file"]}). *[{obtain_parts[0]}]*"
         elif len(obtain_parts) == 2:
-            obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer{item["to_obtain"]["file"]}). -# *{obtain_parts[0]}*"
+            obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer?w={item["to_obtain"]["file"]}). *[{obtain_parts[0]}]*"
         elif len(obtain_parts) == 1:
             obtain_str = f"beating ${item["to_obtain"]}."
         else: 
