@@ -46,7 +46,7 @@ ITEM_LIST = item_block([], ITEMS)
 del ITEMS
 
 typemap = {
-    "weapon": "Item",
+    "weapon": "Weapon",
     "weaponkit": "Weapon Kit",
     "weapon_sub": "Weapon Kit Item",
     "weaponpap": "Weapon Enhancement",
@@ -74,11 +74,12 @@ for item in ITEM_LIST:
         item_url += f"&swid={embed_parts[1]}"
     
 
-    tags = " ".join([f"#{tag}" for tag in item["tags"]])
+    tags = f"\n*{" ".join([f"#{tag}" for tag in item["tags"]])}*"
+    if tags=="\n**": tags=""
 
     author = ""
     if "author" in item and item["author"]:
-        author = util.remove_morecolors(item["author"])
+        author = f"\n*{util.remove_morecolors(item["author"])}*"
 
     extra_info = ""
     if "lvl" in item and item["lvl"]:
@@ -95,7 +96,7 @@ for item in ITEM_LIST:
 
     desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
     
-    item_actions = [url(item_url, "Weapon" if "weapon" in item["type"] else "Item")]
+    item_actions = [url(item_url, "Item")]
     if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
         item_actions.append(url(item_url.split("&")[0], "Weapon Kit"))
     if item["type"] == "weaponpap":
@@ -111,13 +112,13 @@ for item in ITEM_LIST:
             "components": [
               {
                 "type": 10,
-                "content": f"# {item["name"]}\n*{tags}*\n*{author}*"
+                "content": f"# {item["name"]}{tags}{author}"
               }
             ]
           }, 
           {
             "type": 10,
-            "content": f"{typemap[item["type"]]} | {extra_info}\n{desc_md}"
+            "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
           },
           {
             "type": 1,
