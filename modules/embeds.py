@@ -147,7 +147,7 @@ for item in ITEM_LIST:
             "components": [
                 {
                     "type": 10,
-                    "content": "-# tf2_zr_wikigen"
+                    "content": f"-# [TF2-Zombie-Riot]({util.REPO_URL}) - [tf2_zr_wikigen]({util.PROJECT_URL}) - Items"
                 },
                 {
                 "type": 10,
