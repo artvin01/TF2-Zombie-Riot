@@ -8,6 +8,7 @@ from re import sub
 #from bs4 import BeautifulSoup
 #from bs4.formatter import Formatter
 from ruamel.yaml import YAML
+from dotenv import load_dotenv
 type TypeSourceObject = list[list[int] | str | int ]
 
 # https://stackoverflow.com/questions/3768895/how-to-make-a-class-json-serializable
@@ -20,10 +21,12 @@ JSONEncoder.original_default = JSONEncoder.default # type: ignore[all]
 JSONEncoder.default = wrapped_default # type: ignore[all]
 
 # --------------------------- ENV ---------------------------
+load_dotenv()
 
 DEBUG = [x.lower() for x in os.environ["DEBUG"].split(",")] if "DEBUG" in os.environ else []
 WAVESETS_FILESCOPE = [x.lower() for x in os.environ["FILESCOPE"].split(",")] if "FILESCOPE" in os.environ else []
 WAVESETS_TYPESCOPE = [x.title() for x in os.environ["TYPESCOPE"].split(",")] if "TYPESCOPE" in os.environ else ["Setup", "Custom", "Rogue", "Betting", "Construction"]
+FILEEND = ".html" if "LOCAL" in os.environ else ""
 
 print("DEBUG",DEBUG)
 print("wavesets:FILESCOPE",WAVESETS_FILESCOPE)

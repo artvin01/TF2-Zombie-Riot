@@ -579,11 +579,11 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
         wavesetlist_html += "<ul>\n"
         for waveset_name in wavesets:
             link = f"{util.absolute_link(filename,waveset_name)}.json"
-            wavesetlist_html += f"<li><a href=\"waveset_viewer.html?w={link}\">{waveset_name}</a></li>\n"
+            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={link}\">{waveset_name}</a></li>\n"
         wavesetlist_html += "</ul>\n"
         if map_mode:
             n = filename.split("/")[-1].replace(".cfg","")
-            html_mapsets += f"<li><a href=\"{n}.html\">{n}</a></li>"
+            html_mapsets += f"<li><a href=\"{n}{util.FILEEND}\">{n}</a></li>"
 
         # Modifier outline
         if "Modifiers" in waveset_list:
@@ -630,7 +630,8 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
 
     context = { # startcash, wavesetlistdata
         "startcash": waveset_list["cash"],
-        "wavesetlistdata": wavesetlist_html
+        "wavesetlistdata": wavesetlist_html,
+        ".html": util.FILEEND
     }
     HTML_WAVESET_LIST = util.fill_template(util.read(f"templates/waveset/{"mapset_overview" if map_mode else "waveset_list"}.html"),context)
     return HTML_WAVESET_LIST, html_mapsets
@@ -658,7 +659,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
 
     n = name.split("/")[-1].replace(".cfg","")
     util.write(f"gh-pages/wavesets/{n}.json",json.dumps(output,indent=2))
-    html_mapsets += f"<li><a href=\"{n}.html\">{n}</a></li>"
+    html_mapsets += f"<li><a href=\"{n}{util.FILEEND}\">{n}</a></li>"
 
     mm = util.music_modal(data["Betting"]["BetWars"]["music_background"])
     assert mm is not None
@@ -737,7 +738,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 
     # List in rogue.html
     n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}.html\">{n} - Rogue {rogue_num}</a></li>"
+    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Rogue {rogue_num}</a></li>"
     if rogue_num == 1:
         html_mapsets = html_link + html_mapsets
     else:
@@ -796,7 +797,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
         output["name"]=fullname
         util.write(f"gh-pages/wavesets/{absl}.json",json.dumps(output,indent=2))
         context = {
-            "name": f'<a href="waveset_viewer.html?w={absl}.json">{sname}</a>',
+            "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}.json">{sname}</a>',
             "desc": f'{key_text}\n{sdesc}'
         }
     else:
@@ -837,7 +838,7 @@ def parse_const_stage(info_html: str, cfgfile: str, keyonwin: str, attacknum: st
     output["name"]=fullname
     util.write(f"gh-pages/wavesets/{absl}.json",json.dumps(output,indent=2))
     context = {
-        "name": f'<a href="waveset_viewer.html?w={absl}.json">{cfgfile.replace("construction/","").replace("construction_rift/","")}</a>',
+        "name": f'<a href="waveset_viewer{util.FILEEND}?w={absl}.json">{cfgfile.replace("construction/","").replace("construction_rift/","")}</a>',
         "desc": f'{key_text}'
     }
 
@@ -1003,7 +1004,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
 
     # List in construction.html
     n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}.html\">{n} - Construction 1</a></li>"
+    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Construction 1</a></li>"
     if "Construction 2" not in html_mapsets:
         html_mapsets += html_link
     else:
@@ -1211,7 +1212,7 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
 
     # List in construction.html
     n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}.html\">{n} - Construction 2</a></li>"
+    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Construction 2</a></li>"
     if "Construction 1" in html_mapsets:
         html_mapsets += html_link
     else:
@@ -1276,5 +1277,6 @@ for name, html in html_otherset.items():
 
 context = {
     "parse_run": f"\n<sub>Code parsed at {datetime.now().strftime('%H:%M:%S %d.%m.%Y')} H:M:S D.M.Y {time.tzname[time.daylight]}</sub><br><sub>Source repository commit <a href=\"https://github.com/artvin01/TF2-Zombie-Riot/commit/{COMMIT_SHA}\">artvin01/TF2-Zombie-Riot@{COMMIT_SHA_SHORT}</a></sub>",
+    ".html": util.FILEEND # remove .html ending in links if parsing in CI
 }
 util.write("gh-pages/index.html", util.fill_template(util.read("templates/index.html"),context))
