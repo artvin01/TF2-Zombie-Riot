@@ -931,6 +931,7 @@ void NPC_ConfigSetup()
 	VoidedAirbornExplorer_OnMapStart_NPC();
 	VoidedObuch_OnMapStart_NPC();
 	VoidedKhazaan_OnMapStart_NPC();
+	VoidedSquadleader_OnMapStart_NPC();
 	Almina_inqusitor_trainee_OnMapStart_NPC();
 	AlminaRana_OnMapStart_NPC();
 	ChaosBrawler_OnMapStart_NPC();
@@ -2389,6 +2390,7 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/survival/void/npc_voided_airborn_explorer.sp"
 #include "npc/survival/void/npc_voided_obuch.sp"
 #include "npc/survival/void/npc_voided_khazaan.sp"
+#include "npc/survival/void/npc_voided_squadleader.sp"
 #include "npc/survival/con2/almina/npc_inquisitor_trainee.sp"
 #include "npc/survival/con2/almina/npc_rana.sp"
 #include "npc/survival/con2/chaos/npc_chaos_brawler.sp"
