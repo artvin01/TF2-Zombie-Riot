@@ -477,7 +477,7 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
             continue
         wave_idx += 1
         output["waves"][wave_idx], obtainables = parse_wave(wave_idx, wave_data, bool(util.cfgtoint(wd["auto_wave_cash"])), return_obtainables=True)
-        if not (abslink.startswith("zr_bossrush") or abslink.startswith("zr_summercamp")): # does bossrush give items for bosses?
+        if not (abslink.startswith("zr_bossrush") or abslink.startswith("zr_summercamp")): # TODO does bossrush give items for bosses?
             for obt in obtainables:
                 if obt["item"] not in COMPLETE_ITEM_MAP:
                     COMPLETE_ITEM_MAP[obt["item"]] = {
@@ -705,7 +705,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
-        ARTIFACTS.append(artifact_json(artifact, a_data, f"Rogue {rogue_num}"))
+        add_artifact(artifact, a_data, f"Rogue {rogue_num}")
 
     # Curses
     info_html += "<h2>Curses</h2>\n"
@@ -769,13 +769,18 @@ def rogue_item_modal(name: str, obj: dict[str, str] | str | None = None):
     }
     return util.fill_template(util.read("templates/rogue/rogue_item.html"),context)
 
-def artifact_json(name: str, obj: dict[str,str], a_from: str):
-    return obj | {
-        "name": util.get_key(name), 
-        "description": util.get_key(f"{name} Desc"), 
-        "from": a_from,
-        "id": util.id_from_str(name+a_from)
-    }
+def add_artifact(name: str, obj: dict[str,str], a_from: str):
+    a_id = util.id_from_str(name)
+    if a_id in ARTIFACTS:
+        ARTIFACTS[a_id]["from"] += f", {a_from}"
+    else:
+        ARTIFACTS[a_id] = obj | {
+            "name": util.get_key(name), 
+            "description": util.get_key(f"{name} Desc"), 
+            "from": a_from,
+            #"id": util.id_from_str(name+a_from)
+            "id": a_id # no need to add desc as a differing factor since "{name} Desc" = desc
+        }
 
 def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name: str, floor_name: str, rogue_num: str) -> str:
     sdesc=util.get_key(snameraw + " Desc",empty_on_fail=True,silent=True)
@@ -958,7 +963,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
-        ARTIFACTS.append(artifact_json(artifact,a_data, "Construction 1"))
+        add_artifact(artifact, a_data, "Construction 1")
     info_html += "</ul>\n"
 
     # All Research
@@ -1179,7 +1184,7 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
-        ARTIFACTS.append(artifact_json(artifact, a_data, "Construction 2"))
+        add_artifact(artifact, a_data, "Construction 2")
     info_html += "</ul>\n"
 
     # Random music
@@ -1236,7 +1241,7 @@ NPCS_BY_FILENAME, NPCS_BY_CATEGORY = parse_all_npcs()
 DEFAULT_CASH_BY_WAVE = parse_default_cash()
 DEFAULT_MISSION_CLIENT = parse_default_mission_client()
 MUSIC_BY_TITLE = {}
-ARTIFACTS = []
+ARTIFACTS = {}
 COMPLETE_ITEM_MAP = {}
 
 cfg_files = {
@@ -1254,7 +1259,7 @@ for f,n in cfg_files.items():
 
 util.write("gh-pages/data/npcs_by_category.json", json.dumps(NPCS_BY_CATEGORY,indent=2))
 util.write("gh-pages/data/music_by_title.json", json.dumps(MUSIC_BY_TITLE,indent=2))
-util.write("gh-pages/data/artifacts.json", json.dumps(ARTIFACTS,indent=2))
+util.write("gh-pages/data/artifacts.json", json.dumps(list(ARTIFACTS.values()),indent=2))
 util.write("gh-pages/data/complete_item_map.json", json.dumps(COMPLETE_ITEM_MAP,indent=2))
 
 # Get current commit SHA for TF2-Zombie-Riot

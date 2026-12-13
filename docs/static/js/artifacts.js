@@ -26,7 +26,7 @@ async function parse_items(goto = true) {
     }
     let atfxlist = document.body.appendChild(create_element("ul", "fx_container"));
     artifact_data.forEach(artifact => {
-        if (artifact.from === filter_from || filter_from===null) {
+        if (filter_from===null || artifact.from.split(", ").includes(filter_from)) {
             atfxobject(atfxlist, artifact, true)
         }
     })
