@@ -70,9 +70,7 @@ static void ClotPrecache()
 static any ClotSummon(int client, float vecPos[3], float vecAng[3], int ally, const char[] data)
 {
 	return VoidedSquadleader(vecPos, vecAng, ally, data);
-}
-
-#define LEADER_BUFF_MAXRANGE 250.0 		
+}		
 
 methodmap VoidedSquadleader < CClotBody
 {
@@ -113,6 +111,11 @@ methodmap VoidedSquadleader < CClotBody
 		EmitSoundToAll(g_WarCry, this.index, _, 80, _, 0.8, 100);
 		f_GlobalSoundCD = GetGameTime() + 5.0;
 	}
+	property float m_flBuffRange
+	{
+		public get()							{ return fl_AbilityOrAttack[this.index][4]; }
+		public set(float TempValueForProperty) 	{ fl_AbilityOrAttack[this.index][4] = TempValueForProperty; }
+	}
 	
 	public VoidedSquadleader(float vecPos[3], float vecAng[3], int ally, const char[] data)
 	{
@@ -140,9 +143,11 @@ methodmap VoidedSquadleader < CClotBody
 		npc.m_iState = 0;
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.StartPathing();
+		npc.m_flBuffRange = 500.0;
 		if(NpcStats_VestanCallToArms(npc.index))
 		{
 			npc.m_flSpeed = 350.0;
+			npc.m_flBuffRange *= *1.5;
 		}
 		else
 		{
