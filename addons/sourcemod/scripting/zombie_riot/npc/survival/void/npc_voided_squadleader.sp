@@ -334,18 +334,18 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 
 						if(NpcStats_VestanCallToArms(npc.index))
 						{
-							if(npc.m_iOverlordComboAttack >= 1)
+							damageDealt *= 2.0;
+							Custom_Knockback(npc.index, target, 1000.0, true, true); 
+							npc.m_iAmmo += 2;
+						}
+						else
+						{
+							if(npc.m_iOverlordComboAttack >= 5)
 							{
 								damageDealt *= 2.0;
 								Custom_Knockback(npc.index, target, 1000.0, true, true); 
 								npc.m_iAmmo += 5;
 							}
-						}
-						if(npc.m_iOverlordComboAttack >= 5)
-						{
-							damageDealt *= 2.0;
-							Custom_Knockback(npc.index, target, 1000.0, true, true); 
-							npc.m_iAmmo += 5;
 						}
 						if(ShouldNpcDealBonusDamage(target))
 							damageDealt *= 2.5;
@@ -416,7 +416,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 					{
 						float damageDealt = 40.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 8.0;
+							damageDealt *= 4.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 						IncreaseEntityDamageTakenBy(target, 0.1, 3.5, true);
