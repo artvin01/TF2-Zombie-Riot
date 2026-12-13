@@ -140,7 +140,14 @@ methodmap VoidedSquadleader < CClotBody
 		npc.m_iState = 0;
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.StartPathing();
-		npc.m_flSpeed = 300.0;
+		if(NpcStats_VestanCallToArms(npc.index))
+		{
+			npc.m_flSpeed = 350.0;
+		}
+		else
+		{
+			npc.m_flSpeed = 300.0;
+		}
 		npc.m_flAttackHappens_bullshit = GetGameTime() + 10.0;
 		npc.m_flNextMeleeAttack = 0.0;
 		npc.m_flNextRangedAttack = 0.0;
@@ -304,7 +311,14 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 			npc.SetActivity("ACT_MP_RUN_ITEM1");
 			npc.m_iChanged_WalkCycle = 2;
 			npc.m_bisWalking = true;
-			npc.m_flSpeed = 310.0;
+			if(NpcStats_VestanCallToArms(npc.index))
+			{
+				npc.m_flSpeed = 350.0;
+			}
+			else
+			{
+				npc.m_flSpeed = 310.0;
+			}
 			npc.StartPathing();	
 			if(IsValidEntity(npc.m_iWearable1))
 				RemoveEntity(npc.m_iWearable1);
@@ -335,7 +349,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 						if(NpcStats_VestanCallToArms(npc.index))
 						{
 							damageDealt *= 2.0;
-							Custom_Knockback(npc.index, target, 1000.0, true, true); 
+							Custom_Knockback(npc.index, target, 500.0, true, true); 
 							npc.m_iAmmo += 2;
 						}
 						else
@@ -385,6 +399,29 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 			}
 		}		
 		return 0;
+	}
+
+	if(npc.m_iAmmo >= 1)
+	{
+		if(npc.m_iChanged_WalkCycle != 1)
+		{
+			npc.SetActivity("ACT_MP_RUN_ITEM1");
+			npc.m_iChanged_WalkCycle = 1;
+			npc.m_bisWalking = true;
+			if(NpcStats_VestanCallToArms(npc.index))
+			{
+				npc.m_flSpeed = 350.0;
+			}
+			else
+			{
+				npc.m_flSpeed = 300.0;
+			}
+			npc.StartPathing();	
+			if(IsValidEntity(npc.m_iWearable1))
+				RemoveEntity(npc.m_iWearable1);
+			npc.m_iWearable1 = npc.EquipItem("head", "models/weapons/c_models/c_russian_riot/c_russian_riot.mdl");
+			KillFeed_SetKillIcon(npc.index, "family_business");
+		}
 	}
 	if(gameTime > npc.m_flNextRangedAttack)
 	{
