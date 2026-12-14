@@ -8333,7 +8333,7 @@
 	}
 	"Voided Destructor Desc"
 	{
-		"en"	"Vestan Tanker now infected by the void. Their equipment now enhanced by the void.\n-Creates explosion that void afflicts all targets.\n-Performs stronger explosion when he receives a direct operation order \-(When signalled) slightly wider explosion range"
+		"en"	"Vestan Destructor now infected by the void. Their equipment now enhanced by the void.\n-Creates explosion that void afflicts all targets.\n-Performs stronger explosion when he receives a direct operation order \-(When signalled) slightly wider explosion range"
 	}
 	"Voided Airborn Explorer"
 	{
@@ -8342,6 +8342,14 @@
 	"Voided Airborn Explorer Desc"
 	{
 		"en"	"Even after Kahmlstein's sacrifice, something is still commanding the void to invade us.\n-Can jump at you.\nWhile midair:\n-they gain 3x damage, 3x range, give void affliction, and take less damage."
+	}
+	"Voided leader"
+	{
+		"en"	"Voided leader"
+	}
+	"Voided leader Desc"
+	{
+		"en"	"Even Leaders of Vesta's Leatheboot Scoutsquad couldnt escape the void. \n-They fire their shotgun rapidly.  \n-Every melee hit gives void, and every 5th hit knocks target back and regens 5 ammo. \n-They now give Squad Leader buff passivly around themselves. \n-(When signalled) They now shoot 2 shots rapidly, switch to their melee, and hit once doing knockback and regaining ammo. \n-And their buff range increases."
 	}
 	"Inquisitor Trainee"
 	{
