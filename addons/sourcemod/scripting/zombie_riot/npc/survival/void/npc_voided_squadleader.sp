@@ -147,7 +147,7 @@ methodmap VoidedSquadleader < CClotBody
 		if(NpcStats_VestanCallToArms(npc.index))
 		{
 			npc.m_flSpeed = 350.0;
-			npc.m_flBuffRange *= *1.5;
+			npc.m_flBuffRange *= 1.5;
 		}
 		else
 		{
