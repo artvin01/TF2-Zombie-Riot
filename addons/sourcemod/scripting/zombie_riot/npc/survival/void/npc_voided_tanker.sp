@@ -199,7 +199,7 @@ static void VoidedTanker_ClotThink(int iNPC)
 		}
 		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
 		{
-		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 5.0;
+		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
 			SensalGiveShield(npc.index, 2);
 		}
 	}
@@ -240,8 +240,8 @@ static void VoidedTanker_ClotThink(int iNPC)
 		}
 		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
 		{
-		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 5.0;
-			SensalGiveShield(npc.index, 2);
+		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
+			SensalGiveShield(npc.index, 1);
 		}
 	}
 	else
@@ -268,6 +268,11 @@ static void VoidedTanker_ClotThink(int iNPC)
 		{
 			SetEntityRenderMode(npc.m_iWearable4, RENDER_NORMAL);
 			SetEntityRenderColor(npc.m_iWearable4, 200, 0, 200, 255);
+		}
+		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
+		{
+		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 5.0;
+			SensalGiveShield(npc.index, 1);
 		}
 	}
 	if(npc.m_flNextDelayTime > GetGameTime(npc.index))
