@@ -532,7 +532,7 @@ void VoidedSquadleaderAOEbuff(VoidedSquadleader npc, float gameTime, bool mute =
 				{
 					static float pos2[3];
 					GetEntPropVector(entitycount, Prop_Data, "m_vecAbsOrigin", pos2);
-					if(GetVectorDistance(pos1, pos2, true) < (LEADER_BUFF_MAXRANGE * LEADER_BUFF_MAXRANGE))
+					if(GetVectorDistance(pos1, pos2, true) < (npc.m_flBuffRange * npc.m_flBuffRange))
 					{
 						ApplyStatusEffect(npc.index, entitycount, "Squad Leader", 15.0);
 						//Buff this entity.
@@ -566,14 +566,14 @@ void VoidedSquadleaderAOEbuff(VoidedSquadleader npc, float gameTime, bool mute =
 			}
 			static float UserLoc[3];
 			GetEntPropVector(npc.index, Prop_Data, "m_vecAbsOrigin", UserLoc);
-			spawnRing(npc.index, LEADER_BUFF_MAXRANGE * 2.0, 0.0, 0.0, 5.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 1.0, 6.0, 6.1, 1);
-			spawnRing_Vectors(UserLoc, 0.0, 0.0, 5.0, 0.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.75, 12.0, 6.1, 1, LEADER_BUFF_MAXRANGE * 2.0);	
+			spawnRing(npc.index, npc.m_flBuffRange * 2.0, 0.0, 0.0, 5.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 1.0, 6.0, 6.1, 1);
+			spawnRing_Vectors(UserLoc, 0.0, 0.0, 5.0, 0.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.75, 12.0, 6.1, 1, npc.m_flBuffRange * 2.0);	
 			if(!NpcStats_IsEnemySilenced(npc.index))
 				VoidArea_SpawnAbyss(pos);	
 			if(!mute)
 			{
-				spawnRing(npc.index, LEADER_BUFF_MAXRANGE * 2.0, 0.0, 0.0, 25.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.8, 6.0, 6.1, 1);
-				spawnRing(npc.index, LEADER_BUFF_MAXRANGE * 2.0, 0.0, 0.0, 35.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.7, 6.0, 6.1, 1);
+				spawnRing(npc.index, npc.m_flBuffRange * 2.0, 0.0, 0.0, 25.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.8, 6.0, 6.1, 1);
+				spawnRing(npc.index, npc.m_flBuffRange * 2.0, 0.0, 0.0, 35.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.7, 6.0, 6.1, 1);
 				npc.PlayMeleeWarCry();
 			}
 		}
