@@ -6240,6 +6240,9 @@ stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float min
 //Should only try to collide with players.
 public bool EnumeratePlayersOnly_Cleave(int entity, any iExclude)
 {
+	if(!IsValidEntity(entity))
+		return true;
+
 	if(!TraceRayHitPlayersOnly(entity, MASK_NPCSOLID, iExclude))
 		return true;
 
