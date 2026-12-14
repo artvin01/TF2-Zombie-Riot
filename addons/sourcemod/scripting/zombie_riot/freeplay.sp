@@ -256,7 +256,7 @@ int Freeplay_GetDangerLevelCurrent(int postWaves)
 	}
 	int DangerLevel = 1;
 
-	float DefaultChance = 0.02 * float(EnemyChance);
+	float DefaultChance = 0.025 * float(EnemyChance);
 	DefaultChance += 0.005 * float(postWaves - 41);
 	
 	if(DefaultChance > 0.49)
@@ -399,6 +399,7 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 			{
 				enemy.Index = NPC_GetByPlugin("npc_the_messenger");
 				enemy.Health = RoundToFloor((7000000.0 + HealthBonus) / 70.0 * float(Waves_GetRound() * 2) * MultiGlobalHighHealthBoss);
+				enemy.ExtraDamage = (f_FreeplayDamageExtra * 0.9);
 				enemy.Data = "wave_40";
 			}
 			case 9:	
@@ -677,8 +678,10 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Team = TFTeam_Red;
 		count = 1;
 
+		enemy.Health *= 0.4;
+
 		if(enemy.ExtraDamage)
-			enemy.ExtraDamage = 25.0;
+			enemy.ExtraDamage = 40.0;
 
 		enemy.ExtraSpeed = 1.25;
 		enemy.ExtraSize = 1.25;
