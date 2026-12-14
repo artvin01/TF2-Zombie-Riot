@@ -171,7 +171,7 @@ static void ClotThink(int iNPC)
 
 	int maxhealth = ReturnEntityMaxHealth(npc.index);
 	int health = GetEntProp(npc.index, Prop_Data, "m_iHealth");
-	int minhealth = maxhealth / (Rogue_Paradox_RedMoon() ? 8 : 4);
+	int minhealth = maxhealth / (Rogue_Paradox_RedMoon() ? 10 : 5);
 	if(health < minhealth)
 		health = minhealth;
 	
@@ -180,7 +180,7 @@ static void ClotThink(int iNPC)
 
 	npc.m_flSpeed = 50.0 + (hpRatiobad * 150.0);
 
-	fl_TotalArmor[npc.index] = 0.5 + (hpRatiobad * 0.5);
+	fl_TotalArmor[npc.index] = 0.6 + (hpRatiobad * 0.5);
 	
 	if(target > 0)
 	{
