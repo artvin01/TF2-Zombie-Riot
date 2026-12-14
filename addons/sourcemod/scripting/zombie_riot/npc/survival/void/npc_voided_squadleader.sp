@@ -569,7 +569,7 @@ void VoidedSquadleaderAOEbuff(VoidedSquadleader npc, float gameTime, bool mute =
 			spawnRing(npc.index, npc.m_flBuffRange * 2.0, 0.0, 0.0, 5.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 1.0, 6.0, 6.1, 1);
 			spawnRing_Vectors(UserLoc, 0.0, 0.0, 5.0, 0.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.75, 12.0, 6.1, 1, npc.m_flBuffRange * 2.0);	
 			if(!NpcStats_IsEnemySilenced(npc.index))
-				VoidArea_SpawnAbyss(pos);	
+				VoidArea_SpawnAbyss(pos1);	
 			if(!mute)
 			{
 				spawnRing(npc.index, npc.m_flBuffRange * 2.0, 0.0, 0.0, 25.0, "materials/sprites/laserbeam.vmt", r, g, b, a, 1, 0.8, 6.0, 6.1, 1);
