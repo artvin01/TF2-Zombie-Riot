@@ -230,7 +230,7 @@ public void VoidedVanguard_ClotThink(int iNPC)
 					{
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, ShouldNpcDealBonusDamage(target) ? 1500.0 : 1275.0, DMG_CLUB);
-          				Elemental_AddVoidDamage(target, npc.index, 500, true, false);
+						Elemental_AddVoidDamage(target, npc.index, 500, true, false);
 					}
 				}
 

@@ -199,7 +199,7 @@ static void VoidedTanker_ClotThink(int iNPC)
 		}
 		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
 		{
-		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
+			npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
 			SensalGiveShield(npc.index, 2);
 		}
 	}
@@ -240,7 +240,7 @@ static void VoidedTanker_ClotThink(int iNPC)
 		}
 		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
 		{
-		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
+			npc.m_flShieldRegenCD = GetGameTime(npc.index) + 4.0;
 			SensalGiveShield(npc.index, 1);
 		}
 	}
@@ -271,7 +271,7 @@ static void VoidedTanker_ClotThink(int iNPC)
 		}
 		if(GetGameTime(npc.index) >= npc.m_flShieldRegenCD)
 		{
-		    npc.m_flShieldRegenCD = GetGameTime(npc.index) + 5.0;
+			npc.m_flShieldRegenCD = GetGameTime(npc.index) + 5.0;
 			SensalGiveShield(npc.index, 1);
 		}
 	}

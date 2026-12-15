@@ -215,7 +215,7 @@ static void ClotThink(int iNPC)
 					{
 						float damage = 100.0 * hpRatio * 2;
 						if(ShouldNpcDealBonusDamage(target))
-							damage *= 4.0;
+							damage *= 2.0;
 
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB);

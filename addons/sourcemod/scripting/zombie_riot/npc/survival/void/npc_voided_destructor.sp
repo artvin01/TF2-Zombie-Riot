@@ -1,6 +1,6 @@
 #pragma semicolon 1 //aura range is bigger than signalled range. instead of burn it does alot of void afflliction
 #pragma newdecls required
- 
+
 static const char g_DeathSounds[][] = {
 	"npc/combine_soldier/die1.wav",
 	"npc/combine_soldier/die2.wav",
@@ -102,22 +102,22 @@ methodmap VoidedDestructor < CSeaBody
 		npc.m_iWearable1 = npc.EquipItem("weapon_bone", "models/workshop/weapons/c_models/C_Crossing_Guard/C_Crossing_Guard.mdl");
 		SetVariantString("0.8");
 		AcceptEntityInput(npc.m_iWearable1, "SetModelScale");
-	    SetEntityRenderColor(npc.m_iWearable1, 200, 50, 255, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 200, 50, 255, 255);
 
 		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/medic/robo_medic_physician_mask/robo_medic_physician_mask.mdl");
 		SetVariantString("1.5");
 		AcceptEntityInput(npc.m_iWearable2, "SetModelScale");
-	    SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
+		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
 
 		npc.m_iWearable3 = npc.EquipItem("partyhat", "models/workshop/player/items/soldier/thief_soldier_helmet/thief_soldier_helmet.mdl");
 		SetVariantString("1.25");
 		AcceptEntityInput(npc.m_iWearable3, "SetModelScale");
-	    SetEntityRenderColor(npc.m_iWearable3, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable3, 200, 0, 200, 255);
 
 		npc.m_iWearable4 = npc.EquipItem("head", "models/workshop/player/items/demo/sbox2014_juggernaut_jacket/sbox2014_juggernaut_jacket.mdl");
 		SetVariantString("1.0");
 		AcceptEntityInput(npc.m_iWearable4, "SetModelScale");
-	    SetEntityRenderColor(npc.m_iWearable4, 150, 0, 150, 255);
+		SetEntityRenderColor(npc.m_iWearable4, 150, 0, 150, 255);
 
 		npc.m_flMeleeArmor = 1.0;
 		npc.m_flRangedArmor = 0.65;
@@ -180,7 +180,7 @@ static void VoidedDestructor_ClotThink(int iNPC)
 			float speed = 0.6;
 			if(NpcStats_VestanCallToArms(npc.index))
 				speed *= 0.6;
-				radius = 500.0;
+			radius = 500.0;
 
 			npc.PlayExplosionSound();
 			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 255, 175, 1, speed, 10.0, 0.1, 1, 640.0);

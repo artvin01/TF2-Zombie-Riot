@@ -8318,7 +8318,8 @@
 	}
 	"Voided Perro Desc"
 	{
-		"en"	"A "dog" that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
+
+		"en"	"A ''dog'' that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
 		"ko" 	"공허에 감염당한 ''개''입니다.\n-체력이 감소할 수록 피해량과 저항력이 5배까지 증가, 대신 이동 속도가 감소\n-붉은 달(로그2): 상한이 10배로 증가"
 	}
 	"Voided Inquisitor Trainee"
