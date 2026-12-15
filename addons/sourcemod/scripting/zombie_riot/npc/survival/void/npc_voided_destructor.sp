@@ -180,7 +180,7 @@ static void VoidedDestructor_ClotThink(int iNPC)
 			float speed = 0.6;
 			if(NpcStats_VestanCallToArms(npc.index))
 				speed *= 0.6;
-				radius = 500.0;
+			radius = 500.0;
 
 			npc.PlayExplosionSound();
 			spawnRing_Vectors(vecMe, radius, 0.0, 0.0, 100.0, "materials/sprites/laserbeam.vmt", 200, 50, 255, 175, 1, speed, 10.0, 0.1, 1, 640.0);
