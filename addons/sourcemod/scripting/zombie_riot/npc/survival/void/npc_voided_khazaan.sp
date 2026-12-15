@@ -125,8 +125,6 @@ methodmap VoidedKhazaan < CClotBody
 		func_NPCOnTakeDamage[npc.index] = view_as<Function>(VoidedKhazaan_OnTakeDamage);
 		func_NPCThink[npc.index] = view_as<Function>(VoidedKhazaan_ClotThink);
 		
-		npc.m_flVoidDamagePlus = damageDealt / 2;
-		
 		npc.StartPathing();
 		npc.m_flSpeed = 280.0;
 
@@ -259,6 +257,8 @@ public void VoidedKhazaan_NPCDeath(int entity)
 
 void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, float distance)
 {
+	npc.m_flVoidDamagePlus = damageDealt / 2;
+
 	if(npc.m_flAttackHappens)
 	{
 		if(npc.m_flAttackHappens < gameTime)
