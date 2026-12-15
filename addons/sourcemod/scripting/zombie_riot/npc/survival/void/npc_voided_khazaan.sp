@@ -257,7 +257,6 @@ public void VoidedKhazaan_NPCDeath(int entity)
 
 void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, float distance)
 {
-	npc.m_flVoidDamagePlus = damageDealt / 2;
 
 	if(npc.m_flAttackHappens)
 	{
@@ -279,6 +278,7 @@ void VoidedKhazaanSelfDefense(VoidedKhazaan npc, float gameTime, int target, flo
 				if(IsValidEnemy(npc.index, target))
 				{
 					float damageDealt = 30.0;
+					npc.m_flVoidDamagePlus = damageDealt / 2;
 					npc.m_flVoidDamagePlus += (npc.m_flVoidDamagePlus / 10);
 					if(npc.m_iOverlordComboAttack >= 2)
 					{
