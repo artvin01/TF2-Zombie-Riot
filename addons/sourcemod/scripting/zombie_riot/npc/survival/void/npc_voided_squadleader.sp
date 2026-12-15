@@ -368,7 +368,7 @@ static int VoidedSquadleaderSelfDefense(VoidedSquadleader npc, float gameTime, i
 						}
 						if(ShouldNpcDealBonusDamage(target))
 							damageDealt *= 2.5;
-          				Elemental_AddVoidDamage(target, npc.index, 25, true, false);
+						Elemental_AddVoidDamage(target, npc.index, 25, true, false);
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

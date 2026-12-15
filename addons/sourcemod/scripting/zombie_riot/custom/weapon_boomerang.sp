@@ -198,7 +198,7 @@ public void Weapon_Boomerang_Touch(int entity, int target)
 		RemoveEntity(entity);
 		return;
 	}
-	 
+	
 			
 	//we dont want it to count allies as enemies so we temp set it to false.
 	b_NpcIsTeamkiller[entity] = false;
