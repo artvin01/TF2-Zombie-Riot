@@ -136,21 +136,17 @@ methodmap VoidedKhazaan < CClotBody
 		
 		int skin = 1;
 		SetEntProp(npc.index, Prop_Send, "m_nSkin", skin);
-	
-
-		npc.m_iWearable1 = npc.EquipItem("head", "models/workshop_partner/player/items/all_class/sd_tattoos/sd_tattoos_heavy.mdl");
 		
-		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/heavy/jul13_katyusha/jul13_katyusha.mdl");
+		npc.m_iWearable1 = npc.EquipItem("head", "models/workshop/player/items/heavy/jul13_katyusha/jul13_katyusha.mdl");
 
-		npc.m_iWearable3 = npc.EquipItem("head", "models/workshop/player/items/all_class/short2014_all_mercs_mask/short2014_all_mercs_mask_heavy.mdl");
+		npc.m_iWearable2 = npc.EquipItem("head", "models/workshop/player/items/all_class/short2014_all_mercs_mask/short2014_all_mercs_mask_heavy.mdl");
+
 		SetEntProp(npc.m_iWearable1, Prop_Send, "m_nSkin", skin);
 		SetEntProp(npc.m_iWearable2, Prop_Send, "m_nSkin", skin);
-		SetEntProp(npc.m_iWearable3, Prop_Send, "m_nSkin", skin);
 
 		SetEntityRenderColor(npc.index, 200, 0, 200, 255);
-		SetEntityRenderColor(npc.m_iWearable1, 200, 0, 200, 255);
+		SetEntityRenderColor(npc.m_iWearable1, 100, 0, 100, 255);
 		SetEntityRenderColor(npc.m_iWearable2, 100, 0, 100, 255);
-		SetEntityRenderColor(npc.m_iWearable3, 100, 0, 100, 255);
 		
 		return npc;
 	}
