@@ -8309,7 +8309,7 @@
 	}
 	"Voided Perro Desc"
 	{
-		"en"	"A "dog" that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
+		"en"	"A ''dog'' that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
 	}
 	"Voided Inquisitor Trainee"
 	{
