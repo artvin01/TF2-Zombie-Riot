@@ -57,7 +57,7 @@ async function parse_waveset(file) {
         "authors.format": "Format by: %s",
         "authors.raid": "Raidboss by: %s",
         "item_on_win": "Item on win: %s",
-        "character_hired_by": "Hired by: %m", // Not usually shown in chat but rather in revive messages
+        "character_hired_by": "Mercenaries hired by %m in lore", // Not usually shown in chat but rather in revive messages
         "desc": "%s"
     }
     for (const [key, entry] of Object.entries(wd_template)) {
@@ -126,7 +126,7 @@ function update_wave_display() {
         wave_bar.style["border-radius"] = "5px 0px 0px 5px";
     }
 
-    document.title = `ZR Encyclopedia - ${waveset_data["name"]}`;
+    document.title = `ZR Wiki - ${waveset_data["name"]}`;
     waveset_name_inner.innerHTML = waveset_data["name"];
 
     const npc_container = document.getElementById("npc_container");

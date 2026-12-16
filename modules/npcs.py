@@ -23,7 +23,7 @@ def map_flags(flags: list[str]) -> str:
             mapped += f"{modules.shared.FLAG_MAPPINGS[flag]}{", " * int(i != len(flags)-1)}"
     return mapped
 
-util.log("Parsing NPCs into an encyclopedia...")
+util.log("Parsing NPCs...")
 NPCS_BY_CATEGORY = json.loads(util.read("gh-pages/data/npcs_by_category.json"))
 npc_list_html = ""
 for category, npc_list in sorted(NPCS_BY_CATEGORY.items()):

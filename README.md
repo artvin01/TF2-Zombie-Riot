@@ -1,26 +1,27 @@
 # tf2_zr_wikigen
 *https://artvin01.github.io/TF2-Zombie-Riot/*  
-Automatic encyclopedia generator for https://github.com/artvin01/TF2-Zombie-Riot.  
+Automatic wiki generator for https://github.com/artvin01/TF2-Zombie-Riot made by [esque](https://github.com/squarebracket-s).  
 Icon source: https://github.com/feathericons/feather  
 
 # Running locally
 ## Prerequisites 
 - [Open Asset Import Library (assimp)](https://github.com/assimp/assimp/)  
 
-By default, only custom ZR models are used. To include TF2 models, unpack the models directory of `tf2_misc_dir.vpk` into `models/models/`. You don't really need to do this since the generated icons of those models are already shipped in `gh-pages/tf_icons/`.  
-The file structure should look like this:  
-```
-└── models/
-    └── models/
-        ├── bots
-        ├── buildables
-        ├── class_menu
-        ├── crafting
-        └── [...]
-```
+> [!NOTE]
+> By default, only custom ZR models are used. To include TF2 models, unpack the models directory of `tf2_misc_dir.vpk` into `models/models/`. You don't really need to do this since the generated icons of those models are already shipped in `gh-pages/tf_icons/`.  
+> The file structure should look like this:  
+>```
+>└── models/
+>    └── models/
+>        ├── bots
+>        ├── buildables
+>        ├── class_menu
+>        ├── crafting
+>        └── [...]
+>```
 
 ## Installation
-Recommended Python version: 3.14
+> Recommended Python version: 3.14
 ```bash
 git clone https://github.com/artvin01/TF2-Zombie-Riot -b wiki_gen; cd TF2-Zombie-Riot
 python -m venv .venv
@@ -58,7 +59,7 @@ Expected output:
 - `SCOPE=static,phrase,wavesets,npcs,items,embeds,music,skilltree,statusfx`: Limit which parts of the wiki are generated. **Modules will load dependencies as needed.**  
 - `DEBUG=npcs,wavesets,weaponpap,weaponicon`: Show more info for specified category.  
   Waveset-specific config:  
-- `FILESCOPE`: Limit waveset data generation to a specific config file, e.g. `FILESCOPE=maps/zr_matrix.cfg`. (excluded: maps/zr_holdout.cfg, maps/arena_.cfg)  
+- `FILESCOPE`: Limit waveset data generation to a specific config file, e.g. `FILESCOPE=maps/zr_matrix.cfg`. (always excluded[^1]: `maps/zr_holdout.cfg`, `maps/*_.cfg`[^2])  
 - `TYPESCOPE=Setup,Custom,Rogue,Betting,Construction`: Limit waveset data generation to a specific type of config file.  
 
 To generate the wiki, simply run
@@ -71,3 +72,8 @@ To generate the wiki, simply run
 All generated files will be put in `gh-pages/`.  
 Static ones are located in `docs/` and are copied to `gh-pages` upon generation. The `tf_icons` directory is an exception to that.  
 Use the `clear_page.py` script to remove all automatically generated content in `gh-pages`.  
+  
+  
+  
+[^1]: These map configs are either unsupported or unused.
+[^2]: Except for <code>maps/vsh_.cfg</code>.

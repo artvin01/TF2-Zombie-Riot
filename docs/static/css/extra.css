@@ -1,0 +1,15 @@
+/* Main page stuff/manually written css in the future */
+
+
+/* quote blocks taken from: .block-desc_container in items.css */
+.ex_notice {
+    padding-left: .75em;
+    margin-bottom: 15px;
+    border-left: 5px hsl(205, 33%, 20%) solid;
+}
+
+.ex_warn {
+    padding-left: .75em;
+    margin-bottom: 15px;
+    border-left: 5px hsl(46, 33%, 20%) solid; /* some kinda warning-ish color but still 20% lightness like block-desc */
+}

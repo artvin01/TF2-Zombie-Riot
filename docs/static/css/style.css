@@ -1,13 +1,9 @@
-/* currently used for rogue coloring only & niche music entries */
+/* currently used for rogue coloring only, niche music entries and stuff in item descriptions */
 @import url("morecolors.css");
 
+@import url("extra.css");
+
 :root {
-/*    --ash-grey: #b4b8abff;
-    --deep-space-blue: #153243ff;
-    --yale-blue: #284b63ff;
-    --ivory: #f4f9e9ff;
-    --soft-linen: #eef0ebff;
-*/
     --bg-light: #b4b8abff;
     --bg-dark: #181a1bff;
     --text-dark: #ccc8c1ff;

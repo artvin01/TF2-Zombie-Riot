@@ -770,7 +770,7 @@ def rogue_item_modal(name: str, obj: dict[str, str] | str | None = None):
     return util.fill_template(util.read("templates/rogue/rogue_item.html"),context)
 
 def add_artifact(name: str, obj: dict[str,str], a_from: str):
-    a_id = util.id_from_str(name)
+    a_id = util.id_from_str(name) # no need to add desc as a differing factor since "{name} Desc" = desc
     if a_id in ARTIFACTS:
         ARTIFACTS[a_id]["from"] += f", {a_from}"
     else:
@@ -778,8 +778,7 @@ def add_artifact(name: str, obj: dict[str,str], a_from: str):
             "name": util.get_key(name), 
             "description": util.get_key(f"{name} Desc"), 
             "from": a_from,
-            #"id": util.id_from_str(name+a_from)
-            "id": a_id # no need to add desc as a differing factor since "{name} Desc" = desc
+            "id": a_id
         }
 
 def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name: str, floor_name: str, rogue_num: str) -> str:
@@ -805,7 +804,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
             "desc": f'{key_text}\n{sdesc}'
         }
     else:
-        # tool tip with info
+        # tooltip with info
         context = {
             "name": sname,
             "desc": f'{key_text}\n{sdesc}'
@@ -1070,6 +1069,7 @@ def parse_const_resource(name: str, obj: dict[str, str]):
 def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str, str]:
     """
     # Const 2 Structure
+    not fully supported yet
     Construction
         Setup
             cash ✓
@@ -1225,7 +1225,7 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     wd = defaultdict(str,data)
     context = {
         "startcash": wd["Setup"]["cash"],
-        "wavesetlistname": "Construction 2 (incomplete info)",
+        "wavesetlistname": "Construction 2",
         "wavesetlistdata": info_html,
         "character_hired_by": util.apply_morecolors("{white}Bob the First") # Hardcoding :D
     }
@@ -1280,7 +1280,8 @@ for name, html in html_otherset.items():
     util.write(f"gh-pages/{name.lower()}.html", util.fill_template(util.read("templates/waveset/mapset_list.html"),context))
 
 context = {
-    "parse_run": f"\n<sub>Code parsed at {datetime.now().strftime('%H:%M:%S %d.%m.%Y')} H:M:S D.M.Y {time.tzname[time.daylight]}</sub><br><sub>Source repository commit <a href=\"https://github.com/artvin01/TF2-Zombie-Riot/commit/{COMMIT_SHA}\">artvin01/TF2-Zombie-Riot@{COMMIT_SHA_SHORT}</a></sub>",
+    # should be moved into a separate file at some point..
+    "parse_run": f"Code parsed at {datetime.now().strftime('%H:%M:%S %d.%m.%Y')} H:M:S D.M.Y {time.tzname[time.daylight]}</sub><br><sub>Source repository commit <a href=\"https://github.com/artvin01/TF2-Zombie-Riot/commit/{COMMIT_SHA}\">artvin01/TF2-Zombie-Riot@{COMMIT_SHA_SHORT}</a><br>",
     ".html": util.FILEEND # remove .html ending in links if parsing in CI
 }
 util.write("gh-pages/index.html", util.fill_template(util.read("templates/index.html"),context))
