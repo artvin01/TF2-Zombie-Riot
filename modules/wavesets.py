@@ -646,7 +646,8 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     for entry in output:
         if entry["type"] == "npc":
             context = {
-                "npc_name": f"{util.html_img(entry["img"])} {entry["prefix"]} {entry["display_name"]}",
+                "npc_name": f"{entry["prefix"]} {entry["display_name"]}",
+                "npc_icon": util.html_img(entry["img"]),
                 "plugin_name": "",
                 "flags": "",
                 "desc": entry["extra_info"],
