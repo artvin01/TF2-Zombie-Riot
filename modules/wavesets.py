@@ -349,7 +349,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
             image = modules.shared.get_npc_icon(npc_data.icon)
 
             if npc_data.category != "Type_Hidden":
-                desc = f"<div class=\"flex_break\"></div>\n{util.divfornewline(npc_data.description)}"
+                desc = f"<div class=\"flex_break\"></div>{util.divfornewline(npc_data.description)}"
         else:
             # temporarily an actual missing image
             image = "missing.png" # npc not found at all. this only happens when parse_wave has force=true
@@ -576,17 +576,17 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
     if "Waves" in waveset_list: # list of wavesets
         wavesets = waveset_list["Waves"]
         # Outline
-        wavesetlist_html += "<ul>\n"
+        wavesetlist_html += "<ul>"
         for waveset_name in wavesets:
-            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}\">{waveset_name}</a></li>\n"
-        wavesetlist_html += "</ul>\n"
+            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}\">{waveset_name}</a></li>"
+        wavesetlist_html += "</ul>"
         if map_mode:
             n = filename.split("/")[-1].replace(".cfg","")
             html_mapsets += f"<li><a href=\"{n}{util.FILEEND}\">{n}</a></li>"
 
         # Modifier outline
         if "Modifiers" in waveset_list:
-            wavesetlist_html += "<h2>Modifiers</h2>\n"
+            wavesetlist_html += "<h2>Modifiers</h2>"
             for modifier in waveset_list["Modifiers"]:
                 data = waveset_list["Modifiers"][modifier]
                 desc = util.get_key(data["desc"]).replace("\\n","\n")
@@ -594,7 +594,7 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
                 lvl = round(float(data["level"])*1000) # waves.sp line 1018: vote.Level = RoundFloat(kv.GetFloat("level", 1.0) * 1000.0);
                 context = {
                     "name": modifier,
-                    "data_modifier": f"<div>Level: {lvl}</div>\n{util.divfornewline(desc)}\n"
+                    "data_modifier": f"<div>Level: {lvl}</div>{util.divfornewline(desc)}"
                 }
                 wavesetlist_html += util.fill_template(util.read("templates/waveset/modifier_preview.html"), context)
 
@@ -641,7 +641,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw))
 
     # Generate a table out of data
-    bettingdata = "<table>\n<tr>\n<th>Budget</th>\n<th>Count</th>\n<th>NPC</th>\n</tr>\n"
+    bettingdata = "<table><tr><th>Budget</th><th>Count</th><th>NPC</th></tr>"
     output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False)
     for entry in output:
         if entry["type"] == "npc":
@@ -653,7 +653,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
                 "li": "div"
             }
             npcdata = util.fill_template(util.read("templates/npc/npc_preview.html"),context)
-            bettingdata += f"<tr>\n<td>{entry["delay"]}</td>\n<td>{entry["count"]}</td>\n<td>{npcdata}</td>\n</tr>\n"
+            bettingdata += f"<tr><td>{entry["delay"]}</td><td>{entry["count"]}</td><td>{npcdata}</td></tr>"
     bettingdata += "</table>"
 
     n = name.split("/")[-1].replace(".cfg","")
@@ -664,7 +664,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     assert mm is not None
     MUSIC_BY_TITLE[mm["musictitle"]]=mm
     betting_music = util.musicmodal_to_html(mm)
-    desc = '<div style="margin-bottom: 1em;margin-top:1em;">Higher budget means more powerful NPC group</div>\n'
+    desc = '<div style="margin-bottom: 1em;margin-top:1em;">Higher budget means more powerful NPC group</div>'
     context = {
         "wavesetlistdata": betting_music + desc + bettingdata,
     }
@@ -694,13 +694,13 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
     """
     info_html: str = ""
 
-    info_html += "<h2>Starting artifacts</h2>\n"
+    info_html += "<h2>Starting artifacts</h2>"
     for artifact in data["Setup"]["Starting"].keys():
         info_html += rogue_item_modal(artifact)
 
     # All Artifacts
     rogue_num = int(data["Rogue"]["roguestyle"])+1
-    info_html += "<h2>Artifacts</h2>\n"
+    info_html += "<h2>Artifacts</h2>"
     for artifact, a_data in data["Rogue"]["Artifacts"].items():
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
@@ -708,17 +708,17 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
         add_artifact(artifact, a_data, f"Rogue {rogue_num}")
 
     # Curses
-    info_html += "<h2>Curses</h2>\n"
+    info_html += "<h2>Curses</h2>"
     for curse in data["Rogue"]["Curses"].keys():
         info_html += rogue_item_modal(curse)
 
     # Floors
-    info_html += "<h2>Floors</h2>\n"
+    info_html += "<h2>Floors</h2>"
     for idx, (floor_name, floor_data) in enumerate(data["Rogue"]["Floors"].items()):
         rooms = floor_data["rooms"]
         dd = defaultdict(str, floor_data)
-        key_text = f"<div>Only with{"out"*int(dd["keyinverse"]=="1")} key: {dd["key"]}</div>\n" if "key" in floor_data else ""
-        info_html += f"<h3>{idx+1}. {floor_name}</h3>\n{key_text}<div>{rooms} room{"s"*int(int(rooms)>1)}</div>\n"
+        key_text = f"<div>Only with{"out"*int(dd["keyinverse"]=="1")} key: {dd["key"]}</div>" if "key" in floor_data else ""
+        info_html += f"<h3>{idx+1}. {floor_name}</h3>{key_text}<div>{rooms} room{"s"*int(int(rooms)>1)}</div>"
 
         for entry, val in floor_data.items():
             if "music" in entry:
@@ -727,13 +727,13 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
                 MUSIC_BY_TITLE[modal["musictitle"]] = modal
                 info_html += f"{entry.split("_")[0].title()}: {util.musicmodal_to_html(modal)}"
 
-        info_html += "<ul>\n"
+        info_html += "<ul>"
         for sname, sdata in floor_data["Stages"].items():
             info_html = parse_rogue_stage(info_html,sname,sdata,name,floor_name,rogue_num)
-        info_html += "</ul>\n<h4>Final</h4>\n<ul>\n"
+        info_html += "</ul><h4>Final</h4><ul>"
         for sname, sdata in floor_data["Final"].items():
             info_html = parse_rogue_stage(info_html,sname,sdata,name,floor_name,rogue_num)
-        info_html += "</ul>\n"
+        info_html += "</ul>"
 
     # List in rogue.html
     n = name.split("/")[-1].replace(".cfg","")
@@ -758,7 +758,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 def rogue_item_modal(name: str, obj: dict[str, str] | str | None = None):
     desc = util.divfornewline(util.apply_morecolors(util.get_key(f"{name} Desc")))
     if type(obj) is str: # keyonwin in const
-        desc += f"\n<div>{obj}</div>\n"
+        desc += f"\n<div>{obj}</div>"
     elif obj is None:
         obj = {}
     context = {
@@ -788,7 +788,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
     sname=util.get_key(snameraw)
     sd = defaultdict(str, sdata)
     util.log(f"    {sname}{" "*(35-len(sname))}| {sd["wave"] if "wave" in sdata else "-"}")
-    key_text = f"<div>Only with{"out"*int(sd["keyinverse"]=="1")} key: {sd["key"]}</div>\n" if "key" in sdata else ""
+    key_text = f"<div>Only with{"out"*int(sd["keyinverse"]=="1")} key: {sd["key"]}</div>" if "key" in sdata else ""
     if "wave" in sdata:
         # waveset viewer link
         wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{sdata["wave"]}.cfg")
@@ -829,7 +829,7 @@ def parse_const(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 def parse_const_stage(info_html: str, cfgfile: str, keyonwin: str, attacknum: str, constnum: int) -> str:
     util.log(f"    Attack {attacknum}{" "*(35-len(f"Attack {attacknum}"))}| {cfgfile}")
 
-    key_text = f"<div>Key on win: {keyonwin}</div>\n" if keyonwin!="" else ""
+    key_text = f"<div>Key on win: {keyonwin}</div>" if keyonwin!="" else ""
 
     # waveset viewer link
     wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{cfgfile}.cfg")
@@ -951,59 +951,59 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html = ""
 
     # Starting Artifacts
-    info_html += "<h2>Starting Artifacts</h2>\n"
+    info_html += "<h2>Starting Artifacts</h2>"
     for artifact in data["Setup"]["Starting"].keys():
         info_html += rogue_item_modal(artifact)
 
     # All Artifacts
-    info_html += "<h2>Artifacts</h2>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Artifacts</h2>"
+    info_html += "<ul>"
     for artifact, a_data in data["Construction"]["Artifacts"].items():
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
         add_artifact(artifact, a_data, "Construction 1")
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # All Research
-    info_html += "<h2>Research</h2>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Research</h2>"
+    info_html += "<ul>"
     for research in data["Construction"]["Research"]:
         if defaultdict(str, data["Construction"]["Research"][research])["hidden"]=="1":
             continue
         info_html += parse_const_research(research,data["Construction"]["Research"][research])
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # All Resources
-    info_html += f"<h2>Resources</h2>\n<div>Max resources: {data["Construction"]["resourcecount"]}"
-    info_html += "<ul>\n"
+    info_html += f"<h2>Resources</h2><div>Max resources: {data["Construction"]["resourcecount"]}"
+    info_html += "<ul>"
     for resource in data["Construction"]["Resources"]:
         info_html += parse_const_resource(resource,data["Construction"]["Resources"][resource])
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # Random music
-    info_html += "<h2>Music</h2>\n<div>Different cases have different parts of a song.</div>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Music</h2><div>Different cases have different parts of a song.</div>"
+    info_html += "<ul>"
     for music in data["Construction"]["RandomMusic"]:
         info_html += parse_random_music(data["Construction"]["RandomMusic"][music])
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # Attacks
-    info_html += "<h2>Attacks</h2>\n"
+    info_html += "<h2>Attacks</h2>"
     attacknum = "?"
     for attacknum, waves in data["Construction"]["Attacks"].items():
-        info_html += f"<h3>Attack {attacknum}</h3>\n"
+        info_html += f"<h3>Attack {attacknum}</h3>"
 
-        info_html += "<ul>\n"
+        info_html += "<ul>"
         for file,keyonwin in waves.items():
             info_html = parse_const_stage(info_html,file,keyonwin,attacknum,1)
-        info_html += "</ul>\n"
+        info_html += "</ul>"
 
-    info_html += "<h2>Final Attack</h2>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Final Attack</h2>"
+    info_html += "<ul>"
     for file, keyonwin in data["Construction"]["FinalAttack"].items():
         info_html = parse_const_stage(info_html, file, keyonwin, attacknum, 1)
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # List in construction.html
     n = name.split("/")[-1].replace(".cfg","")
@@ -1028,7 +1028,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
 
 def parse_const_research(name: str, obj: dict[str, Any]):
     dd=defaultdict(str,obj)
-    key_text = f"<div>Required research: {dd["key"]}</div>\n" if dd["key"]!="" else ""
+    key_text = f"<div>Required research: {dd["key"]}</div>" if dd["key"]!="" else ""
     fulldesc = key_text + util.get_key(f"{name} Desc")
 
     cost_text = ""
@@ -1058,8 +1058,8 @@ def parse_const_resource(name: str, obj: dict[str, str]):
         "cost": "",
         "desc": f"""<div>Min. distance away from base: {obj["distance"]}hu</div>
                 <div>Appearance rate: {obj["common"]}</div>
-                <div>Health: {obj["health"]}HP (scaling)</div>
-                <div>Min. damage required: {obj["defense"]}HP (no scaling)</div>
+                <div>Health: {obj["health"]}HP <sup>(scaled)</sup></div>
+                <div>Min. damage required: {obj["defense"]}HP <sup>(not scaled)</sup></div>
                 """
     }
     return util.fill_template(util.read("templates/const/const_item.html"),context)
@@ -1173,23 +1173,23 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
 
 
     # Starting Artifacts
-    info_html += "<h2>Starting Artifacts</h2>\n"
+    info_html += "<h2>Starting Artifacts</h2>"
     for artifact,keyonwin in data["Setup"]["Starting"].items():
         info_html += rogue_item_modal(artifact,keyonwin)
 
     # All Artifacts
-    info_html += "<h2>Artifacts</h2>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Artifacts</h2>"
+    info_html += "<ul>"
     for artifact, a_data in data["Dungeon"]["Artifacts"].items():
         if defaultdict(str, a_data)["hidden"]=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
         add_artifact(artifact, a_data, "Construction 2")
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # Random music
-    info_html += "<h2>Music</h2>\n"
-    info_html += "<ul>\n"
+    info_html += "<h2>Music</h2>"
+    info_html += "<ul>"
     # Setup Music
     modal = util.music_modal(data["Dungeon"]["music_setup"])
     assert modal is not None
@@ -1197,22 +1197,22 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html += f"Setup: {util.musicmodal_to_html(modal)}"
     for music in data["Dungeon"]["RandomMusic"]:
         info_html += parse_random_music(data["Dungeon"]["RandomMusic"][music])
-    info_html += "</ul>\n"
+    info_html += "</ul>"
 
     # Raids
-    info_html += "<h2>Raids</h2>\n"
+    info_html += "<h2>Raids</h2>"
     for attacknum, waves in data["Dungeon"]["Raids"].items():
         try:
             int(attacknum)
         except ValueError:
             continue
 
-        info_html += f"<h3>Attack {attacknum}</h3>\n"
+        info_html += f"<h3>Attack {attacknum}</h3>"
 
-        info_html += "<ul>\n"
+        info_html += "<ul>"
         for file,keyonwin in waves.items():
             info_html = parse_const_stage(info_html,file,keyonwin,attacknum,2)
-        info_html += "</ul>\n"
+        info_html += "</ul>"
 
     # List in construction.html
     n = name.split("/")[-1].replace(".cfg","")

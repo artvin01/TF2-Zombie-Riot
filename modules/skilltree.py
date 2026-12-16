@@ -57,7 +57,6 @@ def skill_block(x:int, y:int, skill: dict[str,Any], skill_json:list[dict[str,str
                     else:
                         ny+=1*PARSECFG.get(subskill,1)
 
-            #skill_md += f'{" "*depth}{subskill}["{desc}"]\n'
             util.log(f"{subskill:<10} {data["name"]:<32} {(nx,ny)}")
             skill_json.append({
                 "name": util.get_key(data["name"]),

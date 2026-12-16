@@ -120,7 +120,7 @@ class BaseNPC:
 
             desc_key = f"{self.name} Desc"
             # Lots of NPCs with intentionally missing descriptions, hence silent=True
-            self.description: str = util.get_key(desc_key, empty_on_fail=True, silent=True)#.replace("\\n", "<div class=\"flex_break\"></div>\n")
+            self.description: str = util.get_key(desc_key, empty_on_fail=True, silent=True)
 
             # may be a problem if for example a file has multiple npcs with one that doesn't have the logic
             self.has_prefix_logic: bool = PREFIX_STR in self.FILE_DATA

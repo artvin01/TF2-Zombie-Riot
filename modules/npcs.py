@@ -31,7 +31,7 @@ for category, npc_list in sorted(NPCS_BY_CATEGORY.items()):
     if category != "Type_Hidden":
         npc_list_html += util.fill_template(util.read("templates/npc/category_block_start.html"),{"key":category_name})
         if category == "Type_Raid":
-            npc_list_html += '<div style="margin-bottom:1em;">This assumes you are on the final encounter unless stated otherwise.</div>\n'
+            npc_list_html += '<div style="margin-bottom:1em;">This assumes you are on the final encounter unless stated otherwise.</div>'
         for npc in sorted(npc_list, key=lambda npc: npc["name"]):
             context = {}
             music = ""
@@ -47,7 +47,7 @@ for category, npc_list in sorted(NPCS_BY_CATEGORY.items()):
 
             npc_list_html += util.fill_template(util.read("templates/npc/npc_preview.html"),context)
 
-        npc_list_html += "</details>\n"
+        npc_list_html += "</details>"
 
 context = {
     "npcdata": npc_list_html

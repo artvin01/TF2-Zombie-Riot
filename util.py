@@ -379,4 +379,16 @@ def divfornewline(string:str):
     Separates strings into divs by line.
     NOTE: Doesn't take \\\\n
     """
-    return f"<div>{"</div><div>".join(string.splitlines())}</div>\n"
+    return f"<div>{"</div><div>".join(string.splitlines())}</div>"
+
+
+# --------------------------- EMBEDS---------------------------
+# Used in: embeds.py, wavesets.py(main page)
+
+def embed_url(url:str, label:str=""):
+    return {
+        "type": 2,
+        "style": 5,
+        "url": f"{HOSTNAME}{url}",
+        "label": label
+    }

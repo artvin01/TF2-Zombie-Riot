@@ -56,14 +56,6 @@ typemap = {
     "trophy": "Trophy",
 }
 
-def url(url:str, label:str=""):
-    return {
-        "type": 2,
-        "style": 5,
-        "url": f"{util.HOSTNAME}{url}",
-        "label": label
-    }
-
 for item in ITEM_LIST:
     filename = item["embed_path"] + ".html"
 
@@ -96,11 +88,11 @@ for item in ITEM_LIST:
 
     desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
     
-    item_actions = [url(item_url, "Item")]
+    item_actions = [util.embed_url(item_url, "Item")]
     if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
-        item_actions.append(url(item_url.split("&")[0], "Weapon Kit"))
+        item_actions.append(util.embed_url(item_url.split("&")[0], "Weapon Kit"))
     if item["type"] == "weaponpap":
-        item_actions.append(url(item_url.split("&")[0], "Base Weapon"))
+        item_actions.append(util.embed_url(item_url.split("&")[0], "Base Weapon"))
     
     # Trophy obtain info
     trophy_obtain_components = []
