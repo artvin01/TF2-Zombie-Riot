@@ -69,7 +69,6 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
     file = f"https://raw.githubusercontent.com/artvin01/TF2-Zombie-Riot/refs/heads/master/sound/{music_filename}"
     filepath = f"./TF2-Zombie-Riot/sound/{music_filename}"
     file_exists = os.path.isfile(filepath)
-    avg_time += time()-start
     return {
         "type": "music",
         "musicpre": "",
