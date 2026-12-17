@@ -349,7 +349,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
             image = modules.shared.get_npc_icon(npc_data.icon)
 
             if npc_data.category != "Type_Hidden":
-                desc = f"<div class=\"flex_break\"></div>{util.divfornewline(npc_data.description)}"
+                desc = util.divfornewline(npc_data.description)
         else:
             # temporarily an actual missing image
             image = "missing.png" # npc not found at all. this only happens when parse_wave has force=true

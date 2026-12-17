@@ -351,10 +351,13 @@ body:has(.modal) {
 .search_modal_content {
     display:flex;
     flex-wrap: wrap;
+    flex-direction: column;
     justify-content: center;
     height:fit-content;
     width: 80%;
+    align-items: center;
 }
+
 input[type=search] {
     align-self:flex-start; /* no stretching */
     min-width: 35%;
@@ -378,6 +381,10 @@ input[type=search] {
     margin: 5px;
     user-select: none;
     cursor: text;
+}
+
+.search_modal_content > input {
+    align-self: unset;
 }
 
 input[type=search]::-webkit-search-cancel-button { /* Hide X button on chromium browsers */

@@ -208,16 +208,21 @@ function update_wave_display() {
     });
 
     if (support_npc_list.length > 0) {
+        // npc list
+        let support_npc_sep = create_element("div", {"id": "support_npc_sep"}); //separator to utilise flex-direction: column instead of janky flex-basis
         let support_npc_container = create_element("div", {"id": "support_npc_container"});
-        if (support_npc_list.length > 1) { support_npc_container.style["margin-left"]="-43px" };
         support_npc_list.forEach(npc_modal => {
             support_npc_container.appendChild(npc_modal);
         });
-        support_npc_container.appendChild(create_element("div",{"class": "flex_break"}));
-        support_npc_container.appendChild(create_element("h2",{"innerHTML": "SUPPORT"}));
+        support_npc_sep.appendChild(support_npc_container);
+
+        // SUPPORT text
+        let center = create_element("div", {"class": "text_center"})  
+        center.appendChild(create_element("h2",{"innerHTML": "SUPPORT"}));
+        support_npc_sep.appendChild(center);
 
         npc_container.appendChild(create_element("div",{"class": "divider"}));
-        npc_container.appendChild(support_npc_container);
+        npc_container.appendChild(support_npc_sep);
     };
 }
 

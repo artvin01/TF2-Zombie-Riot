@@ -88,3 +88,6 @@ def exec_module(module_name: str, silent: bool = False):
 
 for item in SCOPE.copy():
     exec_module(item)
+
+import util
+print(f"[music_modal] Cumulative time: {util.avg_time}s")

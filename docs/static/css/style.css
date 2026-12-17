@@ -172,11 +172,6 @@ li:before {
   animation: rotating 2s linear infinite;
 }
 
-.flex_break {
-    flex-basis: 100%;
-    height: 0;
-}
-
 .secondary {
     font-style:italic;
     opacity:.7;
@@ -235,4 +230,10 @@ li:before {
         opacity: 0;
         top: calc(var(--top) - 10px);
     }
+}
+
+.text_center { 
+    display: flex;
+    justify-content: center;
+    text-align: center;
 }

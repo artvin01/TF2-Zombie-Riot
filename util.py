@@ -9,6 +9,8 @@ from re import sub
 #from bs4.formatter import Formatter
 from ruamel.yaml import YAML
 from dotenv import load_dotenv
+from mutagen.mp3 import MP3
+from time import time
 type TypeSourceObject = list[list[int] | str | int ]
 
 # https://stackoverflow.com/questions/3768895/how-to-make-a-class-json-serializable
@@ -39,13 +41,16 @@ print("wavesets:TYPESCOPE",WAVESETS_TYPESCOPE)
 
 # --------------------------- UTILITY ---------------------------
 
+avg_time = 0
 def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | None:
+    global avg_time
+    start = time()
     """
     Turn config data into music modal data.
     """
     if type(wave_entry_data) is str:
-        mfilename = wave_entry_data.replace("#","")
-        title = mfilename
+        music_filename = wave_entry_data.replace("#","")
+        title = music_filename
         artist = "?"
         try:
             int(wave_entry_data)
@@ -63,17 +68,22 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
         if wave_entry_data["author"] != "":
             artist = wave_entry_data["author"]
 
-        mfilename = wave_entry_data["file"].replace("#","")
+        music_filename = wave_entry_data["file"].replace("#","")
 
-    file = f"https://raw.githubusercontent.com/artvin01/TF2-Zombie-Riot/refs/heads/master/sound/{mfilename}"
+    file = f"https://raw.githubusercontent.com/artvin01/TF2-Zombie-Riot/refs/heads/master/sound/{music_filename}"
+    filepath = f"./TF2-Zombie-Riot/sound/{music_filename}"
+    file_exists = os.path.isfile(filepath)
+    music_duration = None if not file_exists else MP3(filepath).info.length
+    avg_time += time()-start
     return {
         "type": "music",
         "musicpre": "",
         "musictitle": title,
         "musicartist": artist,
         "filepath": file,
-        "filename": mfilename,
-        "file_exists": os.path.isfile(f"./TF2-Zombie-Riot/sound/{mfilename}")
+        "filename": music_filename,
+        "file_exists": file_exists,
+        "music_duration": music_duration
     }
 
 def musicmodal_to_html(modal: dict[str,str]) -> str:
@@ -81,6 +91,8 @@ def musicmodal_to_html(modal: dict[str,str]) -> str:
     Turn music modal data into HTML.
     """
     context=modal.copy()
+    if "music_duration" in context:
+        context.pop("music_duration")
     file_exists = context.pop("file_exists")
     # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
     context["d_title"] = apply_morecolors(context["musictitle"])

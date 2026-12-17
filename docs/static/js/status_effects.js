@@ -195,7 +195,6 @@ async function search(event) {
         results_container = create_element("div","search_modal_results");
         results_container.id = "search_results";
         results_container.addEventListener("click", (event)=>{event.stopPropagation()});
-        event.target.parentElement.appendChild(create_element("div","flex_break"));
         results_container = event.target.parentElement.appendChild(results_container);
     }
     results_container.innerHTML="";

@@ -13,12 +13,19 @@
     padding-bottom: 2.5em; /* adjusted for wave npc count */
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     justify-content: center;
-    /*align-items: center; */ /* align vertically */
 
     background-color: #26292b;
     border: solid var(--text-dark) 3px;
     border-radius: 5px;
+}
+
+#wave_progress_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1em; /* carryover from a flex basis element */
 }
 
 #wave_progress_bar {
@@ -104,6 +111,15 @@
     margin-right: 25px;
 }
 
+#support_npc_sep {
+    display: flex;
+    flex-direction: column;
+}
+
+#support_npc_sep > h2 {
+    align-items: center;
+}
+
 #support_npc_container {
     display: flex;
     flex-wrap: wrap;
@@ -114,6 +130,10 @@
 #wave_music_container {
     margin-top: 25px;
     margin-bottom: 15px;
+}
+
+#wave_info_container {
+    flex-direction: column;
 }
 
 .tooltip {

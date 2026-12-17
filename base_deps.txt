@@ -7,3 +7,4 @@ pyassimp
 setuptools
 f3d
 dotenv
+mutagen

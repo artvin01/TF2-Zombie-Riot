@@ -36,9 +36,8 @@ audio {
 
 /* music list stuff */
 .setting {
-    width: 100%;
-    justify-content: center;
     display: flex;
+    justify-content: center;
     padding: 10px;
 }
 
@@ -58,6 +57,7 @@ audio {
     display:flex;
     justify-content: center;
     flex-wrap:wrap;
+    flex-direction: column;
 
     z-index: 1;
 }
