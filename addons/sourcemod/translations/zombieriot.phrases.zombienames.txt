@@ -1445,12 +1445,6 @@
 		"it"		"Alto"
 		"ko"		"톨러"
 	}
-	"Voided Vanguard"
-	{
-		"en" 		"Voided Vanguard"
-		"it"		"Avanguardia annullata"
-		"ko" 		"공허화된 뱅가드"
-	}
 	"Sea-Infected Voided Vanguard"
 	{
 		"en" 		"Sea-Infected Voided Vanguard"
@@ -2704,6 +2698,14 @@
 		"chi"		"塑路者分形"
 		"it"		"Frattale sagomatore di percorsi"
 		"ko"		"반영자의 분신"
+	}
+	"Sunken Mirroring"
+	{
+		"en"		"Sunken Mirroring"
+		"ru" 		"Создатель пути"
+		"chi"		"塑路者"
+		"it"		"Modellatore di sentieri"
+		"ko"		"침몰한 반영자"
 	}
 	"Barracks Teutonic Knight"
 	{
@@ -6557,6 +6559,16 @@
 		"en"	"An upgraded version of the Soldine. \n-Can rocketjump. \n-Fires rockets. \n-Can melee attack with a cooldown. \n- Melee deals heavy damage and slides you."
 		"ko"	"솔딘의 개선된 버전입니다.-로켓 점프를 사용할 수 있습니다.\n-로켓을 발사합니다.\n-매우 높은 피해를 주는, 긴 쿨타임을 가진 근접 공격을 합니다."
 	}
+	"Benarus"
+	{
+		"en"	"Benarus"
+		"ko"	"베나루스"
+	}	
+	"Benarus Desc"
+	{
+		"en"	"Similar to Benera.\n-Spawns with armor.\n-Each shot gives applies bleed."
+		"ko"	"베네라와 비슷합니다.\n-아머를 가지고 스폰됩니다.\n-매 사격이 출혈을 부여합니다."
+	}
 	"Instinct's Summon"
 	{
 		"en"	"Instinct's Summon"
@@ -8175,11 +8187,6 @@
 		"en"	"Major Avangard"
 		"ko"	"아방가르드 소령"
 	}
-	"SIGMALLER"
-	{
-		"en"	"SIGMALLER"
-		"ko"	"시그마 전령병"
-	}
 	"Nothing There"
 	{
 		"en"	"Nothing There"
@@ -8243,5 +8250,154 @@
 		"nl"		"Rebel"
 		"it"		"Ribelle"
 		"ko" 		"두 번째 용병"
+	}
+	"Dweller W.F. DDT"
+	{
+		"en"	"Dweller W.F. DDT"
+		"ko" 	"드웰러 W.F. DDT"
+	}
+	"Dweller W.F. DDT Desc"
+	{
+		"en"	"They lost their speed. But the infection makes them faster after each hit.\n-On melee, increases their speed, with a max."
+		"ko" 	"본래의 속도를 잃었지만, 공격할 때마다 감염이 그들을 더 빠르게 합니다.\n-근접 적중 시 속도가 증가합니다.(상한 있음)"
+	}
+	"Dweller W.F. Mage"
+	{
+		"en"	"Dweller W.F. Mage"
+		"ko" 	"드웰러 W.F. 마법사"
+	}
+	"Dweller W.F. Mage Desc"
+	{
+		"en"	"Channels their magic through any Abyssal Weeds they come in contact with.\nLetting them teleport to any who oppose the sea only once.\n-Shoots projectiles at long range\n-Melee once close\n-Teleports to any on Abyssal Weeds only once."
+		"ko" 	"접촉한 심연 해초를 통해 마법을 전이하며,\n한 번에 한해 바다에 대항하는 자들에게 순간이동 할 수 있습니다.\n-원거리에서 투사체 발사\n-가까이 접근 시 근접 공격 사용\n-한 번에 한해 심연 해초 위에 있는 대상에게 순간이동 가능"
+	}
+	"Dweller W.F. Ekas Piloteer"
+	{
+		"en"	"Dweller W.F. Ekas Piloteer"
+		"ko" 	"드웰러 W.F. 에카스 조종사"
+	}
+	"Dweller W.F. Ekas Piloteer Desc"
+	{
+		"en"	"As their Ekas got infected, so did they.\nThe Sea now gives them the ability to summon their Dweller-infected Ekas to aid in battle.\n-Shoots bullets then runs up to you to kick\nAfter kick:\n-Spawns a Merlton and drops down Abyssal Weeds. \n-Launches a rocket at you and reloads his pistol"
+		"ko" 	"에카스가 감염되었으니, 그들도 그렇게 되었겠죠.\n바다가 그들에게 드웰러에 감염된 에카스를 소환하는 능력을 부여했습니다.\n-총을 수차례 발사한 후 대상에게 돌격하여 발차기 공격 사용\n-발차기 공격 사용 후:\n 멀톤을 소환하고 심연 해초 생성\n 대상에게 로켓을 발사 후 권총 재장전"
+	}
+	"Voided Vanguard"
+	{
+		"en"	"Voided Vanguard"
+		"it"	"Avanguardia annullata"
+		"ko" 	"공허화된 뱅가드"
+	}
+	"Voided Vanguard Desc"
+	{
+		"en"	"A Vanguard taken by the void.\nThey work similarly to their sea-infected and uninfected counterparts.\n-Very slow.\n-Big damage."
+		"ko" 	"공허에 삼켜진 뱅가드입니다.\n시테러 감염체와 비감염자 유닛과 비슷하게 행동합니다.\n-매우 느림\n-높은 피해량 보유"
+	}
+	"Voided Tanker"
+	{
+		"en"	"Voided Tanker"
+		"ko" 	"공허화된 탱커"
+	}
+	"Voided Tanker Desc"
+	{
+		"en"	"Vestan Tanker now infected by the void.\n-Takes max 10％ of its maxhp as single burst damage.\n-Passively gains Expidonsan shield.\nWhen on Void Creep gains more shield.\n-(When signalled) max cap for damage is enhanced"
+	}
+	"Voided Rana"
+	{
+		"en"	"Voided Rana"
+		"ko" 	"공허화된 라나"
+	}
+	"Voided Rana Desc"
+	{
+		"en"	"Alminan now taken by the void.\n-Gives armor and shield to all allies near it if it hits something\nArmor is reduced if it's an ubered enemy or a building."
+		"ko" 	"공허에 집어삼켜진 알미나인입니다.\n-적중시 주변의 모든 아군에게 아머와 보호막을 부여합니다.\n 대상이 우버차지 상태이거나 구조물이라면 아머 부여량이 감소합니다."
+	}
+	"Voided Perro"
+	{
+		"en"	"Voided Perro"
+		"ko" 	"공허화된 페로"
+	}
+	"Voided Perro Desc"
+	{
+
+		"en"	"A ''dog'' that got infected by the void.\n-Increases damage and resistances, and loses speed, as health decreases, up to x5.\n-In Red Moon, cap is increased to x10."
+		"ko" 	"공허에 감염당한 ''개''입니다.\n-체력이 감소할 수록 피해량과 저항력이 5배까지 증가, 대신 이동 속도가 감소\n-붉은 달(로그2): 상한이 10배로 증가"
+	}
+	"Voided Inquisitor Trainee"
+	{
+		"en"	"Voided Inquisitor Trainee"
+		"ko" 	"공허화된 재판관 견습생"
+	}
+	"Voided Inquisitor Trainee Desc"
+	{
+		"en"	"An Inquisitor who got infected before they became a proper one.\n-If its knife is burning, the next melee hit launches you up.\n-Revolver shots deal a lot of damage and void affliction."
+		"ko" 	"정식 재판관이 되기 전 감염당한 견습생입니다.\n-칼이 불타고 있을시, 다음 근접 공격이 적중한 대상을 위로 날려보냅니다.\n-리볼버 사격이 높은 피해를 가하며 공허 원소 피해를 부여합니다."
+	}
+	"Voided Hitman"
+	{
+		"en"	"Voided Hitman"
+		"ko" 	"공허화된 히트맨"
+	}
+	"Voided Hitman Desc"
+	{
+		"en"	"Their speed couldn't save them from the void's grasp.\n-very fast\n-Dodges every second attack\n-Deals little void affliction.\n-Takes extra headshot damage.\n-Slightly smaller than normal"
+		"ko" 	"그들의 재빠른 발걸음도 공허의 손아귀에서 벗어나지 못했습니다.\n-이동 속도가 극도로 빠름\n-매 두번째 공격을 회피\n-적중 시 소량의 공허 원소 피해를 부여\n-받는 헤드샷 피해량 증가\n-원본보다 약간 더 작음"
+	}
+	"Voided Destructor"
+	{
+		"en"	"Voided Destructor"
+		"ko" 	"공허화된 파괴자"
+	}
+	"Voided Destructor Desc"
+	{
+		"en"	"Vestan Destructor now infected by the void. Their equipment now enhanced by the void.\n-Creates explosion that void afflicts all targets.\n-Performs stronger explosion when he receives a direct operation order \-(When signalled) slightly wider explosion range"
+	}
+	"Voided Airborn Explorer"
+	{
+		"en"	"Voided Airborn Explorer"
+		"ko" 	"공허화된 공중 비행 탐험가"
+	}
+	"Voided Airborn Explorer Desc"
+	{
+		"en"	"Even after Kahmlstein's sacrifice, something is still commanding the void to invade us.\n-Can jump at you.\nWhile midair:\n-they gain 3x damage, 3x range, give void affliction, and take less damage."
+		"ko" 	"카멜슈타인의 희생 후에도, 무언가 공허의 침공을 지휘하고 있습니다.\n-대상에게 뛰어들 수 있습니다.\n-공중에 떠있는 상태일 시:\n 피해량과 사정거리가 3배로 증가하고 공허 원소 피해를 부여하며, 받는 피해가 감소합니다."
+	}
+	"Voided ScoutSquad Leader"
+	{
+		"en"	"Voided Leatherboots Leader"
+		"ko" 	"공허화된 가죽부츠 정찰대 리더"
+	}
+	"Voided ScoutSquad Leader Desc"
+	{
+		"en"	"Even Leaders of Vesta's Leatherboots couldn't escape the void. \n-They fire their shotgun rapidly. \n-Every melee hit gives void, and every 5th hit knocks target back and regens 5 ammo. \n-They give Squad Leader buff in a much bigger range. \n-(When signalled) They now shoot 2 shots rapidly, switch to their melee, and hit once, doing knockback and regen 2 ammo. \n-Their buff range also increases."
+	}
+	"Inquisitor Trainee"
+	{
+		"en"	"Inquisitor Trainee"
+		"ko" 	"재판관 견습생"
+	}
+	"Inquisitor Trainee Desc"
+	{
+		"en"	"An Inquisitor in training. They haven't master the skills needed to become a full-fledged Inquisitor.\n-If its knife is burning, next melee hit launches you up.\n-Only shoots once while you are in the air."
+		"ko" 	"훈련 중인 견습생. 아직 완전한 재판관이 되기 위한 기술들을 연마하지 못했습니다.\n-칼이 불타고 있을시, 다음 근접 공격이 적중한 대상을 위로 날려보냅니다.\n-대상이 공중에 떠 있을 때 리볼버를 1번만 발사합니다."
+	}
+	"Rana"
+	{
+		"en"	"Rana"
+		"ko" 	"라나"
+	}
+	"Rana Desc"
+	{
+		"en"	"-Gives armor to all allies near it if it hits something.\nReduced if its an ubered enemy or a building."
+		"ko" 	"-적중시 주변의 모든 아군에게 아머를 부여합니다. 대상이 우버차지 상태이거나 구조물이라면 아머 부여량이 감소합니다."
+	}
+	"Chaos Brawler"
+	{
+		"en"	"Chaos Brawler"
+		"ko" 	"혼돈의 싸움꾼"
+	}
+	"Chaos Brawler Desc"
+	{
+		"en"	"A medieval brawler, now afflicted by chaos.\n-Attacks inflict chaos elemental damage."
+		"ko" 	"혼돈에 침식당한 중세 싸움꾼입니다.\n-적중 시 혼돈 원소 피해 부여"
 	}
 }

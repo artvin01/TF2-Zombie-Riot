@@ -398,8 +398,8 @@ methodmap Vincent < CClotBody
 				npc.m_flOverrideMusicNow = 0.0;
 				MusicEnum music;
 				strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_mad_raid.mp3");
-				music.Time = 210;
-				music.Volume = 1.2;
+				music.Time = 200;
+				music.Volume = 1.4;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Infernal Machina");
 				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
@@ -1174,7 +1174,7 @@ static bool Vincent_LoseConditions(int iNPC)
 			MusicEnum music;
 			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/aperture/vincent_normal_raid.mp3");
 			music.Time = 170;
-			music.Volume = 1.15;
+			music.Volume = 1.3;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Hardwired (Shortened Version)");
 			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");

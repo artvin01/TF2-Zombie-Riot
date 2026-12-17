@@ -906,7 +906,7 @@ void NPC_ConfigSetup()
 	BaseBuilding_MapStart();
 	ZeinaFreeFollower_Setup();
 
-	// Survival
+	// True Survival
 	Nightmare_OnMapStart_NPC();
 	PetrisBaron_OnMapStart_NPC();
 	Sphynx_OnMapStart_NPC();
@@ -916,6 +916,25 @@ void NPC_ConfigSetup()
 	PoisonHeadcrab_MapStart();
 	ZMainPoisonZombie_OnMapStart_NPC();
 	ZMainHeadcrab_OnMapStart_NPC();
+
+	// Survival
+	DwellerDDT_OnMapStart_NPC();
+	DwellerCombineMage_OnMapStart_NPC();
+	Dweller_Ekas_Piloteer_OnMapStart_NPC();
+	VoidedVanguard_Precache();
+	VoidedTanker_OnMapStart_NPC();
+	VoidedRana_OnMapStart_NPC();
+	VoidedPerroOnMapStart();
+	Voided_inqusitor_trainee_OnMapStart_NPC();
+	VoidedHitman_OnMapStart_NPC();
+	VoidedDestructor_Precache();
+	VoidedAirbornExplorer_OnMapStart_NPC();
+	VoidedObuch_OnMapStart_NPC();
+	VoidedKhazaan_OnMapStart_NPC();
+	VoidedSquadleader_OnMapStart_NPC();
+	Almina_inqusitor_trainee_OnMapStart_NPC();
+	AlminaRana_OnMapStart_NPC();
+	ChaosBrawler_OnMapStart_NPC();
 
 	// Matrix
 	AgentAlan_OnMapStart_NPC();
@@ -1054,6 +1073,7 @@ void NPC_ConfigSetup()
 	Diversionistico_Elitus_OnMapStart_NPC();
 	Construction_Raid_Zilius_OnMapStart();
 	ZeinaPrisoner_OnMapStart_NPC();
+	Benarus_OnMapStart_NPC();
 
 
 	//Aperture
@@ -2357,6 +2377,26 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/mutations/randomboss/npc_boss_battle_only.sp"
 
 
+#include "npc/survival/dweller/npc_dweller_combine_soldier_swordsman_ddt.sp"
+#include "npc/survival/dweller/npc_dweller_combine_soldier_mage.sp"
+#include "npc/survival/dweller/npc_dweller_combine_ekas_piloteer.sp"
+#include "npc/survival/void/npc_voided_vanguard.sp"
+#include "npc/survival/void/npc_voided_tanker.sp"
+#include "npc/survival/void/npc_voided_rana.sp"
+#include "npc/survival/void/npc_voided_perro.sp"
+#include "npc/survival/void/npc_voided_inquisitor.sp"
+#include "npc/survival/void/npc_voided_hitman.sp"
+#include "npc/survival/void/npc_voided_destructor.sp"
+#include "npc/survival/void/npc_voided_airborn_explorer.sp"
+#include "npc/survival/void/npc_voided_obuch.sp"
+#include "npc/survival/void/npc_voided_khazaan.sp"
+#include "npc/survival/void/npc_voided_squadleader.sp"
+#include "npc/survival/con2/almina/npc_inquisitor_trainee.sp"
+#include "npc/survival/con2/almina/npc_rana.sp"
+#include "npc/survival/con2/chaos/npc_chaos_brawler.sp"
+
+
+
 
 #include "npc/almina_expidonsa/npc_almina_base.sp"
 #include "npc/almina_expidonsa/npc_almina_beacon.sp"
@@ -2659,6 +2699,7 @@ Action NpcSpecificOnTakeDamage(int victim, int &attacker, int &inflictor, float 
 #include "npc/construction/enemies/npc_zilius.sp"
 #include "npc/construction/enemies/npc_zeina_prison.sp"
 #include "npc/construction/enemies/npc_zeina_freed.sp"
+#include "npc/construction/enemies/npc_benarus.sp"
 
 //Aperture
 #include "npc/aperture/npc_base_aperture.sp"
