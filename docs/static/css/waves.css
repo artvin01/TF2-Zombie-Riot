@@ -130,6 +130,12 @@
 #wave_music_container {
     margin-top: 25px;
     margin-bottom: 15px;
+    flex-direction: column;
+    align-items: center;
+}
+
+#wave_music_container > .audio {
+    width: max-content;
 }
 
 #wave_info_container {

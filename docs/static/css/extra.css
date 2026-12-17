@@ -13,3 +13,14 @@
     margin-bottom: 15px;
     border-left: 5px hsl(46, 33%, 20%) solid; /* some kinda warning-ish color but still 20% lightness like block-desc */
 }
+
+
+@media screen and (max-width: 1200px) {
+    .ex_mobile_hidden {
+        display: none !important;
+    }
+
+    .ex_mobile_enlarge {
+        zoom: 140%;
+    }
+}

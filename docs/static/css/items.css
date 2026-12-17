@@ -1,5 +1,9 @@
 @import url("style.css");
 
+body {
+    overflow-x: hidden; /* page is scrollable horizontally probably because of massive tooltips */
+}
+
 /* Not updated =================================== */
 #taglist {
     display: flex;
@@ -10,14 +14,34 @@
 
 /* Header =================================== */
 .header {
-    display:flex;
-    justify-content: space-between;
+    display: flex;
+    justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+    margin: 1em;
 }
 
 .header:has(.gtag) {
-    flex-wrap: wrap;
     justify-content: center;
+}
+
+.header > * {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header > .back-btn {
+    justify-content: start;
+}
+
+#gtags {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+
+    overflow-x: auto;
 }
 
 .header #search {
@@ -29,9 +53,11 @@
 .header #search img {
     opacity: .7;
     width: 20px;
-    padding-right: 6px;
 }
 
+.header #search span {
+    padding-left: 6px;
+}
 
 /* Header row 1 */
 #cost_slider {
@@ -41,15 +67,26 @@
 .slider_container {
     width: 500px;
     margin: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media screen and (max-width: 1200px) {
+    .slider_container {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
 }
 
 .slider_container .text {
     min-width: fit-content;
 }
 
-.slider_container {
+.slider_container .slide {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
 }
 
@@ -68,6 +105,7 @@
     padding: 7px;
     background-color: #26292b;
     cursor: pointer;
+    text-wrap: nowrap;
 }
 
 .gtag.active {
@@ -98,7 +136,24 @@
     border-left: 5px #333333 solid;
 }
 
+@media screen and (max-width: 1200px) {
+    .block {
+        border-width: 1px;
+    }
+    
+    .block .block {
+        margin: 5px;
+    }
 
+    .block > h1 {
+        margin: 5px;
+        padding-left: .25em;
+    }
+
+    .block-desc_container {
+        margin-left: 10px;
+    }
+}
 
 /* Item grid =================================== */
 .item_grid {

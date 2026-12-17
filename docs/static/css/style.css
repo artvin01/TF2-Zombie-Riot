@@ -35,6 +35,12 @@ body {
     font-family: "Noto Sans";
 }
 
+@media screen and (max-width: 1200px) {
+    body {
+        padding: 5px;
+    }
+}
+
 * {
     scrollbar-width: thin;
 }
@@ -139,12 +145,6 @@ li:before {
 
 .money {
     color: rgb(83, 123, 22);
-}
-
-@media screen and (max-width: 700px) {
-    body {
-        padding: 25px;
-    }
 }
 
 /* https://stackoverflow.com/a/21320622 */

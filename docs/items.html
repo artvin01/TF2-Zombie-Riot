@@ -18,19 +18,21 @@
     </head>
     <body>
         <div class="header">
-            <i><a href="/TF2-Zombie-Riot/">Back to home</a></i>
+            <i class="back-btn"><a href="/TF2-Zombie-Riot/">Back to home</a></i>
             <div class="slider_container">
                 <div class="text">Price range</div>
-                <input type="text" onkeypress='validate_numeric(event)' data-sliderid="0" maxlength="5">
-                <div id="cost_slider"></div>
-                <input type="text" onkeypress='validate_numeric(event)' data-sliderid="1" maxlength="5">
+                <div class="slide">
+                    <input type="text" onkeypress='validate_numeric(event)' data-sliderid="0" maxlength="5">
+                    <div id="cost_slider"></div>
+                    <input type="text" onkeypress='validate_numeric(event)' data-sliderid="1" maxlength="5">
+                </div>
             </div>
-            <div class="secondary">
+            <div class="ex_mobile_hidden secondary" style="text-align:center;">
                 Right-click for link to weapon <!-- no clue where else to put this, would bloat tooltips even more -->
             </div>
             <div id="search" onclick="open_search()">
-                <img src="static/img/search.svg">
-                <span class="secondary">Ctrl+K</span>
+                <img src="static/img/search.svg" class="ex_mobile_enlarge">
+                <span class="secondary ex_mobile_hidden">Ctrl+K</span>
             </div>
         </div>
         <div class="header">
@@ -47,7 +49,7 @@
                 </select>
             </div>
         </div>
-        <div id="gtags" class="header"></div>
+        <div id="gtags"></div>
         <div class="block hidden">
             <div id="taglist">
                 <div class="btn btn-active" tabindex="0" onclick="filter_set_tag('All');">All</div>
