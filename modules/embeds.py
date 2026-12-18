@@ -7,6 +7,8 @@ import json
 import re
 
 
+EMBED_HEADER = "✧ TF2 Zombie Riot Wiki"
+
 ITEMS = json.loads(util.read("gh-pages/data/items.json"))
 ITEM_LIST = [] # Flat item list
 
@@ -88,7 +90,7 @@ for item in ITEM_LIST:
 
     desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
     
-    item_actions = [util.embed_url(item_url, "Item")]
+    item_actions = []
     if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
         item_actions.append(util.embed_url(item_url.split("&")[0], "Weapon Kit"))
     if item["type"] == "weaponpap":
@@ -139,11 +141,11 @@ for item in ITEM_LIST:
             "components": [
                 {
                     "type": 10,
-                    "content": f"-# [TF2-Zombie-Riot]({util.REPO_URL}) - [tf2_zr_wikigen]({util.PROJECT_URL}) - Items"
+                    "content": f"-# {EMBED_HEADER} - Items"
                 },
                 {
                 "type": 10,
-                "content": f"# {item["name"]}{tags}{author}"
+                "content": f"# [{item["name"]}]({util.HOSTNAME}{item_url}){tags}{author}"
                 }
             ],
             "accessory": {
@@ -153,17 +155,22 @@ for item in ITEM_LIST:
           }, 
           {
             "type": 10,
-            "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
+            "content": f"*{typemap[item["type"]]}*{" | " if extra_info else ""}{extra_info}\n{desc_md}"
           },
           *trophy_obtain_components,
-          {"type": 14}, # divider
-          {
-            "type": 1,
-            "components": item_actions
-          }
         ]
       }
     }
+
+    if item_actions:
+        component["component"]["components"] += [
+            {"type": 14}, # divider
+            {
+                "type": 1,
+                "components": [util.embed_url(item_url, "Item")] + item_actions
+            }
+        ]
+
     context = {
         "WEAPON_NAME": item["name"],
         "METADATA": json.dumps(component),

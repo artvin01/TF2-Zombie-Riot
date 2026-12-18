@@ -30,6 +30,7 @@ WAVESETS_TYPESCOPE = [x.title() for x in os.environ["TYPESCOPE"].split(",")] if 
 FILEEND = ".html" if "LOCAL" in os.environ else ""
 #assert "HOSTNAME" in os.environ
 HOSTNAME = "https://artvin01.github.io/TF2-Zombie-Riot/" if "HOSTNAME" not in os.environ else os.environ["HOSTNAME"] # temp default, this should not be hardcoded here!
+assert HOSTNAME.endswith("/")
 
 REPO_URL = "https://github.com/artvin01/TF2-Zombie-Riot"
 PROJECT_URL = "https://github.com/artvin01/TF2-Zombie-Riot/tree/wiki_gen"
