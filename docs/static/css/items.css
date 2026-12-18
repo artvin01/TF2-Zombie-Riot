@@ -333,29 +333,24 @@ body {
 /* Modals =================================== */
 /* Main modal container (Title + SW container) */
 .modal {
-    position: fixed;
-    z-index: 2;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 50%);
-}
-/* Disable scroll on main page while modal is open */
-body:has(.modal) {
-    overflow: hidden; /* NOTE Prevents weapon links scrolling to weapon while subweapon modal is open */
+    background: none;
+    background-color: rgba(0, 0, 0, 30%);
 }
 
 /* Subweapon view ------------------------------------- */
-.subweapon_modal_content {
+.modal_subweapon_content {
     position: relative;
     margin: 25px;
     margin-bottom: 0;
 }
-.subweapon_modal_content h1 {
+.modal_subweapon_content > h1 {
     margin-bottom: 10px;
+    color: var(--text-dark);
 }
-.subweapon_modal_content .close_button {
+
+.modal_subweapon_content .close_button {
     position: absolute;
     right: 0;
     top: 0;
@@ -367,8 +362,19 @@ body:has(.modal) {
     width: 35px;
     height: 35px;
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     cursor: pointer;
 }
+
+
+.modal_subweapon_content .close_button > img {
+    /* love me some css svg jank */
+    filter: invert(100%) sepia(1%) saturate(4428%) hue-rotate(314deg) brightness(85%) contrast(87%);
+}
+
 /* Subweapon container (canvas) */
 .subweapon_container {
     --margin: 25px;
@@ -382,6 +388,32 @@ body:has(.modal) {
     width: calc(100% - (var(--margin) * 2 + var(--border-width) * 2)); /* 25px*2 + account for 1px*2 border */
     height: calc(100% - (125px + var(--border-width) * 2));
 }
+
+/* Item view ------------------------------------- */
+/*
+.item_modal_content {
+    position: relative;
+    margin: 25px;
+    margin-bottom: 0;
+}
+.item_modal_content h1 {
+    margin-bottom: 10px;
+}
+.item_modal_content .close_button {
+    position: absolute;
+    right: 0;
+    top: 0;
+
+    background-color:#26292b;
+    border:var(--text-dark) solid 1px;
+    padding: 5px;
+
+    width: 35px;
+    height: 35px;
+
+    cursor: pointer;
+}
+*/
 
 /* Search modal ------------------------------------- */
 /* Structure

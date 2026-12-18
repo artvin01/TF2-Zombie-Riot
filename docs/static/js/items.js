@@ -25,6 +25,10 @@ let weaponFactions = [];
 let weaponFactionFilter = "";
 const ATTRIBUTE_TYPES = ["positive", "negative", "neutral"] // order important
 
+// Mobile UI
+// usage: mobile_state.matches
+let mobile_state = window.matchMedia("(max-width: 700px)"); // bit smaller than the css compact mode cause it is assumed that the device isn't quite in portrait mode yet
+
 async function parse_items(goto = true) {
     async function item_block(parent_element,parent_data) {
         let hide_parent_block = true;
@@ -158,56 +162,59 @@ function iter_item(parent_element, item, sw_opt) {
     item_el.appendChild(create_element("div", "item_price", tag))
 
     /* Add item tooltip */
-    item_tooltip = item_el.appendChild(create_element("div", "item_tooltip"));
+    let item_tooltip;
+    if (!mobile_state.matches) {
+        item_tooltip = item_el.appendChild(create_element("div", "item_tooltip"));
 
-    /* Item name */
-    item_tooltip.appendChild(create_element("h2", "", item["name"]));
+        /* Item name */
+        item_tooltip.appendChild(create_element("h2", "", item["name"]));
 
-    /* Tags */
-    if ("tags" in item) {
-        item_tooltip.appendChild(create_element("div", "secondary", item["tags"].map(tag => `#${tag}`).join(" ")));
-    }
+        /* Tags */
+        if ("tags" in item) {
+            item_tooltip.appendChild(create_element("div", "secondary", item["tags"].map(tag => `#${tag}`).join(" ")));
+        }
 
-    /* Author */
-    if (Boolean(item["author"])) {
-        item["author"].split("\n").forEach(line => {
-            item_tooltip.appendChild(create_element("div", "secondary", apply_morecolors(line)));
-        });
-    };
-
-    if (Boolean(item["faction"])) {
-        item_tooltip.appendChild(create_element("div", "secondary", `Faction: ${item["faction"]}`));
-    };
-
-    if (Boolean(item["archetype"])) {
-        item_tooltip.appendChild(create_element("div", "secondary", `Archetype: ${item["archetype"]}`));
-    };
-
-    if (item["is_hidden"]) {
-        item_tooltip.appendChild(create_element("div", "secondary", "Hidden"));
-    }
-
-
-    /* Add description */
-    item["description"].split("\n").forEach(line => {
-        item_tooltip.appendChild(create_element("div", "", line));
-    });
-
-    /* Add attributes */
-    if ("attributes" in item && item["type"] !== "perk") {
-        if (Object.keys(item["attributes"]).length>0) {
-            attribute_container = item_tooltip.appendChild(create_element("div", "attribute_container"));
-            ATTRIBUTE_TYPES.forEach(attr_type => {
-                if (attr_type in item["attributes"]) {
-                    item["attributes"][attr_type].forEach(attribute => {
-                        attribute.split("\n").forEach(line => {
-                            attribute_container.appendChild(create_element("div",`attribute_line ${attr_type}`,line));
-                        });
-                    });
-                };
+        /* Author */
+        if (Boolean(item["author"])) {
+            item["author"].split("\n").forEach(line => {
+                item_tooltip.appendChild(create_element("div", "secondary", apply_morecolors(line)));
             });
         };
-    };
+
+        if (Boolean(item["faction"])) {
+            item_tooltip.appendChild(create_element("div", "secondary", `Faction: ${item["faction"]}`));
+        };
+
+        if (Boolean(item["archetype"])) {
+            item_tooltip.appendChild(create_element("div", "secondary", `Archetype: ${item["archetype"]}`));
+        };
+
+        if (item["is_hidden"]) {
+            item_tooltip.appendChild(create_element("div", "secondary", "Hidden"));
+        }
+
+
+        /* Add description */
+        item["description"].split("\n").forEach(line => {
+            item_tooltip.appendChild(create_element("div", "", line));
+        });
+
+        /* Add attributes */
+        if ("attributes" in item && item["type"] !== "perk") {
+            if (Object.keys(item["attributes"]).length>0) {
+                attribute_container = item_tooltip.appendChild(create_element("div", "attribute_container"));
+                ATTRIBUTE_TYPES.forEach(attr_type => {
+                    if (attr_type in item["attributes"]) {
+                        item["attributes"][attr_type].forEach(attribute => {
+                            attribute.split("\n").forEach(line => {
+                                attribute_container.appendChild(create_element("div",`attribute_line ${attr_type}`,line));
+                            });
+                        });
+                    };
+                });
+            };
+        };
+    }
 
     /* Subweapon viewing functionality */
     /* Map item to an id (Viewing subweapons, Weapon selectors) */
@@ -233,15 +240,19 @@ function iter_item(parent_element, item, sw_opt) {
         if ("subweapons" in item) {
             if ("items" in item["subweapons"]) {
                 item_el.style["cursor"] = "pointer";
-                item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to view ${item["subweapons"]["name"]}`)); // Show "Click to view Weapon Enhancements/Kit Items" in tooltip
-
-                item_el.addEventListener("click", (event) => {
-                    item = item_by_id[event.target.dataset.id];
-                    open_subweapon_modal(item);
-                    let bounds = swr_canvas.getBoundingClientRect();
-                    mousepos[0] = event.clientX-bounds.left;
-                    mousepos[1] = event.clientY-bounds.top;
-                });
+                
+                if (item_tooltip) {
+                    // Desktop mode
+                    item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to view ${item["subweapons"]["name"]}`)); // Show "Click to view Weapon Enhancements/Kit Items" in tooltip
+                    
+                    item_el.addEventListener("click", (event) => {
+                        item = item_by_id[event.target.dataset.id];
+                        open_subweapon_modal(item);
+                        let bounds = swr_canvas.getBoundingClientRect();
+                        mousepos[0] = event.clientX-bounds.left;
+                        mousepos[1] = event.clientY-bounds.top;
+                    });
+                }; // otherwise this will have a button in the item modal
 
                 function _swexplore(parentsubwep,swpath) {
                     if (parentsubwep.name !== item.name) { // no "duplicates" as in you can just search for the main wep and check paps
@@ -268,8 +279,11 @@ function iter_item(parent_element, item, sw_opt) {
 
         if ("to_obtain" in item) {
             item_el.style["cursor"] = "pointer";
-            item_tooltip.appendChild(create_element("div", "secondary item_notice", `Obtained in: ${item.to_obtain.name}`));
-            item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to waveset`));
+
+            if (item_tooltip) {
+                item_tooltip.appendChild(create_element("div", "secondary item_notice", `Obtained in: ${item.to_obtain.name}`));
+                item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to waveset`));
+            }
 
             item_el.addEventListener("click", (event) => {
                 item = item_by_id[event.target.dataset.id];
@@ -282,7 +296,7 @@ function iter_item(parent_element, item, sw_opt) {
         item_el.addEventListener("contextmenu", (event) => {
             event.preventDefault();
             let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
-            navigator.clipboard.writeText(`${source_url}/embed/${event.target.dataset.id}`);
+            navigator.clipboard.writeText(`${source_url}/embed/${event.target.dataset.id}${(location.protocol !== "https:" ? ".html" : "")}`);
 
             let notification = create_element("div","notify_copied","Link copied!");
             notification.style.setProperty("--top",`${event.clientY + window.scrollY - 32}px`);
@@ -295,30 +309,37 @@ function iter_item(parent_element, item, sw_opt) {
     }
 
     /* Prevent tooltips from going outside of viewport */
-    item_el.addEventListener("mouseover", event => {
-        let item_tooltip = event.target.getElementsByClassName("item_tooltip")[0];
+    if (item_tooltip) {
+        item_el.addEventListener("mouseover", event => {
+            let item_tooltip = event.target.getElementsByClassName("item_tooltip")[0];
 
-        /* do not switch sides every time */
-        item_tooltip.classList.remove("item_tooltip_toright");
-        item_tooltip.classList.remove("item_tooltip_toleft");
-        item_tooltip.offsetHeight;
-
-        tooltip_bbox = item_tooltip.getBoundingClientRect();
-
-        // absolute jank
-        if (tooltip_bbox.left < 0) {
-            item_tooltip.classList.add("notr-right");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-right");
-            item_tooltip.classList.add("item_tooltip_toright");
-        } else if (tooltip_bbox.right > window.innerWidth) {
-            item_tooltip.classList.add("notr-left");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-left");
-            item_tooltip.classList.add("item_tooltip_toleft");
-        } else {
-            item_tooltip.classList.add("notr-default");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-default");
+            /* do not switch sides every time */
             item_tooltip.classList.remove("item_tooltip_toright");
             item_tooltip.classList.remove("item_tooltip_toleft");
-        }
-        item_tooltip.offsetHeight;
-    })
+            item_tooltip.offsetHeight;
+
+            tooltip_bbox = item_tooltip.getBoundingClientRect();
+
+            // absolute jank
+            if (tooltip_bbox.left < 0) {
+                item_tooltip.classList.add("notr-right");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-right");
+                item_tooltip.classList.add("item_tooltip_toright");
+            } else if (tooltip_bbox.right > window.innerWidth) {
+                item_tooltip.classList.add("notr-left");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-left");
+                item_tooltip.classList.add("item_tooltip_toleft");
+            } else {
+                item_tooltip.classList.add("notr-default");item_tooltip.offsetHeight;item_tooltip.classList.remove("notr-default");
+                item_tooltip.classList.remove("item_tooltip_toright");
+                item_tooltip.classList.remove("item_tooltip_toleft");
+            }
+            item_tooltip.offsetHeight;
+        })
+    } else {
+        item_el.addEventListener("click", (event) => {
+            item = item_by_id[event.target.dataset.id];
+            open_item_modal(item);
+        });
+    };
     return item_el
 }
 
@@ -464,34 +485,36 @@ async function interface_goto(wid,swid) {
         }, 2000, notif_container);
     }
 }
+
+const sw_modal = document.getElementById("modal_subweapon");
 async function open_subweapon_modal(item) {
-    // modal container
-    modal = create_element("div", "modal");
-    modal.id = "sw_modal";
-    modal = document.body.appendChild(modal);
-    modal_content = modal.appendChild(create_element("div","subweapon_modal_content"));
+    modal_content = sw_modal.getElementsByClassName("modal_subweapon_content")[0]; // TODO id
 
     // title
-    modal_content.appendChild(create_element("h1","",`${item["name"]}: ${item["subweapons"]["name"]}`));
-    insert_svg("static/img/x.svg", "#ccc8c1", "close_button", modal_content, {
-        "args": [],
-        "func": function(element){
-            element.addEventListener("click", function(){
-              modal = document.getElementById("sw_modal");
-              empty_element(modal)
-              modal.remove();
-              swr_canvas = undefined;
-              ctx = undefined;
-            });
-        }
-    });
+    let title = modal_content.getElementsByTagName("h1")[0]; // TODO id
+    title.innerHTML = `${item["name"]}: ${item["subweapons"]["name"]}`;
 
     // draggable container for subweapons
-    swr_canvas = modal.appendChild(create_element("canvas","subweapon_container"));
+    swr_canvas = sw_modal.getElementsByClassName("subweapon_container")[0]; // TODO id
     swr_item = item;
     swr_setup();
     reset_cam = true;
-    window.requestAnimationFrame(draw);
+    window.requestAnimationFrame(swr_draw);
+    sw_modal.showModal();
+}
+async function close_subweapon_modal() {
+    sw_modal.close()
+    swr_item = undefined;
+    swr_canvas = undefined;
+}
+
+// TODO 
+/*
+autofocus attribute is not needed as it is not a yes/no popup
+see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#additional_notes
+*/
+async function open_item_modal(item) {
+    // ...
 }
 
 // reference: https://unixpapa.com/js/key.html
@@ -581,8 +604,10 @@ async function search(event) {
             }
             // tooltip text
             item_el.style["cursor"] = "pointer";
-            const item_tooltip = item_el.getElementsByClassName("item_tooltip")[0]
-            item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to ${item.type}`));
+            const item_tooltip = item_el.getElementsByClassName("item_tooltip")
+            if (item_tooltip.length > 0) {
+                item_tooltip[0].appendChild(create_element("div", "secondary item_notice", `Click to go to ${item.type}`));
+            }
             item_el.addEventListener("click", (event) => {
                 document.getElementById("search_modal").remove();
                 interface_goto(event.target.dataset.id,event.target.dataset.swid || null);

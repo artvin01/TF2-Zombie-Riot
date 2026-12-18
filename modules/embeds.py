@@ -62,7 +62,7 @@ for item in ITEM_LIST:
     filename = item["embed_path"] + ".html"
 
     embed_parts = item["embed_path"].split("+")
-    item_url = f"items?wid={embed_parts[0]}"
+    item_url = f"items{util.FILEEND}?wid={embed_parts[0]}"
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
     
@@ -155,7 +155,7 @@ for item in ITEM_LIST:
           }, 
           {
             "type": 10,
-            "content": f"*{typemap[item["type"]]}*{" | " if extra_info else ""}{extra_info}\n{desc_md}"
+            "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
           },
           *trophy_obtain_components,
         ]

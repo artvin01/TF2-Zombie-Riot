@@ -55,5 +55,15 @@
                 <div class="btn btn-active" tabindex="0" onclick="filter_set_tag('All');">All</div>
             </div>
         </div>
+
+        <dialog class="modal" id="modal_subweapon">
+            <div class="modal_subweapon_content">
+                <h1>LOADING</h1>
+                <div class="close_button" onclick="close_subweapon_modal()">
+                    <img src="static/img/x.svg">
+                </div>
+            </div>
+            <canvas class="subweapon_container"></canvas>
+        </dialog>
     </body>
 </html>
