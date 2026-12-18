@@ -678,7 +678,7 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Team = TFTeam_Red;
 		count = 1;
 
-		enemy.Health *= 0.4;
+		enemy.Health = RoundToCeil(float(enemy.Health) * 0.4);
 
 		if(enemy.ExtraDamage)
 			enemy.ExtraDamage = 40.0;
