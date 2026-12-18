@@ -2113,14 +2113,23 @@ methodmap CClotBody < CBaseCombatCharacter
 		baseNPC.flAcceleration = (6000.0 * GetPercentageAdjust * f_NpcAdjustFriction[this.index]);
 		baseNPC.flFrictionSideways = (5.0 * GetPercentageAdjust * f_NpcAdjustFriction[this.index]);
 #endif
-		//in freeplay there should be a speed limit, otherwise they will just have infinite speed and youre screwed.
-		
+		/*
+			in freeplay there should be a speed limit,
+			mainly because enemy speed scales over time
+			(((though i doubt if this does still happen)))
+			but also because of freeplay buffs and such.
+			while the freeplay buffs fade away overtime,
+			some other enemies have speed buffs by default,
+			so by having a high enough cap, these speed buffs
+			do actually matter rather than just being
+			shadowed by the speed scaling.
+		*/
 
 #if defined ZR
 		if(Waves_InFreeplay())
 		{
-			if((this.m_flSpeed * GetPercentageAdjust) > 500.0)
-				return (500.0 * Zombie_DelayExtraSpeed());
+			if((this.m_flSpeed * GetPercentageAdjust) > 800.0)
+				return (800.0 * Zombie_DelayExtraSpeed());
 		}
 #endif
 		return (this.m_flSpeed * GetPercentageAdjust);
