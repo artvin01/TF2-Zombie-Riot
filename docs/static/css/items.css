@@ -2,6 +2,7 @@
 
 body {
     overflow-x: hidden; /* page is scrollable horizontally probably because of massive tooltips */
+    overscroll-behavior: contain;
 }
 
 /* Not updated =================================== */
@@ -333,10 +334,18 @@ body {
 /* Modals =================================== */
 /* Main modal container (Title + SW container) */
 .modal {
+    box-sizing: content-box;
     width: 100%;
     height: 100%;
-    background: none;
+    border: 0;
+    
     background-color: rgba(0, 0, 0, 30%);
+
+    overscroll-behavior: contain;
+}
+
+.modal:focus-visible {
+  outline: none;
 }
 
 /* Subweapon view ------------------------------------- */
@@ -373,6 +382,7 @@ body {
 .modal_subweapon_content .close_button > img {
     /* love me some css svg jank */
     filter: invert(100%) sepia(1%) saturate(4428%) hue-rotate(314deg) brightness(85%) contrast(87%);
+    user-select: none;
 }
 
 /* Subweapon container (canvas) */
@@ -421,10 +431,6 @@ body {
 .search_modal_container Flex Container
 .search_modal_content
 */
-.modal:has(.search_modal_content) {
-    display: flex;
-    justify-content: center;
-}
 
 .search_modal_container {
     position: relative;
@@ -433,6 +439,7 @@ body {
     align-items: center;
 
     width: 100%;
+    height: 100%;
     margin-right: 8px;
 }
 .search_modal_content {
@@ -440,9 +447,9 @@ body {
     flex-wrap: wrap;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     height:fit-content;
     width: 80%;
-    align-items: center;
 }
 
 input[type=search] {

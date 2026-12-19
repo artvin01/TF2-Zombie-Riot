@@ -56,6 +56,14 @@
             </div>
         </div>
 
+        <dialog class="modal" id="modal_search" onclick="search_modal.close()">
+            <div class="search_modal_container">
+                <div class="search_modal_content">
+                    <input type="search" onclick="event.stopPropagation()" oninput="search(event)">
+                </div>
+            </div>
+        </dialog>
+
         <dialog class="modal" id="modal_subweapon">
             <div class="modal_subweapon_content">
                 <h1>LOADING</h1>

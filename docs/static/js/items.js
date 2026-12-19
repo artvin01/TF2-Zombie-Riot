@@ -442,13 +442,14 @@ async function setup_filters() {
 async function interface_goto(wid,swid) {
     if (wid===null) {return}; // no params given
     console.log("goto",wid,swid)
-    const query = `[data-id='${wid}']`;
+    const query = `[data-id='${wid}']:not(.search_result)`;
     if (hidden_item_list.includes(wid)) {
         showHiddenItems = true;
         await update_items();
     }
-    const search = document.querySelectorAll(query)
-    if (search.length===1) {
+    const search_query = document.querySelectorAll(query)
+    console.log(search_query);
+    if (search_query.length===1) {
         // remove all existing highlights first & clear their timeouts
         let highlights = document.body.getElementsByClassName("highlight");
         while (highlights.length) {
@@ -457,7 +458,7 @@ async function interface_goto(wid,swid) {
             highlights[0].classList.remove("highlight");
         }
         // highlight/open sw modal
-        const welement = search[0];
+        const welement = search_query[0];
         welement.scrollIntoView({"behavior": "smooth", "block": "center"});
         if (swid===null) { // No swid: Scroll item into view and highlight for 3s
             welement.classList.add("highlight");
@@ -468,7 +469,7 @@ async function interface_goto(wid,swid) {
             open_subweapon_modal(item_by_id[wid]);
             swr_highlight = {"id":swid,"time":Date.now()+3000,"valid":false};
         }
-    } else if (search.length>1) {
+    } else if (search_query.length>1) {
         notif_container = document.body.appendChild(create_element("div","notify_container"));
         notification = notif_container.appendChild(create_element("div","notify_notfound","Found multiple item matches!"));
         notification.style.padding = "4px"; // no red dot before load
@@ -508,10 +509,8 @@ async function close_subweapon_modal() {
     swr_canvas = undefined;
 }
 
-// TODO 
 /*
-autofocus attribute is not needed as it is not a yes/no popup
-see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog#additional_notes
+https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
 */
 async function open_item_modal(item) {
     // ...
@@ -521,44 +520,38 @@ async function open_item_modal(item) {
 document.addEventListener("keydown", (event) => {
     if (event.code==="KeyK" && event.ctrlKey) {
         event.preventDefault();  // Prevent Ctrl+K browser search keybind
-        search_modal = document.getElementById("search_modal");
-        if (search_modal === null) {
-            open_search();
+        if (search_modal.open) {
+            close_search();
         } else {
-            search_modal.remove();
+            open_search();
         }
     };
     if (event.code==="Escape") {
-        if ((search_modal = document.getElementById("search_modal")) !== null) {
-            search_modal.remove();
+        if (search_modal.open) {
+            close_search();
         }
     }
     if (event.code==="Enter") {
         if ((search_results = document.getElementById("search_results")) !== null) {
             if (search_results.innerHTML.length > 0) {
-                document.getElementById("search_modal").remove();
                 interface_goto(search_results.getElementsByClassName("item_instance")[0].dataset.id,null) // get first item (best match) and go to it
+                close_search();
             }
         }
     }
 })
 
+const search_modal = document.getElementById("modal_search");
 async function open_search() {
-    modal = create_element("div", "modal");
-    modal.addEventListener("click", function(){
-        document.getElementById("search_modal").remove();
-    })
-    modal.id = "search_modal";
-    modal = document.body.appendChild(modal);
-    modal_container = modal.appendChild(create_element("div","search_modal_container"));
-    modal_content = modal_container.appendChild(create_element("div","search_modal_content"));
+    search_modal.querySelector("input").value = "";
+    search_modal.showModal();
+}
 
-    let search_bar = create_element("input");
-    search_bar.type = "search";
-    search_bar.addEventListener("click", (event)=>{event.stopPropagation()});
-    search_bar.addEventListener("input", search);
-    search_bar = modal_content.appendChild(search_bar);
-    search_bar.focus();
+async function close_search() {
+    search_modal.close()
+    if ((sr = search_modal.querySelector("#search_results")) !== undefined) {
+        sr.innerHTML = "";
+    }
 }
 
 async function search(event) {
@@ -589,12 +582,14 @@ async function search(event) {
         let order = uf.sort(info, haystack, needle).slice(0,30);
 
         // render post-filtered & ordered matches
-        order.forEach((element, element_index) => {
+        // (element, element_index)
+        order.forEach((element, _) => {
             // using info.idx here instead of idxs because uf.info() may have
             // further reduced the initial idxs based on prefix/suffix rules
             let idx = info.idx[element];
             let item = item_by_contents[haystack[idx]];
             const item_el = iter_item(results_container, item, false);
+            item_el.classList.add("search_result");
             if (item.type==="weaponpap" || item.parent_is_kit) {
                 item_el.dataset.id=item.id;
                 item_el.dataset.swid=item.swid;
@@ -609,7 +604,7 @@ async function search(event) {
                 item_tooltip[0].appendChild(create_element("div", "secondary item_notice", `Click to go to ${item.type}`));
             }
             item_el.addEventListener("click", (event) => {
-                document.getElementById("search_modal").remove();
+                close_search();
                 interface_goto(event.target.dataset.id,event.target.dataset.swid || null);
             });
         });
