@@ -337,16 +337,15 @@ body {
     box-sizing: content-box;
     width: 100%;
     height: 100%;
-    border: 0;
     
     background-color: rgba(0, 0, 0, 30%);
 
     overscroll-behavior: contain;
+
+    /* for whatever reason <dialog> has a border?? removing it does not let the element fill it in, so the border has to stay and be transparent for it to look normal */
+    border-color: transparent; 
 }
 
-.modal:focus-visible {
-  outline: none;
-}
 
 /* Subweapon view ------------------------------------- */
 .modal_subweapon_content {
@@ -440,7 +439,7 @@ body {
 
     width: 100%;
     height: 100%;
-    margin-right: 8px;
+    overflow-x: hidden; /* tooltips cause scrolling */
 }
 .search_modal_content {
     display:flex;
