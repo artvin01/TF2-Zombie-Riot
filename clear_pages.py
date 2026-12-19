@@ -9,7 +9,8 @@ r = [
     "gh-pages/premedia_icons",
     "gh-pages/static",
     "gh-pages/wavesets",
-    "gh-pages/repo_img"
+    "gh-pages/repo_img",
+    "gh-pages/embed",
 ]
 [rmtree(d) for d in r if isdir(d)]
 

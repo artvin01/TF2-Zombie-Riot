@@ -9,7 +9,7 @@ from re import sub
 #from bs4.formatter import Formatter
 from ruamel.yaml import YAML
 from dotenv import load_dotenv
-from time import time
+from functools import lru_cache
 type TypeSourceObject = list[list[int] | str | int ]
 
 # https://stackoverflow.com/questions/3768895/how-to-make-a-class-json-serializable
@@ -295,6 +295,7 @@ def log(message:str, color:str="OKGREEN"):
 
 
 # --------------------------- CORE ---------------------------
+@lru_cache
 def read(filename:str) -> str:
     """Read ./filename"""
     # Windows-specific fix to: https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
@@ -306,6 +307,7 @@ def read(filename:str) -> str:
         with open(filename, 'r') as f:
             return f.read()
 
+@lru_cache
 def readlines(filename:str) -> str:
     """Read ./filename (readlines method)"""
     # Windows-specific fix to: https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
