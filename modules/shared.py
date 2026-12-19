@@ -58,7 +58,7 @@ class BaseNPC:
         self.HIDDEN: bool = not ("npc_donoteveruse" not in self.FILE_DATA and "NPC_Add" in self.FILE_DATA)
         if not self.HIDDEN:
             # Get NPC name
-            # TODO multi-npc files can have different prefixes (part of NPC code rewrite todo)
+            # TODO multi-npc files can have different prefixes
             prefixes = [
                 "data",
                 "lantean_data",

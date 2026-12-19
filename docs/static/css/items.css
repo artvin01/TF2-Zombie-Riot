@@ -338,7 +338,7 @@ body {
     width: 100%;
     height: 100%;
     
-    background-color: rgba(0, 0, 0, 30%);
+    background-color: rgba(0, 0, 0, 50%);
 
     overscroll-behavior: contain;
 
@@ -414,31 +414,21 @@ body {
 /* Item view ------------------------------------- */
 
 .modal_item_container {
-    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: safe center;
+    align-items: safe center;
 
     width: 100%;
     height: 100%;
-    overflow-x: hidden; /* tooltips cause scrolling */
 }
 
 .modal_item_content {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
     background: var(--bg-dark);
     border:var(--text-dark) solid 1px;
     padding: 15px;
     color: var(--text-dark);
 
     min-width: 35%;
-}
-
-#modal_item_top {
-    display: flex;
-    flex-direction: column;
 }
 
 #modal_item_title {
@@ -474,6 +464,7 @@ body {
 #modal_item_links {
     display: flex;
     justify-content: start;
+    overflow-x: scroll;
 }
 
 .modal_item_btn {
@@ -504,8 +495,39 @@ body {
 }
 @media screen and (max-width: 1200px) {
     .modal_item_content {
-        min-width: unset;
+        min-width: revert-rule;
     }
+
+    #modal_item_icon {
+        transform: translateX(-32px) translateY(16px);
+        width: 64px;
+        height: 64px;
+
+        & .item_icon {
+            width: 64px;
+            height: 64px;
+        }
+    }
+
+    #modal_item_cost {
+        font-size: .8em;
+        right: 24px;
+    }
+}
+
+.spoiler {
+    position: relative;
+}
+
+.spoiler:not(.open)::after {
+    content: "";
+    width: 101%; /* italic */
+    height: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
+    background: #000000;
+    cursor: pointer;
 }
 
 /* Search modal ------------------------------------- */
@@ -513,8 +535,8 @@ body {
 .modal_search_container {
     position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: safe center;
+    align-items: safe center;
 
     width: 100%;
     height: 100%;
@@ -524,8 +546,8 @@ body {
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: safe center;
+    align-items: safe center;
     height:fit-content;
     width: 80%;
 }
@@ -561,6 +583,14 @@ input[type=search] {
 
 input[type=search]::-webkit-search-cancel-button { /* Hide X button on chromium browsers */
     display:none;
+}
+
+
+@media screen and (max-width: 1200px) {
+    input[type=search] {
+        min-width: revert-rule;
+        font-size: 1em;
+    }
 }
 
 .search_modal_results {

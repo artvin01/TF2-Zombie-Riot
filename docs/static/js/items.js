@@ -651,6 +651,30 @@ async function open_item_modal(wid, swid, hide_cost) {
         }
     }
 
+    const item_modal_obtain_sep = document.getElementById("modal_item_obtain_sep");
+    const item_modal_obtain = document.getElementById("modal_item_obtain");
+    empty_element(item_modal_obtain)
+    if ("to_obtain" in item) {
+        let obtain_str;
+        let obtain_parts = item["to_obtain"]["name"].split("|");
+        let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
+        let url = `${source_url}/waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item.to_obtain.file}` // local: http ci: https
+        if (obtain_parts.length === 3) {
+            obtain_str = `beating ${obtain_parts[2]} in the waveset <a target="_blank" href="${url}">${obtain_parts[1]}</a>. <i>${obtain_parts[0]}</i>`;
+        } else if (obtain_parts.length === 2) {
+            obtain_str = `beating the waveset <a target="_blank" href="${url}">${obtain_parts[1]}</a>. <i>${obtain_parts[0]}</i>`;
+        } else if (obtain_parts.length === 1) {
+            obtain_str = `beating ${item["to_obtain"]["name"]}.`;
+        } else {
+            console.log("[open_item_modal] obtain_parts should always be of length 1-3!");
+        }
+
+        item_modal_obtain.innerHTML = `Obtained by <span class="spoiler" onclick="unspoiler(this)" tabindex="0">${obtain_str}</span>`;
+        item_modal_obtain_sep.classList.remove("hidden");
+    } else {
+        item_modal_obtain_sep.classList.add("hidden");
+    }
+
     const item_modal_link_sep = document.getElementById("modal_item_link_sep");
     if (item_modal_links.childElementCount > 0) {
         item_modal_link_sep.classList.remove("hidden");
@@ -667,6 +691,11 @@ async function open_item_modal(wid, swid, hide_cost) {
     }
 
     item_modal.showModal();
+    item_modal.focus()
+}
+
+async function unspoiler(el) {
+    el.classList.add("open");
 }
 
 async function close_item_modal() {
@@ -691,7 +720,7 @@ document.addEventListener("keydown", (event) => {
     if (event.code==="Enter") {
         if ((search_results = document.getElementById("search_results")) !== null) {
             if (search_results.innerHTML.length > 0) {
-                interface_goto(search_results.getElementsByClassName("item_instance")[0].dataset.id,null) // get first item (best match) and go to it
+                open_item_modal(search_results.getElementsByClassName("item_instance")[0].dataset.id,null); // get first item (best match) and open it
                 close_search();
             }
         }
@@ -745,7 +774,7 @@ async function search(event) {
             // further reduced the initial idxs based on prefix/suffix rules
             let idx = info.idx[element];
             let item = item_by_contents[haystack[idx]];
-            const item_el = iter_item(results_container, item, false); // TODO copy item from main page instead of rebuilding
+            const item_el = iter_item(results_container, item, false); // note for future this cannot grab from the main page cause it includes subweapons
             item_el.classList.add("search_result");
             if (item.type==="weaponpap" || item.parent_is_kit) {
                 item_el.dataset.id=item.id;
@@ -762,12 +791,6 @@ async function search(event) {
             }
             item_el.addEventListener("click", (event) => {
                 close_search();
-                //interface_goto(event.target.dataset.id,event.target.dataset.swid || null);
-
-                /*
-                // Structure:
-                Search -> Item Modal -> [Button that scrolls to item]
-                */
                 open_item_modal(event.target.dataset.id,event.target.dataset.swid || null);
             });
         });

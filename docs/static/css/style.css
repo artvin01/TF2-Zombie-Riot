@@ -244,7 +244,7 @@ li:before {
     overflow: visible;
     border: 0;
     height: 2px;
-    width: 90%;
+    width: 95%;
     margin-top: 1em;
     margin-bottom: 1em;
     background: var(--text-dark);

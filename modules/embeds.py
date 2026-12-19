@@ -107,7 +107,7 @@ for item in ITEM_LIST:
         elif len(obtain_parts) == 2:
             obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer?w={item["to_obtain"]["file"]}). *[{obtain_parts[0]}]*"
         elif len(obtain_parts) == 1:
-            obtain_str = f"beating ${item["to_obtain"]}."
+            obtain_str = f"beating ${item["to_obtain"]["name"]}."
         else: 
             print(item["to_obtain"]["name"])
             raise NotImplementedError("obtain_parts should always be of length 1-3")
