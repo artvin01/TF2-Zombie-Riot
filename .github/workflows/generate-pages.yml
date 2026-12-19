@@ -38,17 +38,10 @@ jobs:
           path: decompiled/
           key: decompiled-${{ github.sha }}
           enableCrossOsArchive: true
-  build_deploy:
+  build:
     needs: decompile
     name: generate-pages
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    permissions:
-      pages: write
-      id-token: write
-
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-python@v6
@@ -75,14 +68,25 @@ jobs:
       run: |
         Xvfb :0 -screen 0 1024x768x16 &
         export DISPLAY=:0
-        export HOSTNAME="https://artvin01.github.io/TF2-Zombie-Riot/"
         ./venv/bin/python main.py
 
     - name: Upload static files as artifact
+      id: deployment
       uses: actions/upload-pages-artifact@v4
       with:
         path: gh-pages/
 
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v5
+  deploy:
+    name: deploy-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
