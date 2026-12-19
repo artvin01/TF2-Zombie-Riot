@@ -46,6 +46,7 @@ def modwep_swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flat
 ITEM_LIST = modwep_item_block([], ITEMS)
 del ITEMS
 
+# TODO move into cfg
 typemap = {
     "weapon": "Weapon",
     "weaponkit": "Weapon Kit",
@@ -67,6 +68,7 @@ for item in ITEM_LIST:
         item_url += f"&swid={embed_parts[1]}"
     
     # General weapon info
+    # TODO add "part of the "..." kit"
 
     tags = f"\n*{" ".join([f"#{tag}" for tag in item["tags"]])}*"
     if tags=="\n**": tags=""
@@ -77,7 +79,7 @@ for item in ITEM_LIST:
 
     extra_info = ""
     if "lvl" in item and item["lvl"]:
-        extra_info += f"Level {item["lvl"]} |"
+        extra_info += f"Level {item["lvl"]} | "
     if "cost" in item and item["cost"]:
         extra_info += f"{item["cost"]} | "
     if "cost_total" in item:

@@ -795,7 +795,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
         wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{sdata["wave"]}.cfg")
         wave_cfg = unique_enemy_delays(wave_cfg)
         WAVESET_DATA: dict[str,Any] = vdf.loads(wave_cfg)["Waves"]
-        absl = util.absolute_link(name,floor_name+snameraw)
+        absl = util.absolute_link(name,(floor_name+snameraw).replace("?","_q").replace("!","_x"))
         fullname = f"Rogue {rogue_num} - {floor_name} - {sname}"
         output = parse_waveset(sdata["wave"], WAVESET_DATA, absl, fullname, "")
         output["name"]=fullname

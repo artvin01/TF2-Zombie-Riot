@@ -146,7 +146,9 @@ function parse_main(data,px,py,angle,sw_id) {
     "size": [76,76],
     "onhover": {
       "fillStyle": "#333333",
+      "args": [data],
       "func": function(data) {
+        ctx.canvas.style.cursor = "pointer";
         let totalHeight = 70;
         let maxWidth = 0;
         let element_queue = [];
@@ -258,11 +260,10 @@ function parse_main(data,px,py,angle,sw_id) {
         };
         postrun = postrun.concat(element_queue);
       },
-      "args": [data]
     },
     "onrclick": {
-      "args": [data],
-      "func": function(data) {
+      "args": [],
+      "func": function() {
         // copy link
         let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
         navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}+${sw_id}${(location.protocol !== "https:" ? ".html" : "")}`);
@@ -274,6 +275,14 @@ function parse_main(data,px,py,angle,sw_id) {
           "maxtime": 1000,
           "aftertime": 0,
         })
+      }
+    },
+    "onlclick": {
+      "args": [],
+      "func": function() {
+        let hide_cost = (swr_item.type==="weaponkit" && sw_id.length===2);
+        open_item_modal(swr_item.wid, sw_id, hide_cost);
+        close_subweapon_modal();
       }
     }
   })
@@ -423,6 +432,9 @@ function render(arr) {
       if (events.includes("hover")) {
         ctx.fillStyle = element.onhover.fillStyle;
       }
+      if (events.includes("lclick")) {
+        element.onlclick.func(...element.onlclick.args);
+      }
       if (events.includes("rclick")) {
         element.onrclick.func(...element.onrclick.args);
       }
@@ -477,6 +489,7 @@ function UiRect(ctx,x,y,w,h,onhover) {
   if (mousepos[0]>=x && mousepos[0]<=x+w && mousepos[1]>=y && mousepos[1]<=y+h && ctx.canvas.matches(":hover")) {
     onhover.func(...onhover.args);
     events = ["hover"];
+    if (mouseclick[0]) { events.push("lclick") };
     if (mouseclick[2]) { events.push("rclick") };
     return events;
   }

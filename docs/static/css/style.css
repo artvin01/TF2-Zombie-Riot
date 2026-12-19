@@ -183,6 +183,7 @@ li:before {
     position: absolute;
     pointer-events: none;
     background-color: rgba(83, 123, 22, 50%);
+    color: white;
     border-radius: 5px;
     animation: fadeout-upwards 1s linear;
     padding: 2px;
@@ -236,4 +237,49 @@ li:before {
     display: flex;
     justify-content: center;
     text-align: center;
+}
+
+/* <hr> */
+.hr-decorated {
+    overflow: visible;
+    border: 0;
+    height: 2px;
+    width: 90%;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    background: var(--text-dark);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hr-decorated::before {
+    content: "";
+
+    /* arrow right */
+    border: solid var(--text-dark);
+    border-width: 0 2px 2px 0;
+    display: block;
+    padding: 4px;
+
+    transform: translateX( calc( -1px * sqrt(2 * pow(7, 2)) ) ) rotate(-45deg);
+
+    /* pos */
+    z-index: 1;
+}
+
+.hr-decorated::after {
+    content: "";
+
+    /* arrow left */
+    border: solid var(--text-dark);
+    border-width: 0 2px 2px 0;
+    display: block;
+    padding: 4px;
+
+    transform: translateX( calc( 1px * sqrt(2 * pow(7, 2)) ) ) rotate(135deg);
+
+    /* pos */
+    z-index: 1;
 }

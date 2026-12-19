@@ -57,14 +57,39 @@
         </div>
 
         <dialog class="modal" id="modal_search" onclick="search_modal.close()">
-            <div class="search_modal_container">
-                <div class="search_modal_content">
+            <div class="modal_search_container">
+                <div class="modal_search_content">
                     <input type="search" onclick="event.stopPropagation()" oninput="search(event)">
                 </div>
             </div>
         </dialog>
 
-        <dialog class="modal" id="modal_subweapon">
+        <dialog class="modal" id="modal_item" onclick="item_modal.close()">
+            <div class="modal_item_container">
+                <div class="modal_item_content" onclick="event.stopPropagation()"> <!-- similiar to discord embed. Cost bottom right/left -->
+                    <div id="modal_item_top">
+                        <div>
+                            <h1 id="modal_item_title">LOADING</h1>
+                            <div class="vert-img-container">
+                                <img src="static/img/x.svg" class="modal-mini-x" onclick="close_item_modal()">
+                                <div id="modal_item_icon"></div>
+                                <div style="position:relative;">
+                                    <div id="modal_item_cost"></div> <!-- float bottom right cost tag "$100(->$1100)" [cost](->[cost_total]) -->
+                                </div> 
+                            </div>
+                            <div id="modal_item_sub"></div>
+                        </div>
+                    </div>
+                    <div id="modal_item_extra"></div>
+                    <div id="modal_item_description"></div>
+                    <!--TODO once stable: trophy obtain info -->
+                    <hr class="hr-decorated" id="modal_item_link_sep">
+                    <div id="modal_item_links"></div>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog class="modal" id="modal_subweapon" oncancel="close_subweapon_modal()">
             <div class="modal_subweapon_content">
                 <h1>LOADING</h1>
                 <div class="close_button" onclick="close_subweapon_modal()">

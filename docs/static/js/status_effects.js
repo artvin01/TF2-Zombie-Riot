@@ -177,8 +177,8 @@ async function open_search() {
     })
     modal.id = "search_modal";
     modal = document.body.appendChild(modal);
-    modal_container = modal.appendChild(create_element("div","search_modal_container"));
-    modal_content = modal_container.appendChild(create_element("div","search_modal_content"));
+    modal_container = modal.appendChild(create_element("div","modal_search_container"));
+    modal_content = modal_container.appendChild(create_element("div","modal_search_content"));
 
     let search_bar = create_element("input");
     search_bar.type = "search";

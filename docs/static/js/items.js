@@ -28,6 +28,16 @@ const ATTRIBUTE_TYPES = ["positive", "negative", "neutral"] // order important
 // Mobile UI
 // usage: mobile_state.matches
 let mobile_state = window.matchMedia("(max-width: 700px)"); // bit smaller than the css compact mode cause it is assumed that the device isn't quite in portrait mode yet
+let last_switch_state = mobile_state;
+
+async function update_mobile_state() {
+    if (mobile_state.matches !== last_switch_state) {
+        last_switch_state = mobile_state.matches;
+        console.log("[update_mobile_state] Switching UI state!");
+        update_items();
+    }
+}
+window.onresize = update_mobile_state;
 
 async function parse_items(goto = true) {
     async function item_block(parent_element,parent_data) {
@@ -71,7 +81,7 @@ async function parse_items(goto = true) {
     await item_block(document.body, item_data);
     isParsing = false;
 
-    if (goto) { interface_goto(...check_url_params()) }
+    if (goto) { open_item_modal(...check_url_params()) }
 }
 
 async function update_items() {
@@ -115,7 +125,7 @@ function iter_item(parent_element, item, sw_opt) {
         item_icon = create_element("img", "item_icon")
         item_icon.src = item["icon"];
         item_el.appendChild(item_icon);
-    } else if (item["type"]=="weaponkit") { // weaponkit subweapon icon carousel
+    } else if (item["type"]=="weaponkit") { // weapons (depth 1) of kit are stacked together
         kit_container = item_el.appendChild(create_element("div", "kit_icon_container"));
         const max = item["subweapons"]["items"].length;
 
@@ -152,14 +162,10 @@ function iter_item(parent_element, item, sw_opt) {
     }
 
     /* Add price tag */
-    tag = item["cost"]
+    item_el.appendChild(create_element("div", "item_price", price_tag(item["cost"], item["lvl"])))
     if (Number.isInteger(Number(item.rawcost))) {
         highestPrice = Math.max(highestPrice,Number(item.rawcost));
     }
-    if (tag === "Free" && Boolean(item["lvl"])) {
-        tag = `LVL${item["lvl"]}`
-    }
-    item_el.appendChild(create_element("div", "item_price", tag))
 
     /* Add item tooltip */
     let item_tooltip;
@@ -239,22 +245,18 @@ function iter_item(parent_element, item, sw_opt) {
         item_by_contents[contents.join(" ")] = item
         if ("subweapons" in item) {
             if ("items" in item["subweapons"]) {
-                item_el.style["cursor"] = "pointer";
-                
-                if (item_tooltip) {
-                    // Desktop mode
-                    item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to view ${item["subweapons"]["name"]}`)); // Show "Click to view Weapon Enhancements/Kit Items" in tooltip
-                    
-                    item_el.addEventListener("click", (event) => {
-                        item = item_by_id[event.target.dataset.id];
-                        open_subweapon_modal(item);
-                        let bounds = swr_canvas.getBoundingClientRect();
-                        mousepos[0] = event.clientX-bounds.left;
-                        mousepos[1] = event.clientY-bounds.top;
-                    });
-                }; // otherwise this will have a button in the item modal
 
                 function _swexplore(parentsubwep,swpath) {
+                    let arr = parentsubwep.subweapons.items || [];
+                    arr.forEach((childsubwep, idx) => {
+                        _swexplore(childsubwep, swpath + "abcd".slice(idx,idx+1));
+                    });
+
+                    if ("subweapons" in parentsubwep) {
+                        delete parentsubwep.subweapons
+                        parentsubwep.subweapons = {"items":[]}; // make item modal think that theres subweapons
+                    };
+
                     if (parentsubwep.name !== item.name) { // no "duplicates" as in you can just search for the main wep and check paps
                         contents = [
                             parentsubwep.name,
@@ -265,10 +267,8 @@ function iter_item(parent_element, item, sw_opt) {
                         parentsubwep.parent_is_kit = item.type === "weaponkit" && swpath.length===2;
                         item_by_contents[contents.join(" ")] = parentsubwep
                     }
-                    let arr = parentsubwep.subweapons.items || [];
-                    arr.forEach((childsubwep, idx) => {
-                        _swexplore(childsubwep, swpath + "abcd".slice(idx,idx+1));
-                    });
+
+                    item_by_id[`${item.wid}+${swpath}`] = parentsubwep
                 }
 
                 item.subweapons.items.forEach((subwep, idx) => {
@@ -277,24 +277,21 @@ function iter_item(parent_element, item, sw_opt) {
             }
         }
 
-        if ("to_obtain" in item) {
+        // temp disabled
+        /*if ("to_obtain" in item) {
             item_el.style["cursor"] = "pointer";
-
-            if (item_tooltip) {
-                item_tooltip.appendChild(create_element("div", "secondary item_notice", `Obtained in: ${item.to_obtain.name}`));
-                item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to waveset`));
-            }
 
             item_el.addEventListener("click", (event) => {
                 item = item_by_id[event.target.dataset.id];
                 let url = `waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item.to_obtain.file}` // local: http ci: https
                 window.open(url, "_blank");
             });
-        }
+        }*/
 
         /* Item selector clipboard shortcut (disable if in search modal) */
         item_el.addEventListener("contextmenu", (event) => {
             event.preventDefault();
+            
             let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
             navigator.clipboard.writeText(`${source_url}/embed/${event.target.dataset.id}${(location.protocol !== "https:" ? ".html" : "")}`);
 
@@ -334,13 +331,22 @@ function iter_item(parent_element, item, sw_opt) {
             }
             item_tooltip.offsetHeight;
         })
+    }
+
+    item_el.style["cursor"] = "pointer";
+    item_el.addEventListener("click", (event) => {
+        open_item_modal(event.target.dataset.id);
+    });
+
+    return item_el;
+}
+
+function price_tag(cost, lvl) {
+    if (cost === "Free" && Boolean(lvl)) {
+        return `LVL${lvl}`
     } else {
-        item_el.addEventListener("click", (event) => {
-            item = item_by_id[event.target.dataset.id];
-            open_item_modal(item);
-        });
-    };
-    return item_el
+        return cost
+    }
 }
 
 async function setup_filters() {
@@ -497,6 +503,7 @@ async function open_subweapon_modal(item) {
     // draggable container for subweapons
     swr_canvas = sw_modal.getElementsByClassName("subweapon_container")[0]; // TODO id
     swr_item = item;
+    swr_highlight = {"id": -1, "time":0};
     swr_setup();
     reset_cam = true;
     window.requestAnimationFrame(swr_draw);
@@ -511,8 +518,159 @@ async function close_subweapon_modal() {
 /*
 https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog
 */
-async function open_item_modal(item) {
-    // ...
+const item_modal = document.getElementById("modal_item");
+const ITEM_TYPEMAP = {
+    "weapon": "Weapon",
+    "weaponkit": "Weapon Kit",
+    "weapon_sub": "Weapon Kit Item",
+    "weaponpap": "Weapon Enhancement",
+    "weaponpap_sub": "Weapon Kit Enhancement",
+    "upgrade": "Upgrade",
+    "perk": "Level Perk",
+    "barrack": "Barrack",
+    "trophy": "Trophy"
+};
+async function open_item_modal(wid, swid, hide_cost) {
+    if (!wid) {return;}
+    let item_url = (swid) ? `${wid}+${swid}` : wid;
+    let item = item_by_id[item_url];
+    if (!item) {console.log("[open_item_modal] Bad data!"); return};
+    hide_cost = hide_cost || false;
+    
+    document.getElementById("modal_item_title").innerHTML = item["name"];
+
+    // query item in main page and yoink its icon (doesnt work with weapon enhancements (unless you render its subweaon view once))
+    const item_modal_icon = document.getElementById("modal_item_icon");
+    empty_element(item_modal_icon);
+    if (!swid) {
+        let m_item = document.querySelector(`[data-id='${wid}']`); // no search-results exclusion because weaponpaps can be opened thru search
+        // TODO this can be a oneliner
+        if ((res = m_item.getElementsByClassName("kit_icon_container")).length > 0) {
+            item_modal_icon.appendChild(res[0].cloneNode(true));
+        } else if ((res = m_item.getElementsByClassName("item_icon")).length > 0) {
+            // <img> or <svg>
+            item_modal_icon.appendChild(res[0].cloneNode(true));
+        }
+    } else {
+        let img_url = item.icon.length>0 ? item.icon : "static/img/missing_item_gray.svg";
+        if (IMG_CACHE[img_url]===undefined) { // utilise swr cache
+            IMG_CACHE[img_url] = new Image();
+            IMG_CACHE[img_url].src = img_url;
+        };
+        let res = IMG_CACHE[img_url].cloneNode(true);
+        res.classList.add("item_icon");
+        item_modal_icon.appendChild(res);
+    }
+
+    // see iter_item ---
+    // title sub
+    const item_modal_sub = document.getElementById("modal_item_sub");
+    empty_element(item_modal_sub);
+    if ("tags" in item) {
+        item_modal_sub.appendChild(create_element("div", "secondary", item["tags"].map(tag => `#${tag}`).join(" ")));
+    }
+
+    /* Author */
+    if (Boolean(item["author"])) {
+        item["author"].split("\n").forEach(line => {
+            item_modal_sub.appendChild(create_element("div", "secondary", apply_morecolors(line)));
+        });
+    };
+    // ---
+
+    // extra
+    const item_modal_extra = document.getElementById("modal_item_extra");
+    let extra_info = "";
+    if (Boolean(item["lvl"])) { extra_info += `Level ${item["lvl"]} |` };
+    if (Boolean(item["faction"])) { extra_info += `Faction: ${item["faction"]} |` };
+    if (Boolean(item["archetype"])) { extra_info += `Archetype: ${item["archetype"]} |` };
+
+    if (extra_info.endsWith(" |")) { extra_info = extra_info.slice(0, extra_info.length-2) }
+    item_modal_extra.innerHTML = `${ITEM_TYPEMAP[item["type"]]}${Boolean(extra_info) ? " | " : ""}${extra_info}`;
+
+    // desc
+    const item_modal_desc = document.getElementById("modal_item_description");
+    empty_element(item_modal_desc);
+    let desc_md = item["description"].replaceAll("\-(?=[A-z])", "- ");
+    let parent_list;
+    if (desc_md.startsWith("- ")) {desc_md=" "+desc_md}; //desc patch for e.g. The Blitzkrieg Desc
+    desc_md.split("\n").forEach(line => {
+        if (line.startsWith(" - ")) {
+            if (!parent_list) {
+                parent_list = create_element("ul");
+            };
+            parent_list.appendChild(create_element("li", "", line.slice(3)));
+        } else {
+            if (parent_list) {
+                item_modal_desc.appendChild(parent_list);
+                parent_list = undefined;
+            };
+            item_modal_desc.appendChild(create_element("div", "", line));
+        }
+    });
+
+    if (parent_list) {
+        item_modal_desc.appendChild(parent_list);
+        parent_list = undefined;
+    };
+    
+    // links
+    const item_modal_links = document.getElementById("modal_item_links");
+    empty_element(item_modal_links)
+
+    let copy_btn = create_element("div", "modal_item_btn", "Copy Item Link");
+    copy_btn.addEventListener("click", (event)=>{
+        let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
+        navigator.clipboard.writeText(`${source_url}/embed/${item_url}${(location.protocol !== "https:" ? ".html" : "")}`);
+
+        let notification = create_element("div","notify_copied","Link copied!");
+        notification.style.setProperty("--top",`${event.clientY + window.scrollY - 32}px`);
+        notification = item_modal.appendChild(notification);
+        notification.style["left"] = `${event.clientX - (notification.getBoundingClientRect().width/2)}px`;
+        setTimeout(function(notification){
+            notification.remove();
+        }, 1000, notification)
+    })
+    item_modal_links.appendChild(copy_btn);
+
+    if (item["type"] == "weaponpap") {
+        let sw_btn = create_element("div", "modal_item_btn", "View Item In Enhancement Tree");
+        sw_btn.addEventListener("click", ()=>{
+            interface_goto(wid, swid);
+        })
+        item_modal_links.appendChild(sw_btn);
+    }
+    
+    if ("subweapons" in item) {
+        if ("items" in item["subweapons"]) {
+            let swv_btn = create_element("div", "modal_item_btn", "View Weapon Enhancements");
+            swv_btn.addEventListener("click", ()=>{
+                open_subweapon_modal(item_by_id[wid]); // map back to base item
+            })
+            item_modal_links.appendChild(swv_btn);
+        }
+    }
+
+    const item_modal_link_sep = document.getElementById("modal_item_link_sep");
+    if (item_modal_links.childElementCount > 0) {
+        item_modal_link_sep.classList.remove("hidden");
+    } else {
+        item_modal_link_sep.classList.add("hidden");
+    };
+
+    const item_modal_cost = document.getElementById("modal_item_cost");
+    if (hide_cost || !item["cost"]) {
+        item_modal_cost.classList.add("hidden");
+    } else {
+        item_modal_cost.innerHTML = price_tag(item["cost"], item["lvl"]);
+        item_modal_cost.classList.remove("hidden");
+    }
+
+    item_modal.showModal();
+}
+
+async function close_item_modal() {
+    item_modal.close()
 }
 
 // reference: https://unixpapa.com/js/key.html
@@ -587,7 +745,7 @@ async function search(event) {
             // further reduced the initial idxs based on prefix/suffix rules
             let idx = info.idx[element];
             let item = item_by_contents[haystack[idx]];
-            const item_el = iter_item(results_container, item, false);
+            const item_el = iter_item(results_container, item, false); // TODO copy item from main page instead of rebuilding
             item_el.classList.add("search_result");
             if (item.type==="weaponpap" || item.parent_is_kit) {
                 item_el.dataset.id=item.id;
@@ -604,7 +762,13 @@ async function search(event) {
             }
             item_el.addEventListener("click", (event) => {
                 close_search();
-                interface_goto(event.target.dataset.id,event.target.dataset.swid || null);
+                //interface_goto(event.target.dataset.id,event.target.dataset.swid || null);
+
+                /*
+                // Structure:
+                Search -> Item Modal -> [Button that scrolls to item]
+                */
+                open_item_modal(event.target.dataset.id,event.target.dataset.swid || null);
             });
         });
     }

@@ -6,6 +6,7 @@ import json
 import f3d
 from modules.gamedata import items_game, modelmapping, strings_english
 from collections import defaultdict
+from re import sub
 from typing import Any
 type WeaponAttributes = dict[str,list[str]]
 type WeaponData = dict[str,str]
@@ -208,6 +209,7 @@ class Weapon:
         self.cost:str = "Free" if weapon_data["cost"]=="0" else f"${weapon_data["cost"]}"
 
         self.description:str = util.get_key(weapon_data["desc"]).replace("\\n","\n").replace("\n-","\n - ") if "desc" in weapon_data else ""
+        self.description = sub(r"\-(?=[A-z])", "- ", self.description)
 
         self.lvl:str = weapon_data["level"] if "level" in weapon_data else ""
 

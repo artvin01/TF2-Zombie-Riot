@@ -39,7 +39,7 @@ body {
 
 #gtags {
     display:flex;
-    justify-content: space-between;
+    justify-content: safe center;
     align-items: center;
 
     overflow-x: auto;
@@ -346,19 +346,8 @@ body {
     border-color: transparent; 
 }
 
-
-/* Subweapon view ------------------------------------- */
-.modal_subweapon_content {
-    position: relative;
-    margin: 25px;
-    margin-bottom: 0;
-}
-.modal_subweapon_content > h1 {
-    margin-bottom: 10px;
-    color: var(--text-dark);
-}
-
-.modal_subweapon_content .close_button {
+/* Modal close button */
+.close_button {
     position: absolute;
     right: 0;
     top: 0;
@@ -377,11 +366,35 @@ body {
     cursor: pointer;
 }
 
-
-.modal_subweapon_content .close_button > img {
+.close_button > img {
     /* love me some css svg jank */
     filter: invert(100%) sepia(1%) saturate(4428%) hue-rotate(314deg) brightness(85%) contrast(87%);
     user-select: none;
+}
+
+.modal-mini-x {
+    /* love me some css svg jank */
+    filter: invert(100%) sepia(1%) saturate(4428%) hue-rotate(314deg) brightness(85%) contrast(87%);
+    user-select: none;
+    width: 32px;
+    height: 32px;
+    float: right;
+    cursor: pointer;
+}
+
+.vert-img-container {
+    float: right;
+}
+
+/* Subweapon view ------------------------------------- */
+.modal_subweapon_content {
+    position: relative;
+    margin: 25px;
+    margin-bottom: 0;
+}
+.modal_subweapon_content > h1 {
+    margin-bottom: 10px;
+    color: var(--text-dark);
 }
 
 /* Subweapon container (canvas) */
@@ -399,39 +412,8 @@ body {
 }
 
 /* Item view ------------------------------------- */
-/*
-.item_modal_content {
-    position: relative;
-    margin: 25px;
-    margin-bottom: 0;
-}
-.item_modal_content h1 {
-    margin-bottom: 10px;
-}
-.item_modal_content .close_button {
-    position: absolute;
-    right: 0;
-    top: 0;
 
-    background-color:#26292b;
-    border:var(--text-dark) solid 1px;
-    padding: 5px;
-
-    width: 35px;
-    height: 35px;
-
-    cursor: pointer;
-}
-*/
-
-/* Search modal ------------------------------------- */
-/* Structure
-.modal: Covers whole page, dims stuff behind
-.search_modal_container Flex Container
-.search_modal_content
-*/
-
-.search_modal_container {
+.modal_item_container {
     position: relative;
     display: flex;
     justify-content: center;
@@ -441,8 +423,105 @@ body {
     height: 100%;
     overflow-x: hidden; /* tooltips cause scrolling */
 }
-.search_modal_content {
-    display:flex;
+
+.modal_item_content {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    background: var(--bg-dark);
+    border:var(--text-dark) solid 1px;
+    padding: 15px;
+    color: var(--text-dark);
+
+    min-width: 35%;
+}
+
+#modal_item_top {
+    display: flex;
+    flex-direction: column;
+}
+
+#modal_item_title {
+    float: left;
+    display: contents;
+    max-width: calc(100% - 128px - 32px); /* whole container - item icon w - close button w */
+}
+
+#modal_item_icon {
+    width: 128px;
+    height: 128px;
+    user-select: none;
+    transform: translateX(-32px);
+
+    & .item_icon {
+        width: 128px;
+        height: 128px;
+    }
+
+    & > .item_icon {
+        transform: translateY(-32px);
+    }
+}
+
+#modal_item_sub {
+    margin-top: 1em;
+}
+
+#modal_item_description > ul {
+    margin: .5em;
+}
+
+#modal_item_links {
+    display: flex;
+    justify-content: start;
+}
+
+.modal_item_btn {
+    width: min-content;
+    margin: 5px;
+    padding: 7px;
+    background-color: #26292b;
+    cursor: pointer;
+    text-wrap: nowrap;
+    user-select: none;
+}
+
+.modal_item_btn:hover {
+    background-color: #ccc8c1;
+    color: #181a1b;
+}
+
+#modal_item_cost {
+    background: rgba(83, 123, 22, 50%);
+    border-radius: 5px;
+    color: white;
+    position: absolute;
+    right: 8px;
+    bottom: -24px;
+    transform: rotate(7deg);
+    font-size: 1.8em;
+    padding: 1px;
+}
+@media screen and (max-width: 1200px) {
+    .modal_item_content {
+        min-width: unset;
+    }
+}
+
+/* Search modal ------------------------------------- */
+
+.modal_search_container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; /* tooltips cause scrolling */
+}
+.modal_search_content {
+    display: flex;
     flex-wrap: wrap;
     flex-direction: column;
     justify-content: center;
@@ -476,7 +555,7 @@ input[type=search] {
     cursor: text;
 }
 
-.search_modal_content > input {
+.modal_search_content > input {
     align-self: unset;
 }
 
