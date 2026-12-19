@@ -265,8 +265,7 @@ function parse_main(data,px,py,angle,sw_id) {
       "func": function(data) {
         // copy link
         let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
-        // first sw_id char is sliced here cause that is the first weapon. that first 'a' is necessary for the line renderer to work correctly though.
-        navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}${(sw_id.length > 1) ? "+" : ""}${sw_id.slice(1)}${(location.protocol !== "https:" ? ".html" : "")}`);
+        navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}+${sw_id}${(location.protocol !== "https:" ? ".html" : "")}`);
         particles.push({
           "pos": [mousepos[0]-campos[0], mousepos[1]-32-campos[1]],
           "start": Date.now(),

@@ -23,7 +23,7 @@ def modwep_item_block(block_item_list, parent_data):
             for item in data:
                 if "subweapons" in item: # Trophies have no subweapons key
                     if "items" in item["subweapons"]:
-                        block_item_list.extend(modwep_swexplore(item["subweapons"]["items"], item["wid"]+"+", [], int(item["rawcost"]), item["type"]=="weaponkit"))
+                        block_item_list.extend(modwep_swexplore(item["subweapons"]["items"], item["wid"]+"+a", [], int(item["rawcost"]), item["type"]=="weaponkit"))
                     del item["subweapons"]
                 item["embed_path"] = item["wid"]
                 block_item_list.append(item)

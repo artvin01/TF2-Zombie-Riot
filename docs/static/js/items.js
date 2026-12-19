@@ -441,14 +441,13 @@ async function setup_filters() {
 // INTERFACE ===================================================
 async function interface_goto(wid,swid) {
     if (wid===null) {return}; // no params given
-    console.log("goto",wid,swid)
+    console.log("Showing item",wid,swid)
     const query = `[data-id='${wid}']:not(.search_result)`;
     if (hidden_item_list.includes(wid)) {
         showHiddenItems = true;
         await update_items();
     }
     const search_query = document.querySelectorAll(query)
-    console.log(search_query);
     if (search_query.length===1) {
         // remove all existing highlights first & clear their timeouts
         let highlights = document.body.getElementsByClassName("highlight");
