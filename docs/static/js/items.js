@@ -117,7 +117,7 @@ async function parse_item_list(parent_element, item_data) {
 }
 
 function iter_item(parent_element, item, sw_opt) {
-    item_el = parent_element.appendChild(create_element("div", "item_instance"));
+    const item_el = parent_element.appendChild(create_element("div", "item_instance"));
     //console.log(`Load item ${item["name"]}`);
 
     /* Add icon to item instance */
@@ -252,10 +252,10 @@ function iter_item(parent_element, item, sw_opt) {
                         _swexplore(childsubwep, swpath + "abcd".slice(idx,idx+1));
                     });
 
-                    if ("subweapons" in parentsubwep) {
+                    /*if ("subweapons" in parentsubwep) {
                         delete parentsubwep.subweapons
                         parentsubwep.subweapons = {"items":[]}; // make item modal think that theres subweapons
-                    };
+                    };*/
 
                     if (parentsubwep.name !== item.name) { // no "duplicates" as in you can just search for the main wep and check paps
                         contents = [
@@ -276,17 +276,6 @@ function iter_item(parent_element, item, sw_opt) {
                 });
             }
         }
-
-        // temp disabled
-        /*if ("to_obtain" in item) {
-            item_el.style["cursor"] = "pointer";
-
-            item_el.addEventListener("click", (event) => {
-                item = item_by_id[event.target.dataset.id];
-                let url = `waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item.to_obtain.file}` // local: http ci: https
-                window.open(url, "_blank");
-            });
-        }*/
 
         /* Item selector clipboard shortcut (disable if in search modal) */
         item_el.addEventListener("contextmenu", (event) => {
@@ -532,7 +521,8 @@ const ITEM_TYPEMAP = {
 };
 async function open_item_modal(wid, swid, hide_cost) {
     if (!wid) {return;}
-    let item_url = (swid) ? `${wid}+${swid}` : wid;
+    let item_url_external = (swid) ? `${wid}+${swid}` : wid;
+    let item_url = (swid) ? `${wid}+a${swid}` : wid;
     let item = item_by_id[item_url];
     if (!item) {console.log("[open_item_modal] Bad data!"); return};
     hide_cost = hide_cost || false;
@@ -621,10 +611,10 @@ async function open_item_modal(wid, swid, hide_cost) {
     let copy_btn = create_element("div", "modal_item_btn", "Copy Item Link");
     copy_btn.addEventListener("click", (event)=>{
         let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
-        navigator.clipboard.writeText(`${source_url}/embed/${item_url}${(location.protocol !== "https:" ? ".html" : "")}`);
+        navigator.clipboard.writeText(`${source_url}/embed/${item_url_external}${(location.protocol !== "https:" ? ".html" : "")}`);
 
         let notification = create_element("div","notify_copied","Link copied!");
-        notification.style.setProperty("--top",`${event.clientY + window.scrollY - 32}px`);
+        notification.style.setProperty("--top",`${event.clientY - 32}px`);
         notification = item_modal.appendChild(notification);
         notification.style["left"] = `${event.clientX - (notification.getBoundingClientRect().width/2)}px`;
         setTimeout(function(notification){
@@ -636,19 +626,17 @@ async function open_item_modal(wid, swid, hide_cost) {
     if (item["type"] == "weaponpap") {
         let sw_btn = create_element("div", "modal_item_btn", "View Item In Enhancement Tree");
         sw_btn.addEventListener("click", ()=>{
-            interface_goto(wid, swid);
+            interface_goto(wid, "a"+swid);
         })
         item_modal_links.appendChild(sw_btn);
     }
     
-    if ("subweapons" in item) {
-        if ("items" in item["subweapons"]) {
-            let swv_btn = create_element("div", "modal_item_btn", "View Weapon Enhancements");
-            swv_btn.addEventListener("click", ()=>{
-                open_subweapon_modal(item_by_id[wid]); // map back to base item
-            })
-            item_modal_links.appendChild(swv_btn);
-        }
+    if ((("subweapons" in item) && ("items" in item["subweapons"])) || (item["type"]==="weaponpap")) {
+        let swv_btn = create_element("div", "modal_item_btn", "View Weapon Enhancements");
+        swv_btn.addEventListener("click", ()=>{
+            open_subweapon_modal(item_by_id[wid]); // map back to base item
+        })
+        item_modal_links.appendChild(swv_btn);
     }
 
     const item_modal_obtain_sep = document.getElementById("modal_item_obtain_sep");
@@ -783,12 +771,15 @@ async function search(event) {
             if (item.parent_is_kit) {
                 item_el.getElementsByClassName("item_price")[0].remove();
             }
+
             // tooltip text
-            item_el.style["cursor"] = "pointer";
             const item_tooltip = item_el.getElementsByClassName("item_tooltip")
             if (item_tooltip.length > 0) {
                 item_tooltip[0].appendChild(create_element("div", "secondary item_notice", `Click to go to ${item.type}`));
             }
+
+            // onclick
+            item_el.style["cursor"] = "pointer";
             item_el.addEventListener("click", (event) => {
                 close_search();
                 open_item_modal(event.target.dataset.id,event.target.dataset.swid || null);

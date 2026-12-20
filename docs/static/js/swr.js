@@ -169,8 +169,7 @@ function parse_main(data,px,py,angle,sw_id) {
         // Draw weapon tags, author
         secondary_text = [];
         if (Object.keys(data.tags).length !== 0) {
-          data.tags.forEach(el => {if (!el.includes("#")) { data.tags[data.tags.indexOf(el)]=`#${el}`}}); // Prepend # to each tag once
-          secondary_text.push(data.tags.join(" "));
+          secondary_text.push(data.tags.map(tag => `#${tag}`).join(" ")); // TODO don't map each frame for performance reasons
         };
         if (data.author!==undefined) { 
           data.author.split("\n").forEach(line => {
@@ -266,7 +265,7 @@ function parse_main(data,px,py,angle,sw_id) {
       "func": function() {
         // copy link
         let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
-        navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}+${sw_id}${(location.protocol !== "https:" ? ".html" : "")}`);
+        navigator.clipboard.writeText(`${source_url}/embed/${swr_item.wid}${(sw_id.length > 1) ? "+" : ""}${sw_id.slice(1)}${(location.protocol !== "https:" ? ".html" : "")}`);
         particles.push({
           "pos": [mousepos[0]-campos[0], mousepos[1]-32-campos[1]],
           "start": Date.now(),
@@ -281,7 +280,7 @@ function parse_main(data,px,py,angle,sw_id) {
       "args": [],
       "func": function() {
         let hide_cost = (swr_item.type==="weaponkit" && sw_id.length===2);
-        open_item_modal(swr_item.wid, sw_id, hide_cost);
+        open_item_modal(swr_item.wid, (sw_id.length > 1) ? sw_id.slice(1) : null, hide_cost);
         close_subweapon_modal();
       }
     }
