@@ -152,7 +152,7 @@ void RedBladeHudShow(int client)
 	}
 	if(f_RedBladehuddelay[client] < GetGameTime())
 	{
-		f_RedBladehuddelay[client] = GetGameTime() + 1.0;
+		f_RedBladehuddelay[client] = GetGameTime() + 0.5;
 		CheckRedBladeBelowHalfHealth(client);
 	}
 }
