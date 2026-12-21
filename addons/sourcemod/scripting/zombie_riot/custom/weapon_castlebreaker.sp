@@ -86,9 +86,9 @@ public void CastleBreaker_M1(int client, int weapon, bool crit, int slot)
 
 	if(Change[client])
 	{
-		int Ammo_Cost = 8;
+		int Ammo_Cost = 6;
 		int new_ammo = GetAmmo(client, 8); //rocket ammo
-		if(new_ammo < 8)
+		if(new_ammo < 6)
 		{
 			ClientCommand(client, "playgamesound weapons/shotgun_empty.wav");
 			SetDefaultHudPosition(client);
@@ -103,7 +103,7 @@ public void CastleBreaker_M1(int client, int weapon, bool crit, int slot)
 			pack.WriteCell(Change[client]);
 			return;
 		}
-		new_ammo -= 8;
+		new_ammo -= 6;
 		SetAmmo(client, 8, new_ammo);
 		CurrentAmmo[client][8] = GetAmmo(client, 8);
 	}
@@ -140,6 +140,21 @@ void WeaponCastleBreaker_Extra(int client, int victim, int weapon)
 		//PrintHintText(client,"TrueHit!");
 		SDKHooks_TakeDamage(victim, client, client, damage, DMG_TRUEDAMAGE, -1, _, vecHit);
 	}
+	int Armor=0;
+	if(IsValidClient(victim))
+		Armor = Armor_Charge[victim];
+	else
+		Armor = RoundToNearest(view_as<CClotBody>(victim).m_flArmorCount);
+	if(Armor > 0)
+	{
+		Armor -= RoundFloat(damage * 0.15);
+		if(Armor < 0) Armor = 0;
+		
+		if(IsValidClient(victim))
+			Armor_Charge[victim] = Armor;
+		else
+			view_as<CClotBody>(victim).m_flArmorCount = float(Armor);
+	}
 }
 
 public void CastleBreaker_Modechange(int client, int weapon, bool crit, int slot)
@@ -167,9 +182,9 @@ public void CastleBreaker_Modechange(int client, int weapon, bool crit, int slot
 			if(R_AbilityBlock)return;
 		}
 		
-		int Ammo_Cost = 12;
+		int Ammo_Cost = 6;
 		int new_ammo = GetAmmo(client, 8); //rocket ammo
-		if(new_ammo < 12)
+		if(new_ammo < 6)
 		{
 			ClientCommand(client, "playgamesound weapons/shotgun_empty.wav");
 			SetDefaultHudPosition(client);
@@ -336,13 +351,17 @@ void WeaponCastleBreaker_OnTakeDamageNpc(int attacker, int victim, float &damage
 			damage *= 1.15;
 		}
 	}
+	else
+	{
+		damage *= 1.25; // pierce mode damage buff
+	}
 	if(!Change[attacker]&& (damagetype & DMG_CLUB))
 	{
 		WeaponCastleBreaker_Extra(attacker, victim, weapon);
 	}
 	if(Change[attacker]&& (damagetype & DMG_CLUB))
 	{
-		damage *= 0.5;
+		damage *= 0.45;
 		static float angles[3];
 		GetEntPropVector(victim, Prop_Send, "m_angRotation", angles);
 		float vecForward[3];
