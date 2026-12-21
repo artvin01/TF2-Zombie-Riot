@@ -196,7 +196,7 @@ void WeaponRedBlade_OnTakeDamageNpc(int attacker,int victim, int damagetype,int 
 		damage *= 2.5;
 		if(b_thisNpcIsARaid[victim])
 		{
-			damage *= 0.75;
+			damage *= 0.9;
 		}
 	}
 	/*
