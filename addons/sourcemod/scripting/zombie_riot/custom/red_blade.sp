@@ -225,7 +225,6 @@ void WeaponRedBlade_OnTakeDamage(int attacker, int victim, float &damage)
 			}
 		}
 	}
-	CheckRedBladeBelowHalfHealth(victim);
 }
 
 void WeaponRedBlade_OnTakeDamage_Post(int victim)
