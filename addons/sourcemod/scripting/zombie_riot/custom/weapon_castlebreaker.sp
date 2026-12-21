@@ -86,9 +86,9 @@ public void CastleBreaker_M1(int client, int weapon, bool crit, int slot)
 
 	if(Change[client])
 	{
-		int Ammo_Cost = 8;
+		int Ammo_Cost = 6;
 		int new_ammo = GetAmmo(client, 8); //rocket ammo
-		if(new_ammo < 8)
+		if(new_ammo < 6)
 		{
 			ClientCommand(client, "playgamesound weapons/shotgun_empty.wav");
 			SetDefaultHudPosition(client);
@@ -103,7 +103,7 @@ public void CastleBreaker_M1(int client, int weapon, bool crit, int slot)
 			pack.WriteCell(Change[client]);
 			return;
 		}
-		new_ammo -= 8;
+		new_ammo -= 6;
 		SetAmmo(client, 8, new_ammo);
 		CurrentAmmo[client][8] = GetAmmo(client, 8);
 	}
@@ -182,9 +182,9 @@ public void CastleBreaker_Modechange(int client, int weapon, bool crit, int slot
 			if(R_AbilityBlock)return;
 		}
 		
-		int Ammo_Cost = 12;
+		int Ammo_Cost = 6;
 		int new_ammo = GetAmmo(client, 8); //rocket ammo
-		if(new_ammo < 12)
+		if(new_ammo < 6)
 		{
 			ClientCommand(client, "playgamesound weapons/shotgun_empty.wav");
 			SetDefaultHudPosition(client);
