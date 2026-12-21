@@ -152,7 +152,7 @@ void RedBladeHudShow(int client)
 	}
 	if(f_RedBladehuddelay[client] < GetGameTime())
 	{
-		f_RedBladehuddelay[client] = GetGameTime() + 0.5;
+		f_RedBladehuddelay[client] = GetGameTime() + 1.0;
 		CheckRedBladeBelowHalfHealth(client);
 	}
 }
@@ -225,6 +225,7 @@ void WeaponRedBlade_OnTakeDamage(int attacker, int victim, float &damage)
 			}
 		}
 	}
+	CheckRedBladeBelowHalfHealth(victim);
 }
 
 void WeaponRedBlade_OnTakeDamage_Post(int victim)
