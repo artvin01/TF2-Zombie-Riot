@@ -140,6 +140,8 @@ void WeaponCastleBreaker_Extra(int client, int victim, int weapon)
 		//PrintHintText(client,"TrueHit!");
 		SDKHooks_TakeDamage(victim, client, client, damage, DMG_TRUEDAMAGE, -1, _, vecHit);
 	}
+	CClotBody npcvictim = view_as<CClotBody>(victim);
+	npcvictim.m_flArmorCount
 }
 
 public void CastleBreaker_Modechange(int client, int weapon, bool crit, int slot)
@@ -336,13 +338,17 @@ void WeaponCastleBreaker_OnTakeDamageNpc(int attacker, int victim, float &damage
 			damage *= 1.15;
 		}
 	}
+	else
+	{
+		damage *= 1.25; // pierce mode damage buff
+	}
 	if(!Change[attacker]&& (damagetype & DMG_CLUB))
 	{
 		WeaponCastleBreaker_Extra(attacker, victim, weapon);
 	}
 	if(Change[attacker]&& (damagetype & DMG_CLUB))
 	{
-		damage *= 0.5;
+		damage *= 0.45;
 		static float angles[3];
 		GetEntPropVector(victim, Prop_Send, "m_angRotation", angles);
 		float vecForward[3];
