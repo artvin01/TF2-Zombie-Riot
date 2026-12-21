@@ -140,8 +140,21 @@ void WeaponCastleBreaker_Extra(int client, int victim, int weapon)
 		//PrintHintText(client,"TrueHit!");
 		SDKHooks_TakeDamage(victim, client, client, damage, DMG_TRUEDAMAGE, -1, _, vecHit);
 	}
-	CClotBody npcvictim = view_as<CClotBody>(victim);
-	npcvictim.m_flArmorCount
+	int Armor=0;
+	if(IsValidClient(victim))
+		Armor = Armor_Charge[victim];
+	else
+		Armor = RoundToNearest(view_as<CClotBody>(victim).m_flArmorCount);
+	if(Armor > 0)
+	{
+		Armor -= RoundFloat(damage * 0.15);
+		if(Armor < 0) Armor = 0;
+		
+		if(IsValidClient(victim))
+			Armor_Charge[victim] = Armor;
+		else
+			view_as<CClotBody>(victim).m_flArmorCount = float(Armor);
+	}
 }
 
 public void CastleBreaker_Modechange(int client, int weapon, bool crit, int slot)
