@@ -438,6 +438,10 @@ stock void DoSwingTrace_Custom(Handle &trace, int client, float vecSwingForward[
 	{
 		//This is a cleave
 		b_iHitNothing = true;
+		for (int i = 1; i < MAXENTITIES; i++)
+		{
+			i_EntitiesHitAoeSwing[i] = -1;
+		}
 		Handle TempTrace = TR_TraceHullFilterEx(vecSwingStart, vecSwingEndHull, vecSwingMins, vecSwingMaxs, ( 1073741824 ), BulletAndMeleeTrace_Multi, client);	// 1073741824 is CONTENTS_LADDER?
 		delete TempTrace;
 		if(b_iHitNothing) //aaa panic
@@ -898,10 +902,6 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 				}
 			}
 		}
-		for (int i = 1; i < MAXENTITIES; i++)
-		{
-			i_EntitiesHitAoeSwing[i] = -1;
-		}
 #if defined ZR
 		if(IsRedMistWeapon(client, weapon))
 		{
@@ -987,7 +987,10 @@ static bool BulletAndMeleeTrace_Multi(int entity, int contentsMask, int client)
 	{
 		return type;
 	}
-
+	if(IsValidAlly(client, entity))
+		return false;
+	//dont do stuff with allies?
+	
 	for(int i=1; i <= (i_EntitiesHitAtOnceMax); i++)
 	{
 		if(i_EntitiesHitAoeSwing[i] == -1)
