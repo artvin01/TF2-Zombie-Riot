@@ -1075,7 +1075,7 @@ void Music_Update(int client)
 				}
 				case 17:
 				{
-					EmitCustomToClient(client, "#zombiesurvival/medieval_raid/god_alaxios_2.mp3",client, SNDCHAN_STATIC, SNDLEVEL_NONE, _, 1.8);
+					EmitCustomToClient(client, "#zombiesurvival/medieval_raid/god_alaxios_2.mp3",client, SNDCHAN_STATIC, SNDLEVEL_NONE, _, 1.6);
 					SetMusicTimer(client, GetTime() + 189);
 				}
 				case 18:
