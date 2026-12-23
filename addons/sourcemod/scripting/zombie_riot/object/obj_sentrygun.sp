@@ -267,7 +267,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		{
 			if(IsValidEnemy(npc.index, npc.m_iTarget))
 			{
-				if(ObjShared_BuildingCostUsage(client, Sentry_Path1_Rocket_MetalCost))
+				if(ObjShared_BuildingCostUsage(Owner, Sentry_Path1_Rocket_MetalCost))
 				{
 					float vecTarget[3]; WorldSpaceCenter(npc.m_iTarget, vecTarget);
 					Sentrygun_FaceEnemy(npc.index, npc.m_iTarget);
@@ -394,7 +394,12 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		
 		npc.m_flNextMeleeAttack = gameTime + (TotalTime * ReduceTime);
 	//	npc.AddGesture("ACT_RANGE_ATTACK1", false);
-		if(ObjShared_BuildingCostUsage(client, 1))
+		bool canshoot = true;
+		if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
+		{
+			canshoot = ObjShared_BuildingCostUsage(Owner, Sentry_Path1_Rocket_MetalCost);
+		}
+		if(canshoot)
 		{
 			npc.PlayShootSound();
 			if(IsValidEnemy(npc.index, target))
@@ -495,13 +500,13 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 				
 				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") < 2)
 				{
-					float falloff1[3]; WorldSpaceCenter(target, faloff1);
-					float falloff2[3]; WorldSpaceCenter(npc.index, falof2);
+					float falloff1[3]; WorldSpaceCenter(target, falloff1);
+					float falloff2[3]; WorldSpaceCenter(npc.index, falloff2);
 					float targetdist2 = GetVectorDistance(falloff1, falloff2);
 					float ratio = targetdist2 / DistanceLimit * 0.3;
 					if(ratio > 1.0)
 						ratio = 1.0;
-					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio);
+					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio)));
 					upgrade_dmg *= totalmult;
 				}
 				

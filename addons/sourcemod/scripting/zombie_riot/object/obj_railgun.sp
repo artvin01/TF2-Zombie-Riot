@@ -155,7 +155,12 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
 		return false;
 
-	if(!ObjShared_BuildingCostUsage(client, Railgun_MetalCost))
+	bool canshoot = true;
+	if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
+	{
+		canshoot = ObjShared_BuildingCostUsage(client, Railgun_MetalCost);
+	}
+	if(!canshoot)
 		return false;
 
 	if(Railgun_CanShoot[npc.index])
