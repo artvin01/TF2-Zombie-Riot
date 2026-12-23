@@ -19,9 +19,10 @@ static const char g_ShootingSound[] = "weapons/sentry_shoot_mini.wav";
 static float Mortar_ExplosionRange = 350.0;
 static float Mortar_ExplosionDamage = 210.0;
 static float Mortar_Cooldown = 10.0;
-static float Mortar_Path1_FireDamage = 15.0;
+static float Mortar_Path1_FireDamage = 10.0;
 static float Mortar_Path1_FireRange = 200.0;
 static float Mortar_Path1_FireDuration = 6.0;
+static int Mortar_MetalCost = 20;
 
 static int Mortar_ChargesMax[MAXENTITIES];
 static int Mortar_Charges[MAXENTITIES];
@@ -205,6 +206,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 
 	// Mortar activation
 	if(Owner != client)
+		return false;
+
+	if(!ObjShared_BuildingCostUsage(client, Mortar_MetalCost))
 		return false;
 	
 	if(Store_HasNamedItem(client, "Mortar Bottom Path") <= 1)
