@@ -52,6 +52,7 @@ static float Sentry_Path1_RocketDamage = 150.0;
 static float Sentry_Path1_RocketUpgradeSpeed = 1400.0;
 static float Sentry_Path1_RocketUpgradeCooldown = 4.0;
 static float Sentry_Path1_RocketUpgrade_HomingStrength = 15.0;
+static int Sentry_Shoot_MetalCost = 1;
 static int Sentry_Path1_Rocket_MetalCost = 10;
 static float Sentry_Path2_Overheat_PerHit = 1.0;
 static float Sentry_Path2_Overheat_Decay = 2.0;
@@ -397,7 +398,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		bool canshoot = true;
 		if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
 		{
-			canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Path1_Rocket_MetalCost);
+			canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
 		}
 		if(canshoot)
 		{
