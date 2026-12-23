@@ -6014,7 +6014,7 @@
 	"Overheater Desc 2"
 	{
 		"en" "This boost decays if the sentry isn't shooting."
-		"ko" "사격 중단 시 이 효과는 서서히 감소"
+		"ko" "사격 중단 시 피해량 증가 효과가 서서히 감소"
 	}
 	"Minigun Sentry Desc 1"
 	{
