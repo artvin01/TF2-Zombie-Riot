@@ -6155,7 +6155,7 @@
     "Triple Trouble Desc 2"
     {
         "en" "but allows the mortar to hold 3 charges."
-		"ko" "대신 2번까지 충전 가능"
+		"ko" "대신 3번까지 충전 가능"
     }
     "Precision Strike Desc 1"
     {
