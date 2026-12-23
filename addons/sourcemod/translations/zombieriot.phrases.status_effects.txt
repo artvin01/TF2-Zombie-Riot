@@ -4196,9 +4196,11 @@
 	"Artillery Burns"
 	{
 		"en"	"Artillery Burns"
+		"ko"	"포격 화상"
 	}
 	"Artillery Burns Desc"
 	{
 		"en"	"Increases damage taken by 12％."
+		"ko"	"받는 피해량이 12％ 증가합니다."
 	}
 }
