@@ -501,7 +501,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					float ratio = targetdist2 / DistanceLimit * 0.3;
 					if(ratio > 1.0)
 						ratio = 1.0;
-					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio)));
+					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio);
 					upgrade_dmg *= totalmult;
 				}
 				
