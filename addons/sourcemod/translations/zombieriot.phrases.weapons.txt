@@ -6106,7 +6106,7 @@
 	"Faster Machinery"
 	{
 		"en" "Faster Machinery"
-		"ko" "고속 설비"
+		"ko" "고속 기관"
 	}
 	"Mega Bullets"
 	{
