@@ -6120,7 +6120,7 @@
     "Infernal Bombs Desc 1"
     {
         "en" "Enemies hit by the explosion or the AoE"
-		"ko" "폭발 혹은 화염 영역에 피해를 입은 적은"
+		"ko" "폭발 혹은 화염 영역에 피격된 적은"
     }
     "Infernal Bombs Desc 2"
     {
