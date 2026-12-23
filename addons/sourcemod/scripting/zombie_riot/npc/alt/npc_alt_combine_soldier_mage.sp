@@ -338,7 +338,7 @@ static void Internal_ClotThink(int iNPC)
 									}
 									if(ShouldNpcDealBonusDamage(target))
 									{
-										damage *= 2.0;
+										damage *= 1.5;
 									}
 									SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 									

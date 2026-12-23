@@ -6033,7 +6033,145 @@
 		"en"    "Prescript Scythe"
 		"ko"	"낫으로... 누군가처럼 공간을 따라 베어내야 할 때는..."
 	}
-	
+	"Sentry Top Path"
+	{
+		"en"	"Sentry Top Path"
+	}
+	"Sentry Middle Path"
+	{
+		"en"	"Sentry Middle Path"
+	}
+	"Sentry Bottom Path"
+	{
+		"en"	"Sentry Bottom Path"
+	}
+    "Mortar Top Path"
+	{
+		"en"	"Mortar Top Path"
+	}
+	"Mortar Bottom Path"
+	{
+		"en"	"Mortar Bottom Path"
+	}
+    "Railgun Top Path"
+	{
+		"en"	"Railgun Top Path"
+	}
+	"Railgun Bottom Path"
+	{
+		"en"	"Railgun Bottom Path"
+	}
+	"Path Blocked"
+	{
+		"en" "PATH BLOCKED"
+	}
+	"Super Rockets"
+	{
+		"en" "Super Rockets"
+	}
+	"Rocket Shooter"
+	{
+		"en" "Rocket Shooter"
+	}
+	"Explosive Bullets"
+	{
+		"en" "Explosive Bullets"
+	}
+	"High Caliber"
+	{
+		"en" "High Caliber"
+	}
+	"Overheater"
+	{
+		"en" "Overheater"
+	}
+	"Strong Shot"
+	{
+		"en" "Strong Shot"
+	}
+	"Faster Machinery"
+	{
+		"en" "Faster Machinery"
+	}
+	"Mega Bullets"
+	{
+		"en" "Mega Bullets"
+	}
+	"Speedy Bullets"
+	{
+		"en" "Speedy Bullets"
+	}
+	"Better Sensors"
+	{
+		"en" "Better Sensors"
+	}
+
+    "Bigger Bombs"
+    {
+        "en" "Bigger Bombs"
+    }
+    "Flaming Bombs"
+    {   
+        "en" "Flaming Bombs"
+    }
+    "Napalm Bombs"
+    {
+        "en" "Napalm Bombs"
+    }
+    "Infernal Bombs"
+    {
+        "en" "Infernal Bombs"
+    }
+    "Quicker Bombs"
+    {
+        "en" "Quicker Bombs"
+    }
+    "Double Trouble"
+    {
+        "en" "Double Trouble"
+    }
+    "Triple Trouble"
+    {
+        "en" "Triple Trouble"
+    }
+    "Precision Strike"
+    {
+        "en" "Precision Strike"
+    }
+
+    "Wider Cannon"
+    {
+        "en" "Wider Cannon"
+    }
+    "Electric Shock"
+    {
+        "en" "Electric Shock"
+    }
+    "Shockwave Infliction"
+    {
+        "en" "Shockwave Infliction"
+    }
+    "Electrical Rampage"
+    {
+        "en" "Electrical Rampage"
+    }
+    "Extra Energy"
+    {
+        "en" "Extra Energy"
+    }
+    "Concentrated Shot"
+    {
+        "en" "Concentrated Shot"
+    }
+    "Metal Powered Railgun"
+    {
+        "en" "Metal Powered Railgun"
+    }
+    "Anti-Raid Railgun"
+    {
+        "en" "Anti-Raid Railgun"
+    }
+
 	"Bob's Sexy Gun"
 	{
 		"en"		"Bob's Sexy Gun"

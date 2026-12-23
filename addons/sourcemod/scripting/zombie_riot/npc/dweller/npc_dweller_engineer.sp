@@ -263,7 +263,7 @@ public void DwellerEngineer_ClotThink(int iNPC)
 						KillFeed_SetKillIcon(npc.index, "wrench");
 
 						npc.PlayMeleeHitSound();
-						SDKHooks_TakeDamage(target, npc.index, npc.index, ShouldNpcDealBonusDamage(target) ? 150.0 : 75.0, DMG_CLUB);
+						SDKHooks_TakeDamage(target, npc.index, npc.index, ShouldNpcDealBonusDamage(target) ? 110.0 : 75.0, DMG_CLUB);
 						Elemental_AddNervousDamage(target, npc.index, 15);
 					}
 				}

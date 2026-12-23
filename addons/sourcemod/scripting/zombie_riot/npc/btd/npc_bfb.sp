@@ -231,7 +231,7 @@ public void Bfb_ClotThink(int iNPC)
 				if(npc.m_bFortified)
 					damageDealDo *= 1.4;
 				if(ShouldNpcDealBonusDamage(PrimaryThreatIndex))
-					damageDealDo *= 25.0;
+					damageDealDo *= 12.5;
 					
 				SDKHooks_TakeDamage(PrimaryThreatIndex, npc.index, npc.index, damageDealDo, DMG_CLUB, -1, _, WorldSpaceVec);						
 			}

@@ -494,7 +494,7 @@ public void Bloonarius_ClotThink(int iNPC)
 					{
 						if(ShouldNpcDealBonusDamage(npc.m_iTarget))
 						{
-							SDKHooks_TakeDamage(npc.m_iTarget, npc.index, npc.index, 40.0 * float(CurrentRound[Rounds_Default]), DMG_CLUB, -1, _, vecHit);
+							SDKHooks_TakeDamage(npc.m_iTarget, npc.index, npc.index, 20.0 * float(CurrentRound[Rounds_Default]), DMG_CLUB, -1, _, vecHit);
 						}
 						else
 						{

@@ -306,7 +306,7 @@ void AnarchyRunoverSelfDefense(AnarchyRunover npc, float gameTime, int target, f
 					}
 
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.5;
+						damageDealt *= 2.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

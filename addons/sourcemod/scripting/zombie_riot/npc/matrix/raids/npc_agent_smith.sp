@@ -711,7 +711,7 @@ static void Smith_SelfDefense(AgentSmith npc, float gameTime, int target, float 
 				{
 					float damage = 90.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damage *= 8.0;
+						damage *= 4.0;
 					if(target > 0) 
 					{
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);

@@ -588,7 +588,7 @@ static void AirraiderSelfDefense(Airraider npc, float gameTime, int target, floa
 					{
 						float damageDealt = 90.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 2.0;
+							damageDealt *= 1.5;
 						
 						KillFeed_SetKillIcon(npc.index, "reserve_shooter");
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
@@ -737,7 +737,7 @@ static void AirStrikeBomb(int entity, int victim, float damage, int weapon)
 			inflictor = entity;
 		damage = 30.0;
 		if(ShouldNpcDealBonusDamage(victim))
-			damage *= 3.0;
+			damage *= 2.0;
 		SDKHooks_TakeDamage(victim, entity, inflictor, damage, DMG_BLAST, -1, _, vecHit);
 	}
 }

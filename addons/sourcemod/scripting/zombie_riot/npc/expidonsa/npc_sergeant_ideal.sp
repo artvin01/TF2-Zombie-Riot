@@ -557,7 +557,7 @@ void SergeantIdealSelfDefenseMelee(SergeantIdeal npc, float gameTime, int target
 				{
 					float damageDealt = 60.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.0;
 
 					Custom_Knockback(npc.index, target, 450.0);
 

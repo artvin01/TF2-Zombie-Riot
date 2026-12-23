@@ -2646,7 +2646,7 @@ static float Modify_Damage(int Target, float damage)
 		return damage;
 
 	if(ShouldNpcDealBonusDamage(Target))
-		damage*=10.0;
+		damage*=5.0;
 
 	if(Target > MaxClients)
 		return damage;

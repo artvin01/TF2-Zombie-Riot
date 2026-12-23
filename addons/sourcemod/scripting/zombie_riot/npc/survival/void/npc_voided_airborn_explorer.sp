@@ -373,7 +373,7 @@ void VoidedAirbornExplorerSelfDefense(VoidedAirbornExplorer npc, float gameTime,
 				{
 					float damageDealt = 40.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.0;
+						damageDealt *= 1.5;
 
 					if (!npc.IsOnGround())
 					{

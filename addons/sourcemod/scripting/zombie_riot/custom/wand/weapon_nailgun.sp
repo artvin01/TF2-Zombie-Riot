@@ -266,7 +266,7 @@ public void Weapon_Nailgun_TrapOnTouch(int entity, int target)
 	SetEntityMoveType(bubble1, MOVETYPE_NONE);
 
 	GetEntPropVector(bubble1, Prop_Data, "m_vecAbsOrigin", pos1);
-	EmitSoundToAll(SOUND_TRAP_DEPLOY, bubble1, _, _, _, 2.0, _, _, pos1);
+	EmitSoundToAll(SOUND_TRAP_DEPLOY, bubble1, _, _, _, 1.0, _, _, pos1);
 	float actualrange = Nailgun_Trap_Range * 2.0;
 	spawnRing(bubble1, 1.0, 0.0, 0.0, 0.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 185, 10, 1.0, 10.0, 0.0, 10, actualrange);
 	

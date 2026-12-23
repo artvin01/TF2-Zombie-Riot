@@ -389,7 +389,7 @@ void AnfuhrerEisenhardSelfDefense(AnfuhrerEisenhard npc, float gameTime, int tar
 						damageDealt = 250.0;
 
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 25.0;
+						damageDealt *= 11.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

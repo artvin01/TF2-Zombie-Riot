@@ -261,7 +261,7 @@ void CuttusSiccinoSelfDefense(CuttusSiccino npc, float gameTime, int target, flo
 				{
 					float damageDealt = 13.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 2.0;
 
 					float VulnerabilityToGive = 0.01;
 					IncreaseEntityDamageTakenBy(target, VulnerabilityToGive, 7.5, true);

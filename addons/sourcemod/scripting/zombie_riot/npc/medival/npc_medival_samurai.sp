@@ -342,9 +342,9 @@ public void MedivalSamurai_ClotThink(int iNPC)
 									Bonus_damage *= 1.75;
 								
 								if(!ShouldNpcDealBonusDamage(target))
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 80.0 * Bonus_damage, DMG_CLUB, -1, _, vecHit);
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 120.0 * Bonus_damage, DMG_CLUB, -1, _, vecHit);
 								else
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 500.0 * Bonus_damage, DMG_CLUB, -1, _, vecHit);
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 300.0 * Bonus_damage, DMG_CLUB, -1, _, vecHit);
 
 								// Hit sound
 								npc.PlayMeleeHitSound();

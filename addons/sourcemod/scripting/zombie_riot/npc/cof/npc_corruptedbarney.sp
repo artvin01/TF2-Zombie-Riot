@@ -488,7 +488,7 @@ void CorruptedBarneySelfDefense(CorruptedBarney npc, float gameTime, int target,
 				{
 					float damageDealt = 450.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 50.0;
+						damageDealt *= 25.0;
 
 					if(npc.Anger)
 					{

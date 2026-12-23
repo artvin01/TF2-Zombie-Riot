@@ -550,7 +550,7 @@ static int AviatorSelfDefense(Aviator npc, float gameTime, float distance)
 						{
 							float damageDealt = 100.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt*=10.0;
+								damageDealt*=5.0;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 							npc.PlayMeleeHitSound();
 							
@@ -611,7 +611,7 @@ static int AviatorSelfDefense(Aviator npc, float gameTime, float distance)
 					{
 						float damageDealt = 60.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 7.5;
+							damageDealt *= 3.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					}
 					npc.m_flNextRangedAttack = gameTime + 1.0;

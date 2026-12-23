@@ -402,7 +402,7 @@ public void StalkerCombine_ClotThink(int iNPC)
 							damage *= 5.0;
 
 						if(ShouldNpcDealBonusDamage(npc.m_iTarget))
-							damage *= 8.0;
+							damage *= 4.0;
 						
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(npc.m_iTarget, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);

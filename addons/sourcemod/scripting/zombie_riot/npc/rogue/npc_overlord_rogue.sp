@@ -474,7 +474,7 @@ public void OverlordRogue_ClotThink(int iNPC)
 								if(!ShouldNpcDealBonusDamage(target))
 									SDKHooks_TakeDamage(target, npc.index, npc.index, 200.0, DMG_CLUB, -1, _, vecHit);
 								else
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 5000.0, DMG_CLUB, -1, _, vecHit);
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 2000.0, DMG_CLUB, -1, _, vecHit);
 								
 								KillFeed_SetKillIcon(npc.index, "firedeath");
 

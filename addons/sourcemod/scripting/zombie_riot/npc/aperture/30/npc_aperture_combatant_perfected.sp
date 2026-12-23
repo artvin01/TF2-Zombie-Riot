@@ -276,7 +276,7 @@ void ApertureCombatantPerfectedSelfDefense(ApertureCombatantPerfected npc, float
 				{
 					float damageDealt = 75.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 1.5;
+						damageDealt *= 1.25;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

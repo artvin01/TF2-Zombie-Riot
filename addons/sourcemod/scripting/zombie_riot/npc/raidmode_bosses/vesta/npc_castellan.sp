@@ -1969,7 +1969,7 @@ static int Man_Work(Castellan npc, float gameTime, float VecSelfNpc[3], float ve
 								WorldSpaceCenter(targetTrace, vecHit);
 								float damage = 30.0;
 								if(ShouldNpcDealBonusDamage(targetTrace))
-									damage *= 7.0;
+									damage *= 3.0;
 								damage *= RaidModeScaling;
 								KillFeed_SetKillIcon(npc.index, "fireaxe");
 								SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);

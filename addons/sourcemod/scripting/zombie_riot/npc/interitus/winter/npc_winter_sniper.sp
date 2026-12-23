@@ -381,7 +381,7 @@ int WinterSniperSelfDefense(WinterSniper npc, float gameTime)
 			{
 				float damageDealt = 80.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 10.0;
+					damageDealt *= 5.0;
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 				Elemental_AddCyroDamage(target, npc.index, 90, 1);

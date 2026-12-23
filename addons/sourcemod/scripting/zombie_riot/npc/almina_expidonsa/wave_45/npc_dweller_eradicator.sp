@@ -369,7 +369,7 @@ void Almina_DwellerAnnihilatorSelfDefense(Almina_DwellerAnnihilator npc, float g
 					if(npc.Anger)
 						damageDealt = 500.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.5;
+						damageDealt *= 4.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 
