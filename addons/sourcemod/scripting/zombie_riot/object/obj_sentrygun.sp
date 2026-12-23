@@ -485,8 +485,12 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 	delete swingTrace;
 }
 
-public bool Sentry_Target(int target, int client)
+public bool Sentry_Target(int target, int building)
 {
+	int client = GetEntPropEnt(building, Prop_Send, "m_hOwnerEntity");
+	if(!IsValidClient(client)) // players should be the only ones that can interact with the sentry
+		return true;
+
 	if(Store_HasNamedItem(client, "Sentry Bottom Path") >= 3)
 	{
 		float health = float(GetEntProp(target, Prop_Data, "m_iHealth"));
