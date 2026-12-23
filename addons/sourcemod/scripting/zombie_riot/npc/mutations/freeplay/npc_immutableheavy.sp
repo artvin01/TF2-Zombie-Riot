@@ -263,7 +263,7 @@ void ImmutableHeavySelfDefense(ImmutableHeavy npc, float gameTime, int target, f
 				{
 					float damageDealt = 400.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.0;
+						damageDealt *= 1.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

@@ -402,7 +402,7 @@ void Merlton_SelfDefense(Merlton_Boss npc, float gameTime, int target, float dis
 				{
 					float damageDealt = npc.m_fbGunout ? 100.0 : 150.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 
 					if(npc.Anger && !npc.m_fbGunout)
 					{

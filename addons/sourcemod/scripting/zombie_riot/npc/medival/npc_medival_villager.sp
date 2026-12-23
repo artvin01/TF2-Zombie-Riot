@@ -821,7 +821,7 @@ void VillagerSelfDefense(MedivalVillager npc, float gameTime)
 						}
 						else
 						{
-							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 4.0 * npc.m_flWaveScale, DMG_CLUB);	
+							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 3.0 * npc.m_flWaveScale, DMG_CLUB);	
 						}
 					}
 				}

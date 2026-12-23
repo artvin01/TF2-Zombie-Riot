@@ -276,7 +276,7 @@ void SpeedusElitusSelfDefense(SpeedusElitus npc, float gameTime, int target, flo
 					float damageDealt = 95.0;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 2.0;
 
 					int DamageType = DMG_CLUB;
 

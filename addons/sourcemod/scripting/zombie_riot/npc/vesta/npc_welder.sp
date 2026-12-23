@@ -336,7 +336,7 @@ static void VestanWelderSelfDefense(VestanWelder npc, float gameTime, float dist
 						float damageDealt = 75.0;
 						if(ShouldNpcDealBonusDamage(target))
 						{
-							damageDealt*=5.0;
+							damageDealt*= 2.0;
 							float fixedArmorgain = float(ReturnEntityMaxHealth(npc.index))*npc.m_flArmorToGive;
 							if(NpcStats_VestanCallToArms(npc.index))
 								fixedArmorgain *= npc.m_flCallToArmArmorToGive;

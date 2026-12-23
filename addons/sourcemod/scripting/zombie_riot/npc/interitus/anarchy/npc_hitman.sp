@@ -292,7 +292,7 @@ void AnarchyHitmanSelfDefense(AnarchyHitman npc, float gameTime, int target, flo
 				{
 					float damageDealt = 175.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 8.5;
+						damageDealt *= 3.5;
 
 					
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

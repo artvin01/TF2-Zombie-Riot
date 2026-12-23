@@ -315,7 +315,7 @@ void ApertureShotgunnerPerfectedSelfDefense(ApertureShotgunnerPerfected npc, flo
 						}
 						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 2.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					}

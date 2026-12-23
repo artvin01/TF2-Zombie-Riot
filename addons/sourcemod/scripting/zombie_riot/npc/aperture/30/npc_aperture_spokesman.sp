@@ -378,7 +378,7 @@ void ApertureSpokesmanSelfDefense(ApertureSpokesman npc, float gameTime, int tar
 				{
 					float damageDealt = 200.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 7.5;
+						damageDealt *= 3.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

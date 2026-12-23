@@ -405,7 +405,7 @@ static void Internal_ClotThink(int iNPC)
 								}
 								if(ShouldNpcDealBonusDamage(target))
 								{
-									damage *= 3.3;
+									damage *= 2.2;
 								}
 								SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 								// Hit particle

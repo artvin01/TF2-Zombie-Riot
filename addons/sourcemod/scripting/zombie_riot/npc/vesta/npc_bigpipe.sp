@@ -889,7 +889,7 @@ static int VestaBigpipeSelfDefense(VestaBigpipe npc, float gameTime, float dista
 								float damageDealt = 30.0;
 
 								if(ShouldNpcDealBonusDamage(target))
-									damageDealt *= 3.0;
+									damageDealt *= 2.0;
 
 								SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 							}
@@ -981,7 +981,7 @@ static void HEGrenade(int entity, int victim, float damage, int weapon)
 			inflictor = entity;
 		damage = 350.0;
 		if(ShouldNpcDealBonusDamage(victim))
-			damage *= 3.0;
+			damage *= 2.0;
 		SDKHooks_TakeDamage(victim, entity, inflictor, damage, DMG_BLAST, -1, _, vecHit);
 		if(NpcStats_VestanCallToArms(entity))
 		{

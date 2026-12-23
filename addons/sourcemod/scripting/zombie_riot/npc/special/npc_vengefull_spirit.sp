@@ -207,7 +207,7 @@ void VengefullSpiritSelfDefense(VengefullSpirit npc, float gameTime, int target,
 				{
 					float damageDealt = 65.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt * npc.m_flWaveScale, DMG_CLUB, -1, _, vecHit);
 

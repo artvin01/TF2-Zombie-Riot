@@ -137,7 +137,7 @@ methodmap VestaBaseBreaker < CClotBody
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.StartPathing();
 		npc.m_flSpeed = 350.0;
-		npc.m_flVSBuild_DMG = 4.0;
+		npc.m_flVSBuild_DMG = 2.0;
 		npc.m_flVSBuild_DMG_Buff = 1.5;
 		
 		static char countext[2][256];

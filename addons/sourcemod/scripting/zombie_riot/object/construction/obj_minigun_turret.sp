@@ -172,7 +172,7 @@ void Object_MinigunTurret_ClotThink(Object_MinigunTurret npc)
 				damageDealt *= 2.0;
 
 			if(ShouldNpcDealBonusDamage(target))
-				damageDealt *= 3.0;
+				damageDealt *= 2.0;
 				
 			SDKHooks_TakeDamage(target, npc.index, Owner, damageDealt, DMG_BULLET, -1, _, vecHit);
 		}

@@ -265,7 +265,7 @@ public void XenoInfectedLabDoctor_ClotThink(int iNPC)
 					TR_GetEndPosition(vecHit, swingTrace);
 					float damage = 170.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damage *= 4.0;
+						damage *= 2.0;
 
 					
 					if(target > 0) 

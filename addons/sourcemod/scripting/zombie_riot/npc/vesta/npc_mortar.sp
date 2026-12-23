@@ -439,7 +439,7 @@ static void HEGrenade(int entity, int victim, float damage, int weapon)
 		if(inflictor == -1)
 			inflictor = entity;
 		if(ShouldNpcDealBonusDamage(victim))
-			damage *= 3.0;
+			damage *= 2.5;
 		//wtf beep
 		if(NpcStats_VestanCallToArms(entity))
 		{

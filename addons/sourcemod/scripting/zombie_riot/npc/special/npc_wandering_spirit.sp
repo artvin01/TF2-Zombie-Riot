@@ -228,7 +228,7 @@ void WanderingSpiritSelfDefense(WanderingSpirit npc, float gameTime, int target,
 					npc.m_iState -= 1;
 					float damageDealt = 400.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 25.0;
+						damageDealt *= 12.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt * npc.m_flWaveScale, DMG_CLUB, -1, _, vecHit);
 

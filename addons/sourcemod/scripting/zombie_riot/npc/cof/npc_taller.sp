@@ -297,7 +297,7 @@ void TallerSelfDefense(Taller npc, float gameTime, int target, float distance)
 				{
 					float damageDealt = 200.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 4.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					if(npc.b_Nightmare)

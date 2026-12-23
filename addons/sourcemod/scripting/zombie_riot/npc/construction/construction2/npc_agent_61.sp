@@ -509,7 +509,7 @@ static int Clot_SelfDefense_Gun(Agent61 npc, float gameTime, float distance)
 			{
 				float damageDealt = 250.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.5;
+					damageDealt *= 3.4;
 
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);

@@ -305,7 +305,7 @@ void ArmsaManuSelfDefense(ArmsaManu npc, float gameTime)
 						{
 							float damageDealt = 10.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 3.0;
+								damageDealt *= 1.5;
 
 
 

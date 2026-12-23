@@ -252,7 +252,7 @@ void RefragmentedSpySelfDefense(RefragmentedSpy npc, float gameTime, int target,
 				{
 					float damageDealt = 150.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.4;
 
 					HealEntityGlobal(npc.index, npc.index, 500.0, 1.15, 0.0, HEAL_SELFHEAL);
 					ChaosSupporter npc1 = view_as<ChaosSupporter>(npc.index);

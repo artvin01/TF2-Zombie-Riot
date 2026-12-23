@@ -20,9 +20,9 @@ void ObjectBarricade_MapStart()
 	BuildingInfo build;
 	strcopy(build.Plugin, sizeof(build.Plugin), "obj_barricade");
 	build.Cost = 538;
-	build.Health = 420;
+	build.Health = 380;
 	build.HealthScaleCost = true;
-	build.Cooldown = 15.0;
+	build.Cooldown = 13.0;
 	build.Func = ObjectBarricade_CanBuild;
 	Building_Add(build);
 }
@@ -66,7 +66,7 @@ public bool ObjectBarricade_CanBuild(int client, int &count, int &maxcount)
 			maxcount = Object_MaxSupportBuildings(client);
 			if(maxcount > 6)
 				maxcount = 6;
-		}	
+		}
 		
 		int total;
 		count = ObjectBarricade_Buildings(client, total) + ObjectRevenant_Buildings(client)/* + ActiveCurrentNpcsBarracks(client, true)*/;

@@ -288,7 +288,7 @@ static int Chemical_SpecialistSelfDefense(Chemical_Specialist npc, float gameTim
 					{
 						float damageDealt = 35.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 1.5;
 						int ElementalDamge = 25;
 						if(NpcStats_VestanCallToArms(npc.index))
 							ElementalDamge *= 2;

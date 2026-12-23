@@ -563,7 +563,7 @@ static void VestaHarbringerSelfDefense(VestaHarbringer npc, float gameTime)
 						{
 							float damageDealt = 30.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 3.0;
+								damageDealt *= 2.0;
 							if(!b_KillIconSwitch[npc.index])
 							{
 								KillFeed_SetKillIcon(npc.index, "minigun");
@@ -732,7 +732,7 @@ static void FlashGrenade(int entity, int victim, float damage, int weapon)
 			inflictor = entity;
 		damage = 500.0;
 		if(ShouldNpcDealBonusDamage(victim))
-			damage *= 3.0;
+			damage *= 2.0;
 		if(b_KillIconSwitch[entity])
 		{
 			KillFeed_SetKillIcon(entity, "taunt_soldier");

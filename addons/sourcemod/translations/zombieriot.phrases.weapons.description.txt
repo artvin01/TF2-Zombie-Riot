@@ -5966,4 +5966,230 @@
 		"en"	"-Increased damage, attackspeed and resistance"
 		"ko"	"-피해량 및 공격 속도, 피해 저항 증가"
 	}
+	"Super Rockets Desc 1"
+	{
+		"en" "The rocket has less cooldown, is faster"
+	}
+	"Super Rockets Desc 2"
+	{
+		"en" "and homes onto its target slightly."
+	}
+	"Rocket Shooter Desc 1"
+	{
+		"en" "Increases your sentry's fire rate by +40％, its range"
+	}
+	"Rocket Shooter Desc 2"
+	{
+		"en" "by +35％ and allows it to shoot a strong rocket."
+	}
+	"Explosive Bullets Desc 1"
+	{
+		"en" "Every 16 shots, the sentry will shoot a bullet"
+	}
+	"Explosive Bullets Desc 2"
+	{
+		"en" "that explodes on hit, dealing small AoE damage."
+	}
+	"High Caliber Desc 2"
+	{
+		"en" "TIP: Only one path can have a Tier 3 upgrade."
+	}
+	"High Caliber Desc 1"
+	{
+		"en" "Increases your sentry's damage by +25％."
+	}
+	"Overheater Desc 1"
+	{
+		"en" "The more the sentry shoots, the more damage it deals."
+	}
+	"Overheater Desc 2"
+	{
+		"en" "This boost decays if the sentry isn't shooting."
+	}
+	"Minigun Sentry Desc 1"
+	{
+		"en" "Increases your sentry's fire rate by +125％"
+	}
+	"Minigun Sentry Desc 2"
+	{
+		"en" "but reduces its range by -18％."
+	}
+	"Strong Shot Desc 1"
+	{
+		"en" "Reduces your sentry's range by -18％, but"
+	}
+	"Strong Shot Desc 2"
+	{
+		"en" "every 12 shots the sentry will deal x2 damage."
+	}
+	"Faster Machinery Desc 1"
+	{
+		"en" "Increases your sentry's fire rate by +30％"
+	}
+	"Faster Machinery Desc 2"
+	{
+		"en" "but reduces its range by -18％."
+	}
+	"Mega Bullets Desc 1"
+	{
+		"en" "Increases the distance damage bonus to +85％"
+	}
+	"Mega Bullets Desc 2"
+	{
+		"en" "and removes the distance damage penalty."
+	}
+	"Sniper Sentry Desc 1"
+	{
+		"en" "Increases your sentry's damage and range by +125％,"
+	}
+	"Sniper Sentry Desc 2"
+	{
+		"en" "halves its fire rate and makes it target the healthiest enemy."
+	}
+	"Speedy Bullets Desc 1"
+	{
+		"en" "The sentry will deal more damage the further"
+	}
+	"Speedy Bullets Desc 2"
+	{
+		"en" "its target is, and deals less the closer it is."
+	}
+	"Better Sensors Desc 1"
+	{
+		"en" "Increases your sentry's range by +25％"
+	}
+	"Better Sensors Desc 2"
+	{
+		"en" "but reduces its fire rate by -40％."
+	}
+
+    "Bigger Bombs Desc 1"
+    {
+        "en" "Increases explosion radius by +15％"
+    }
+    "Bigger Bombs Desc 2"
+    {
+        "en" "but increases cooldown by +30％."
+    }
+    "Flaming Bombs Desc 1"
+    {   
+        "en" "Increases explosion radius by +15％, and"
+    }
+    "Flaming Bombs Desc 2"
+    {   
+        "en" "enemies hit by the mortar will get ignited."
+    }
+    "Napalm Bombs Desc 1"
+    {
+        "en" "The explosion will leave a flaming AoE"
+    }
+    "Napalm Bombs Desc 2"
+    {
+        "en" "that ignites enemies who get inside it."
+    }
+    "Infernal Bombs Desc 1"
+    {
+        "en" "Enemies hit by the explosion or the AoE"
+    }
+    "Infernal Bombs Desc 2"
+    {
+        "en" "will recieve +12％ more damage temporarily."
+    }
+    "Quicker Bombs Desc 1"
+    {
+        "en" "Reduces explosion radius by -18％,"
+    }
+    "Quicker Bombs Desc 2"
+    {
+        "en" "but halves the detonation timer."
+    }
+    "Double Trouble Desc 1"
+    {
+        "en" "Reduces explosion radius by -18％,"
+    }
+    "Double Trouble Desc 2"
+    {
+        "en" "but allows the mortar to hold 2 charges."
+    }
+    "Triple Trouble Desc 1"
+    {
+        "en" "Reduces explosion radius by -18％,"
+    }
+    "Triple Trouble Desc 2"
+    {
+        "en" "but allows the mortar to hold 3 charges."
+    }
+    "Precision Strike Desc 1"
+    {
+        "en" "The enemy closest to the center of the explosion"
+    }
+    "Precision Strike Desc 2"
+    {
+        "en" "will recieve +35％ (+15％ if raid) more damage."
+    }
+
+    "Wider Cannon Desc 1"
+    {
+        "en" "Increases laser width by +15％,"
+    }
+    "Wider Cannon Desc 2"
+    {
+        "en" "but reduces its damage by -10％."
+    }
+    "Electric Shock Desc 1"
+    {
+        "en" "Enemies hit by the Railgun's laser will recieve"
+    }
+    "Electric Shock Desc 2"
+    {
+        "en" "the Teslar Shock debuff temporarily."
+    }
+    "Shockwave Infliction Desc 1"
+    {
+        "en" "Enemies hit by the Railgun's laser now spread"
+    }
+    "Shockwave Infliction Desc 2"
+    {
+        "en" "the Teslar Shock debuff to nearby enemies."
+    }
+    "Electrical Rampage Desc 1"
+    {
+        "en" "The spread of the teslar debuff now also hurts"
+    }
+    "Electrical Rampage Desc 2"
+    {
+        "en" "enemies by 50％ of the Railgun's damage."
+    }
+    "Extra Energy Desc 1"
+    {
+        "en" "Increases the Railgun's damage by +25％,"
+    }
+    "Extra Energy Desc 2"
+    {
+        "en" "but increases its cooldown by +30％."
+    }
+    "Concentrated Shot Desc 1"
+    {
+        "en" "The first enemy now recieves +25％ extra damage,"
+    }
+    "Concentrated Shot Desc 2"
+    {
+        "en" "but reduces the maximum pierce to 6 targets."
+    }
+    "Metal Powered Railgun Desc 1"
+    {
+        "en" "The Railgun can now be used while on cooldown,"
+    }
+    "Metal Powered Railgun Desc 2"
+    {
+        "en" "shooting weaker lasers at the cost of metal and more cooldown."
+    }
+    "Anti-Raid Railgun Desc 1"
+    {
+        "en" "The Railgun now deals an additional +25％"
+    }
+    "Anti-Raid Railgun Desc 2"
+    {
+        "en" "damage against raid bosses."
+    }
 }

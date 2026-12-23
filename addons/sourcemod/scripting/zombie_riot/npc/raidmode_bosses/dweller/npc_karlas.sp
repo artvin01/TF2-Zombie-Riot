@@ -1480,7 +1480,7 @@ static void Karlas_Aggresive_Behavior(Karlas npc, int PrimaryThreatIndex, float 
 							Custom_Knockback(npc.index, target, Knockback_Deal, true);
 						}
 						if(ShouldNpcDealBonusDamage(target))
-							meleedmg *= 20.0;
+							meleedmg *= 10.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, meleedmg, DMG_CLUB, -1, _, vecHit);
 						npc.PlayMeleeHitSound();	
 					
@@ -1505,7 +1505,7 @@ static void Karlas_Aggresive_Behavior(Karlas npc, int PrimaryThreatIndex, float 
 static float Modify_Damage(int Target, float damage)
 {
 	if(ShouldNpcDealBonusDamage(Target))
-		damage*=10.0;
+		damage*=5.0;
 
 	damage*=RaidModeScaling;
 

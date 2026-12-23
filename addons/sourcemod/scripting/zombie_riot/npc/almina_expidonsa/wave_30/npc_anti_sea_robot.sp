@@ -288,7 +288,7 @@ void Almina_AntiSeaRobotSelfDefense(Almina_AntiSeaRobot npc, float gameTime, int
 				{
 					float damageDealt = 300.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 12.0;
+						damageDealt *= 4.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 
