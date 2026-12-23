@@ -51,7 +51,7 @@ static float Sentry_Path2_Overheat_PerHit = 1.0;
 static float Sentry_Path2_Overheat_Decay = 2.0;
 static float Sentry_Path2_Overheat_Decay_Delay = 5.0;
 static float Sentry_Path2_Overheat_Max = 150.0;
-static float Sentry_Path2_Overheat_MaxDamageMult = 0.75;
+static float Sentry_Path2_Overheat_MaxDamageMult = 0.35;
 static float Sentry_Path2_ShotDamageBonus = 2.0;
 static int Sentry_Path2_RequiredShots = 12;
 static float Sentry_Path3_MinimumDistMult = 0.75;
@@ -397,9 +397,10 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			if(ShouldNpcDealBonusDamage(target))
 				damageDealt *= 3.0;
 
-			//bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
-			//if(IsBuildingCarried)
-				//damageDealt *= 0.85;		
+			bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
+			if(IsBuildingCarried)
+				damageDealt *= 0.85;
+
 			// Sentry upgrades
 			float upgrade_dmg = 1.0;
 			float vecTarget2[3]; WorldSpaceCenter(target, vecTarget2);

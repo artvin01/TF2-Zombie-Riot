@@ -230,7 +230,7 @@ public Action RailgunFire(Handle timer, DataPack pack)
 	{
 		float pos[3];
 		GetEntPropVector(obj, Prop_Data, "m_vecAbsOrigin", pos);
-		CreateEarthquake(pos, 0.5, 350.0, 16.0, 255.0);
+		CreateEarthquake(pos, 0.5, 200.0, 8.0, 255.0);
 		StopSound(obj, SNDCHAN_AUTO, RAILGUN_PREPARE_SHOOT);
 		StopSound(obj, SNDCHAN_AUTO, RAILGUN_PREPARE_SHOOT);
 		EmitSoundToAll(RAILGUN_SHOOT, obj, _, 90, _, 0.8);
