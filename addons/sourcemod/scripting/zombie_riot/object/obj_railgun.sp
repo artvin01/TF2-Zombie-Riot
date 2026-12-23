@@ -17,7 +17,8 @@ static float Railgun_Cooldown = 10.0;
 static float Railgun_Teslar_Duration = 6.0;
 static float Railgun_Teslar_InflictRange = 300.0;
 static float Railgun_Teslar_InflictDamageMult = 0.5;
-static int Railgun_WeakerShot_MetalCost = 180;
+static int Railgun_MetalCost = 30;
+static int Railgun_WeakerShot_MetalCost = 200;
 static int Railgun_Colors[4] = {255, 165, 0, 100};
 static float Railgun_CooldownAddMax = 15.0;
 static float Railgun_CooldownAdd[MAXPLAYERS] = {0.0, ...};
@@ -154,6 +155,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
 		return false;
 
+	if(!ObjShared_BuildingCostUsage(client, Railgun_MetalCost))
+		return false;
+
 	if(Railgun_CanShoot[npc.index])
 	{
 		if(Store_HasNamedItem(client, "Railgun Bottom Path") >= 3)
@@ -163,12 +167,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 				if(!Railgun_CanShootWeakerShot[client])
 					return false;
 
-				int ammo = GetAmmo(client, Ammo_Metal);
-				if(ammo < Railgun_WeakerShot_MetalCost)
+				if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
 					return false;
 
-				SetAmmo(client, Ammo_Metal, ammo - Railgun_WeakerShot_MetalCost);
-				CurrentAmmo[client][Ammo_Metal] = ammo - Railgun_WeakerShot_MetalCost;
 				Railgun_IsWeakerShot[client] = true;
 				Railgun_CooldownAdd[client] += 2.5;
 				if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
@@ -233,7 +234,7 @@ public Action RailgunFire(Handle timer, DataPack pack)
 	{
 		float pos[3];
 		GetEntPropVector(obj, Prop_Data, "m_vecAbsOrigin", pos);
-		CreateEarthquake(pos, 0.5, 350.0, 16.0, 255.0);
+		CreateEarthquake(pos, 0.5, 200.0, 8.0, 255.0);
 		StopSound(obj, SNDCHAN_AUTO, RAILGUN_PREPARE_SHOOT);
 		StopSound(obj, SNDCHAN_AUTO, RAILGUN_PREPARE_SHOOT);
 		EmitSoundToAll(RAILGUN_SHOOT, obj, _, 90, _, 0.8);

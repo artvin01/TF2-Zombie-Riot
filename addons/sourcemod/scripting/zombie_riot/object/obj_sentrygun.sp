@@ -5,6 +5,10 @@ static char g_ShootingSound[][] = {
 	"weapons/sentry_shoot.wav",
 };
 
+static char g_ShootingEmptySound[][] = {
+	"weapons/sentry_empty.wav",
+};
+
 static char g_ShootRocketSound[][] = {
 	"weapons/sentry_rocket.wav",
 };
@@ -34,6 +38,7 @@ static char g_OverheatLostSound[][] = {
 #define SENTRY_MODEL_LEVEL1 "models/buildables/sentry1.mdl"
 #define SENTRY_ROCKETS "models/buildables/sentry3_rockets.mdl"
 
+static float Sentry_MaxFalloff = 0.85;
 static float Sentry_BaseDamage = 10.0;
 static float Sentry_BaseRange = 1000.0;
 static float Sentry_Firerate = 0.25;
@@ -47,11 +52,12 @@ static float Sentry_Path1_RocketDamage = 150.0;
 static float Sentry_Path1_RocketUpgradeSpeed = 1400.0;
 static float Sentry_Path1_RocketUpgradeCooldown = 4.0;
 static float Sentry_Path1_RocketUpgrade_HomingStrength = 15.0;
+static int Sentry_Path1_Rocket_MetalCost = 10;
 static float Sentry_Path2_Overheat_PerHit = 1.0;
 static float Sentry_Path2_Overheat_Decay = 2.0;
 static float Sentry_Path2_Overheat_Decay_Delay = 5.0;
 static float Sentry_Path2_Overheat_Max = 150.0;
-static float Sentry_Path2_Overheat_MaxDamageMult = 0.75;
+static float Sentry_Path2_Overheat_MaxDamageMult = 0.35;
 static float Sentry_Path2_ShotDamageBonus = 2.0;
 static int Sentry_Path2_RequiredShots = 12;
 static float Sentry_Path3_MinimumDistMult = 0.75;
@@ -114,6 +120,10 @@ methodmap ObjectSentrygun < ObjectGeneric
 	public void PlayShootSound() 
 	{
 		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+	}
+	public void PlayEmptySound() 
+	{
+		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
 	}
 	public void PlayRocketSound() 
 	{
@@ -257,60 +267,63 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		{
 			if(IsValidEnemy(npc.index, npc.m_iTarget))
 			{
-				float vecTarget[3]; WorldSpaceCenter(npc.m_iTarget, vecTarget);
-				Sentrygun_FaceEnemy(npc.index, npc.m_iTarget);
-				float totaldamage = Sentry_Path1_RocketDamage;
-				float totalspeed = (Sentry_ShootRocket_Status[npc.index] >= 2 ? Sentry_Path1_RocketUpgradeSpeed : Sentry_Path1_RocketSpeed);
-				if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber, just in case
+				if(ObjShared_BuildingCostUsage(client, Sentry_Path1_Rocket_MetalCost))
 				{
-					totaldamage *= 1.25;
-				}
-				if(Owner <= MaxClients)
-				{
-					totaldamage *= Attributes_GetOnPlayer(Owner, 287, true);
-					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
+					float vecTarget[3]; WorldSpaceCenter(npc.m_iTarget, vecTarget);
+					Sentrygun_FaceEnemy(npc.index, npc.m_iTarget);
+					float totaldamage = Sentry_Path1_RocketDamage;
+					float totalspeed = (Sentry_ShootRocket_Status[npc.index] >= 2 ? Sentry_Path1_RocketUpgradeSpeed : Sentry_Path1_RocketSpeed);
+					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber, just in case
 					{
-						float targetdist = GetVectorDistance(vecSentry, vecTarget);
-						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
-						if(ratio > 1.0)
-							ratio = 1.0;
-						float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
-						totaldamage *= totalmult;
+						totaldamage *= 1.25;
 					}
+					if(Owner <= MaxClients)
+					{
+						totaldamage *= Attributes_GetOnPlayer(Owner, 287, true);
+						if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
+						{
+							float targetdist = GetVectorDistance(vecSentry, vecTarget);
+							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
+							if(ratio > 1.0)
+								ratio = 1.0;
+							float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
+							totaldamage *= totalmult;
+						}
 
-					totalspeed *= Attributes_GetOnPlayer(Owner, 103, true);
-					totalspeed *= Attributes_GetOnPlayer(Owner, 104, true);
-					totalspeed *= Attributes_GetOnPlayer(Owner, 475, true);
+						totalspeed *= Attributes_GetOnPlayer(Owner, 103, true);
+						totalspeed *= Attributes_GetOnPlayer(Owner, 104, true);
+						totalspeed *= Attributes_GetOnPlayer(Owner, 475, true);
+					}
+					npc.PlayRocketSound();
+					int rocket = npc.FireRocket(vecTarget, totaldamage, totalspeed, SENTRY_ROCKETS, _, _, _, Owner);
+					float attach[3];
+					float ang[3];
+					view_as<CClotBody>(npc.index).GetAttachment("rocket", attach, ang);
+					TeleportEntity(rocket, attach, NULL_VECTOR, NULL_VECTOR);
+					GetEntPropVector(rocket, Prop_Data, "m_angRotation", ang);
+					float cooldown = Sentry_Path1_RocketCooldown;
+					float strength = Sentry_Path1_RocketUpgrade_HomingStrength;
+					if(Owner <= MaxClients)
+					{
+						strength *= Attributes_GetOnPlayer(Owner, 103, true);
+						strength *= Attributes_GetOnPlayer(Owner, 104, true);
+						strength *= Attributes_GetOnPlayer(Owner, 475, true);
+					}
+					
+					if(Sentry_ShootRocket_Status[npc.index] >= 2)
+					{
+						Initiate_HomingProjectile(rocket,
+										Owner,
+										90.0,			 // float lockonAngleMax,
+										strength,			 // float homingaSec,
+										false,	 // bool LockOnlyOnce,
+										true,			 // bool changeAngles,
+										ang,
+										npc.m_iTarget);	  // float AnglesInitiate[3]);
+						cooldown = Sentry_Path1_RocketUpgradeCooldown;
+					}
+					Sentry_Path1_CurrentRocketCooldown[npc.index] = gameTime + cooldown;
 				}
-				npc.PlayRocketSound();
-				int rocket = npc.FireRocket(vecTarget, totaldamage, totalspeed, SENTRY_ROCKETS, _, _, _, Owner);
-				float attach[3];
-				float ang[3];
-				view_as<CClotBody>(npc.index).GetAttachment("rocket", attach, ang);
-				TeleportEntity(rocket, attach, NULL_VECTOR, NULL_VECTOR);
-				GetEntPropVector(rocket, Prop_Data, "m_angRotation", ang);
-				float cooldown = Sentry_Path1_RocketCooldown;
-				float strength = Sentry_Path1_RocketUpgrade_HomingStrength;
-				if(Owner <= MaxClients)
-				{
-					strength *= Attributes_GetOnPlayer(Owner, 103, true);
-					strength *= Attributes_GetOnPlayer(Owner, 104, true);
-					strength *= Attributes_GetOnPlayer(Owner, 475, true);
-				}
-				
-				if(Sentry_ShootRocket_Status[npc.index] >= 2)
-				{
-					Initiate_HomingProjectile(rocket,
-									  Owner,
-									  90.0,			 // float lockonAngleMax,
-									  strength,			 // float homingaSec,
-									  false,	 // bool LockOnlyOnce,
-									  true,			 // bool changeAngles,
-									  ang,
-									  npc.m_iTarget);	  // float AnglesInitiate[3]);
-					cooldown = Sentry_Path1_RocketUpgradeCooldown;
-				}
-				Sentry_Path1_CurrentRocketCooldown[npc.index] = gameTime + cooldown;
 			}
 		}
 	}
@@ -381,105 +394,125 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		
 		npc.m_flNextMeleeAttack = gameTime + (TotalTime * ReduceTime);
 	//	npc.AddGesture("ACT_RANGE_ATTACK1", false);
-		npc.PlayShootSound();
-		if(IsValidEnemy(npc.index, target))
+		if(ObjShared_BuildingCostUsage(client, 1))
 		{
-			float damageDealt = Sentry_BaseDamage;
-			if(Owner <= MaxClients)
+			npc.PlayShootSound();
+			if(IsValidEnemy(npc.index, target))
 			{
-				damageDealt *= Attributes_GetOnPlayer(Owner, 287, true);
-			}
-			else
-			{
-				damageDealt = view_as<Citizen>(Owner).GetDamage();
-			}
-
-			if(ShouldNpcDealBonusDamage(target))
-				damageDealt *= 3.0;
-
-			//bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
-			//if(IsBuildingCarried)
-				//damageDealt *= 0.85;		
-			// Sentry upgrades
-			float upgrade_dmg = 1.0;
-			float vecTarget2[3]; WorldSpaceCenter(target, vecTarget2);
-			if(IsValidClient(Owner))
-			{
-				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
+				float damageDealt = Sentry_BaseDamage;
+				if(Owner <= MaxClients)
 				{
-					float targetdist = GetVectorDistance(vecSentry, vecTarget2);
-					float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
+					damageDealt *= Attributes_GetOnPlayer(Owner, 287, true);
+				}
+				else
+				{
+					damageDealt = view_as<Citizen>(Owner).GetDamage();
+				}
+
+				if(ShouldNpcDealBonusDamage(target))
+					damageDealt *= 3.0;
+
+				bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
+				if(IsBuildingCarried)
+					damageDealt *= 0.85;
+
+				// Sentry upgrades
+				float upgrade_dmg = 1.0;
+				float vecTarget2[3]; WorldSpaceCenter(target, vecTarget2);
+				if(IsValidClient(Owner))
+				{
+					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
+					{
+						float targetdist = GetVectorDistance(vecSentry, vecTarget2);
+						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
+						if(ratio > 1.0)
+							ratio = 1.0;
+						float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
+						upgrade_dmg *= totalmult;
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
+					{
+						float maxmult = 1.0 + (Sentry_Path2_Overheat_MaxDamageMult * (Sentry_Path2_Overheat_Amount[npc.index] / Sentry_Path2_Overheat_Max));
+						upgrade_dmg *= maxmult;
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
+					{
+						upgrade_dmg *= 1.25;
+					}
+					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
+					{
+						upgrade_dmg *= 2.25;
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 2) // Strong Shot
+					{
+						Sentry_Path2_CurrentShots[npc.index] -= 1;
+						if(Sentry_Path2_CurrentShots[npc.index] <= 0)
+						{
+							upgrade_dmg *= Sentry_Path2_ShotDamageBonus;
+							
+							EmitSoundToAll(g_ExtraDamageShotSound[GetRandomInt(0, sizeof(g_ExtraDamageShotSound) - 1)], target, _, _, _, _, _, _, vecTarget2);
+							Sentry_Path2_CurrentShots[npc.index] = Sentry_Path2_RequiredShots;
+						}
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
+					{
+						if(Sentry_Path2_Overheat_Amount[npc.index] < Sentry_Path2_Overheat_Max)
+						{
+							Sentry_Path2_Overheat_Amount[npc.index] += Sentry_Path2_Overheat_PerHit;
+							if(Sentry_Path2_Overheat_Amount[npc.index] > Sentry_Path2_Overheat_Max)
+							{
+								Sentry_Path2_Overheat_Amount[npc.index] = Sentry_Path2_Overheat_Max;
+								npc.PlayOverheatSound();
+							}
+						}
+						
+						Sentry_Path2_Overheat_TimeLeft[npc.index] = gameTime + Sentry_Path2_Overheat_Decay_Delay;
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
+					{
+						Sentry_Path1_CurrentShots[npc.index] -= 1;
+						if(Sentry_Path1_CurrentShots[npc.index] <= 0)
+						{
+							float bulletdmg = Sentry_Path1_BulletExplode_Damage;
+							if(Owner <= MaxClients)
+							{
+								bulletdmg *= Attributes_GetOnPlayer(Owner, 287, true);
+							}
+							bulletdmg *= upgrade_dmg;
+							
+							EmitSoundToAll(g_ExplodeSound[0], npc.index, _, _, _, _, _, _, vecTarget2);
+							Explode_Logic_Custom(bulletdmg, Owner, npc.index, -1, vecTarget2, Sentry_Path1_BulletExplode_Range, _, _, _, Sentry_Path1_BulletExplode_MaxEnemies);
+							SpawnSmallExplosion(vecTarget2);
+							Sentry_Path1_CurrentShots[npc.index] = Sentry_Path1_RequiredShots;
+						}
+					}
+				}
+				
+				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") < 2)
+				{
+					float falloff1[3]; WorldSpaceCenter(target, faloff1);
+					float falloff2[3]; WorldSpaceCenter(npc.index, falof2);
+					float targetdist2 = GetVectorDistance(falloff1, falloff2);
+					float ratio = targetdist2 / DistanceLimit * 0.3;
 					if(ratio > 1.0)
 						ratio = 1.0;
-					float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
+					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio)));
 					upgrade_dmg *= totalmult;
 				}
+				
 
-				if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
-				{
-					float maxmult = 1.0 + (Sentry_Path2_Overheat_MaxDamageMult * (Sentry_Path2_Overheat_Amount[npc.index] / Sentry_Path2_Overheat_Max));
-					upgrade_dmg *= maxmult;
-				}
-
-				if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
-				{
-					upgrade_dmg *= 1.25;
-				}
-				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
-				{
-					upgrade_dmg *= 2.25;
-				}
-
-				if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 2) // Strong Shot
-				{
-					Sentry_Path2_CurrentShots[npc.index] -= 1;
-					if(Sentry_Path2_CurrentShots[npc.index] <= 0)
-					{
-						upgrade_dmg *= Sentry_Path2_ShotDamageBonus;
-						
-						EmitSoundToAll(g_ExtraDamageShotSound[GetRandomInt(0, sizeof(g_ExtraDamageShotSound) - 1)], target, _, _, _, _, _, _, vecTarget2);
-						Sentry_Path2_CurrentShots[npc.index] = Sentry_Path2_RequiredShots;
-					}
-				}
-
-				if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
-				{
-					if(Sentry_Path2_Overheat_Amount[npc.index] < Sentry_Path2_Overheat_Max)
-					{
-						Sentry_Path2_Overheat_Amount[npc.index] += Sentry_Path2_Overheat_PerHit;
-						if(Sentry_Path2_Overheat_Amount[npc.index] > Sentry_Path2_Overheat_Max)
-						{
-							Sentry_Path2_Overheat_Amount[npc.index] = Sentry_Path2_Overheat_Max;
-							npc.PlayOverheatSound();
-						}
-					}
-					
-					Sentry_Path2_Overheat_TimeLeft[npc.index] = gameTime + Sentry_Path2_Overheat_Decay_Delay;
-				}
-
-				if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
-				{
-					Sentry_Path1_CurrentShots[npc.index] -= 1;
-					if(Sentry_Path1_CurrentShots[npc.index] <= 0)
-					{
-						float bulletdmg = Sentry_Path1_BulletExplode_Damage;
-						if(Owner <= MaxClients)
-						{
-							bulletdmg *= Attributes_GetOnPlayer(Owner, 287, true);
-						}
-						bulletdmg *= upgrade_dmg;
-						
-						EmitSoundToAll(g_ExplodeSound[0], npc.index, _, _, _, _, _, _, vecTarget2);
-						Explode_Logic_Custom(bulletdmg, Owner, npc.index, -1, vecTarget2, Sentry_Path1_BulletExplode_Range, _, _, _, Sentry_Path1_BulletExplode_MaxEnemies);
-						SpawnSmallExplosion(vecTarget2);
-						Sentry_Path1_CurrentShots[npc.index] = Sentry_Path1_RequiredShots;
-					}
-				}
+				damageDealt *= upgrade_dmg;
+				SDKHooks_TakeDamage(target, npc.index, Owner, damageDealt, DMG_BULLET, -1, _, vecHit);
 			}
-			
-
-			damageDealt *= upgrade_dmg;
-			SDKHooks_TakeDamage(target, npc.index, Owner, damageDealt, DMG_BULLET, -1, _, vecHit);
+		}
+		else
+		{
+			npc.PlayEmptySound();
 		}
 	}
 	delete swingTrace;
