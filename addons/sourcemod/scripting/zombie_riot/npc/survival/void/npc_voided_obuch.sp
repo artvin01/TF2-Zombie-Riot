@@ -282,7 +282,7 @@ public void VoidedObuch_ClotThink(int iNPC)
 					float damage = 25.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 2.0;
+						damage *= 1.5;
 					}
 					Elemental_AddVoidDamage(target, npc.index, 100, true, false);
 					

@@ -358,7 +358,7 @@ int ApertureSniperV2SelfDefense(ApertureSniperV2 npc, float gameTime)
 			{
 				float damageDealt = 85.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.0;
+					damageDealt *= 2.5;
 				
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 			} 

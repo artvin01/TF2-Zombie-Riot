@@ -330,7 +330,7 @@ int AlminaEliteKinatSelfDefense(AlminaEliteKinat npc, float gameTime, int target
 						{
 							float damageDealt = 55.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 6.0;
+								damageDealt *= 3.0;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

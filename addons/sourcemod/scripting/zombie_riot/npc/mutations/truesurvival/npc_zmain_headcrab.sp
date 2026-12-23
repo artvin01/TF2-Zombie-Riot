@@ -333,7 +333,7 @@ void ZMainHeadcrab_SelfDefense(ZMainHeadcrab npc, float gameTime, int target, fl
 				{
 					float damageDealt = 50.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.5;
+						damageDealt *= 2.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

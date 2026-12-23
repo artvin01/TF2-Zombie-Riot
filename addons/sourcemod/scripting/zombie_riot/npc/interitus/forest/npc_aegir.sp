@@ -193,7 +193,7 @@ static void ClotThink(int iNPC)
 					{
 						float damage = 100.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damage *= 5.0;
+							damage *= 2.3;
 						
 						if(target <= MaxClients && (Armor_Charge[target] < 0 || TF2_IsPlayerInCondition(target, TFCond_Milked) || TF2_IsPlayerInCondition(target, TFCond_Jarated)))
 						{

@@ -290,7 +290,7 @@ void AlminanDestructiusSelfDefense(AlminanDestructius npc, float gameTime, int t
 				{
 					float damageDealt = 40.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.0;
+						damageDealt *= 5.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

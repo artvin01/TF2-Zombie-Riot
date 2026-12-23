@@ -476,7 +476,7 @@ void ChristianBrutalSniperSelfDefense(ChristianBrutalSniper npc, float gameTime,
 					{
 						float damageDealt = 1000.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 5.0;
+							damageDealt *= 2.5;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						

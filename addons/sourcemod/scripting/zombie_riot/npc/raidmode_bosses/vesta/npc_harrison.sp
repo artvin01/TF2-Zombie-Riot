@@ -1741,7 +1741,7 @@ static int HarrisonSelfDefense(Harrison npc, float gameTime, int target, float d
 								float damage = 35.0;
 								damage *= 1.15;
 								if(ShouldNpcDealBonusDamage(target))
-									damage *= 7.0;
+									damage *= 3.0;
 								KillFeed_SetKillIcon(npc.index, "bushwacka");
 								SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage * RaidModeScaling, DMG_CLUB, -1, _, vecHit);
 								StartBleedingTimer(targetTrace, npc.index, damage * 0.1, 4, -1, DMG_TRUEDAMAGE, 0);

@@ -424,7 +424,7 @@ void ApertureResearcherSelfDefense(ApertureResearcher npc, float gameTime, int t
 
 				float damage = 500.0;
 				if(ShouldNpcDealBonusDamage(targetTrace))
-					damage *= 3.5;
+					damage *= 2.0;
 				SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 				if(!PlaySound)
 				{

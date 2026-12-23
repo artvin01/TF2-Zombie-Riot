@@ -114,7 +114,7 @@ public void Herald4_ClotThink(int iNPC)
 							failed = false;
 
 							if(ShouldNpcDealBonusDamage(target))
-								attack *= 15.0;
+								attack *= 7.0;
 							
 							KillFeed_SetKillIcon(npc.index, "warrior_spirit");
 							float DamageDoExtra = MultiGlobalHealth;

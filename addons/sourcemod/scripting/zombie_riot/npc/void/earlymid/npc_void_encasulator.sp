@@ -326,7 +326,7 @@ void VoidEncasulatorSelfDefense(VoidEncasulator npc, float gameTime, int target,
 				{
 					float damageDealt = 75.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

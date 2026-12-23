@@ -365,7 +365,7 @@ void AlminanIronborusSelfDefense(AlminanIronBorus npc, float gameTime, int targe
 				{
 					float damageDealt = 80.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 1.5;
+						damageDealt *= 1.25;
 						
 					if(npc.Anger)
 					{

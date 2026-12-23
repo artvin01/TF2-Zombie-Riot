@@ -394,7 +394,7 @@ int AlminaGinusSelfDefense_Gun(AlminaGinus npc, float gameTime)
 			{
 				float damageDealt = 75.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.5;
+					damageDealt *= 2.5;
 				
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 			} 

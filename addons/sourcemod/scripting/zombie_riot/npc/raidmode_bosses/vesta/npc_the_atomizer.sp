@@ -1715,7 +1715,7 @@ static int AtomizerSelfDefense(Atomizer npc, float gameTime, int target, float d
 								if(DrinkPOWERUP[npc.index])
 									damage*=1.25;
 								if(ShouldNpcDealBonusDamage(target))
-									damage *= 7.0;
+									damage *= 3.0;
 								KillFeed_SetKillIcon(npc.index, "atomizer");
 								SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage * RaidModeScaling, DMG_CLUB, -1, _, vecHit);								
 								

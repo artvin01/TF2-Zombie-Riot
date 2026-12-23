@@ -290,7 +290,7 @@ static void Internal_ClotThink(int iNPC)
 								//	TF2_IgnitePlayer(target, npc.index, 5.0);
 								}
 								else
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 1000.0, DMG_CLUB, -1, _, vecHit);
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 500.0, DMG_CLUB, -1, _, vecHit);
 								
 								
 								

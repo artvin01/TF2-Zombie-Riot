@@ -482,7 +482,7 @@ static void VestaTacticalunitAssaultMode(int iNPC, float gameTime, int target, f
 					{
 						float damageDealt = 65.0;
 						if(ShouldNpcDealBonusDamage(Hittarget))
-							damageDealt*=5.0;
+							damageDealt*=2.5;
 						SDKHooks_TakeDamage(Hittarget, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						npc.PlayMeleeHitSound();
 					}
@@ -512,7 +512,7 @@ static void AoEHit(int entity, int victim, float damage, int weapon)
 	float vecHit[3]; WorldSpaceCenter(victim, vecHit);
 	float damageDealt = 65.0;
 	if(ShouldNpcDealBonusDamage(victim))
-		damageDealt*=5.0;
+		damageDealt*=2.5;
 	SDKHooks_TakeDamage(victim, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 	npc.PlayMeleeHitSound();
 }

@@ -267,7 +267,7 @@ static void Clot_SelfDefense(DemonDevoter npc, float distance, float vecTarget[3
 					float damage = 60.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 2.0;
+						damage *= 1.5;
 					}
 
 					npc.PlayMeleeHitSound();

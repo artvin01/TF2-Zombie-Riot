@@ -395,7 +395,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			}
 
 			if(ShouldNpcDealBonusDamage(target))
-				damageDealt *= 3.0;
+				damageDealt *= 2.0;
 
 			//bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
 			//if(IsBuildingCarried)

@@ -325,7 +325,7 @@ static int VestanSquadleaderSelfDefense(VestanSquadleader npc, float gameTime, i
 					{
 						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 2.5;
+							damageDealt *= 2.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 
@@ -388,7 +388,7 @@ static int VestanSquadleaderSelfDefense(VestanSquadleader npc, float gameTime, i
 					{
 						float damageDealt = 40.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 8.0;
+							damageDealt *= 2.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 						IncreaseEntityDamageTakenBy(target, 0.1, 3.5, true);

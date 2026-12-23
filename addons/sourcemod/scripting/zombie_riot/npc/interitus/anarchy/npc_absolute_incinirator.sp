@@ -295,7 +295,7 @@ int AnarchyAbsoluteInciniratorSelfDefense(AnarchyAbsoluteIncinirator npc, float 
 					{
 						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 2.0;
 
 						
 

@@ -991,7 +991,7 @@ void Construction_Raid_ZiliusSelfDefense(Construction_Raid_Zilius npc, float gam
 							float damage = 30.0;
 
 							if(ShouldNpcDealBonusDamage(target))
-								damage *= 10.0;
+								damage *= 5.0;
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * RaidModeScaling, DMG_CLUB, -1, _, vecHit);									
 							
@@ -1472,7 +1472,7 @@ static void Zilius_KickTouched(int entity, int enemy)
 	WorldSpaceCenter(enemy, targPos);
 	float damagedeal = 50.0;
 	if(ShouldNpcDealBonusDamage(enemy))
-		damagedeal *= 10.0;
+		damagedeal *= 5.0;
 
 	damagedeal *= RaidModeScaling;
 	SDKHooks_TakeDamage(enemy, entity, entity, damagedeal, DMG_CLUB, -1, NULL_VECTOR, targPos);

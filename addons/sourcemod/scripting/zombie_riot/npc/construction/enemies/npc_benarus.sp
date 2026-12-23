@@ -269,7 +269,7 @@ void BenarusSelfDefense(Benarus npc, float gameTime, int target, float distance)
 					{
 						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 1.5;
 
 						StartBleedingTimer(target, npc.index,10.0, 5, -1, DMG_TRUEDAMAGE, 0);
 

@@ -119,7 +119,7 @@ static void ClotThink(ObjectRevenant npc)
 				damageDealt *= Attributes_GetOnPlayer(Owner, 287, true);
 				if(ShouldNpcDealBonusDamage(target))
 				{
-					damageDealt *= 3.0;
+					damageDealt *= 2.0;
 				}
 
 				SDKHooks_TakeDamage(target, npc.index, Owner, damageDealt, DMG_SHOCK, -1, _, vecHit);

@@ -408,7 +408,7 @@ void ChaosSickKnightSelfDefense(ChaosSickKnight npc, float gameTime, int target,
 				{
 					float damageDealt = 450.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.5;
+						damageDealt *= 5.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					Elemental_AddChaosDamage(target, npc.index, 200, false, true);
