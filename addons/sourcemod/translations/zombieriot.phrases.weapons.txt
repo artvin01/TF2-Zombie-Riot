@@ -6036,140 +6036,174 @@
 	"Sentry Top Path"
 	{
 		"en"	"Sentry Top Path"
+		"ko"	"센트리 상단 트리"
 	}
 	"Sentry Middle Path"
 	{
 		"en"	"Sentry Middle Path"
+		"ko"	"센트리 중단 트리"
 	}
 	"Sentry Bottom Path"
 	{
 		"en"	"Sentry Bottom Path"
+		"ko"	"센트리 하단 트리"
 	}
     "Mortar Top Path"
 	{
 		"en"	"Mortar Top Path"
+		"ko"	"박격포 상단 트리"
 	}
 	"Mortar Bottom Path"
 	{
 		"en"	"Mortar Bottom Path"
+		"ko"	"박격포 하단 트리"
 	}
     "Railgun Top Path"
 	{
 		"en"	"Railgun Top Path"
+		"ko"	"레일건 상단 트리"
 	}
 	"Railgun Bottom Path"
 	{
 		"en"	"Railgun Bottom Path"
+		"ko"	"레일건 하단 트리"
 	}
 	"Path Blocked"
 	{
 		"en" "PATH BLOCKED"
+		"ko" "트리 사용 불가"
 	}
 	"Super Rockets"
 	{
 		"en" "Super Rockets"
+		"ko" "슈퍼 로켓"
 	}
 	"Rocket Shooter"
 	{
 		"en" "Rocket Shooter"
+		"ko" "로켓 사수"
 	}
 	"Explosive Bullets"
 	{
 		"en" "Explosive Bullets"
+		"ko" "폭발 탄두"
 	}
 	"High Caliber"
 	{
 		"en" "High Caliber"
+		"ko" "대구경"
 	}
 	"Overheater"
 	{
 		"en" "Overheater"
+		"ko" "과열 장치"
 	}
 	"Strong Shot"
 	{
 		"en" "Strong Shot"
+		"ko" "강격 탄환"
 	}
 	"Faster Machinery"
 	{
 		"en" "Faster Machinery"
+		"ko" "고속 설비"
 	}
 	"Mega Bullets"
 	{
 		"en" "Mega Bullets"
+		"ko" "특대 탄환"
 	}
 	"Speedy Bullets"
 	{
 		"en" "Speedy Bullets"
+		"ko" "고속 탄환"
 	}
 	"Better Sensors"
 	{
 		"en" "Better Sensors"
+		"ko" "개량형 센서"
 	}
 
     "Bigger Bombs"
     {
         "en" "Bigger Bombs"
+		"ko" "대형 폭탄"
     }
     "Flaming Bombs"
     {   
         "en" "Flaming Bombs"
+		"ko" "발화성 폭탄"
     }
     "Napalm Bombs"
     {
         "en" "Napalm Bombs"
+		"ko" "네이팜 폭탄"
     }
     "Infernal Bombs"
     {
         "en" "Infernal Bombs"
+		"ko" "지옥불 폭탄"
     }
     "Quicker Bombs"
     {
         "en" "Quicker Bombs"
+		"ko" "고속 폭탄"
     }
     "Double Trouble"
     {
         "en" "Double Trouble"
+		"ko" "두 배의 골칫거리"
     }
     "Triple Trouble"
     {
         "en" "Triple Trouble"
+		"ko" "말썽꾸러기 셋"
     }
     "Precision Strike"
     {
         "en" "Precision Strike"
+		"ko" "정밀 타격"
     }
 
     "Wider Cannon"
     {
         "en" "Wider Cannon"
+		"ko" "확장 대포"
     }
     "Electric Shock"
     {
         "en" "Electric Shock"
+		"ko" "전류 충격"
     }
     "Shockwave Infliction"
     {
         "en" "Shockwave Infliction"
+		"ko" "충격파의 고통"
     }
     "Electrical Rampage"
     {
         "en" "Electrical Rampage"
+		"ko" "전류성 광란"
     }
     "Extra Energy"
     {
         "en" "Extra Energy"
+		"ko" "추가 에너지"
     }
     "Concentrated Shot"
     {
         "en" "Concentrated Shot"
+		"ko" "집중 발사"
     }
     "Metal Powered Railgun"
     {
         "en" "Metal Powered Railgun"
+		"ko" "금속 동력 레일건"
     }
     "Anti-Raid Railgun"
     {
         "en" "Anti-Raid Railgun"
+		"ko" "반-레이드 레일건"
     }
 
 	"Bob's Sexy Gun"
