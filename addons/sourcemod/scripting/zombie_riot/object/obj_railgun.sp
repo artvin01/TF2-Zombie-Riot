@@ -163,12 +163,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 				if(!Railgun_CanShootWeakerShot[client])
 					return false;
 
-				int ammo = GetAmmo(client, Ammo_Metal);
-				if(ammo < Railgun_WeakerShot_MetalCost)
+				if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost))
 					return false;
 
-				SetAmmo(client, Ammo_Metal, ammo - Railgun_WeakerShot_MetalCost);
-				CurrentAmmo[client][Ammo_Metal] = ammo - Railgun_WeakerShot_MetalCost;
 				Railgun_IsWeakerShot[client] = true;
 				Railgun_CooldownAdd[client] += 2.5;
 				if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
