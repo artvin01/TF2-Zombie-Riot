@@ -6193,7 +6193,7 @@
     "Concentrated Shot"
     {
         "en" "Concentrated Shot"
-		"ko" "집중 발사"
+		"ko" "집중 광선"
     }
     "Metal Powered Railgun"
     {
