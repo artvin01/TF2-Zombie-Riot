@@ -64,9 +64,9 @@ public bool ObjectBarricade_CanBuild(int client, int &count, int &maxcount)
 		else
 		{
 			maxcount = Object_MaxSupportBuildings(client);
-			if(maxcount > 4)
-				maxcount = 4;
-		}
+			if(maxcount > 6)
+				maxcount = 6;
+		}	
 		
 		int total;
 		count = ObjectBarricade_Buildings(client, total) + ObjectRevenant_Buildings(client)/* + ActiveCurrentNpcsBarracks(client, true)*/;

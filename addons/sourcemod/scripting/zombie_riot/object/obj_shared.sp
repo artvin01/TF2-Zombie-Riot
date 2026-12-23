@@ -1795,5 +1795,21 @@ void ObjShared_KitEquipDestroyUnique(int owner)
 			}
 		}
 	}
+}
 
+
+//if its false, then no metal there
+bool ObjShared_BuildingCostUsage(int building, int metalcost)
+{
+	int BuildingOwner = GetEntPropEnt(building, Prop_Send, "m_hOwnerEntity");
+	if(!IsValidClient(BuildingOwner))
+		return true;
+	ReduceMetalCost(BuildingOwner, metalcost);
+
+	if(GetAmmo(BuildingOwner, Ammo_Metal) < metalcost)
+		return false;
+		
+	SetAmmo(BuildingOwner, Ammo_Metal, GetAmmo(BuildingOwner, Ammo_Metal) - metalcost);
+
+	return true;
 }

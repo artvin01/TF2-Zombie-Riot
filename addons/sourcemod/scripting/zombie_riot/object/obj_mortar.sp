@@ -108,6 +108,13 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 		
 	if(f_BuildingIsNotReady[client] > GetGameTime())
 		return false;
+	bool canshoot = true;
+	if(Store_HasNamedItem(client, "Mortar Top Path") >= 1 || Store_HasNamedItem(client, "Mortar Bottom Path") >= 1)
+	{
+		canshoot = ObjShared_BuildingCostUsage(npc.index, Mortar_MetalCost);
+	}
+	if(!canshoot)
+		return false;
 	
 	if(f_MedicCallIngore[client] < GetGameTime())
 		return false;
