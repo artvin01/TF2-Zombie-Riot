@@ -75,6 +75,7 @@ methodmap ObjectVillage < ObjectGeneric
 		npc.FuncCanBuild = ObjectGeneric_CanBuildSentry;
 		func_NPCThink[npc.index] = ClotThink;
 		func_NPCInteract[npc.index] = ClotInteract;
+		ExplainBuildingInChat(client, 3);
 
 		SetRotateByDefaultReturn(npc.index, 180.0);
 		i_PlayerToCustomBuilding[client] = EntIndexToEntRef(npc.index);

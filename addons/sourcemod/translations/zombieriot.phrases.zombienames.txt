@@ -8400,4 +8400,12 @@
 		"en"	"A medieval brawler, now afflicted by chaos.\n-Attacks inflict chaos elemental damage."
 		"ko" 	"혼돈에 침식당한 중세 싸움꾼입니다.\n-적중 시 혼돈 원소 피해 부여"
 	}
+    "Upgradeable Building Explain"
+    {
+        "en"    "Upgradeable Building Explain"
+    }
+    "Upgradeable Building Explain Desc"
+    {
+        "en"    "Upgrade your Building!\nBuy builder upgrades to get tokens.\nPress {yellow}(R)/(E) {green}on your building to open the menu.\nSome buildings have different pathing restrictions."
+    }
 }

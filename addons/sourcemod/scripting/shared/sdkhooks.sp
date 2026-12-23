@@ -1036,28 +1036,55 @@ public void OnPostThink(int client)
 				
 				if(IsValidEntity(i_PlayerToCustomBuilding[client]))
 				{
-					cooldown_time = f_BuildingIsNotReady[client] - GameTime;
-						
-					if(had_An_ability)
+					if(i_NpcInternalId[EntRefToEntIndex(i_PlayerToCustomBuilding[client])] == IsMortarId() && Store_HasNamedItem(client, "Mortar Bottom Path") >= 2)
 					{
-						Format(buffer, sizeof(buffer), "| %s", buffer);
-					}	
-					if(cooldown_time < 0.0 || cooldown_time > 99999.9)
-					{
-						IsReady = true;
-						cooldown_time = 0.0;
-					}
-						
-					if(IsReady)
-					{
-						Format(buffer, sizeof(buffer), "[E] %s", buffer);
+						cooldown_time = Mortar_ReturnChargeCooldown(EntRefToEntIndex(i_PlayerToCustomBuilding[client])) - GameTime;
+						if(had_An_ability)
+						{
+							Format(buffer, sizeof(buffer), "| %s", buffer);
+						}
+						if((cooldown_time < 0.0 || cooldown_time > 99999.9) && Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])) >= Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])))
+						{
+							IsReady = true;
+							cooldown_time = 0.0;
+						}
+						if(IsReady)
+						{
+							Format(buffer, sizeof(buffer), "[E] (%d/%d) %s", Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), buffer);
+						}
+						else
+						{
+							Format(buffer, sizeof(buffer), "E (%d/%d) : %.1f %s", Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), cooldown_time, buffer);
+						}
+						IsReady = false;
+						had_An_ability = true;
 					}
 					else
 					{
-						Format(buffer, sizeof(buffer), "E : %.1f %s", cooldown_time, buffer);
+						cooldown_time = f_BuildingIsNotReady[client] - GameTime;
+						
+						if(had_An_ability)
+						{
+							Format(buffer, sizeof(buffer), "| %s", buffer);
+						}
+						if(cooldown_time < 0.0 || cooldown_time > 99999.9)
+						{
+							IsReady = true;
+							cooldown_time = 0.0;
+						}
+							
+						if(IsReady)
+						{
+							Format(buffer, sizeof(buffer), "[E] %s", buffer);
+						}
+						else
+						{
+							Format(buffer, sizeof(buffer), "E : %.1f %s", cooldown_time, buffer);
+						}
+						IsReady = false;
+						had_An_ability = true;
 					}
-					IsReady = false;
-					had_An_ability = true;
+                    
 				}
 				
 				if(Store_ActiveCanMulti(client))

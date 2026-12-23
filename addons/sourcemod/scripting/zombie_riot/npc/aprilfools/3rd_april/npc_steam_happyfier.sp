@@ -23,7 +23,7 @@ void SteamHappyfier_OnMapStart_NPC()
 
 static void ClotPrecache()
 {
-	PrecacheSoundCustom("sound/zombie_riot/yippe.mp3");
+	PrecacheSoundCustom("zombie_riot/yippe.mp3");
 }
 
 static any ClotSummon(int client, float vecPos[3], float vecAng[3], int team)
