@@ -142,6 +142,13 @@ static const char g_MeatHitWorld[][] = {
 */
 
 int i_EntitiesHitAoeSwing[MAXENTITIES]= {-1, ...};	//Who got hit
+void ResetAOESwings()
+{
+	for (int i = 1; i < MAXENTITIES; i++)
+	{
+		i_EntitiesHitAoeSwing[i] = -1;
+	}
+}
 int i_EntitiesHitAtOnceMax; //How many do we stack
 bool b_iHitNothing;
 
@@ -438,6 +445,7 @@ stock void DoSwingTrace_Custom(Handle &trace, int client, float vecSwingForward[
 	{
 		//This is a cleave
 		b_iHitNothing = true;
+		ResetAOESwings();
 		Handle TempTrace = TR_TraceHullFilterEx(vecSwingStart, vecSwingEndHull, vecSwingMins, vecSwingMaxs, ( 1073741824 ), BulletAndMeleeTrace_Multi, client);	// 1073741824 is CONTENTS_LADDER?
 		delete TempTrace;
 		if(b_iHitNothing) //aaa panic
@@ -666,106 +674,110 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 		float vecSwingForward[3];
 		StartPlayerOnlyLagComp(client, false, true);
 		DoSwingTrace_Custom(swingTrace, client, vecSwingForward,_,_,_,_,aoeSwing, weapon);
-		
-		aoeSwing = i_EntitiesHitAtOnceMax;
-	
-		int target = TR_GetEntityIndex(swingTrace);	
-
-		//This is here beacuse if we manipulate the eyes alot of the client, hitting with traces becomes bad, so we force them to hit.
-		if(IsValidEntity(i_EntityToAlwaysMeleeHit[client]))
-		{
-			target = i_EntityToAlwaysMeleeHit[client];
-		}						
+		int target;
+		int Item_Index;
+		int soundIndex;	
 		float vecHit[3];
-		TR_GetEndPosition(vecHit, swingTrace);	
-		bool DontPlaySound = false;
+		aoeSwing = i_EntitiesHitAtOnceMax;
+		if(aoeSwing == 1 || (b_iHitNothing && aoeSwing > 1))
+		{
+			target = TR_GetEntityIndex(swingTrace);	
+
+			//This is here beacuse if we manipulate the eyes alot of the client, hitting with traces becomes bad, so we force them to hit.
+			if(IsValidEntity(i_EntityToAlwaysMeleeHit[client]))
+			{
+				target = i_EntityToAlwaysMeleeHit[client];
+			}					
+			TR_GetEndPosition(vecHit, swingTrace);	
+			bool DontPlaySound = false;
 #if defined ZR		
-		//We want extra rules!, do we have a melee that acts differently when we didnt hit an enemy or ally?
-		if(target < 1)
-		{
-			switch(i_CustomWeaponEquipLogic[weapon])
+			//We want extra rules!, do we have a melee that acts differently when we didnt hit an enemy or ally?
+			if(target < 1)
 			{
-				case WEAPON_CHAINSAW:
+				switch(i_CustomWeaponEquipLogic[weapon])
 				{
-					DontPlaySound = true;
-					if(target == 0)
+					case WEAPON_CHAINSAW:
 					{
-						EmitSoundChainsaw(client, 0);
+						DontPlaySound = true;
+						if(target == 0)
+						{
+							EmitSoundChainsaw(client, 0);
+						}
+						else
+						{
+							EmitSoundChainsaw(client, 1);
+						}
 					}
-					else
+					case WEAPON_LAPPLAND: //yes, if we miss, then we do other stuff.
 					{
-						EmitSoundChainsaw(client, 1);
+						Weapon_ark_LapplandRangedAttack(client, weapon);
+						delete swingTrace;
+						EndPlayerOnlyLagComp(client);
+						delete pack;
+						return;
 					}
+					case WEAPON_QUIBAI:
+					{
+						Weapon_ark_QuibaiRangedAttack(client, weapon);
+						delete swingTrace;
+						EndPlayerOnlyLagComp(client);
+						delete pack;
+						return;
+					}
+					case WEAPON_GLADIIA:
+					{
+						Gladiia_RangedAttack(client, weapon);
+						delete swingTrace;
+						EndPlayerOnlyLagComp(client);
+						delete pack;
+						return;
+					}	
 				}
-				case WEAPON_LAPPLAND: //yes, if we miss, then we do other stuff.
-				{
-					Weapon_ark_LapplandRangedAttack(client, weapon);
-					delete swingTrace;
-					EndPlayerOnlyLagComp(client);
-					delete pack;
-					return;
-				}
-				case WEAPON_QUIBAI:
-				{
-					Weapon_ark_QuibaiRangedAttack(client, weapon);
-					delete swingTrace;
-					EndPlayerOnlyLagComp(client);
-					delete pack;
-					return;
-				}
-				case WEAPON_GLADIIA:
-				{
-					Gladiia_RangedAttack(client, weapon);
-					delete swingTrace;
-					EndPlayerOnlyLagComp(client);
-					delete pack;
-					return;
-				}	
 			}
-		}
 #endif
-		int Item_Index = GetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex");
-		int soundIndex = PlayCustomWeaponSoundFromPlayerCorrectly(client, target, Item_Index, weapon);	
-		if(soundIndex > 0 && !DontPlaySound)
-		{
-			char SoundStringToPlay[256];
-			bool OverrideSound = false;
-			int Pitch = 100;
-#if defined ZR
-			switch(i_CustomWeaponEquipLogic[weapon])
+			Item_Index = GetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex");
+			soundIndex = PlayCustomWeaponSoundFromPlayerCorrectly(client, target, Item_Index, weapon);	
+			if(soundIndex > 0 && !DontPlaySound)
 			{
-				case WEAPON_SICCERINO, WEAPON_WALDCH_SWORD_NOVISUAL:
+				char SoundStringToPlay[256];
+				bool OverrideSound = false;
+				int Pitch = 100;
+#if defined ZR
+				switch(i_CustomWeaponEquipLogic[weapon])
+				{
+					case WEAPON_SICCERINO, WEAPON_WALDCH_SWORD_NOVISUAL:
+					{
+						OverrideSound = true;
+						Format(SoundStringToPlay,sizeof(SoundStringToPlay),"replay/snip.wav");	
+					}
+					
+				}
+				if(IsRedMistWeapon(client, weapon) && RedMistFinalSwing(weapon))
 				{
 					OverrideSound = true;
-					Format(SoundStringToPlay,sizeof(SoundStringToPlay),"replay/snip.wav");	
+					
+					Format(SoundStringToPlay,sizeof(SoundStringToPlay),	"weapons/grappling_hook_impact_flesh.wav");
+					Pitch = 95;
 				}
-				
-			}
-			if(IsRedMistWeapon(client, weapon) && RedMistFinalSwing(weapon))
-			{
-				OverrideSound = true;
-				
-				Format(SoundStringToPlay,sizeof(SoundStringToPlay),	"weapons/grappling_hook_impact_flesh.wav");
-				Pitch = 95;
-			}
 #endif
-			if(soundIndex == MELEE_HIT && OverrideSound)
-			{
-				
-				EmitSoundToAll(SoundStringToPlay, client, SNDCHAN_STATIC, RoundToNearest(90.0 * f_WeaponVolumeSetRange[weapon])
-				, _, 1.0 * f_WeaponVolumeStiller[weapon], Pitch);
-			}
-			else if(i_WeaponSoundIndexOverride[weapon] != -1)
-			{
-				if(i_WeaponSoundIndexOverride[weapon] > 0)
-					SetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex", i_WeaponSoundIndexOverride[weapon]);
+				if(soundIndex == MELEE_HIT && OverrideSound)
+				{
+					
+					EmitSoundToAll(SoundStringToPlay, client, SNDCHAN_STATIC, RoundToNearest(90.0 * f_WeaponVolumeSetRange[weapon])
+					, _, 1.0 * f_WeaponVolumeStiller[weapon], Pitch);
+				}
+				else if(i_WeaponSoundIndexOverride[weapon] != -1)
+				{
+					if(i_WeaponSoundIndexOverride[weapon] > 0)
+						SetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex", i_WeaponSoundIndexOverride[weapon]);
 
-				SDKCall_GetShootSound(weapon, soundIndex, SoundStringToPlay, sizeof(SoundStringToPlay));
+					SDKCall_GetShootSound(weapon, soundIndex, SoundStringToPlay, sizeof(SoundStringToPlay));
 
-				if(i_WeaponSoundIndexOverride[weapon] > 0)
-					SetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex", Item_Index);
+					if(i_WeaponSoundIndexOverride[weapon] > 0)
+						SetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex", Item_Index);
 
-				EmitGameSoundToAll(SoundStringToPlay, client);
+					EmitGameSoundToAll(SoundStringToPlay, client);
+				}
 			}
 		}
 
@@ -818,15 +830,18 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 		float playerPos[3];
 		for (int counter = i_EntitiesHitAtOnceMax; counter > 0; counter--)
 		{
-			if (i_EntitiesHitAoeSwing[counter] != -1)
+			if(aoeSwing == 1 || (b_iHitNothing && aoeSwing > 1))
+				break;
+			target = i_EntitiesHitAoeSwing[counter];
+			if (target)
 			{
 				//make sure they are in our line of sight aswell, so it aint going through walls with AOE's
-				if(IsValidEntity(i_EntitiesHitAoeSwing[counter]) && Can_I_See_Enemy_Only(client, i_EntitiesHitAoeSwing[counter]))
+				if(IsValidEntity(target) && Can_I_See_Enemy_Only(client, target))
 				{
 					if(!PlayOnceOnly)
 					{
 						PlayOnceOnly = true;
-						soundIndex = PlayCustomWeaponSoundFromPlayerCorrectly(client, i_EntitiesHitAoeSwing[counter], Item_Index, weapon, PlayOnceOnly);	
+						soundIndex = PlayCustomWeaponSoundFromPlayerCorrectly(client, target, Item_Index, weapon, PlayOnceOnly);	
 
 						if(soundIndex > 0)
 						{
@@ -844,22 +859,22 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 							}
 						}	
 					}
-					GetEntPropVector(i_EntitiesHitAoeSwing[counter], Prop_Data, "m_vecAbsOrigin", playerPos);
+					GetEntPropVector(target, Prop_Data, "m_vecAbsOrigin", playerPos);
 					playerPos[2] += 45.0;
 #if defined ZR
 					switch(i_CustomWeaponEquipLogic[weapon])
 					{
 						case WEAPON_ANGELIC_SHOTGUN:
 						{
-							Angelic_Shotgun_Meleetrace_Hit_Before(client, damage, i_EntitiesHitAoeSwing[counter]);
+							Angelic_Shotgun_Meleetrace_Hit_Before(client, damage, target);
 						}
 						case WEAPON_KIT_BLITZKRIEG_CORE:
 						{
-							Blitzkrieg_Kit_OnHitEffect(client, i_EntitiesHitAoeSwing[counter]);
+							Blitzkrieg_Kit_OnHitEffect(client, target);
 						}
 						case WEAPON_FULLMOON:
 						{
-							FullMoon_Meleetrace_Hit_Before(client, damage, i_EntitiesHitAoeSwing[counter]);
+							FullMoon_Meleetrace_Hit_Before(client, damage, target);
 						}
 						default:
 						{
@@ -868,7 +883,7 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 					}
 #endif				
 					float CalcDamageForceVec[3]; CalculateDamageForce(vecSwingForward, 20000.0, CalcDamageForceVec);
-					SDKHooks_TakeDamage(i_EntitiesHitAoeSwing[counter], client, client, damage, DMG_CLUB, weapon, CalcDamageForceVec, playerPos);
+					SDKHooks_TakeDamage(target, client, client, damage, DMG_CLUB, weapon, CalcDamageForceVec, playerPos);
 					
 #if defined ZR
 					switch(i_CustomWeaponEquipLogic[weapon])
@@ -898,10 +913,8 @@ public void Timer_Do_Melee_Attack_Internal(DataPack pack)
 				}
 			}
 		}
-		for (int i = 1; i < MAXENTITIES; i++)
-		{
-			i_EntitiesHitAoeSwing[i] = -1;
-		}
+		//reset 
+		ResetAOESwings();
 #if defined ZR
 		if(IsRedMistWeapon(client, weapon))
 		{
@@ -985,9 +998,9 @@ static bool BulletAndMeleeTrace_Multi(int entity, int contentsMask, int client)
 	bool type = BulletAndMeleeTrace(entity, contentsMask, client);
 	if(!type) //if it collised, return.
 	{
-		return type;
+		return false;
 	}
-
+	
 	for(int i=1; i <= (i_EntitiesHitAtOnceMax); i++)
 	{
 		if(i_EntitiesHitAoeSwing[i] == -1)

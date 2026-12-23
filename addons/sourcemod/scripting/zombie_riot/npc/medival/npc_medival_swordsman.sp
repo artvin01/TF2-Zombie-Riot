@@ -323,7 +323,7 @@ public void MedivalSwordsman_ClotThink(int iNPC)
 									if(!ShouldNpcDealBonusDamage(target))
 										SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 									else
-										SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 3.0, DMG_CLUB, -1, _, vecHit);
+										SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 2.0, DMG_CLUB, -1, _, vecHit);
 									
 									// Hit particle
 									

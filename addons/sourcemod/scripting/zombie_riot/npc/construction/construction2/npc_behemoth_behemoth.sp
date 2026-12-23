@@ -281,7 +281,7 @@ void Const2BehemothBehemothSelfDefense(Const2BehemothBehemoth npc, float gameTim
 									
 						float damageDealt = 1800.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.5;
+							damageDealt *= 2.0;
 
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

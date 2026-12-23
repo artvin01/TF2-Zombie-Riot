@@ -307,7 +307,7 @@ int ApertureTravellerSelfDefense(ApertureTraveller npc, float gameTime, int targ
 						{
 							float damageDealt = 70.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 3.0;
+								damageDealt *= 1.5;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

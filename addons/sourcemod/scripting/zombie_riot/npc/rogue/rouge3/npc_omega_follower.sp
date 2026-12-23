@@ -479,7 +479,7 @@ static void ClotThink(int iNPC)
 							damage = 50.0;
 						}
 						if(ShouldNpcDealBonusDamage(target))
-							damage *= 5.0;
+							damage *= 2.5;
 						
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB|DMG_PREVENT_PHYSICS_FORCE);
@@ -773,7 +773,7 @@ static Action contact_throw_omega_entity(int client)
 								damageToEntityThrown = 250.0;
 							
 							if (ShouldNpcDealBonusDamage(entity))
-								damageToEntityHit *= 4.0;
+								damageToEntityHit *= 2.0;
 							
 							SDKHooks_TakeDamage(entity, thrower, thrower, damageToEntityHit, DMG_CLUB, -1, NULL_VECTOR, targPos);
 							SDKHooks_TakeDamage(client, thrower, thrower, damageToEntityThrown, DMG_CLUB, -1, NULL_VECTOR, targPos);

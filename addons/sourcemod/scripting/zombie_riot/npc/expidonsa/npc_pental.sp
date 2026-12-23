@@ -253,7 +253,7 @@ void PentalSelfDefense(Pental npc, float gameTime, int target, float distance)
 				{
 					float damageDealt = 30.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 1.5;
+						damageDealt *= 1.25;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

@@ -267,7 +267,7 @@ public void XenoPatientFew_ClotThink(int iNPC)
 						damage = 10000.0;
 
 					if(ShouldNpcDealBonusDamage(target))
-						damage = 2500.0;
+						damage = 1250.0;
 
 					
 					if(target > 0) 

@@ -279,7 +279,7 @@ public void GigaObuch_ClotThink(int iNPC)
 					float damage = 50.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 4.2;
+						damage *= 2.5;
 					}
 
 					//Lazy way of doing it but Aperture Combatant does it like this, sooooo

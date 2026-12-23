@@ -305,7 +305,7 @@ void ApertureCollectorSelfDefense(ApertureCollector npc, float gameTime, int tar
 				{
 					float damageDealt = 200.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.0;
 					damageDealt *= (npc.m_flPercentageAngry * 2.0) + 1.0;
 
 

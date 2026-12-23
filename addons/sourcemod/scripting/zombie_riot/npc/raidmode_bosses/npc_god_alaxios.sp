@@ -477,7 +477,7 @@ methodmap GodAlaxios < CClotBody
 			MusicEnum music;
 			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/medieval_raid/special_mutation/kazimierz_boss.mp3");
 			music.Time = 189;
-			music.Volume = 2.0;
+			music.Volume = 1.6;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "lobotomy corp - insignia decay");
 			strcopy(music.Artist, sizeof(music.Artist), "???");
@@ -488,7 +488,7 @@ methodmap GodAlaxios < CClotBody
 			MusicEnum music;
 			strcopy(music.Path, sizeof(music.Path), "#zombiesurvival/medieval_raid/god_alaxios_2.mp3");
 			music.Time = 211;
-			music.Volume = 2.0;
+			music.Volume = 1.6;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "God of Atlantis");
 			strcopy(music.Artist, sizeof(music.Artist), "z0mbiejr (Benoit) {crimson}(ZR Original)");

@@ -291,7 +291,7 @@ public void SpecialDoctor_ClotThink(int iNPC)
 						if(!ShouldNpcDealBonusDamage(target))
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * npc.m_flWaveScale, DMG_CLUB, -1, _, vecHit);
 						else
-							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 3.0 * npc.m_flWaveScale, DMG_CLUB, -1, _, vecHit);
+							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 2.0 * npc.m_flWaveScale, DMG_CLUB, -1, _, vecHit);
 
 						Custom_Knockback(npc.index, target, 500.0);
 						npc.m_iAttacksTillReload++;

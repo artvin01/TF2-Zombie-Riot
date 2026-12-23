@@ -678,7 +678,7 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Team = TFTeam_Red;
 		count = 1;
 
-		enemy.Health *= 0.4;
+		enemy.Health = RoundToCeil(float(enemy.Health) * 0.4);
 
 		if(enemy.ExtraDamage)
 			enemy.ExtraDamage = 40.0;
@@ -699,9 +699,10 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Health = RoundToFloor(((1000000.0 + HealthBonus) / 70.0 * float(Waves_GetRound())) * HealthMulti);
 		enemy.Credits += 100.0;
 		enemy.ExtraMeleeRes = 1.5;
+		enemy.ExtraSpeed = 1.25;
 		enemy.Is_Boss = 1;
 
-		count = 4;
+		count = 5;
 		DarknessComing = false;
 	}
 	else if(zombiecombine)
@@ -739,11 +740,9 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Is_Immune_To_Nuke = true;
 		enemy.Is_Boss = 1;
 		enemy.Index = NPC_GetByPlugin("npc_immutableheavy");
-		enemy.Health = RoundToFloor(((610000.0 + HealthBonus) / 70.0 * float(Waves_GetRound())) * HealthMulti);
+		enemy.Health = RoundToFloor(((1220000.0 + HealthBonus) / 70.0 * float(Waves_GetRound())) * HealthMulti);
 		enemy.ExtraMeleeRes = 1.5;
 		enemy.ExtraRangedRes = 1.0;
-		enemy.ExtraSpeed = 0.9;
-		enemy.ExtraDamage = 0.75;
 		enemy.ExtraSize = 1.0;
 		enemy.Credits += 100.0;
 
@@ -754,6 +753,7 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 	{
 		enemy.Index = NPC_GetByPlugin("npc_annoying_spirit");
 		enemy.Health = RoundToFloor(1000000.0 / 70.0 * float(Waves_GetRoundScale()));
+		enemy.ExtraSpeed = 0.65;
 		enemy.Is_Immune_To_Nuke = true;
 		enemy.Is_Outlined = 0;
 		enemy.Credits += 100.0;
@@ -765,13 +765,13 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		enemy.Is_Immune_To_Nuke = true;
 		enemy.Is_Boss = 1;
 		enemy.Index = NPC_GetByPlugin("npc_abyssspewer");
-		enemy.Health = RoundToFloor(((1100000.0 + HealthBonus) / 65.0 * float(Waves_GetRound())) * HealthMulti);
+		enemy.Health = RoundToFloor(((1000000.0 + HealthBonus) / 65.0 * float(Waves_GetRound())) * HealthMulti);
 		enemy.ExtraMeleeRes = 0.75;
 		enemy.ExtraRangedRes = 0.75;
 		enemy.ExtraDamage = 5.5;
-		enemy.ExtraSpeed = 2.0;
+		enemy.ExtraSpeed = 4.0;
 		enemy.ExtraSize = 2.5;
-		enemy.ExtraThinkSpeed = 0.75;
+		enemy.ExtraThinkSpeed = 0.65;
 		enemy.Credits += 100.0;
 		count = 1;
 		thespewer = false;
@@ -843,8 +843,8 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 			if(roll == 2)
 			{
 				enemy.Index = NPC_GetByPlugin("npc_dimensionfrag");
-				enemy.Health = RoundToFloor(((170000.0 + HealthBonus) / 70.0 * (float(Waves_GetRound()) * 1.25)) * HealthMulti);
-				enemy.ExtraDamage = 0.70;
+				enemy.Health = RoundToFloor(((250000.0 + HealthBonus) / 70.0 * (float(Waves_GetRound()) * 1.25)) * HealthMulti);
+				enemy.ExtraDamage = 0.85;
 				count = 20;
 			}
 			else if(roll == 3)
@@ -894,8 +894,8 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 			else if(roll == 9)
 			{
 				enemy.Index = NPC_GetByPlugin("npc_dimensionfrag");
-				enemy.Health = RoundToFloor(((170000.0 + HealthBonus) / 70.0 * (float(Waves_GetRound()) * 1.25)) * HealthMulti);
-				enemy.ExtraDamage = 0.70;
+				enemy.Health = RoundToFloor(((250000.0 + HealthBonus) / 70.0 * (float(Waves_GetRound()) * 1.25)) * HealthMulti);
+				enemy.ExtraDamage = 0.85;
 				count = 20;
 			}
 			else if(roll == 10)
@@ -1033,19 +1033,19 @@ void Freeplay_AddEnemy(int postWaves, Enemy enemy, int &count, bool alaxios = fa
 		float countscale = float(CountPlayersOnRed());
 		if(countscale <= 4.0)
 		{
-			countscale *= 0.07; // below or equal to 4 players, scaling is 0.07 per player, to make low-player freeplay faster
+			countscale *= 0.05; // below or equal to 4 players, scaling is 0.05 per player, to make low-player freeplay faster
 		}
 		else if(countscale > 4.0 && countscale <= 8.0) 
 		{
-			countscale *= 0.125; // above 4 players but below or equal to 8, scaling is 0.125 per player
+			countscale *= 0.055; // above 4 players but below or equal to 8, scaling is 0.055 per player
 		}
 		else if(countscale > 8.0 && countscale <= 12.0) 
 		{
-			countscale = 1.0; // above 8 players but below or equal to 12, player scaling should not activate
+			countscale = 0.06; // above 8 players but below or equal to 12, count scales from -52% to -28%
 		}
 		else
 		{
-			countscale *= 0.0782; // above 12 players, scaling should be 0.0782 per player, for a max of +25% enemies at 16 players.
+			countscale *= 0.0625; // above 12 players, so its 0% extra scaling at 16 players
 		}
 
 		if(countscale < 0.1)
@@ -1882,16 +1882,16 @@ void Freeplay_SpawnEnemy(int entity)
 		{
 			if(GetRandomInt(0, 100) < 1) // 1% chance for this to work, it NEEDS to be extra rare.
 			{
-				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(float(GetEntProp(entity, Prop_Data, "m_iHealth")) * GetRandomFloat(2.0, 8.0)));
+				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(float(GetEntProp(entity, Prop_Data, "m_iHealth")) * GetRandomFloat(4.0, 10.0)));
 				if(GetEntProp(entity, Prop_Data, "m_iHealth") < 0 || GetEntProp(entity, Prop_Data, "m_iHealth") > 2000000000)
 					SetEntProp(entity, Prop_Data, "m_iHealth", 2000000000);
 				SetEntProp(entity, Prop_Data, "m_iMaxHealth", GetEntProp(entity, Prop_Data, "m_iHealth"));
 				SetEntPropFloat(entity, Prop_Send, "m_flModelScale", GetEntPropFloat(entity, Prop_Send, "m_flModelScale") * GetRandomFloat(0.1, 3.5));
 				fl_Extra_MeleeArmor[entity] *= GetRandomFloat(0.1, 2.0);
 				fl_Extra_RangedArmor[entity] *= GetRandomFloat(0.1, 2.0);
-				fl_Extra_Speed[entity] *= GetRandomFloat(0.1, 3.0);
-				fl_Extra_Damage[entity] *= GetRandomFloat(0.5, 6.0);
-				f_AttackSpeedNpcIncrease[entity] *= GetRandomFloat(0.4, 1.5);
+				fl_Extra_Speed[entity] *= GetRandomFloat(0.5, 4.0);
+				fl_Extra_Damage[entity] *= GetRandomFloat(0.5, 10.0);
+				f_AttackSpeedNpcIncrease[entity] *= GetRandomFloat(0.25, 1.2);
 
 				// this works if you want to make them stalkers!!!!!!
 				if(GetRandomInt(0, 1) == 1)
@@ -1957,67 +1957,67 @@ void Freeplay_SpawnEnemy(int entity)
 		//// BUFFS ////
 
 		if(EloquenceBuffEnemies == 1)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence I", 30.0);
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence I", 45.0);
 
 		if(EloquenceBuffEnemies == 2)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence II", 20.0);	
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence II", 37.5);	
 
 		if(EloquenceBuffEnemies == 3)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence III", 10.0);	
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Eloquence III", 30.0);	
 
 		if(RampartBuffEnemies == 1)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart I", 30.0);
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart I", 45.0);
 
 		if(RampartBuffEnemies == 2)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart II", 20.0);	
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart II", 37.5);	
 
 		if(RampartBuffEnemies == 3)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart III", 10.0);
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Rampart III", 30.0);
 
 		if(HurtleBuffEnemies == 1)
-			Freeplay_ApplyStatusEffect( entity, "Freeplay Hurtle I", 30.0);
+			Freeplay_ApplyStatusEffect( entity, "Freeplay Hurtle I", 45.0);
 
 		if(HurtleBuffEnemies == 2)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Hurtle II", 20.0);	
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Hurtle II", 37.5);	
 
 		if(HurtleBuffEnemies == 3)
-			Freeplay_ApplyStatusEffect(entity, "Freeplay Hurtle III", 10.0);
+			Freeplay_ApplyStatusEffect(entity, "Freeplay Hurtle III", 30.0);
 	
 		if(FusionBuff > 1)
 			Freeplay_ApplyStatusEffect(entity, "Self Empowerment", 30.0);	
 	
 		if(FusionBuff > 0)
-			Freeplay_ApplyStatusEffect(entity, "Ally Empowerment", 30.0);	
+			Freeplay_ApplyStatusEffect(entity, "Ally Empowerment", 20.0);	
 	
 		if(OceanBuff > 1)
 			Freeplay_ApplyStatusEffect(entity, "Oceanic Scream", 30.0);	
 	
 		if(OceanBuff > 0)
-			Freeplay_ApplyStatusEffect(entity, "Oceanic Singing", 30.0);	
+			Freeplay_ApplyStatusEffect(entity, "Oceanic Singing", 20.0);	
 	
 		if(VoidBuff > 1)
-			Freeplay_ApplyStatusEffect(entity, "Void Strength II", 12.0);
+			Freeplay_ApplyStatusEffect(entity, "Void Strength II", 15.0);
 	
 		if(VoidBuff > 0)
-			Freeplay_ApplyStatusEffect(entity, "Void Strength I", 6.0);
+			Freeplay_ApplyStatusEffect(entity, "Void Strength I", 15.0);
 	
 		if(VoidAfflictedBuff)
 			Freeplay_ApplyStatusEffect(entity, "Void Afflicted", 999999.0);
 
 		if(VestaBuff)
-			Freeplay_ApplyStatusEffect(entity, "Call To Vesta", 30.0);	
+			Freeplay_ApplyStatusEffect(entity, "Call To Vesta", 25.0);	
 
 		if(LoveNahTonic)
 		{
-			Freeplay_ApplyStatusEffect(entity, "Tonic Affliction", 8.0);
-			Freeplay_ApplyStatusEffect(entity, "Tonic Affliction Hide", 8.0);
+			Freeplay_ApplyStatusEffect(entity, "Tonic Affliction", 16.0);
+			Freeplay_ApplyStatusEffect(entity, "Tonic Affliction Hide", 16.0);
 		}
 
 		if(XenoLabBuff)
-			Freeplay_ApplyStatusEffect(entity, "Xeno's Territory", 30.0);	
+			Freeplay_ApplyStatusEffect(entity, "Xeno's Territory", 40.0);	
 
 		if(SeaLabBuff)
-			Freeplay_ApplyStatusEffect(entity, "Corrupted Godly Power", 30.0);	
+			Freeplay_ApplyStatusEffect(entity, "Corrupted Godly Power", 35.0);	
 	
 		//// DEBUFFS ////
 	
@@ -2066,24 +2066,30 @@ void Freeplay_SpawnEnemy(int entity)
 		// OTHER //
 		switch(PerkMachine)
 		{
-			case 1:
+			case 1: // Obsidian oaf
 			{
 				fl_Extra_MeleeArmor[entity] *= 0.8;
 				fl_Extra_RangedArmor[entity] *= 0.8;
 				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(GetEntProp(entity, Prop_Data, "m_iHealth") * 1.20));
-			}
-			case 2:
+				SetEntProp(entity, Prop_Data, "m_iMaxHealth", GetEntProp(entity, Prop_Data, "m_iHealth"));
+            }
+			case 2: // Morning coffee
 			{
-				f_AttackSpeedNpcIncrease[entity] *= (1.0 / 1.35);
+				f_AttackSpeedNpcIncrease[entity] *= (1.0 / 1.25);
 			}
-			case 3:
+			case 3: // Markshot beer or smth
 			{
-				fl_Extra_Damage[entity] *= 1.25;
+				fl_Extra_Damage[entity] *= 1.35;
 			}
-			case 4:
+			case 4: // Hasty Hops
 			{
 				ApplyStatusEffect(entity, entity, "Fluid Movement", 999999.0);
 				fl_Extra_Speed[entity] *= 1.25;
+			}
+            case 5: // Regene Berry
+			{
+				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(GetEntProp(entity, Prop_Data, "m_iHealth") * 1.35));
+				SetEntProp(entity, Prop_Data, "m_iMaxHealth", GetEntProp(entity, Prop_Data, "m_iHealth"));
 			}
 		}
 		fl_Extra_Speed[entity] *= SpeedMult;
@@ -2357,7 +2363,7 @@ void Freeplay_SetupStart(bool extra = false)
 
 	int rand = 6;
 	if((++RerollTry) < 12)
-		rand = GetURandomInt() % 66;
+		rand = GetURandomInt() % 72;
 	
 	if(guaranteedraid)
 	{
@@ -2368,7 +2374,7 @@ void Freeplay_SetupStart(bool extra = false)
 		CPrintToChatAll("{green}-=({lime}Winning this wave will reward you with 5000 extra credits.{green})=-");
 		CPrintToChatAll("{yellow}-(An extra skull will be added after this wave!)-");
 		ExtraSkulls++;
-		CreateTimer(5.0, Freeplay_RouletteMessage, _, TIMER_FLAG_NO_MAPCHANGE);
+		CreateTimer(7.5, Freeplay_RouletteMessage, _, TIMER_FLAG_NO_MAPCHANGE);
 
 		switch(GetRandomInt(1, 12))
 		{
@@ -2421,7 +2427,7 @@ void Freeplay_SetupStart(bool extra = false)
 				CPrintToChatAll("{gold}Koshi{white}: Oh, nice! An interesting event...");
 			}
 		}
-		gay = 10.0;
+		gay = 15.0;
 	}
 	else
 	{
@@ -2584,7 +2590,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain +35% Extra Attackspeed!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Morning Coffee perk, And thus gain +25% Extra Attackspeed!");
 				PerkMachine = 2;
 			}
 			case 18: // YOUR ATTEMPTS AT DEATH ARE IN, VAIN
@@ -2595,7 +2601,7 @@ void Freeplay_SetupStart(bool extra = false)
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{red}All enemies are now using the Marksman Beer perk, and thus gain +25% Extra Damage!");
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Marksman Beer perk, and thus gain +35% extra damage!");
 				PerkMachine = 3;
 			}
 			case 19:
@@ -2611,14 +2617,14 @@ void Freeplay_SetupStart(bool extra = false)
 			}
 			case 20:
 			{
-				if(PerkMachine == 0)
+				if(PerkMachine == 5)
 				{
 					Freeplay_SetupStart();
 					return;
 				}
 	
-				strcopy(message, sizeof(message), "{green}All enemies are now using the Regene Berry perk, this is useless and removes their previous perk.");
-				PerkMachine = 0;
+				strcopy(message, sizeof(message), "{red}All enemies are now using the Regene Berry perk, and thus gain +35% extra health!.");
+				PerkMachine = 5;
 			}
 	
 			/// MISCELANEOUS SKULLS ///
@@ -2729,13 +2735,13 @@ void Freeplay_SetupStart(bool extra = false)
 			}
 			case 32:
 			{
-				strcopy(message, sizeof(message), "{red}Enemy attackspeed has been multiplied by x0.9!");
-				ExtraAttackspeed *= 0.9;
+				strcopy(message, sizeof(message), "{red}Enemy attackspeed has been multiplied by x0.85!");
+				ExtraAttackspeed *= 0.85;
 			}
 			case 33:
 			{
-				strcopy(message, sizeof(message), "{green}Enemy attackspeed has been reduced by an additional 5%.");
-				ExtraAttackspeed += 0.05;
+				strcopy(message, sizeof(message), "{green}Enemy attackspeed has been multiplied by x1.15.");
+				ExtraAttackspeed *= 1.15;
 			}
 			case 34:
 			{
@@ -2847,8 +2853,8 @@ void Freeplay_SetupStart(bool extra = false)
 			}
 			case 43:
 			{
-				// 40% chance, otherwise retry.
-				if(GetRandomFloat(0.0, 1.0) <= 0.4)
+				// 30% chance, otherwise retry.
+				if(GetRandomFloat(0.0, 1.0) <= 0.3)
 				{
 					strcopy(message, sizeof(message), "{green}A new special weapon is now available for purchase!");
 					Rogue_RareWeapon_Collect();
@@ -2905,7 +2911,7 @@ void Freeplay_SetupStart(bool extra = false)
 					Freeplay_SetupStart();
 					return;
 				}
-				strcopy(message, sizeof(message), "{red}Hey, im thinking of something.... What if, a {gold}combine, {red}and a {gold}zombie, {red}were...");
+				strcopy(message, sizeof(message), "{red}{gold}Combine? Zombie? {red}Wouldn't that mean... its like...");
 				zombiecombine = true;
 			}
 			case 48:
@@ -3098,7 +3104,7 @@ void Freeplay_SetupStart(bool extra = false)
 					SeaLabBuff = true;
 				}
 			}
-			//case 66:
+			//case X:
 			//{
 				//if(sigmaller)
 				//{
@@ -3108,6 +3114,36 @@ void Freeplay_SetupStart(bool extra = false)
 				//strcopy(message, sizeof(message), "{red}Holy smokes, it's him. {crimson}The SIGMALLER!");
 				//sigmaller = true;
 			//}
+			case 66:
+			{
+				strcopy(message, sizeof(message), "{red}Enemy attackspeed has been multiplied by x0.95!");
+				ExtraAttackspeed *= 0.95;
+			}
+			case 67:
+			{
+				strcopy(message, sizeof(message), "{red}Enemy attackspeed has been multiplied by x0.93!");
+				ExtraAttackspeed *= 0.93;
+			}
+			case 68:
+			{
+				strcopy(message, sizeof(message), "{red}Enemy attackspeed has been multiplied by x0.9!");
+				ExtraAttackspeed *= 0.9;
+			}
+			case 69:
+			{
+				strcopy(message, sizeof(message), "{green}Enemy attackspeed has been multiplied by x1.04.");
+				ExtraAttackspeed *= 1.04;
+			}
+			case 70:
+			{
+				strcopy(message, sizeof(message), "{green}Enemy attackspeed has been multiplied by x1.06.");
+				ExtraAttackspeed *= 1.06;
+			}
+			case 71:
+			{
+				strcopy(message, sizeof(message), "{green}Enemy attackspeed has been multiplied by x1.08.");
+				ExtraAttackspeed *= 1.08;
+			}
 			default:
 			{
 				strcopy(message, sizeof(message), "{darkgray}Nothing happened? Umm ok?");

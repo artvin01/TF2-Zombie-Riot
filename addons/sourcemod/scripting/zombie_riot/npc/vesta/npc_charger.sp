@@ -312,7 +312,7 @@ static void VestanChargerSelfDefense(VestanCharger npc, float gameTime, int targ
 					float damageDealt = 4.0;
 					damageDealt *= (npc.m_flSpeed * 0.1);
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.45;
+						damageDealt *= 2.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

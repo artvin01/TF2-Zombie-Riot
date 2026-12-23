@@ -340,7 +340,7 @@ public void CorruptedKnight_ClotThink(int iNPC)
 							}
 
 							if(ShouldNpcDealBonusDamage(target))
-								damage *= 20.0;
+								damage *= 10.0;
 							
 							if(team == GetTeam(target))
 								damage *= 10.0;

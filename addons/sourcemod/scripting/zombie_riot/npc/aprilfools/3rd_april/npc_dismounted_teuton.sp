@@ -273,7 +273,7 @@ public void DismountedTeuton_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 3.0;
+						damage *= 1.5;
 					}
 					
 					if(target > 0) 

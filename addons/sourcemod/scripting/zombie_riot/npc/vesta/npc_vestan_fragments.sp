@@ -667,7 +667,7 @@ static void VestaFragmentsAssaultMode(VestanDroneFragments npc, float gameTime, 
 						if(b_we_are_reloading[npc.index])
 							damageDealt +=50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 4.0;
+							damageDealt *= 2.0;
 						if(npc.m_bFUCKYOU_move_anim)
 						{
 							float DMGTemp=damageDealt*(RaidModeScaling/15.0);

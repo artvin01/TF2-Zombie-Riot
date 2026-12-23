@@ -290,7 +290,7 @@ public void SeaReefbreaker_ClotThink(int iNPC)
 							failed = false;
 
 							if(ShouldNpcDealBonusDamage(target))
-								attack *= 2.5;
+							attack *= 1.75;
 							
 							SDKHooks_TakeDamage(target, npc.index, npc.index, attack * 1.5, DMG_CLUB);
 							npc.PlayMeleeHitSound();

@@ -278,7 +278,7 @@ void ApertureMinigunnerSelfDefense(ApertureMinigunner npc)
 				{
 					float damageDealt = 12.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 3.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					if (!IsInvuln(target) && !i_IsABuilding[target] && !b_ThisWasAnNpc[target])

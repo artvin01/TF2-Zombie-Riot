@@ -302,7 +302,7 @@ int ApertureSpecialistV2SelfDefense(ApertureSpecialistV2 npc, float gameTime, in
 						{
 							float damageDealt = 50.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 6.0;
+								damageDealt *= 3.0;
 
 							ApplyStatusEffect(npc.index, target, "Cellular Breakdown", 15.0);
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

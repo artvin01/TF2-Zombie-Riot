@@ -479,7 +479,7 @@ public void L4D2_Tank_ClotThink(int iNPC)
 
 								if(ShouldNpcDealBonusDamage(target))
 								{
-									damage *= 15.0;
+									damage *= 9.5;
 								}
 								SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 								
@@ -878,7 +878,7 @@ public Action contact_throw_tank_entity(int client)
 							
 							if(!ShouldNpcDealBonusDamage(entity))
 							{
-								damage *= 4;
+								damage *= 2;
 							}
 							
 							SDKHooks_TakeDamage(entity, 0, 0, float(damage), DMG_GENERIC, -1, NULL_VECTOR, targPos);

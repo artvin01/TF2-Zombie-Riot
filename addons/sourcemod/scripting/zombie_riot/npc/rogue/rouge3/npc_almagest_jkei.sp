@@ -511,7 +511,7 @@ void AlmagestJkeiSelfDefense(AlmagestJkei npc, float gameTime, int target, float
 				{
 					float damageDealt = 650.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.5;
+						damageDealt *= 2.2;
 					if(npc.m_flMegaSlashNext)
 					{
 						damageDealt *= 3.0;

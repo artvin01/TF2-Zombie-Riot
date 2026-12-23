@@ -221,7 +221,7 @@ public void AbyssBrandguider_ClotThink(int iNPC)
 						// 900 x 0.15
 
 						if(ShouldNpcDealBonusDamage(target))
-							attack *= 2.5;
+							attack *= 1.5;
 						
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, attack, DMG_CLUB);

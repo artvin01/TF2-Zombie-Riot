@@ -1662,7 +1662,7 @@ public void ObjectGeneric_ClotTakeDamage_Post(int victim, int attacker, int infl
 	float Damageafter = damage;
 	//only red buildings get 90% dmg res, this is done so its more easy to read the numbers on the buildings.
 	if(IsPlayerSideBuilding(victim, BuildingOwner))
-		Damageafter *= 0.1;
+		Damageafter *= 0.2;
 	int dmg = FloatToInt_DamageValue_ObjBuilding(victim, Damageafter);
 	int health = GetEntProp(victim, Prop_Data, "m_iHealth");
 	health -= dmg;
@@ -1795,5 +1795,20 @@ void ObjShared_KitEquipDestroyUnique(int owner)
 			}
 		}
 	}
+}
 
+
+//if its false, then no metal there
+bool ObjShared_BuildingCostUsage(int building, int metalcost)
+{
+	int BuildingOwner = GetEntPropEnt(building, Prop_Send, "m_hOwnerEntity");
+	if(!IsValidClient(BuildingOwner))
+		return true;
+	ReduceMetalCost(BuildingOwner, metalcost);
+
+	if(GetAmmo(BuildingOwner, Ammo_Metal) < metalcost)
+		return false;
+	SetAmmo(BuildingOwner, Ammo_Metal, GetAmmo(BuildingOwner, Ammo_Metal) - metalcost);
+
+	return true;
 }

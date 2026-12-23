@@ -95,7 +95,7 @@ void CheckMessengerMode(int client)
 
 public void Weapon_Messenger(int client, int weapon, bool crit)
 {
-	float damage = 250.0;
+	float damage = 275.0;
 
 	damage *= Attributes_Get(weapon, 2, 1.0);
 	if(Change[client] == true)
@@ -103,7 +103,7 @@ public void Weapon_Messenger(int client, int weapon, bool crit)
 		damage *= 0.8;
 	}
 	
-	float speed = 1100.0;
+	float speed = 2000.0;
 	speed *= Attributes_Get(weapon, 103, 1.0);
 	
 	speed *= Attributes_Get(weapon, 104, 1.0);

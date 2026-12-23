@@ -285,7 +285,7 @@ void VanishingMatterSelfDefense(VanishingMatter npc, float gameTime, int target,
 					}
 
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.5;
+						damageDealt *= 1.5;
 						
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					if(GetEntProp(npc.index, Prop_Data, "m_iHealth") > 2)

@@ -515,7 +515,7 @@ static int VestaRepair_Work(VestaRepair npc, float gameTime, float distance)
 						{
 							float damageDealt = 50.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt*=3.0;
+								damageDealt*=2.0;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 							npc.PlayMeleeHitSound();
 							if(!IsValidEnemy(npc.index, target))

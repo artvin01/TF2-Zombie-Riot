@@ -376,7 +376,7 @@ public void NovaProspektOverseer_ClotThink(int iNPC)
 								damage *= 1.20;
 							}
 							if(ShouldNpcDealBonusDamage(target))
-								damage *= 5.0;
+								damage *= 2.5;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 
 							float OverseerLoc[3]; WorldSpaceCenter(npc.index, OverseerLoc);

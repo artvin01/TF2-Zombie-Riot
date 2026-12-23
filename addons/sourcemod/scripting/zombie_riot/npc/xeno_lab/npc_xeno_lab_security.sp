@@ -571,7 +571,7 @@ void Security_SelfDefense(XenoLabSecurity npc, float gameTime, int target, float
 						damageDealt *= 1.5;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 					
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					npc.PlayMeleeHitSound();

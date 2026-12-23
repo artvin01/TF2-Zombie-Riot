@@ -110,9 +110,9 @@ public Action Timer_Management_Dimension(Handle timer, DataPack pack)
 	if(weapon_holding == weapon) //Only show if the weapon is actually in your hand right now.
 	{	
 		Dimension_Cooldown_Logic(client, weapon);
-		if(Max_Dimension_Charge[client] < 25)
+		if(Max_Dimension_Charge[client] < 20)
 		{
-			Max_Dimension_Charge[client] = 25;
+			Max_Dimension_Charge[client] = 20;
 		}
 	}	
 	return Plugin_Continue;
@@ -294,13 +294,13 @@ public Action Dimension_KillNPC(Handle timer, int ref)
 public Action Dimension_POWEROVERLOAD(Handle timer, int ref)
 {
 	int client = EntRefToEntIndex(ref);
-	if(Max_Dimension_Charge[client] > 25)
+	if(Max_Dimension_Charge[client] > 20)
 	{
 		Max_Dimension_Charge[client] -= 5;
 	}
 	else
 	{
-		Max_Dimension_Charge[client] = 25;
+		Max_Dimension_Charge[client] = 20;
 	}
 
 	

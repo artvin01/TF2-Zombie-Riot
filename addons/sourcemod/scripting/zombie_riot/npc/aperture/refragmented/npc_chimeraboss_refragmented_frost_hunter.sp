@@ -339,7 +339,7 @@ int RefragmentedWinterFrostHunterSelfDefense(RefragmentedWinterFrostHunter npc, 
 					float damageDealt = 80.0;
 					damageDealt *= RaidModeScaling;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.5;
+						damageDealt *= 1.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

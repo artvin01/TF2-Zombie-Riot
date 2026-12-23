@@ -275,7 +275,7 @@ static void DemolitionistSelfDefense(Demolitionist npc, float gameTime, int targ
 				{
 					float damageDealt = 75.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 8.0;
+						damageDealt *= 4.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					Explode_Logic_Custom(40.0, -1, npc.index, -1, VecEnemy, 125.0, _, 0.75, true, _, false, _, Demolitionist_ExplodeHit);
@@ -322,7 +322,7 @@ static void Demolitionist_ExplodeHit(int entity, int victim, float damage, int w
 			inflictor = entity;
 		damage = 200.0;
 		if(ShouldNpcDealBonusDamage(victim))
-			damage *= 8.0;
+			damage *= 4.0;
 		if(NpcStats_VestanCallToArms(entity))
 			damage *= 2.0;
 		SDKHooks_TakeDamage(victim, entity, inflictor, damage, DMG_BLAST, -1, _, vecHit);

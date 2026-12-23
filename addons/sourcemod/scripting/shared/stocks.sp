@@ -763,8 +763,10 @@ stock void SetAmmo(int client, int type, int ammo)
 {
 	if(type == Ammo_Metal)
 	{
+		/*
 		if(ammo < 10)
 			ammo = 10;
+		*/
 		//Never ever set lower then 1!!!
 		SetEntProp(client, Prop_Data, "m_iAmmo", ammo, _, Ammo_Metal_Sub);
 		RequestFrames(AutobuyMetalDelay, 2, EntIndexToEntRef(client), true);

@@ -162,13 +162,13 @@ void CheckRedBladeBelowHalfHealth(int client)
 	float flHealth = float(GetEntProp(client, Prop_Send, "m_iHealth"));
 	float flpercenthpfrommax = flHealth / SDKCall_GetMaxHealth(client);
 
-	if (flpercenthpfrommax <= 0.5 && !HALFORNO[client])
+	if (flpercenthpfrommax <= 0.66 && !HALFORNO[client])
 	{
 		EmitSoundToAll("ambient/cp_harbor/furnace_1_shot_02.wav", client, SNDCHAN_STATIC, 70, _, 0.35);
 		HALFORNO[client] = true;
 		MakeBladeBloddy(client, true);
 	}
-	if (flpercenthpfrommax <= 0.5)
+	if (flpercenthpfrommax <= 0.66)
 	{
 		PrintHintText(client,"Rage Activated");
 		
@@ -191,9 +191,13 @@ void CheckRedBladeBelowHalfHealth(int client)
 
 void WeaponRedBlade_OnTakeDamageNpc(int attacker,int victim, int damagetype,int weapon, float &damage)
 {
-	if(HALFORNO[attacker] && b_thisNpcIsARaid[victim])
+	if(HALFORNO[attacker])
 	{
-		damage *= 0.75;
+		damage *= 2.5;
+		if(b_thisNpcIsARaid[victim])
+		{
+			damage *= 0.9;
+		}
 	}
 	/*
 	if(!b_OverlordsFinalWish[attacker])

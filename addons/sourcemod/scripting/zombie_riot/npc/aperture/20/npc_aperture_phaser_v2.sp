@@ -268,7 +268,7 @@ void AperturePhaserV2SelfDefense(AperturePhaserV2 npc, float gameTime, int targe
 				{
 					float damageDealt = 50.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.0;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

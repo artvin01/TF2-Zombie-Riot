@@ -295,7 +295,7 @@ void Umbral_KoulmSelfDefense(Umbral_Koulm npc, float gameTime, int target)
 				TE_SendToAll(0.0);
 				float damageDealt = 400.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 3.0;
+					damageDealt *= 1.5;
 
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, VecEnemy);

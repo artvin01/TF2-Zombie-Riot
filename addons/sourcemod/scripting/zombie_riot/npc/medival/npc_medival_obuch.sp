@@ -278,7 +278,7 @@ public void MedivalObuch_ClotThink(int iNPC)
 					float damage = 65.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 4.2;
+						damage *= 2.0;
 					}
 					
 					if(target > 0) 

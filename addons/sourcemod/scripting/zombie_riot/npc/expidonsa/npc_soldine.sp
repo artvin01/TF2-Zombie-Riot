@@ -452,7 +452,7 @@ int SoldineSelfDefense(Soldine npc, float gameTime, int target, float distance)
 					{
 						float damageDealt = 400.0; //Extreme melee damage
 						if(ShouldNpcDealBonusDamage(target_hit))
-							damageDealt *= 20.0; //basically oneshots buildings or atleast deals heavy damage
+							damageDealt *= 10.0; //basically oneshots buildings or atleast deals heavy damage
 							
 						SDKHooks_TakeDamage(target_hit, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);									
 								

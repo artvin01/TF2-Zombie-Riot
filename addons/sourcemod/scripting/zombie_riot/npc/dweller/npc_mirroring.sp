@@ -175,7 +175,7 @@ public void Mirroring_ClotThink(int iNPC)
 					if(target > 0)
 					{
 						npc.PlayMeleeHitSound();
-						SDKHooks_TakeDamage(target, npc.index, npc.index, ShouldNpcDealBonusDamage(target) ? 8000.0 : 800.0, DMG_CLUB);
+						SDKHooks_TakeDamage(target, npc.index, npc.index, ShouldNpcDealBonusDamage(target) ? 3000.0 : 800.0, DMG_CLUB);
 						// 800 x 0.5
 
 						Custom_Knockback(npc.index, target, 750.0);
