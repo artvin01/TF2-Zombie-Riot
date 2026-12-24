@@ -158,7 +158,7 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	bool canshoot = true;
 	if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
 	{
-		canshoot = ObjShared_BuildingCostUsage(client, Railgun_MetalCost);
+		canshoot = ObjShared_BuildingCostUsage(npc.index, Railgun_MetalCost);
 	}
 	if(!canshoot)
 		return false;
@@ -171,18 +171,18 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 			{
 				if(Railgun_CanShootWeakerShot[client])
 				{
-                    if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
-                        return false;
+					if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
+						return false;
 
-                    Railgun_IsWeakerShot[client] = true;
-                    Railgun_CooldownAdd[client] += 2.5;
-                    if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
-                        Railgun_CooldownAdd[client] = Railgun_CooldownAddMax;
-                }
-                else
+					Railgun_IsWeakerShot[client] = true;
+					Railgun_CooldownAdd[client] += 2.5;
+					if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
+						Railgun_CooldownAdd[client] = Railgun_CooldownAddMax;
+				}
+				else
 				{
-                    return false;
-                }
+					return false;
+				}
 			}
 			else
 			{
@@ -796,7 +796,18 @@ public int Railgun_UpgradeMenuH(Menu menu, MenuAction action, int client, int ch
 				AnyMenuOpen[client] = 0;
 		}
 		case MenuAction_Select:
-		{
+		{	
+			int SentryBuilding = EntRefToEntIndex(i_PlayerToCustomBuilding[client]);
+			if(IsValidEntity(SentryBuilding))
+			{
+				if(IsPlayerCarringOrMounted(client, SentryBuilding))
+				{
+					SPrintToChat(client, "%t", "Unmount To Upgrade");
+					ClientCommand(client, "playgamesound items/medshotno1.wav");
+					Railgun_UpgradeMenu(client, client);
+					return 0;
+				}
+			}
 			char num[16];
 			menu.GetItem(choice, num, sizeof(num));
 			int number = StringToInt(num);

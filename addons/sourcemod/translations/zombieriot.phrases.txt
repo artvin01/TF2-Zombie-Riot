@@ -6188,4 +6188,8 @@
 		"en"	"The Ultra Rapid Fire mode.\nEverybody gains the ''Dimensional Turbulance'' buff and massive budget."
 		"ko"	"초고속 연사 모드.\n전원이 ''차원 난기류'' 버프를 얻고 대량의 자금을 획득합니다."
 	}
+	"Unmount To Upgrade"
+	{
+		"en"	"Unmount your building to upgrade it."
+	}
 }
