@@ -2691,7 +2691,7 @@
 	{
 		"en"	"From the back of the bin in the shop.\n{green}Players gain +8％ attack speed {crimson}most of the time"
 		"it"	"Dal fondo del cestino nel negozio.\n{green}I giocatori guadagnano +8％ velocità d'attacco {crimson}per la maggior parte del tempo"
-		"ko"	"상점 뒷편의 쓰레기통에서 발견한 물건이다.\n{green}모든 플레이어의 공격 속도가 +8％ 증가. {crimson}주기적으로 효과가 제거됨."
+		"ko"	"상점 뒷편의 쓰레기통에서 발견한 물건이다.\n{green}모든 플레이어의 공격 속도가 +8％ 증가. {crimson}대부분의 경우 공격 속도가 증가."
 	}
 	"Australium Printer"
 	{
