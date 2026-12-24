@@ -4,7 +4,7 @@ import datetime
 import json
 import vtf2img
 from collections import defaultdict
-from re import sub
+from re import compile as re_compile
 from ruamel.yaml import YAML
 from dotenv import load_dotenv
 from functools import lru_cache
@@ -168,13 +168,13 @@ def format_num(num: str) -> str:
         log(f"[format_num] Invalid input '{num}'!", "FAIL")
         return f"<span style=\"color:red;\">{num}</span>"
 
-
+_section_link_pattern = re_compile(r'[^a-z0-9]')
 def to_section_link(string: str) -> str:
     """
     Removes everything outside of A-Z a-z 0-9
     "Blitzkrieg's Army" -> "blitzkriegsarmy"
     """
-    return sub(r'[^a-z0-9]', '', string.lower())
+    return _section_link_pattern.sub('', string.lower())
 
 
 def remove_multiline_comments(code: str, newline:bool=False) -> str:
@@ -182,6 +182,7 @@ def remove_multiline_comments(code: str, newline:bool=False) -> str:
     Fixes the script interpreting the comment in npc_headcrabzombie.sp as actual data.
     (removes lines from /* to */)
     """
+    # NOTE: faster than regex alternatives
     new_str = ""
     reading_comment = False
     for line in code.splitlines():
@@ -228,9 +229,7 @@ def fill_template(template: str, context: dict[str,str]) -> str:
         try:
             template=template.replace(k,v)
         except TypeError:
-            log("[fill_template] Wrong key or value type!","FAIL")
-            print("Key",k,type(k))
-            print("Value",v,type(v))
+            raise TypeError(f"[fill_template] Wrong key or value type!\nKey: {k} | {type(k)}\nValue: {v} | {type(v)}")
             exit()
     return template
 
@@ -306,6 +305,7 @@ def log(message:str, color:str="OKGREEN"):
 @lru_cache
 def read(filename:str) -> str:
     """Read ./filename"""
+    # NOTE no filecache needed, only files read more than once are templates
     # Windows-specific fix to: https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
     # no idea if applying encoding="utf-8" everywhere changes anything, better be safe
     if os.name == 'nt':
@@ -343,6 +343,7 @@ PHRASES: list[dict[str,str]] = []
 
 PHRASES_FILES = load_yaml("./config/phrases.yml")
 
+@lru_cache
 def get_key(key:str,silent:bool=False,empty_on_fail:bool=False) -> str:
     """
     Find specified key in any loaded phrase file. (phrase.py)
@@ -364,6 +365,7 @@ def get_key(key:str,silent:bool=False,empty_on_fail:bool=False) -> str:
 
 MORECOLORS_JSON = json.loads(read("gh-pages/static/data/morecolors.json"))
 
+@lru_cache
 def apply_morecolors(string:str):
     """
     Applies CSS MoreColors classes to a given string.
@@ -375,11 +377,13 @@ def apply_morecolors(string:str):
     new=new.replace("<span></span>","") # remove empty divs
     return new
 
+@lru_cache
 def remove_morecolors(string:str):
     for colorname in MORECOLORS_JSON.keys():
         string = string.replace(f"{{{colorname}}}","")
     return string
 
+@lru_cache
 def divfornewline(string:str):
     """
     Separates strings into divs by line.

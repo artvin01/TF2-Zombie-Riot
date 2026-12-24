@@ -114,11 +114,11 @@ def unique_enemy_delays(w: str) -> str:
         if f"{d}." in w:
             for d2 in range(0,10):
                 dstr = f"{d}.{d2}"
-                if f"{d}.{d2}":
+                if f"{d}.{d2}" in w:
                     w = bl(w,dstr)
                     for d3 in range(0,10):
                         dstr = f"{d}.{d2}{d3}"
-                        if dstr: w = bl(w,dstr)
+                        if dstr in w: w = bl(w,dstr)
     
     return w
 
