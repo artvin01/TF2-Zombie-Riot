@@ -120,23 +120,23 @@ methodmap ObjectSentrygun < ObjectGeneric
 {
 	public void PlayShootSound() 
 	{
-		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
+		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayEmptySound() 
 	{
-		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
+		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayRocketSound() 
 	{
-		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
+		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayOverheatSound() 
 	{
-		EmitSoundToAll(g_OverheatSound[GetRandomInt(0, sizeof(g_OverheatSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_OverheatSound[GetRandomInt(0, sizeof(g_OverheatSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.7, 100);
 	}
 	public void PlayOverheatLostSound() 
 	{
-		EmitSoundToAll(g_OverheatLostSound[GetRandomInt(0, sizeof(g_OverheatLostSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_OverheatLostSound[GetRandomInt(0, sizeof(g_OverheatLostSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.7, 100);
 	}
 	public ObjectSentrygun(int client, const float vecPos[3], const float vecAng[3])
 	{
