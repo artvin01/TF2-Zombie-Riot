@@ -120,15 +120,15 @@ methodmap ObjectSentrygun < ObjectGeneric
 {
 	public void PlayShootSound() 
 	{
-		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
 	}
 	public void PlayEmptySound() 
 	{
-		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
 	}
 	public void PlayRocketSound() 
 	{
-		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.55, 100);
 	}
 	public void PlayOverheatSound() 
 	{
@@ -421,9 +421,12 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 				if(ShouldNpcDealBonusDamage(target))
 					damageDealt *= 3.0;
 
-				bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
-				if(IsBuildingCarried)
-					damageDealt *= 0.85;
+				if(IsValidClient(Owner))
+				{
+					bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
+					if(IsBuildingCarried)
+						damageDealt *= 0.85;
+				}
 
 				// Sentry upgrades
 				float upgrade_dmg = 1.0;

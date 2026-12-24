@@ -6171,6 +6171,10 @@
     {
         "en" "Anti-Raid Railgun"
     }
+    "/////////////" // believe me or not, this is necessary. don't translate it
+    {
+        "en" "/////////////"
+    }
 
 	"Bob's Sexy Gun"
 	{
