@@ -120,23 +120,23 @@ methodmap ObjectSentrygun < ObjectGeneric
 {
 	public void PlayShootSound() 
 	{
-		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootingSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayEmptySound() 
 	{
-		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootingEmptySound[GetRandomInt(0, sizeof(g_ShootingEmptySound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayRocketSound() 
 	{
-		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_ShootRocketSound[GetRandomInt(0, sizeof(g_ShootingSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.6, 100);
 	}
 	public void PlayOverheatSound() 
 	{
-		EmitSoundToAll(g_OverheatSound[GetRandomInt(0, sizeof(g_OverheatSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_OverheatSound[GetRandomInt(0, sizeof(g_OverheatSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.7, 100);
 	}
 	public void PlayOverheatLostSound() 
 	{
-		EmitSoundToAll(g_OverheatLostSound[GetRandomInt(0, sizeof(g_OverheatLostSound) - 1)], this.index, SNDCHAN_AUTO, 80, _, 0.8, 100);
+		EmitSoundToAll(g_OverheatLostSound[GetRandomInt(0, sizeof(g_OverheatLostSound) - 1)], this.index, SNDCHAN_AUTO, 70, _, 0.7, 100);
 	}
 	public ObjectSentrygun(int client, const float vecPos[3], const float vecAng[3])
 	{
@@ -421,9 +421,12 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 				if(ShouldNpcDealBonusDamage(target))
 					damageDealt *= 3.0;
 
-				bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
-				if(IsBuildingCarried)
-					damageDealt *= 0.85;
+				if(IsValidClient(Owner))
+				{
+					bool IsBuildingCarried = IsPlayerCarringOrMounted(Owner, npc.index);
+					if(IsBuildingCarried)
+						damageDealt *= 0.85;
+				}
 
 				// Sentry upgrades
 				float upgrade_dmg = 1.0;
@@ -1059,6 +1062,17 @@ public int Sentry_UpgradeMenuH(Menu menu, MenuAction action, int client, int cho
 		}
 		case MenuAction_Select:
 		{
+			int SentryBuilding = EntRefToEntIndex(i_PlayerToCustomBuilding[client]);
+			if(IsValidEntity(SentryBuilding))
+			{
+				if(IsPlayerCarringOrMounted(client, SentryBuilding))
+				{
+					SPrintToChat(client, "%t", "Unmount To Upgrade");
+					ClientCommand(client, "playgamesound items/medshotno1.wav");
+					Sentry_UpgradeMenu(client, client);
+					return 0;
+				}
+			}
 			char num[16];
 			menu.GetItem(choice, num, sizeof(num));
 			int number = StringToInt(num);
