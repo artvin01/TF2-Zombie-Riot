@@ -6024,7 +6024,7 @@
 	"Minigun Sentry Desc 2"
 	{
 		"en" "but reduces its range by -18％."
-		"ko" "대신 센트리 건 사거리 -18％"
+		"ko" "대신 센트리 건 사거리 -18％, 피해량 -30％"
 	}
 	"Strong Shot Desc 1"
 	{
