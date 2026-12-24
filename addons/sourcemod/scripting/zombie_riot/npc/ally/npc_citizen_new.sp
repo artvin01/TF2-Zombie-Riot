@@ -5277,7 +5277,15 @@ int BuildingAmountRebel(int rebel, int buildingType, int &buildingmax)
 				ActiveLimit++;
 		} 
 		case 2:
+		{
+
 			ActiveLimit = ObjectBarricade_Buildings(rebel);
+			if(ActiveLimit > 4)
+			{
+				ActiveLimit = 4;
+			}
+		}
+			
 		case 3:
 			ActiveLimit = Object_SupportBuildings(rebel);
 	}

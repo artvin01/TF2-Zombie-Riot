@@ -468,7 +468,7 @@ void Angelic_Shotgun_Meleetrace_Hit_After(int client, float &damage)
 }
 public void Angelic_ShotgunEffectM1(int client, int weapon, bool crit, int slot)
 {
-	AddAmmoClient(client, 3, 1, 1.0, true);
+	AddAmmoClient(client, 1, 1, 1.0, true);
 	bool GiveDoubleStrike = false;
 	//reset hud due to fast doublehits
 	f_HudCooldownAntiSpam[client] = 0.0;

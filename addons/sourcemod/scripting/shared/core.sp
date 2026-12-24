@@ -820,7 +820,7 @@ public void OnPluginStart()
 	100,
 	1,
 	1,
-	1,
+	600, //counts as metal too
 	1};
 #endif
 	
@@ -2324,6 +2324,9 @@ public void Update_Ammo(DataPack pack)
 		{
 			CurrentAmmo[client][i] = GetAmmo(client, i);
 		}
+		//save ammo
+		CurrentAmmo[client][3] = GetAmmo(client, 26);
+		SetAmmo(client, 3, CurrentAmmo[client][3]);
 	}
 	else
 	{

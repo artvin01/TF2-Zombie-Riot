@@ -1795,7 +1795,6 @@ void ObjShared_KitEquipDestroyUnique(int owner)
 			}
 		}
 	}
-
 }
 
 
@@ -1809,7 +1808,6 @@ bool ObjShared_BuildingCostUsage(int building, int metalcost)
 
 	if(GetAmmo(BuildingOwner, Ammo_Metal) < metalcost)
 		return false;
-
 	SetAmmo(BuildingOwner, Ammo_Metal, GetAmmo(BuildingOwner, Ammo_Metal) - metalcost);
 
 	return true;

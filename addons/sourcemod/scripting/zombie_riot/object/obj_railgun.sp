@@ -158,7 +158,7 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	bool canshoot = true;
 	if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
 	{
-		canshoot = ObjShared_BuildingCostUsage(client, Railgun_MetalCost);
+		canshoot = ObjShared_BuildingCostUsage(npc.index, Railgun_MetalCost);
 	}
 	if(!canshoot)
 		return false;
@@ -172,7 +172,7 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 				if(!Railgun_CanShootWeakerShot[client])
 					return false;
 
-				if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
+				if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
 					return false;
 
 				Railgun_IsWeakerShot[client] = true;
