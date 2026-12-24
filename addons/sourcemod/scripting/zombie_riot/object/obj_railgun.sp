@@ -155,14 +155,6 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	if(!IsPlayerAlive(client) || TeutonType[client] != TEUTON_NONE)
 		return false;
 
-	bool canshoot = true;
-	if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
-	{
-		canshoot = ObjShared_BuildingCostUsage(npc.index, Railgun_MetalCost);
-	}
-	if(!canshoot)
-		return false;
-
 	if(Railgun_CanShoot[npc.index])
 	{
 		if(Store_HasNamedItem(client, "Railgun Bottom Path") >= 3)
@@ -171,9 +163,9 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 			{
 				if(Railgun_CanShootWeakerShot[client])
 				{
-					if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
+					if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost))
 						return false;
-
+						
 					Railgun_IsWeakerShot[client] = true;
 					Railgun_CooldownAdd[client] += 2.5;
 					if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
@@ -186,6 +178,14 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 			}
 			else
 			{
+				bool canshoot = true;
+				if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
+				{
+					canshoot = ObjShared_BuildingCostUsage(npc.index, Railgun_MetalCost);
+				}
+				if(!canshoot)
+					return false;
+				
 				Railgun_CooldownAdd[client] = 0.0;
 				Railgun_IsWeakerShot[client] = false;
 			}
@@ -194,6 +194,14 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 		}
 		else
 		{
+			bool canshoot = true;
+			if(Store_HasNamedItem(client, "Railgun Top Path") >= 1 || Store_HasNamedItem(client, "Railgun Bottom Path") >= 1)
+			{
+				canshoot = ObjShared_BuildingCostUsage(npc.index, Railgun_MetalCost);
+			}
+			if(!canshoot)
+				return false;
+
 			Railgun_IsWeakerShot[client] = false;
 			Railgun_CooldownAdd[client] = 0.0;
 			if(f_BuildingIsNotReady[client] > GetGameTime())
