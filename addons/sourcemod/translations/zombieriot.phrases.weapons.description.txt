@@ -6059,7 +6059,7 @@
 	"Sniper Sentry Desc 1"
 	{
 		"en" "Increases your sentry's range by +125％, its damage by +250%,"
-		"ko" "센트리 건 피해량 및 사거리 +125％"
+		"ko" "센트리 건 사거리 +125％, 피해량 +250％"
 	}
 	"Sniper Sentry Desc 2"
 	{
