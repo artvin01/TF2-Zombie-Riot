@@ -1,8 +1,8 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
 dotenv==0.9.9
-idna==3.21
+idna==3.22
 python-dotenv==1.2.4
 requests==2.34.2
-urllib3==2.8.0
-vdf==3.4
+urllib3==2.8.1
+vdf @ git+https://github.com/solsticegamestudios/vdf@f47c683c1330f0fcddec034fd49c26e41acd63f2
