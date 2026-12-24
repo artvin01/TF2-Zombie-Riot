@@ -4,6 +4,7 @@ import vdf
 import os
 import json
 import f3d
+util.log("Loading gamedata...")
 from modules.gamedata import items_game, modelmapping, strings_english
 from collections import defaultdict
 from re import sub

@@ -59,6 +59,8 @@ typemap = {
     "trophy": "Trophy",
 }
 
+util.log("Creating embed links...")
+
 for item in ITEM_LIST:
     filename = item["embed_path"] + ".html"
 

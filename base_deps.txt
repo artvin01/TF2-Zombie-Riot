@@ -1,4 +1,4 @@
-vdf
+git+https://github.com/solsticegamestudios/vdf
 requests
 urllib3
 vtf2img

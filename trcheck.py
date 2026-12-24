@@ -14,7 +14,7 @@ bcolors = {
 def log(message:str, color:str="OKGREEN"):
     time = f"[{datetime.datetime.now().strftime('%H:%M:%S')}] "
     pre = "[LOG] " if "OK" in color else ("[WARN] " if color=="WARNING" else ("[ERR] " if color == "FAIL" else "[INFO] "))
-    print(bcolors["FAINT"] + time + bcolors["ENDC"] + bcolors[color]  + pre + message + bcolors["ENDC"])
+    print(f"{bcolors["FAINT"]}{time}{bcolors["ENDC"]}{bcolors[color]}{pre}{message}{bcolors["ENDC"]}")
 def read(filename:str)->str:
     with open(filename, 'r') as f:
         return f.read()
@@ -42,7 +42,7 @@ for path,filter_ in paths.items():
                 ex = ""
             except SyntaxError:
                 pre,c = "✗","FAIL"
-                ex = "\n"+traceback.format_exc()
+                ex = f"\n{traceback.format_exc()}"
                 had_errors = True
             log(f"{pre} {CFG}{ex}",c)
 sys.exit(int(had_errors))

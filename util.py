@@ -139,8 +139,8 @@ def vtftoimg(vtf_path: str, png_path: str) -> str:
     Converts `vtf` format to `png` format.
     -> <img src="{url}" alt="{alt}"/>
     """
-    if not os.path.isfile("gh-pages/"+png_path): # if file already made
-        vtf2img.Parser(vtf_path).get_image().save("gh-pages/"+png_path) 
+    if not os.path.isfile((savepath:=f"gh-pages/{png_path}")): # if file already made
+        vtf2img.Parser(vtf_path).get_image().save(savepath) 
     return f"./{png_path}"
 
 
@@ -168,10 +168,10 @@ def format_num(num: str) -> str:
         log(f"[format_num] Invalid input '{num}'!", "FAIL")
         return f"<span style=\"color:red;\">{num}</span>"
 
-_section_link_pattern = re_compile(r'[^a-z0-9]')
+_section_link_pattern = re_compile(r'\W+')
 def to_section_link(string: str) -> str:
     """
-    Removes everything outside of A-Z a-z 0-9
+    Removes everything outside of A-Z a-z 0-9 _
     "Blitzkrieg's Army" -> "blitzkriegsarmy"
     """
     return _section_link_pattern.sub('', string.lower())
@@ -191,9 +191,9 @@ def remove_multiline_comments(code: str, newline:bool=False) -> str:
         if line == "*/":
             reading_comment=False
         if not reading_comment:
-            new_str += line
+            new_str = f"{new_str}{line}"
             if newline:
-                new_str += "\n"
+                new_str = f"{new_str}\n"
     return new_str
 
 
@@ -298,8 +298,7 @@ def log(message:str, color:str="OKGREEN"):
         pre="[ERR] "
     elif "OK" in color:
         pre="[LOG] "
-    print(bcolors["FAINT"] + time + bcolors["ENDC"] + bcolors[color] + pre + message.replace("\n","\\n") + bcolors["ENDC"])
-
+    print(f"{bcolors["FAINT"]}{time}{bcolors["ENDC"]}{bcolors[color]}{pre}{message}{bcolors["ENDC"]}")
 
 # --------------------------- CORE ---------------------------
 @lru_cache

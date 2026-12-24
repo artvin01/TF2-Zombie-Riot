@@ -1,8 +1,8 @@
 # Parse all items, weapons and their paps.
 import vdf
 import os
-import subprocess
 import json
+from subprocess import sp_run
 from gamedata import modelmapping
 from typing import Any
 from dotenv import load_dotenv
@@ -44,7 +44,7 @@ def decompile_model(path:str):
 
         os.environ["WINEDEBUG"] = "-all" # Cleaner logs when decompiling on linux
         print(f"Attempting decompile: {path}")
-        subprocess.run(["./CrowbarDecompiler(1.1).exe",path,f"{prefix}decompiled/"])
+        sp_run(["./CrowbarDecompiler(1.1).exe",path,f"{prefix}decompiled/"])
 
         # Generate bodygroup mappings for model
         qcdata = read(f"{prefix}decompiled/{pure_filename}.qc")

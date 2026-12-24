@@ -26,20 +26,15 @@ NPC_WHITELIST = util.load_yaml("./config/npc_whitelist.yml")
 
 MISSING_ICON_VTF = "TF2-Zombie-Riot/materials/hud/leaderboard_class_robo_extremethreat.vtf"
 MISSING_ICON_PNG = "repo_img/robo_extremethreat.png"
+util.vtftoimg(MISSING_ICON_VTF,MISSING_ICON_PNG)
+
 def get_npc_icon(icon:str) -> str:
     if icon!="":
-        vtf_path = f"TF2-Zombie-Riot/materials/hud/leaderboard_class_{icon}.vtf"
-        png_path = f"repo_img/{icon}.png"
-        legacy_path = f"premedia_icons/{icon}.png"
-
-        if os.path.isfile(vtf_path):
-            return util.vtftoimg(vtf_path, png_path)
-        elif os.path.isfile(f"gh-pages/{legacy_path}"):
+        if os.path.isfile((vtf_path:=f"TF2-Zombie-Riot/materials/hud/leaderboard_class_{icon}.vtf")):
+            return util.vtftoimg(vtf_path, f"repo_img/{icon}.png")
+        elif os.path.isfile(f"gh-pages/{(legacy_path:=f"premedia_icons/{icon}.png")}"):
             return f"./{legacy_path}"
-        else:
-            return util.vtftoimg(MISSING_ICON_VTF,MISSING_ICON_PNG)
-    else:
-        return util.vtftoimg(MISSING_ICON_VTF,MISSING_ICON_PNG)
+    return "./repo_img/robo_extremethreat.png"
 
 global_vars: dict[str,str] = {} # RAIDBOSS_TWIRL_THEME is used for stella but is defined in twirl code
 type TypeNPCData = None | bool | str | list[dict[str,str | bool]] | list[str] | list[list[str]] | dict[str,str] # what a mess

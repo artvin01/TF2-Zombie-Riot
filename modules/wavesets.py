@@ -1,12 +1,12 @@
 # Parse all NPCs & Wavesets
 import util
 import os
-import subprocess
 import pathlib
 import json
 import time
 import modules.shared
 import vdf
+from subprocess import check_output
 from collections import defaultdict
 from datetime import datetime
 from typing import Any
@@ -173,7 +173,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
                     "text": f"Setup time: {util.as_duration(int(wave_entry_data))}"
                 })
             continue
-
+        
         """
         ? - use unknown
         // comment from TF2-Zombie-Riot code
@@ -229,14 +229,12 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
             if (npc_data.category=="Type_Hidden") and (wave_entry_data["plugin"] not in modules.shared.NPC_WHITELIST):
                 continue
         else:
-            # force argument would be used here, but the code is no longer handling None values properly
             raise FileNotFoundError(f"Plugin name {wave_entry_data["plugin"]} missing!")
 
         try:
             npc_name = npc_data.name
         except AttributeError:
             npc_name = wave_entry_data["plugin"]
-        #npc_name_raw = npc_name
 
         if "custom_name" in wave_entry_data:
             npc_name = wave_entry_data["custom_name"]
@@ -450,8 +448,8 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
             "file": f"{abslink}.json"
         }
 
-    wave_idx = 0
 
+    """
     max_waves = 0 # Unused (except for assertion)
     max_waves_idx = 0
     for wave, wave_data in data.items():
@@ -464,7 +462,9 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
             continue
         max_waves_idx += 1
     assert max_waves!=0
+    """
 
+    wave_idx = 0
     for wave, wave_data in data.items():
         try:
             int(wave)
@@ -606,16 +606,11 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
             util.log(f"    {waveset_name}{" "*(35-len(waveset_name))}| {waveset_file}")
             wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{waveset_file}.cfg")
 
-            # Waveset-specific typo fixes (or just removing lines that break the parser)
-            wave_cfg = unique_enemy_delays(wave_cfg)
-
-            WAVESET_DATA: dict[str,Any] = vdf.loads(wave_cfg)["Waves"]
+            WAVESET_DATA: dict[str,Any] = vdf.loads(unique_enemy_delays(wave_cfg), mapper=vdf.VDFDict)["Waves"]
 
             if "desc" in wavesets[waveset_name]:
                 waveset_desc_key = wavesets[waveset_name]["desc"]
                 desc = util.get_key(waveset_desc_key).replace("\\n","  \n")
-                if desc == "":
-                    desc = waveset_desc_key.replace("\\n","  \n") # Blame Artvin PR #895 for not translating a desc
             else:
                 desc = ""
             util.debug(f"Adding waveset {waveset_name} to {filename}","wavesets","OKCYAN")
@@ -640,7 +635,7 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
 
 #### ZR: Special Maps ####
 def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]: # zr_bettingwars
-    data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw))
+    data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw), mapper=vdf.VDFDict)
 
     # Generate a table out of data
     bettingdata = "<table><tr><th>Budget</th><th>Count</th><th>NPC</th></tr>"
@@ -795,8 +790,7 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
     if "wave" in sdata:
         # waveset viewer link
         wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{sdata["wave"]}.cfg")
-        wave_cfg = unique_enemy_delays(wave_cfg)
-        WAVESET_DATA: dict[str,Any] = vdf.loads(wave_cfg)["Waves"]
+        WAVESET_DATA: dict[str,Any] = vdf.loads(unique_enemy_delays(wave_cfg), mapper=vdf.VDFDict)["Waves"]
         absl = util.absolute_link(name,(floor_name+snameraw).replace("?","_q").replace("!","_x"))
         fullname = f"Rogue {rogue_num} - {floor_name} - {sname}"
         output = parse_waveset(sdata["wave"], WAVESET_DATA, absl, fullname, "")
@@ -836,8 +830,7 @@ def parse_const_stage(info_html: str, cfgfile: str, keyonwin: str, attacknum: st
 
     # waveset viewer link
     wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{cfgfile}.cfg")
-    wave_cfg = unique_enemy_delays(wave_cfg)
-    WAVESET_DATA: dict[str,Any] = vdf.loads(wave_cfg)["Waves"]
+    WAVESET_DATA: dict[str,Any] = vdf.loads(unique_enemy_delays(wave_cfg), mapper=vdf.VDFDict)["Waves"]
     absl = util.absolute_link(f"const{constnum}",attacknum+cfgfile)
     fullname = f"Construction {constnum} - Attack {cfgfile.replace("construction/","").replace("construction_rift/","")}" # first part of cfgfile name is attack num itself
     output = parse_waveset(cfgfile, WAVESET_DATA, absl, fullname, "")
@@ -1266,8 +1259,8 @@ util.write("gh-pages/data/artifacts.json", json.dumps(list(ARTIFACTS.values()),i
 util.write("gh-pages/data/complete_item_map.json", json.dumps(COMPLETE_ITEM_MAP,indent=2))
 
 # Get current commit SHA for TF2-Zombie-Riot
-COMMIT_SHA = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd="TF2-Zombie-Riot").strip().decode("utf-8")
-COMMIT_SHA_SHORT = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd="TF2-Zombie-Riot").strip().decode("utf-8")
+COMMIT_SHA = check_output(["git", "rev-parse", "HEAD"], cwd="TF2-Zombie-Riot").strip().decode("utf-8")
+COMMIT_SHA_SHORT = check_output(["git", "rev-parse", "--short", "HEAD"], cwd="TF2-Zombie-Riot").strip().decode("utf-8")
 
 context = {
     "wavesetlistdata": html_specialmaps, # list of mapset_overview templates

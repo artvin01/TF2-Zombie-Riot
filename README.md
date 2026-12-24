@@ -56,7 +56,6 @@ Expected output:
 
 ## Generating the Wiki
 **Environment Variables**
-- `SCOPE=static,phrase,wavesets,npcs,items,embeds,music,skilltree,statusfx`: Limit which parts of the wiki are generated. **Modules will load dependencies as needed.**  
 - `DEBUG=npcs,wavesets,weaponpap,weaponicon`: Show more info for specified category.  
   Waveset-specific config:  
 - `FILESCOPE`: Limit waveset data generation to a specific config file, e.g. `FILESCOPE=maps/zr_matrix.cfg`. (always excluded[^1]: `maps/zr_holdout.cfg`, `maps/*_.cfg`[^2])  
