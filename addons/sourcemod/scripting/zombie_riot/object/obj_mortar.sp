@@ -692,7 +692,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Flaming Bombs");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Flaming Bombs");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -702,7 +702,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Napalm Bombs");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Napalm Bombs");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -712,7 +712,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Infernal Bombs");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Infernal Bombs");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -722,7 +722,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Infernal Bombs");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Infernal Bombs");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -738,7 +738,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 			}
 			else
 			{
-				FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Bigger Bombs");
+				FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Bigger Bombs");
 				FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 				FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 				FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -748,16 +748,18 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 			}
 		}
 	}
-	FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
+	FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
 	if(Store_HasNamedItem(client, "Mortar Bottom Path") >= 1)
 	{
-		menu.AddItem("", path1_upgradename, ITEMDRAW_DISABLED);
+		char textasd[64]; FormatEx(textasd, sizeof(textasd), "%t", path1_upgradename);
+		menu.AddItem("", textasd, ITEMDRAW_DISABLED);
 	}
 	else
 	{
 		if(Store_HasNamedItem(client, "Mortar Top Path") >= 4)
 		{
-			menu.AddItem("", path1_upgradename, ITEMDRAW_DISABLED);
+			char textasd[64]; FormatEx(textasd, sizeof(textasd), "%t", path1_upgradename);
+			menu.AddItem("", textasd, ITEMDRAW_DISABLED);
 		}
 		else
 		{
@@ -785,7 +787,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Double Trouble");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Double Trouble");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -795,7 +797,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Triple Trouble");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Triple Trouble");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -805,7 +807,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Precision Strike");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Precision Strike");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -815,7 +817,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Precision Strike");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Precision Strike");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -831,7 +833,7 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 			}
 			else
 			{
-				FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Quicker Bombs");
+				FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Quicker Bombs");
 				FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 				FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 				FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -842,16 +844,18 @@ static void Mortar_UpgradeMenu(int client, int viewer)
 		}
 	}
 				
-	FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
+	FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
 	if(Store_HasNamedItem(client, "Mortar Top Path") >= 1)
 	{
-		menu.AddItem("", path2_upgradename, ITEMDRAW_DISABLED);
+		char textasd[64]; FormatEx(textasd, sizeof(textasd), "%t", path2_upgradename);
+		menu.AddItem("", textasd, ITEMDRAW_DISABLED);
 	}
 	else
 	{
 		if(Store_HasNamedItem(client, "Mortar Bottom Path") >= 4)
 		{
-			menu.AddItem("", path2_upgradename, ITEMDRAW_DISABLED);
+			char textasd[64]; FormatEx(textasd, sizeof(textasd), "%t", path2_upgradename);
+			menu.AddItem("", textasd, ITEMDRAW_DISABLED);
 		}
 		else
 		{

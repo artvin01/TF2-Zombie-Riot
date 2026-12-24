@@ -696,7 +696,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Explosive Bullets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Explosive Bullets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -706,7 +706,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Rocket Shooter");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Rocket Shooter");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -716,7 +716,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Super Rockets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Super Rockets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -726,7 +726,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Super Rockets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Super Rockets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -734,7 +734,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "High Caliber");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "High Caliber");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -756,7 +756,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
 			menu.AddItem(path1_upgradeid, buffer, (!owner || points < path1_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -768,14 +768,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{
 			if((Store_HasNamedItem(client, "Sentry Middle Path") >= 3 || Store_HasNamedItem(client, "Sentry Bottom Path") >= 3) && Store_HasNamedItem(client, "Sentry Top Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path1_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path1_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
 				menu.AddItem(path1_upgradeid, buffer, (!owner || points < path1_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -783,7 +783,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path1_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path1_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -808,7 +808,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Strong Shot");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Strong Shot");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -818,7 +818,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Minigun Sentry");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Minigun Sentry");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -828,7 +828,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Overheater");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Overheater");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -838,7 +838,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Overheater");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Overheater");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -846,7 +846,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Faster Machinery");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Faster Machinery");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -868,7 +868,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
 			menu.AddItem(path2_upgradeid, buffer, (!owner || points < path2_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -880,14 +880,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{
 			if((Store_HasNamedItem(client, "Sentry Top Path") >= 3 || Store_HasNamedItem(client, "Sentry Bottom Path") >= 3) && Store_HasNamedItem(client, "Sentry Middle Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path2_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path2_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
 				menu.AddItem(path2_upgradeid, buffer, (!owner || points < path2_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -895,7 +895,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path2_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path2_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -920,7 +920,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Speedy Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Speedy Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -930,7 +930,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Sniper Sentry");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Sniper Sentry");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -940,7 +940,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Mega Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Mega Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -950,7 +950,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Mega Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Mega Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -958,7 +958,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Better Sensors");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Better Sensors");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -980,7 +980,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
 			menu.AddItem(path3_upgradeid, buffer, (!owner || points < path3_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
@@ -992,14 +992,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{		
 			if((Store_HasNamedItem(client, "Sentry Middle Path") >= 3 || Store_HasNamedItem(client, "Sentry Top Path") >= 3) && Store_HasNamedItem(client, "Sentry Bottom Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path3_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path3_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
 				menu.AddItem(path3_upgradeid, buffer, (!owner || points < path3_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
@@ -1007,7 +1007,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path3_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path3_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
