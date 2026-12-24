@@ -6221,7 +6221,7 @@
     "Concentrated Shot Desc 1"
     {
         "en" "The first enemy now receives +25％ extra damage,"
-		"ko" "레일건에 첫번째로 적중된 적에게 피해량 +25％"
+		"ko" "광선에 첫번째로 적중한 적에게 피해량 +25％"
     }
     "Concentrated Shot Desc 2"
     {
