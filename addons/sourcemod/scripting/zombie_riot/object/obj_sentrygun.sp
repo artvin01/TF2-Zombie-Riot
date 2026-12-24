@@ -48,7 +48,7 @@ static float Sentry_Path1_BulletExplode_Range = 150.0;
 static int Sentry_Path1_BulletExplode_MaxEnemies = 5;
 static float Sentry_Path1_RocketCooldown = 6.0;
 static float Sentry_Path1_RocketSpeed = 1100.0;
-static float Sentry_Path1_RocketDamage = 150.0;
+static float Sentry_Path1_RocketDamage = 120.0;
 static float Sentry_Path1_RocketUpgradeSpeed = 1400.0;
 static float Sentry_Path1_RocketUpgradeCooldown = 4.0;
 static float Sentry_Path1_RocketUpgrade_HomingStrength = 15.0;
@@ -227,7 +227,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1) // Better Sensors
 			{
-				distance_bonus *= 1.25;
+				distance_bonus *= 1.35;
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 			{
@@ -284,7 +284,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 						if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 						{
 							float targetdist = GetVectorDistance(vecSentry, vecTarget);
-							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.3 : 0.4);
+							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.2 : 0.25);
 							if(ratio > 1.0)
 								ratio = 1.0;
 							float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
@@ -373,7 +373,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		{
 			if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 3) // Rocket Shooter
 			{
-				TotalTime *= (1.0 / 1.4);
+				TotalTime *= (1.0 / 1.5);
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1) // Faster Machinery
 			{
@@ -385,7 +385,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1) // Better Sensors
 			{
-				TotalTime *= 1.40;
+				TotalTime *= 1.35;
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 			{
@@ -436,7 +436,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 					{
 						float targetdist = GetVectorDistance(vecSentry, vecTarget2);
-						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.3 : 0.4);
+						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.2 : 0.25);
 						if(ratio > 1.0)
 							ratio = 1.0;
 						float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
@@ -483,7 +483,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 					{
-						upgrade_dmg *= 2.25;
+						upgrade_dmg *= 4.0;
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
