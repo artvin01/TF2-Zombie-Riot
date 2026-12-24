@@ -6008,11 +6008,11 @@
 	}
 	"Minigun Sentry Desc 1"
 	{
-		"en" "Increases your sentry's fire rate by +125％"
+		"en" "Increases your sentry's fire rate by +125％,"
 	}
 	"Minigun Sentry Desc 2"
 	{
-		"en" "but reduces its range by -18％."
+		"en" "reduces its range by -18％ and its damage by -30％."
 	}
 	"Strong Shot Desc 1"
 	{
