@@ -86,7 +86,7 @@ async function update_items() {
 async function interface_goto(wid) {
     if (wid===null) {return}; // no params given
     console.log("goto",wid)
-    const query = `[data-id='${wid}']`;
+    const query = `[data-id='${wid}']:not(.search_result)`;
     const search = document.querySelectorAll(query)
     if (search.length===1) {
         // remove all existing highlights first & clear their timeouts
@@ -124,44 +124,38 @@ async function interface_goto(wid) {
 document.addEventListener("keydown", (event) => {
     if (event.code==="KeyK" && event.ctrlKey) {
         event.preventDefault();  // Prevent Ctrl+K browser search keybind
-        search_modal = document.getElementById("search_modal");
-        if (search_modal === null) {
-            open_search();
+        if (search_modal.open) {
+            close_search();
         } else {
-            search_modal.remove();
+            open_search();
         }
     };
     if (event.code==="Escape") {
-        if ((search_modal = document.getElementById("search_modal")) !== null) {
-            search_modal.remove();
+        if (search_modal.open) {
+            close_search();
         }
     }
     if (event.code==="Enter") {
         if ((search_results = document.getElementById("search_results")) !== null) {
             if (search_results.innerHTML.length > 0) {
-                document.getElementById("search_modal").remove();
                 interface_goto(search_results.getElementsByClassName("item_instance")[0].dataset.id,null) // get first item (best match) and go to it
+                close_search();
             }
         }
     }
 })
 
+const search_modal = document.getElementById("modal_search");
 async function open_search() {
-    modal = create_element("div", "modal");
-    modal.addEventListener("click", function(){
-        document.getElementById("search_modal").remove();
-    })
-    modal.id = "search_modal";
-    modal = document.body.appendChild(modal);
-    modal_container = modal.appendChild(create_element("div","modal_search_container"));
-    modal_content = modal_container.appendChild(create_element("div","modal_search_content"));
+    search_modal.querySelector("input").value = "";
+    search_modal.showModal();
+}
 
-    let search_bar = create_element("input");
-    search_bar.type = "search";
-    search_bar.addEventListener("click", (event)=>{event.stopPropagation()});
-    search_bar.addEventListener("input", search);
-    search_bar = modal_content.appendChild(search_bar);
-    search_bar.focus();
+async function close_search() {
+    search_modal.close()
+    if ((sr = search_modal.querySelector("#search_results")) !== null) {
+        sr.innerHTML = "";
+    }
 }
 
 async function search(event) {
@@ -198,10 +192,11 @@ async function search(event) {
             let idx = info.idx[element];
             let item = artifact_by_contents[haystack[idx]];
             const item_el = atfxobject(results_container, item, false);
+            item_el.classList.add("search_result");
 
             item_el.style["cursor"] = "pointer";
             item_el.addEventListener("click", (event) => {
-                document.getElementById("search_modal").remove();
+                close_search();
                 interface_goto(event.target.dataset.id);
             });
         });

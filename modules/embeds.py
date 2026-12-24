@@ -180,4 +180,5 @@ for item in ITEM_LIST:
         "METADATA": json.dumps(component),
         "SRCURL": f"{util.HOSTNAME}{item_url}",
     }
+    util.index(typemap[item["type"]], item["name"], item_url, desc=desc_md, icon=icon_path)
     util.write(f"gh-pages/embed/{filename}", util.fill_template(util.read("templates/embed/item.html"), context))    

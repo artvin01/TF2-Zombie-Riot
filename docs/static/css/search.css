@@ -1,0 +1,192 @@
+.modal {
+    box-sizing: content-box;
+    width: 100%;
+    height: 100%;
+    
+    background-color: rgba(0, 0, 0, 50%);
+
+    overscroll-behavior: contain;
+
+    /* for whatever reason <dialog> has a border?? removing it does not let the element fill it in, so the border has to stay and be transparent for it to look normal */
+    border-color: transparent; 
+}
+
+/* Search modal ------------------------------------- */
+
+.modal_search_container {
+    position: relative;
+    display: flex;
+    justify-content: safe center;
+    align-items: safe center;
+
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; /* tooltips cause scrolling */
+}
+.modal_search_content {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: safe center;
+    height:fit-content;
+    width: 80%;
+}
+
+input[type=search] {
+    align-self:flex-start; /* no stretching */
+    min-width: 35%;
+
+    border: 0px;
+    outline: none;
+    font-size: 32px;
+
+    /* Icon */
+    background-image: url("../img/search.svg");
+    background-size: calc(32px - 3px);
+    background-repeat: no-repeat;
+    background-position: 10px center;
+
+    /* .btn styling */
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+    border: 1px var(--text-dark) solid;
+    padding: 10px;
+    padding-left: calc(32px + 17px);
+    margin: 5px;
+    user-select: none;
+    cursor: text;
+}
+
+.modal_search_content > input {
+    align-self: unset;
+}
+
+input[type=search]::-webkit-search-cancel-button { /* Hide X button on chromium browsers */
+    display:none;
+}
+
+
+@media screen and (max-width: 1200px) {
+    input[type=search] {
+        min-width: revert-rule;
+        font-size: 1em;
+    }
+}
+
+.search_modal_results {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    flex-wrap: wrap;
+
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+    border: 1px var(--text-dark) solid;
+    padding: 10px;
+    margin: 5px;
+
+    max-width: 100%
+}
+
+.search_modal_results:empty {
+    padding: 0;
+    border: 0;
+}
+
+.u_search_result {
+    position: relative;
+    align-items: center;
+    height: 2em;
+    text-wrap: nowrap;
+    width: 100%;
+
+    display: grid; 
+}
+
+.u_search_result.icon-fixed {
+    grid-template-columns: 32px min-content 3fr min-content ; 
+    grid-template-rows: 1fr; 
+    gap: 0px 0px; 
+    grid-template-areas: 
+        ". . . ."; 
+}
+
+.u_search_result.icon-min {
+    grid-template-columns: min-content min-content 3fr min-content ; 
+    grid-template-rows: 1fr; 
+    gap: 0px 0px; 
+    grid-template-areas: 
+        ". . . ."; 
+}
+
+.u_search_result.noicon {
+    grid-template-columns: min-content 3fr min-content ; 
+    grid-template-rows: 1fr; 
+    gap: 0px 0px; 
+    grid-template-areas: 
+        ". . ."; 
+}
+
+.search_modal_results > .u_search_result:not(:last-child) {
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+    border-bottom: 1px solid var(--text-dark);
+}
+
+.u_search_result > img {
+    width: 32px;
+    height: 32px;
+    margin-right: 5px;
+}
+
+.u_search_result > .icon {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.u_search_result > b {
+    margin-right: 5px;
+}
+
+.u_search_result > span {
+    width: 75%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.u_search_result > i {
+    float: right;
+}
+
+/* main page */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+/* TODO carry over border that indicates clickability to items/artifacts/statusfx page -> items.css */
+.main-header #search {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 7px;
+    padding-right: 9px;
+    border: 2px solid var(--bg-light);
+}
+
+.main-header #search:hover {
+    background: rgba(180, 184, 171, 0.1);
+}
+
+.main-header #search img {
+    opacity: .7;
+    width: 20px;
+}
+
+.main-header #search span {
+    padding-left: 6px;
+}

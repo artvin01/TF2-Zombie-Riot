@@ -39,6 +39,7 @@ for status_effect in effectdata:
         #"aboveenemydisplay": (se if len(se:=status_effect.split('sizeof(data.AboveEnemyDisplay), \"'))>1 else ["",""])[1].split('");')[0] # only used for BEER
     }
     if data["name"] and data["icon"]:
+        util.index("Status Effect", data["name"], f"status_effects{util.FILEEND}?id={data["id"]}", content=data["name"]+data["description"]+data["icon_name"]+data["icon"], desc = data["description"], icon=data["icon"])
         effectdata_parsed.append(data)
 
 util.write("gh-pages/data/status_effects.json", json.dumps(effectdata_parsed,indent=2))

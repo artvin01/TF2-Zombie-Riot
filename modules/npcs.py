@@ -44,7 +44,7 @@ for category, npc_list in sorted(NPCS_BY_CATEGORY.items()):
             context["flags"] = map_flags(npc["flags"])
             context["desc"] = f"{npc["description"].replace("\n","<br>")}"
             context["music"] =  music
-
+            # TODO util.index
             npc_list_html += util.fill_template(util.read("templates/npc/npc_preview.html"),context)
 
         npc_list_html += "</details>"

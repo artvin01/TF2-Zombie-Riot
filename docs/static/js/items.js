@@ -124,6 +124,7 @@ function iter_item(parent_element, item, sw_opt) {
     if (Boolean(item["icon"])) {
         item_icon = create_element("img", "item_icon")
         item_icon.src = item["icon"];
+        item_icon.loading = "lazy";
         item_el.appendChild(item_icon);
     } else if (item["type"]=="weaponkit") { // weapons (depth 1) of kit are stacked together
         kit_container = item_el.appendChild(create_element("div", "kit_icon_container"));
@@ -136,6 +137,7 @@ function iter_item(parent_element, item, sw_opt) {
             if (Boolean(subweapon["icon"])) { // Insert rendered icon
                 item_icon = create_element("img", "item_icon kit_icon");
                 item_icon.src = subweapon["icon"]
+                item_icon.loading = "lazy";
                 kit_container.appendChild(item_icon);
             } else if ((max==1) || !has_existing_icons) { // Insert missing icon
                 insert_svg("static/img/missing_item.svg", "#b2b2b2", "item_icon kit_icon", kit_container);
@@ -225,7 +227,7 @@ function iter_item(parent_element, item, sw_opt) {
     /* Subweapon viewing functionality */
     /* Map item to an id (Viewing subweapons, Weapon selectors) */
     item_el.dataset.id = item.wid;
-    if (sw_opt) { // popup on click || trophy waveset obtain link 
+    if (sw_opt) { // popup on click
         item_by_id[item.wid] = item
         contents = [
             item.name,
@@ -646,7 +648,7 @@ async function open_item_modal(wid, swid, hide_cost) {
         let obtain_str;
         let obtain_parts = item["to_obtain"]["name"].split("|");
         let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
-        let url = `${source_url}/waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item.to_obtain.file}` // local: http ci: https
+        let url = `${source_url}/waveset_viewer${(location.protocol !== "https:" ? ".html" : "")}?w=${item["to_obtain"]["file"]}` // local: http ci: https
         if (obtain_parts.length === 3) {
             obtain_str = `beating ${obtain_parts[2]} in the waveset <a target="_blank" href="${url}">${obtain_parts[1]}</a>. <i>${obtain_parts[0]}</i>`;
         } else if (obtain_parts.length === 2) {
@@ -722,7 +724,7 @@ async function open_search() {
 }
 
 async function close_search() {
-    search_modal.close()
+    search_modal.close();
     if ((sr = search_modal.querySelector("#search_results")) !== undefined) {
         sr.innerHTML = "";
     }
@@ -762,12 +764,15 @@ async function search(event) {
             // further reduced the initial idxs based on prefix/suffix rules
             let idx = info.idx[element];
             let item = item_by_contents[haystack[idx]];
-            const item_el = iter_item(results_container, item, false); // note for future this cannot grab from the main page cause it includes subweapons
+
+            const item_el = iter_item(results_container, item, false); // NOTE[for future]: this cannot grab from the main page because it includes subweapons
             item_el.classList.add("search_result");
+            
             if (item.type==="weaponpap" || item.parent_is_kit) {
                 item_el.dataset.id=item.id;
                 item_el.dataset.swid=item.swid;
             };
+
             if (item.parent_is_kit) {
                 item_el.getElementsByClassName("item_price")[0].remove();
             }

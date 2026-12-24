@@ -33,6 +33,8 @@ assert HOSTNAME.endswith("/")
 REPO_URL = "https://github.com/artvin01/TF2-Zombie-Riot"
 PROJECT_URL = "https://github.com/artvin01/TF2-Zombie-Riot/tree/wiki_gen"
 
+multithread = False # Experimental, doesn't work in Github Actions!
+
 print("DEBUG",DEBUG)
 print("wavesets:FILESCOPE",WAVESETS_FILESCOPE)
 print("wavesets:TYPESCOPE",WAVESETS_TYPESCOPE)
@@ -404,4 +406,21 @@ def embed_url(url:str, label:str=""):
         "style": 5,
         "url": f"{HOSTNAME}{url}",
         "label": label
+    }
+
+# --------------------------- GLOBAL SEARCH ---------------------------
+
+SEARCH_INDEX = {}
+def _save_search_index():
+    write("gh-pages/data/search_index.json", json.dumps(SEARCH_INDEX, indent=2))
+
+def index(type_:str, name:str, url:str, content:str|None=None, desc:str="", icon:str|None=None):
+    content = content or f"{name}{desc}"
+    global SEARCH_INDEX
+    SEARCH_INDEX[content.replace(" ","").lower()] = {
+        "name": name,
+        "url": url,
+        "desc": desc,
+        "icon": icon,
+        "type": type_
     }

@@ -9,7 +9,7 @@ for dir_ in [
 import modules.static
 import modules.phrase
 import util, time
-if util.FILEEND and False:
+if util.multithread:
     import threading
     # Waveset-based modules
     def waveset_modules():
@@ -39,4 +39,5 @@ else:
     async def mm2(): import modules.status_effects
     async def main():
         await asyncio.gather(waveset_modules(), mm1(), mm2())
+        util._save_search_index()
     asyncio.run(main())

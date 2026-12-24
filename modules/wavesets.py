@@ -578,7 +578,7 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
         # Outline
         wavesetlist_html += "<ul>"
         for waveset_name in wavesets:
-            wavesetlist_html += f"<li><a href=\"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}\">{waveset_name}</a></li>"
+            wavesetlist_html += f'<li><a href="waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}">{waveset_name}</a></li>'
         wavesetlist_html += "</ul>"
         if map_mode:
             n = filename.split("/")[-1].replace(".cfg","")
@@ -614,6 +614,7 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
             util.debug(f"Adding waveset {waveset_name} to {filename}","wavesets","OKCYAN")
             mn = parse_waveset(waveset_file, WAVESET_DATA, util.absolute_link(filename,waveset_name), waveset_name, desc)
             mn["name"] = waveset_name
+            util.index("Waveset", waveset_name, f"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}", desc=mn["desc"])
             wavesets_json[waveset_name] = mn
     else:
         util.log(f"{filename} - No 'Waves' key found!","FAIL")
@@ -1253,6 +1254,8 @@ for f,n in cfg_files.items():
 
 util.write("gh-pages/data/npcs_by_category.json", json.dumps(NPCS_BY_CATEGORY,indent=2))
 util.write("gh-pages/data/music_by_title.json", json.dumps(MUSIC_BY_TITLE,indent=2))
+for artifact in list(ARTIFACTS.values()):
+    util.index("Artifact", artifact["name"], f"artifacts{util.FILEEND}?id={artifact["id"]}", desc=util.remove_morecolors(artifact["description"]))
 util.write("gh-pages/data/artifacts.json", json.dumps(list(ARTIFACTS.values()),indent=2))
 util.write("gh-pages/data/complete_item_map.json", json.dumps(COMPLETE_ITEM_MAP,indent=2))
 

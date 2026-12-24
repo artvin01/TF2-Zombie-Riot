@@ -110,21 +110,21 @@ function set_tag(type, event) {
 async function interface_goto(wid) {
     if (wid===null) {return}; // no params given
     console.log("goto",wid)
-    const query = `[data-id='${wid}']`;
+    const query = `[data-id='${wid}']:not(.search_result)`;
     const search = document.querySelectorAll(query)
     if (search.length===1) {
         // remove all existing highlights first & clear their timeouts
-        let highlights = document.body.getElementsByClassName("highlight");
+        let highlights = document.body.getElementsByClassName("highlight_bg");
         while (highlights.length) {
             clearTimeout(highlights[0].dataset.timeout_id);
             delete highlights[0].dataset.timeout_id;
-            highlights[0].classList.remove("highlight");
+            highlights[0].classList.remove("highlight_bg");
         }
         const welement = search[0];
         welement.scrollIntoView({"behavior": "smooth", "block": "center"});
-        welement.classList.add("highlight");
+        welement.classList.add("highlight_bg");
         welement.dataset.timeout_id = setTimeout(function(welement){
-            welement.classList.remove("highlight");
+            welement.classList.remove("highlight_bg");
         }, 3000, welement);
     } else if (search.length>1) {
         notif_container = document.body.appendChild(create_element("div","notify_container"));
@@ -148,44 +148,38 @@ async function interface_goto(wid) {
 document.addEventListener("keydown", (event) => {
     if (event.code==="KeyK" && event.ctrlKey) {
         event.preventDefault();  // Prevent Ctrl+K browser search keybind
-        search_modal = document.getElementById("search_modal");
-        if (search_modal === null) {
-            open_search();
+        if (search_modal.open) {
+            close_search();
         } else {
-            search_modal.remove();
+            open_search();
         }
     };
     if (event.code==="Escape") {
-        if ((search_modal = document.getElementById("search_modal")) !== null) {
-            search_modal.remove();
+        if (search_modal.open) {
+            close_search();
         }
     }
     if (event.code==="Enter") {
         if ((search_results = document.getElementById("search_results")) !== null) {
             if (search_results.innerHTML.length > 0) {
-                document.getElementById("search_modal").remove();
                 interface_goto(search_results.getElementsByClassName("item_instance")[0].dataset.id,null) // get first item (best match) and go to it
+                close_search();
             }
         }
     }
 })
 
+const search_modal = document.getElementById("modal_search");
 async function open_search() {
-    modal = create_element("div", "modal");
-    modal.addEventListener("click", function(){
-        document.getElementById("search_modal").remove();
-    })
-    modal.id = "search_modal";
-    modal = document.body.appendChild(modal);
-    modal_container = modal.appendChild(create_element("div","modal_search_container"));
-    modal_content = modal_container.appendChild(create_element("div","modal_search_content"));
+    search_modal.querySelector("input").value = "";
+    search_modal.showModal();
+}
 
-    let search_bar = create_element("input");
-    search_bar.type = "search";
-    search_bar.addEventListener("click", (event)=>{event.stopPropagation()});
-    search_bar.addEventListener("input", search);
-    search_bar = modal_content.appendChild(search_bar);
-    search_bar.focus();
+async function close_search() {
+    search_modal.close()
+    if ((sr = search_modal.querySelector("#search_results")) !== null) {
+        sr.innerHTML = "";
+    }
 }
 
 async function search(event) {
@@ -222,12 +216,13 @@ async function search(event) {
             let idx = info.idx[element];
             let item = effect_by_contents[haystack[idx]];
             const item_el = fxobject(results_container, item, false);
+            item_el.classList.add("search_result");
             // tooltip text
             item_el.style["cursor"] = "pointer";
             const item_tooltip = item_el.getElementsByClassName("item_tooltip")[0]
             item_tooltip.appendChild(create_element("div", "secondary item_notice", `Click to go to effect`));
             item_el.addEventListener("click", (event) => {
-                document.getElementById("search_modal").remove();
+                close_search();
                 interface_goto(event.target.dataset.id);
             });
         });

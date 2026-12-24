@@ -14,7 +14,7 @@
     </head>
     <body>
         <div class="header">
-            <i><a href="/TF2-Zombie-Riot/">Back to home</a></i>
+            <i class="back-btn"><a href="/TF2-Zombie-Riot/">Back to home</a></i>
             <div class="secondary">
                 Right-click for link to artifact
             </div>
@@ -25,5 +25,12 @@
         </div>
         <div id="gtags" class="header fx_header">
         </div>
+        <dialog class="modal" id="modal_search" onclick="search_modal.close()">
+            <div class="modal_search_container">
+                <div class="modal_search_content">
+                    <input type="search" onclick="event.stopPropagation()" oninput="search(event)">
+                </div>
+            </div>
+        </dialog>
     </body>
 </html>

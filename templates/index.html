@@ -4,11 +4,20 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="static/css/style.css">
+        <link rel="stylesheet" href="static/css/search.css">
         <link rel="icon" href="favicon.ico"/>
+        <script src="static/js/lib/uFuzzy.iife.min.js"></script>
+        <script src="static/js/search.js" defer></script>
         <title>ZR Wiki - Home</title>
     </head>
     <body>
-        <h1>TF2 Zombie Riot Wiki</h1>
+        <div class="main-header">
+            <h1>TF2 Zombie Riot Wiki</h1>
+            <div id="search" onclick="open_search()">
+                <img src="static/img/search.svg" class="ex_mobile_enlarge">
+                <span class="secondary ex_mobile_hidden">Ctrl+K</span>
+            </div>
+        </div>
         <div class="ex_warn">An automatically-generating wiki from the ZR repository. Information may broken or inaccurate.</div>
         <h2>General</h2>
         <ul>
@@ -42,5 +51,13 @@
                 parse_run
             </sub>
         </i>
+
+        <dialog class="modal" id="modal_search" onclick="search_modal.close()">
+            <div class="modal_search_container">
+                <div class="modal_search_content">
+                    <input type="search" onclick="event.stopPropagation()" oninput="search(event)">
+                </div>
+            </div>
+        </dialog>
     </body>
 </html>
