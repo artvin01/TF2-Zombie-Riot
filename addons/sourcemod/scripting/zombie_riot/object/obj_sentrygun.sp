@@ -396,10 +396,13 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		npc.m_flNextMeleeAttack = gameTime + (TotalTime * ReduceTime);
 	//	npc.AddGesture("ACT_RANGE_ATTACK1", false);
 		bool canshoot = true;
-		if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
-		{
-			canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
-		}
+		if(IsValidClient(Owner))
+        {
+            if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
+            {
+                canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
+            }
+        }
 		if(canshoot)
 		{
 			npc.PlayShootSound();

@@ -169,16 +169,20 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 		{
 			if(f_BuildingIsNotReady[client] > GetGameTime())
 			{
-				if(!Railgun_CanShootWeakerShot[client])
-					return false;
+				if(Railgun_CanShootWeakerShot[client])
+				{
+                    if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
+                        return false;
 
-				if(!ObjShared_BuildingCostUsage(client, Railgun_WeakerShot_MetalCost - Railgun_MetalCost))
-					return false;
-
-				Railgun_IsWeakerShot[client] = true;
-				Railgun_CooldownAdd[client] += 2.5;
-				if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
-					Railgun_CooldownAdd[client] = Railgun_CooldownAddMax;
+                    Railgun_IsWeakerShot[client] = true;
+                    Railgun_CooldownAdd[client] += 2.5;
+                    if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
+                        Railgun_CooldownAdd[client] = Railgun_CooldownAddMax;
+                }
+                else
+				{
+                    return false;
+                }
 			}
 			else
 			{
