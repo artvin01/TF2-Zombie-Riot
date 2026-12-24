@@ -6231,7 +6231,7 @@
     "Metal Powered Railgun Desc 1"
     {
         "en" "The Railgun can now be used while on cooldown,"
-		"ko" "쿨타임 중에도 레일건 발사 가능"
+		"ko" "쿨타임 중에도 약화된 광선 발사 가능"
     }
     "Metal Powered Railgun Desc 2"
     {
