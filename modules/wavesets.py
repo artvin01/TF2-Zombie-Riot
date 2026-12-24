@@ -106,9 +106,11 @@ def unique_enemy_delays(w: str) -> str:
 
     def bl(n_w,n_dstr):
         n_dstr_ct = n_w.count(n_dstr)
+        if n_dstr_ct == 1: return n_w
         n_w = n_w.replace("{","{{").replace("}","}}") # double curly brackets get ignored by .format
         n_w = n_w.replace(f'{space}"{n_dstr}"', space+'"{}"')
         return n_w.format(*(" "*i + n_dstr for i in range(n_dstr_ct)))
+        
 
     for d in range(0,4):
         if f"{d}." in w:
