@@ -6168,7 +6168,7 @@
     "Wider Cannon"
     {
         "en" "Wider Cannon"
-		"ko" "확장 대포"
+		"ko" "확장형 포신"
     }
     "Electric Shock"
     {
