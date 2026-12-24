@@ -373,7 +373,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		{
 			if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 3) // Rocket Shooter
 			{
-				TotalTime *= (1.0 / 1.5);
+				TotalTime *= (1.0 / 1.4);
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1) // Faster Machinery
 			{

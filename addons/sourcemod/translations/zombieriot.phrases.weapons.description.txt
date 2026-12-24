@@ -5976,7 +5976,7 @@
 	}
 	"Rocket Shooter Desc 1"
 	{
-		"en" "Increases your sentry's fire rate by +50％, its range"
+		"en" "Increases your sentry's fire rate by +40％, its range"
 	}
 	"Rocket Shooter Desc 2"
 	{
