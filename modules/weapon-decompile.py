@@ -2,7 +2,7 @@
 import vdf
 import os
 import json
-from subprocess import sp_run
+from subprocess import run as sp_run
 from gamedata import modelmapping
 from typing import Any
 from dotenv import load_dotenv
