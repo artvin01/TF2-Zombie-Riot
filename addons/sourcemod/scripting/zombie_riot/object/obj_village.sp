@@ -747,6 +747,17 @@ public int VillageUpgradeMenuH(Menu menu, MenuAction action, int client, int cho
 		}
 		case MenuAction_Select:
 		{
+			int SentryBuilding = EntRefToEntIndex(i_PlayerToCustomBuilding[client]);
+			if(IsValidEntity(SentryBuilding))
+			{
+				if(IsPlayerCarringOrMounted(client, SentryBuilding))
+				{
+					SPrintToChat(client, "%t", "Unmount To Upgrade");
+					ClientCommand(client, "playgamesound items/medshotno1.wav");
+					VillageUpgradeMenu(client, client);
+					return 0;
+				}
+			}
 			char num[16];
 			menu.GetItem(choice, num, sizeof(num));
 			
