@@ -1,5 +1,4 @@
 import os
-import util
 
 for dir_ in [
     "gh-pages/repo_img",
@@ -9,6 +8,7 @@ for dir_ in [
 ]: os.makedirs(dir_,exist_ok=True)
 import modules.static
 import modules.phrase
+import util
 if util.FILEEND:
     import threading
     def waveset_modules():
