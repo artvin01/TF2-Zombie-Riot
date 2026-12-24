@@ -207,13 +207,6 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 	// Mortar activation
 	if(Owner != client)
 		return false;
-	bool canshoot = true;
-	if(Store_HasNamedItem(client, "Mortar Top Path") >= 1 || Store_HasNamedItem(client, "Mortar Bottom Path") >= 1)
-	{
-		canshoot = ObjShared_BuildingCostUsage(npc.index, Mortar_MetalCost);
-	}
-	if(!canshoot)
-		return false;
 	
 	if(Store_HasNamedItem(client, "Mortar Bottom Path") <= 1)
 	{
@@ -234,7 +227,15 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 
 	if(Mortar_CanShoot[npc.index])
 	{
-		BuildingMortarAction(client, npc.index);
+        bool canshoot = true;
+        if(Store_HasNamedItem(client, "Mortar Top Path") >= 1 || Store_HasNamedItem(client, "Mortar Bottom Path") >= 1)
+        {
+            canshoot = ObjShared_BuildingCostUsage(npc.index, Mortar_MetalCost);
+        }
+        if(!canshoot)
+            return false;
+
+        BuildingMortarAction(client, npc.index);
 	}
 	else
     {

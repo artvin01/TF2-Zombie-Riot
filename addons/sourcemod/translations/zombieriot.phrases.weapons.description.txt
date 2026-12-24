@@ -6058,12 +6058,12 @@
 	}
 	"Sniper Sentry Desc 1"
 	{
-		"en" "Increases your sentry's damage and range by +125％,"
+		"en" "Increases your sentry's range by +125％, its damage by +250%,"
 		"ko" "센트리 건 피해량 및 사거리 +125％"
 	}
 	"Sniper Sentry Desc 2"
 	{
-		"en" "halves its fire rate and makes it target the healthiest enemy."
+		"en" "halves its firerate and makes it target the healthiest enemy."
 		"ko" "발사 속도를 절반으로 하며 체력이 가장 높은 대상을 우선 공격"
 	}
 	"Speedy Bullets Desc 1"
@@ -6078,13 +6078,13 @@
 	}
 	"Better Sensors Desc 1"
 	{
-		"en" "Increases your sentry's range by +25％"
-		"ko" "센트리 건 사거리 +25％"
+		"en" "Increases your sentry's range by +35％"
+		"ko" "센트리 건 사거리 +35％"
 	}
 	"Better Sensors Desc 2"
 	{
-		"en" "but reduces its fire rate by -40％."
-		"ko" "대신 센트리 건 발사 속도 -40％"
+		"en" "but reduces its fire rate by -35％."
+		"ko" "대신 센트리 건 발사 속도 -35％"
 	}
 
     "Bigger Bombs Desc 1"
