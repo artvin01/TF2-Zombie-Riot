@@ -6203,7 +6203,7 @@
     "Anti-Raid Railgun"
     {
         "en" "Anti-Raid Railgun"
-		"ko" "반-레이드 레일건"
+		"ko" "대-레이드 레일건"
     }
     "/////////////" // believe me or not, this is necessary. don't translate it
     {
