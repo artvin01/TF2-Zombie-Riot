@@ -8,11 +8,11 @@ for dir_ in [
 ]: os.makedirs(dir_,exist_ok=True)
 import modules.static
 import modules.phrase
-import util
-if util.FILEEND:
+import util, time
+if util.FILEEND and False:
     import threading
+    # Waveset-based modules
     def waveset_modules():
-        # Waveset-based modules
         import modules.wavesets
         threading.Thread(target=lambda: __import__("modules.npcs")).start()
         threading.Thread(target=lambda: ([
@@ -24,9 +24,19 @@ if util.FILEEND:
     threading.Thread(target=lambda: __import__("modules.skilltree")).start()
     threading.Thread(target=lambda: __import__("modules.status_effects")).start()
 else:
-    import modules.wavesets
-    import modules.npcs
-    import modules.weapon
-    import modules.embeds
-    import modules.skilltree
-    import modules.status_effects
+    import asyncio
+    # Waveset-based modules
+    async def waveset_modules():
+        import modules.wavesets
+        async def wm1():
+            import modules.npcs
+        async def wm2():
+            import modules.weapon
+            import modules.embeds
+        await asyncio.gather(wm1(),wm2())
+    # Misc modules
+    async def mm1(): import modules.skilltree
+    async def mm2(): import modules.status_effects
+    async def main():
+        await asyncio.gather(waveset_modules(), mm1(), mm2())
+    asyncio.run(main())
