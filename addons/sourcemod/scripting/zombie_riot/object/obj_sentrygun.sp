@@ -483,7 +483,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 					{
-						upgrade_dmg *= 4.0;
+						upgrade_dmg *= 3.5;
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
