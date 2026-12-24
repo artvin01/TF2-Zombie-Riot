@@ -6040,7 +6040,7 @@
 	}
 	"Sniper Sentry Desc 1"
 	{
-		"en" "Increases your sentry's range by +125％, daamge by +250％,"
+		"en" "Increases your sentry's range by +125％, damage by +250％,"
 	}
 	"Sniper Sentry Desc 2"
 	{
