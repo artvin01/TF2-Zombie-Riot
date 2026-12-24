@@ -61,8 +61,8 @@ static float Sentry_Path2_Overheat_Max = 150.0;
 static float Sentry_Path2_Overheat_MaxDamageMult = 0.35;
 static float Sentry_Path2_ShotDamageBonus = 2.0;
 static int Sentry_Path2_RequiredShots = 12;
-static float Sentry_Path3_MinimumDistMult = 0.75;
-static float Sentry_Path3_MaximumDistMult = 1.35;
+static float Sentry_Path3_MinimumDistMult = 0.85;
+static float Sentry_Path3_MaximumDistMult = 1.45;
 static float Sentry_Path3_MaximumDistMultUpgrade = 1.85;
 static float Sentry_Path3_HighestHP[MAXENTITIES] = {0.0, ...};
 static float Sentry_Path3_DistanceInternal[MAXENTITIES] = {0.0, ...};
@@ -284,7 +284,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 						if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 						{
 							float targetdist = GetVectorDistance(vecSentry, vecTarget);
-							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
+							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.3 : 0.4);
 							if(ratio > 1.0)
 								ratio = 1.0;
 							float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
@@ -396,10 +396,13 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		npc.m_flNextMeleeAttack = gameTime + (TotalTime * ReduceTime);
 	//	npc.AddGesture("ACT_RANGE_ATTACK1", false);
 		bool canshoot = true;
-		if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
-		{
-			canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
-		}
+		if(IsValidClient(Owner))
+        {
+            if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
+            {
+                canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
+            }
+        }
 		if(canshoot)
 		{
 			npc.PlayShootSound();
@@ -430,38 +433,11 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 					{
 						float targetdist = GetVectorDistance(vecSentry, vecTarget2);
-						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.5 : 0.7);
+						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.3 : 0.4);
 						if(ratio > 1.0)
 							ratio = 1.0;
 						float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
 						upgrade_dmg *= totalmult;
-					}
-
-					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
-					{
-						float maxmult = 1.0 + (Sentry_Path2_Overheat_MaxDamageMult * (Sentry_Path2_Overheat_Amount[npc.index] / Sentry_Path2_Overheat_Max));
-						upgrade_dmg *= maxmult;
-					}
-
-					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
-					{
-						upgrade_dmg *= 1.25;
-					}
-					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
-					{
-						upgrade_dmg *= 2.25;
-					}
-
-					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 2) // Strong Shot
-					{
-						Sentry_Path2_CurrentShots[npc.index] -= 1;
-						if(Sentry_Path2_CurrentShots[npc.index] <= 0)
-						{
-							upgrade_dmg *= Sentry_Path2_ShotDamageBonus;
-							
-							EmitSoundToAll(g_ExtraDamageShotSound[GetRandomInt(0, sizeof(g_ExtraDamageShotSound) - 1)], target, _, _, _, _, _, _, vecTarget2);
-							Sentry_Path2_CurrentShots[npc.index] = Sentry_Path2_RequiredShots;
-						}
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 4) // Overheater
@@ -477,6 +453,34 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 						}
 						
 						Sentry_Path2_Overheat_TimeLeft[npc.index] = gameTime + Sentry_Path2_Overheat_Decay_Delay;
+					
+						float maxmult = 1.0 + (Sentry_Path2_Overheat_MaxDamageMult * (Sentry_Path2_Overheat_Amount[npc.index] / Sentry_Path2_Overheat_Max));
+						upgrade_dmg *= maxmult;
+					}
+					
+					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 2) // Strong Shot
+					{
+						Sentry_Path2_CurrentShots[npc.index] -= 1;
+						if(Sentry_Path2_CurrentShots[npc.index] <= 0)
+						{
+							upgrade_dmg *= Sentry_Path2_ShotDamageBonus;
+							
+							EmitSoundToAll(g_ExtraDamageShotSound[GetRandomInt(0, sizeof(g_ExtraDamageShotSound) - 1)], target, _, _, _, _, _, _, vecTarget2);
+							Sentry_Path2_CurrentShots[npc.index] = Sentry_Path2_RequiredShots;
+						}
+					}
+
+					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 3) // Minigun sentry
+					{
+						upgrade_dmg *= 0.7;
+					}
+					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
+					{
+						upgrade_dmg *= 1.25;
+					}
+					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
+					{
+						upgrade_dmg *= 2.25;
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
@@ -497,20 +501,20 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 							Sentry_Path1_CurrentShots[npc.index] = Sentry_Path1_RequiredShots;
 						}
 					}
+
+					// Sentry falloff
+					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") < 2)
+					{
+						float falloff1[3]; WorldSpaceCenter(target, falloff1);
+						float falloff2[3]; WorldSpaceCenter(npc.index, falloff2);
+						float targetdist2 = GetVectorDistance(falloff1, falloff2);
+						float ratio = targetdist2 / DistanceLimit * 0.3;
+						if(ratio > 1.0)
+							ratio = 1.0;
+						float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio);
+						upgrade_dmg *= totalmult;
+					}
 				}
-				
-				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") < 2)
-				{
-					float falloff1[3]; WorldSpaceCenter(target, falloff1);
-					float falloff2[3]; WorldSpaceCenter(npc.index, falloff2);
-					float targetdist2 = GetVectorDistance(falloff1, falloff2);
-					float ratio = targetdist2 / DistanceLimit * 0.3;
-					if(ratio > 1.0)
-						ratio = 1.0;
-					float totalmult = Sentry_MaxFalloff - ((1.0 - Sentry_MaxFalloff) * ratio);
-					upgrade_dmg *= totalmult;
-				}
-				
 
 				damageDealt *= upgrade_dmg;
 				SDKHooks_TakeDamage(target, npc.index, Owner, damageDealt, DMG_BULLET, -1, _, vecHit);
@@ -695,7 +699,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Explosive Bullets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Explosive Bullets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -705,7 +709,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Rocket Shooter");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Rocket Shooter");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -715,7 +719,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Super Rockets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Super Rockets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -725,7 +729,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "Super Rockets");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "Super Rockets");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -733,7 +737,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%t", "High Caliber");
+			FormatEx(path1_upgradename, sizeof(path1_upgradename), "%s", "High Caliber");
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 1", path1_upgradename);
 			FormatEx(path1_desc1, sizeof(path1_desc1), "%t", tempbuffer);
 			FormatEx(tempbuffer, sizeof(tempbuffer), "%s Desc 2", path1_upgradename);
@@ -755,7 +759,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
 			menu.AddItem(path1_upgradeid, buffer, (!owner || points < path1_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -767,14 +771,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{
 			if((Store_HasNamedItem(client, "Sentry Middle Path") >= 3 || Store_HasNamedItem(client, "Sentry Bottom Path") >= 3) && Store_HasNamedItem(client, "Sentry Top Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path1_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path1_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path1_upgradename, path1_upgradecost);
 				menu.AddItem(path1_upgradeid, buffer, (!owner || points < path1_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -782,7 +786,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path1_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path1_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path1_desc2, ITEMDRAW_DISABLED);
@@ -807,7 +811,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Strong Shot");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Strong Shot");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -817,7 +821,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Minigun Sentry");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Minigun Sentry");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -827,7 +831,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Overheater");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Overheater");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -837,7 +841,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Overheater");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Overheater");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -845,7 +849,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%t", "Faster Machinery");
+			FormatEx(path2_upgradename, sizeof(path2_upgradename), "%s", "Faster Machinery");
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 1", path2_upgradename);
 			FormatEx(path2_desc1, sizeof(path2_desc1), "%t", tempbuffer2);
 			FormatEx(tempbuffer2, sizeof(tempbuffer2), "%s Desc 2", path2_upgradename);
@@ -867,7 +871,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
 			menu.AddItem(path2_upgradeid, buffer, (!owner || points < path2_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -879,14 +883,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{
 			if((Store_HasNamedItem(client, "Sentry Top Path") >= 3 || Store_HasNamedItem(client, "Sentry Bottom Path") >= 3) && Store_HasNamedItem(client, "Sentry Middle Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path2_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path2_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path2_upgradename, path2_upgradecost);
 				menu.AddItem(path2_upgradeid, buffer, (!owner || points < path2_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -894,7 +898,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path2_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path2_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path2_desc2, ITEMDRAW_DISABLED);
@@ -919,7 +923,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 	{
 		case 1:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Speedy Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Speedy Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -929,7 +933,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 2:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Sniper Sentry");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Sniper Sentry");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -939,7 +943,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 3:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Mega Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Mega Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -949,7 +953,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		case 4:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Mega Bullets");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Mega Bullets");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -957,7 +961,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		default:
 		{
-			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%t", "Better Sensors");
+			FormatEx(path3_upgradename, sizeof(path3_upgradename), "%s", "Better Sensors");
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 1", path3_upgradename);
 			FormatEx(path3_desc1, sizeof(path3_desc1), "%t", tempbuffer3);
 			FormatEx(tempbuffer3, sizeof(tempbuffer3), "%s Desc 2", path3_upgradename);
@@ -979,7 +983,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
+			FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
 			menu.AddItem(path3_upgradeid, buffer, (!owner || points < path3_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 			menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
@@ -991,14 +995,14 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		{		
 			if((Store_HasNamedItem(client, "Sentry Middle Path") >= 3 || Store_HasNamedItem(client, "Sentry Top Path") >= 3) && Store_HasNamedItem(client, "Sentry Bottom Path") >= 2)
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [BLOCKED]", path3_upgradename);
+				FormatEx(buffer, sizeof(buffer), "%t [BLOCKED]", path3_upgradename);
 				menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
 			}
 			else
 			{
-				FormatEx(buffer, sizeof(buffer), "%s [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
+				FormatEx(buffer, sizeof(buffer), "%t [%d Upgrade Tokens]", path3_upgradename, path3_upgradecost);
 				menu.AddItem(path3_upgradeid, buffer, (!owner || points < path3_upgradecost) ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 				menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 				menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
@@ -1006,7 +1010,7 @@ static void Sentry_UpgradeMenu(int client, int viewer)
 		}
 		else
 		{
-			FormatEx(buffer, sizeof(buffer), "%s", path3_upgradename);
+			FormatEx(buffer, sizeof(buffer), "%t", path3_upgradename);
 			menu.AddItem("", buffer, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc1, ITEMDRAW_DISABLED);
 			menu.AddItem("", path3_desc2, ITEMDRAW_DISABLED);
@@ -1177,11 +1181,11 @@ public Action Timer_SentryThink(Handle timer, int ref)
 	{
 		if(Store_HasNamedItem(owner, "Sentry Bottom Path") >= 4)
 		{
-			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.5, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
+			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.3, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
 		}
 		else
 		{
-			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.7, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
+			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.4, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
 		}
 	}
 
