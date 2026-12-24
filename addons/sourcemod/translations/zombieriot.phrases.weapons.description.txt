@@ -6019,10 +6019,12 @@
 	"Minigun Sentry Desc 1"
 	{
 		"en" "Increases your sentry's fire rate by +125％,"
+		"ko" "센트리 건 발사 속도 +125％"
 	}
 	"Minigun Sentry Desc 2"
 	{
 		"en" "reduces its range by -18％ and its damage by -30％."
+		"ko" "대신 센트리 건 사거리 -18％ 및 피해량 -30％"
 	}
 	"Strong Shot Desc 1"
 	{
