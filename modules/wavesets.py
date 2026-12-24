@@ -112,15 +112,13 @@ def unique_enemy_delays(w: str) -> str:
         return n_w.format(*(" "*i + n_dstr for i in range(n_dstr_ct)))
         
 
-    for d in range(0,4):
+    for d in range(0,31): # most delays start with 0-5, with exceptions like 20,23,30 (see: classic_blitz.cfg)
         if f"{d}." in w:
             for d2 in range(0,10):
-                dstr = f"{d}.{d2}"
-                if f"{d}.{d2}" in w:
+                if (dstr:=f"{d}.{d2}") in w:
                     w = bl(w,dstr)
                     for d3 in range(0,10):
-                        dstr = f"{d}.{d2}{d3}"
-                        if dstr in w: w = bl(w,dstr)
+                        if (dstr2:=f"{d}.{d2}{d3}") in w: w = bl(w,dstr2)
     
     return w
 
