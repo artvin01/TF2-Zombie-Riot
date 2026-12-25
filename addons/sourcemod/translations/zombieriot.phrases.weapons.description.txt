@@ -6070,12 +6070,12 @@
 	"Speedy Bullets Desc 1"
 	{
 		"en" "The sentry will now deal more damage"
-		"ko" "표적과의 거리가 멀 수록 더 많은 피해를 가하며,"
+		"ko" "표적과의 거리가 멀 수록"
 	}
 	"Speedy Bullets Desc 2"
 	{
 		"en" "the further its target is."
-		"ko" "가까울 수록 더 적은 피해를 가함"
+		"ko" "더 믾은 피해를 가함"
 	}
 	"Better Sensors Desc 1"
 	{
@@ -6232,12 +6232,12 @@
     "Metal Powered Railgun Desc 1"
     {
         "en" "The Railgun can now be used while on cooldown,"
-		"ko" "쿨타임 중에도 약화된 광선 발사 가능"
+		"ko" "쿨타임 중에도 약화된 광선 발사 가능:"
     }
     "Metal Powered Railgun Desc 2"
     {
         "en" "shooting weaker lasers at the cost of metal and more cooldown, increacing with each shot."
-		"ko" "이 경우 금속을 소모하며 쿨타임 추가로 증가"
+		"ko" "금속을 소모하며 쿨타임 연장, 연속 사용 시 추가로 증가"
     }
     "Anti-Raid Railgun Desc 1"
     {
