@@ -18,7 +18,7 @@ static float Railgun_Teslar_Duration = 6.0;
 static float Railgun_Teslar_InflictRange = 300.0;
 static float Railgun_Teslar_InflictDamageMult = 0.5;
 static int Railgun_MetalCost = 30;
-static int Railgun_WeakerShot_MetalCost = 200;
+static int Railgun_WeakerShot_MetalCost = 150;
 static int Railgun_Colors[4] = {255, 165, 0, 100};
 static float Railgun_CooldownAddMax = 12.5;
 static float Railgun_CooldownAdd[MAXPLAYERS] = {0.0, ...};
@@ -339,9 +339,9 @@ static void Railgun_Boom(int client, int obj)
 
 	if(Railgun_IsWeakerShot[client])
 	{
-		Strength *= 0.35;
-		laser_radius *= 0.5;
-		range *= 0.5;
+		Strength *= 0.4;
+		laser_radius *= 0.6;
+		range *= 0.6;
 	}
 	
 	Player_Laser_Logic Laser;
