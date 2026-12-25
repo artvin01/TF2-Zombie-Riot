@@ -15,6 +15,7 @@ if util.multithread:
     def waveset_modules():
         import modules.wavesets
         threading.Thread(target=lambda: __import__("modules.npcs")).start()
+        threading.Thread(target=lambda: __import__("modules.music")).start()
         threading.Thread(target=lambda: ([
             __import__("modules.weapon"),
             __import__("modules.embeds")
@@ -33,7 +34,9 @@ else:
         async def wm2():
             import modules.weapon
             import modules.embeds
-        await asyncio.gather(wm1(),wm2())
+        async def wm3():
+            import modules.music
+        await asyncio.gather(wm1(),wm2(),wm3())
     # Misc modules
     async def mm1(): import modules.skilltree
     async def mm2(): import modules.status_effects
