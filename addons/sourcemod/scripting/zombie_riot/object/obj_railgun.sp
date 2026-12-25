@@ -11,7 +11,7 @@
 #define RAILGUN_FIRE "weapons/sentry_shoot_mini.wav"
 
 static float Railgun_MaxDistance = 1500.0;
-static float Railgun_BaseDamage = 260.0;
+static float Railgun_BaseDamage = 221.0;
 static float Railgun_LaserRadius = 40.0;
 static float Railgun_Cooldown = 10.0;
 static float Railgun_Teslar_Duration = 6.0;
@@ -20,8 +20,9 @@ static float Railgun_Teslar_InflictDamageMult = 0.5;
 static int Railgun_MetalCost = 30;
 static int Railgun_WeakerShot_MetalCost = 200;
 static int Railgun_Colors[4] = {255, 165, 0, 100};
-static float Railgun_CooldownAddMax = 15.0;
+static float Railgun_CooldownAddMax = 12.5;
 static float Railgun_CooldownAdd[MAXPLAYERS] = {0.0, ...};
+static int Railgun_ShotsPerformed[MAXPLAYERS] = {1, ...};
 static bool Railgun_IsWeakerShot[MAXPLAYERS] = {false, ...};
 static bool Railgun_CanShoot[MAXENTITIES] = {true, ...};
 static bool Railgun_CanShootWeakerShot[MAXENTITIES] = {true, ...};
@@ -163,11 +164,12 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 			{
 				if(Railgun_CanShootWeakerShot[client])
 				{
-					if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost))
+					if(!ObjShared_BuildingCostUsage(npc.index, Railgun_WeakerShot_MetalCost * Railgun_ShotsPerformed[client]))
 						return false;
 						
+					Railgun_ShotsPerformed[client]++;
 					Railgun_IsWeakerShot[client] = true;
-					Railgun_CooldownAdd[client] += 2.5;
+					Railgun_CooldownAdd[client] += 1.5;
 					if(Railgun_CooldownAdd[client] > Railgun_CooldownAddMax)
 						Railgun_CooldownAdd[client] = Railgun_CooldownAddMax;
 				}
@@ -185,7 +187,8 @@ static bool ClotInteract(int client, int weapon, ObjectHealingStation npc)
 				}
 				if(!canshoot)
 					return false;
-				
+
+				Railgun_ShotsPerformed[client] = 1;
 				Railgun_CooldownAdd[client] = 0.0;
 				Railgun_IsWeakerShot[client] = false;
 			}

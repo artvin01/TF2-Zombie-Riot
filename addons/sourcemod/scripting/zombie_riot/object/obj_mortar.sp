@@ -17,7 +17,7 @@ static const char Mortar_ExplosionSounds[][] = {
 
 static const char g_ShootingSound[] = "weapons/sentry_shoot_mini.wav";
 static float Mortar_ExplosionRange = 350.0;
-static float Mortar_ExplosionDamage = 210.0;
+static float Mortar_ExplosionDamage = 178.5;
 static float Mortar_Cooldown = 10.0;
 static float Mortar_Path1_FireDamage = 10.0;
 static float Mortar_Path1_FireRange = 200.0;
