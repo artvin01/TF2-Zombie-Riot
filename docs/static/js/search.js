@@ -115,8 +115,8 @@ async function search(event) {
                 result_el.classList.add("noicon");
             }
             result_el.appendChild(create_element("b", "", result_data.name));
-            result_el.appendChild(create_element("span", "", result_data.desc));
-            result_el.appendChild(create_element("i", "secondary", result_data.type));
+            result_el.appendChild(create_element("span", "ex_mobile_hidden", result_data.desc));
+            result_el.appendChild(create_element("i", "secondary ex_mobile_hidden", result_data.type));
             
             // onclick
             result_el.style["cursor"] = "pointer";

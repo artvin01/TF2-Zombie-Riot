@@ -39,7 +39,7 @@ input[type=search] {
 
     border: 0px;
     outline: none;
-    font-size: 32px;
+    font-size: 24px;
 
     /* Icon */
     background-image: url("../img/search.svg");
@@ -147,6 +147,8 @@ input[type=search]::-webkit-search-cancel-button { /* Hide X button on chromium 
 
 .u_search_result > b {
     margin-right: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .u_search_result > span {
@@ -157,6 +159,16 @@ input[type=search]::-webkit-search-cancel-button { /* Hide X button on chromium 
 
 .u_search_result > i {
     float: right;
+}
+
+/* TODO fix on mobile */
+@media screen and (max-width: 1200px) {
+    .search_modal_results {
+        margin: 0;
+    }
+    .u_search_result {
+        align-items: start;
+    }
 }
 
 /* main page */

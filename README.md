@@ -17,7 +17,7 @@ Icon source: https://github.com/feathericons/feather
 >        ├── buildables
 >        ├── class_menu
 >        ├── crafting
->        └── [...]
+>        └── […]
 >```
 
 ## Installation

@@ -153,7 +153,7 @@ def normalize_whitespace(string: str) -> str:
 def absolute_link(filename: str, waveset: str) -> str:
     """
     Generates a name for a filename+waveset.
-    absolute_link(".../classic.cfg", "Blitzkrieg's Army") -> "classic_blitzkriegsarmy"
+    absolute_link("…/classic.cfg", "Blitzkrieg's Army") -> "classic_blitzkriegsarmy"
     """
     return f"{filename.split("/")[-1].replace(".cfg","")}{"_"*int(waveset!="")}{to_section_link(waveset)}"
 
