@@ -1804,7 +1804,7 @@ bool ObjShared_BuildingCostUsage(int building, int metalcost)
 	int BuildingOwner = GetEntPropEnt(building, Prop_Send, "m_hOwnerEntity");
 	if(!IsValidClient(BuildingOwner))
 		return true;
-	ReduceMetalCost(BuildingOwner, metalcost);
+//	ReduceMetalCost(BuildingOwner, metalcost);
 
 	if(GetAmmo(BuildingOwner, Ammo_Metal) < metalcost)
 		return false;

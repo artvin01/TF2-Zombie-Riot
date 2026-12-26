@@ -39,7 +39,7 @@ static char g_OverheatLostSound[][] = {
 #define SENTRY_ROCKETS "models/buildables/sentry3_rockets.mdl"
 
 static float Sentry_MaxFalloff = 0.85;
-static float Sentry_BaseDamage = 8.5;
+static float Sentry_BaseDamage = 7.0;
 static float Sentry_BaseRange = 1000.0;
 static float Sentry_Firerate = 0.25;
 static int Sentry_Path1_RequiredShots = 16;
@@ -48,12 +48,12 @@ static float Sentry_Path1_BulletExplode_Range = 150.0;
 static int Sentry_Path1_BulletExplode_MaxEnemies = 5;
 static float Sentry_Path1_RocketCooldown = 7.0;
 static float Sentry_Path1_RocketSpeed = 1100.0;
-static float Sentry_Path1_RocketDamage = 70.0;
+static float Sentry_Path1_RocketDamage = 45.0;
 static float Sentry_Path1_RocketUpgradeSpeed = 1400.0;
 static float Sentry_Path1_RocketUpgradeCooldown = 4.0;
 static float Sentry_Path1_RocketUpgrade_HomingStrength = 11.0;
-static int Sentry_Shoot_MetalCost = 1;
-static int Sentry_Path1_Rocket_MetalCost = 10;
+static int Sentry_Shoot_MetalCost = 2;
+static int Sentry_Path1_Rocket_MetalCost = 20;
 static float Sentry_Path2_Overheat_PerHit = 1.0;
 static float Sentry_Path2_Overheat_Decay = 2.0;
 static float Sentry_Path2_Overheat_Decay_Delay = 5.0;
@@ -62,7 +62,7 @@ static float Sentry_Path2_Overheat_MaxDamageMult = 0.35;
 static float Sentry_Path2_ShotDamageBonus = 2.0;
 static int Sentry_Path2_RequiredShots = 12;
 static float Sentry_Path3_MinimumDistMult = 1.0;
-static float Sentry_Path3_MaximumDistMult = 1.24;
+static float Sentry_Path3_MaximumDistMult = 1.20;
 static float Sentry_Path3_MaximumDistMultUpgrade = 1.5;
 static float Sentry_Path3_HighestHP[MAXENTITIES] = {0.0, ...};
 static float Sentry_Path3_DistanceInternal[MAXENTITIES] = {0.0, ...};
@@ -192,6 +192,8 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		return;
 	}
 
+	if(IsValidClient(Owner) && TeutonType[Owner] != TEUTON_NONE)
+		return;
 	float gameTime = GetGameTime(npc.index);
 	float ReduceTime = Owner > MaxClients ? (view_as<Citizen>(Owner).m_fGunFirerate * 4.0) : Attributes_GetOnPlayer(Owner, 343, true, true);
 	npc.m_flNextDelayTime = gameTime + (0.1 * ReduceTime);
@@ -391,7 +393,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 			{
-				TotalTime *= 2.0;
+				TotalTime *= 1.75;
 			}
 		}
 		
@@ -479,7 +481,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 
 					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 3) // Minigun sentry
 					{
-						upgrade_dmg *= 0.6;
+						upgrade_dmg *= 0.5;
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
 					{
@@ -487,7 +489,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 					{
-						upgrade_dmg *= 3.5;
+						upgrade_dmg *= 2.0;
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets

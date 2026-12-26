@@ -1712,13 +1712,13 @@
 	
 	"Alien Repair Handling book Desc"
 	{
-		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces cost of metal usage by 20％ (Cant go below 1)"
+		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 20％ (Cant go below 1)"
 		"it"	"2.0x Tasso di riparazione I danni alle strutture aumentano di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 20(non può scendere sotto 1)"
 		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
 	}
 	"Engineering Repair Handling book Desc"
 	{
-		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces cost of metal usage by 25％ (Cant go below 1)"
+		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 25％ (Cant go below 1)"
 		"it"	"2.0x Tasso di riparazione I danni alle strutture sono aumentati di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 25 (non può scendere sotto 1)"
 		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 25％ 감소 (1 이하로 감소하지 않음)"
 	}
@@ -1730,7 +1730,7 @@
 	
 	"Cosmic Repair Handling book Desc"
 	{
-		"en"	"-3.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces cost of metal usage by 20％ (Cant go below 1)"
+		"en"	"-3.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 20％ (Cant go below 1)"
 		"it"	"3x Tasso di riparazione I danni alle strutture aumentano di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 20％ (non può scendere sotto 1)"
 		"ko"	"-수리 효율 +3배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
 	}
@@ -6023,8 +6023,8 @@
 	}
 	"Minigun Sentry Desc 2"
 	{
-		"en" "reduces its range by -18％ and its damage by -40％."
-		"ko" "대신 센트리 건 사거리 -18％ 및 피해량 -40％"
+		"en" "reduces its range by -18％ and its damage by -50％."
+		"ko" "대신 센트리 건 사거리 -18％ 및 피해량 -50％"
 	}
 	"Strong Shot Desc 1"
 	{
@@ -6058,8 +6058,8 @@
 	}
 	"Sniper Sentry Desc 1"
 	{
-		"en" "Increases your sentry's range by +125％, its damage by +300%,"
-		"ko" "센트리 건 사거리 +125％, 피해량 +300％"
+		"en" "Increases your sentry's range by +75％, its damage by +200%,"
+		"ko" "센트리 건 사거리 +75％, 피해량 +200％"
 
 	}
 	"Sniper Sentry Desc 2"

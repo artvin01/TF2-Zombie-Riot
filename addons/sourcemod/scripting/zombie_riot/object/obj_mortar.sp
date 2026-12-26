@@ -22,7 +22,7 @@ static float Mortar_Cooldown = 10.0;
 static float Mortar_Path1_FireDamage = 10.0;
 static float Mortar_Path1_FireRange = 200.0;
 static float Mortar_Path1_FireDuration = 6.0;
-static int Mortar_MetalCost = 20;
+static int Mortar_MetalCost = 40;
 
 static int Mortar_ChargesMax[MAXENTITIES];
 static int Mortar_Charges[MAXENTITIES];
