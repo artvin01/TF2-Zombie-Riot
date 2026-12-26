@@ -404,7 +404,10 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
         {
             if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
             {
-                canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
+				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3)
+              	  canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost * 2);
+				else
+              	  canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
             }
         }
 		if(canshoot)

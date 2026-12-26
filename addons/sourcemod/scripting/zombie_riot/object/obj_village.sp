@@ -125,7 +125,7 @@ public Action Timer_VillageThink(Handle timer, int ref)
 			GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos1);
 		}
 	}
-	if(IsValidClient(Owner) && TeutonType[Owner] != TEUTON_NONE)
+	if(IsValidClient(owner) && TeutonType[owner] != TEUTON_NONE)
 		return entity == INVALID_ENT_REFERENCE ? Plugin_Stop : Plugin_Continue;
 
 	i_ExtraPlayerPoints[owner] += 2; //Static low point increase.

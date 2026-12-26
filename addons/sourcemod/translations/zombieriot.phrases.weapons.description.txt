@@ -6064,7 +6064,7 @@
 	}
 	"Sniper Sentry Desc 2"
 	{
-		"en" "halves its firerate and makes it target the healthiest enemy."
+		"en" "halves its firerate and makes it target the healthiest enemy, costs 2x metal."
 		"ko" "발사 속도를 절반으로 하며 체력이 가장 높은 대상을 우선 공격"
 	}
 	"Speedy Bullets Desc 1"
