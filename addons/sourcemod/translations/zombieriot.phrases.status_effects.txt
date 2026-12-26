@@ -1097,7 +1097,7 @@
 		"en"	"Decreases damage taken by 5％, Increases damage dealt by 25％\n{crimson}You cannot give damage part of this buff to yourself."
 		"es"	"Reduce el daño recibido en un 5％.\nAumenta el daño hecho en un 25％."
 		"it"	"Diminuisce i danni subiti di 5％\nAumenta i danni inflitti di 25％"
-		"ko"	"받는 피해량이 5％ 감소합니다.\n공격 피해량이 25％ 증가합니다."
+		"ko"	"받는 피해량이 5％ 감소합니다.\n공격 피해량이 25％ 증가합니다.\n{crimson}스스로에게 피해량 증가 효과를 적용할 수 없습니다."
 	}
 	"Healing Adaptiveness All"
 	{
