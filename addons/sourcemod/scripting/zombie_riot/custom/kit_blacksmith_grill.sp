@@ -176,6 +176,7 @@ static void GrillingUse(int client, int entity)
 			case S_Barbecue:
 			{
 				ApplyStatusEffect(owner, client, "Healing Resolve", 15.0);
+				ApplyStatusEffect(owner, client, "Healing Resolve Damage", 15.0);
 			}
 			case S_Special:
 			{

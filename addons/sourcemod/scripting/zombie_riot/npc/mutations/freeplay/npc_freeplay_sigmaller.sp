@@ -119,6 +119,7 @@ methodmap FreeplaySigmaller < CClotBody
 					ApplyStatusEffect(npc.index, entitycount, "War Cry", 3.5);
 					ApplyStatusEffect(npc.index, entitycount, "Defensive Backup", 3.5);
 					ApplyStatusEffect(npc.index, entitycount, "Healing Resolve", 3.5);
+					ApplyStatusEffect(npc.index, entitycount, "Healing Resolve Damage", 3.5);
 				}
 			}
 		}

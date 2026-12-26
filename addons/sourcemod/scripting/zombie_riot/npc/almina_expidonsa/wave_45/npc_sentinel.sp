@@ -392,6 +392,7 @@ void SentinelAOEBuff(AlminanSentinal npc, float gameTime)
 						ApplyStatusEffect(npc.index, entitycount, "War Cry", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Defensive Backup", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Healing Resolve", DurationGive);
+						ApplyStatusEffect(npc.index, entitycount, "Healing Resolve Damage", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Self Empowerment", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Ally Empowerment", DurationGive);
 					}

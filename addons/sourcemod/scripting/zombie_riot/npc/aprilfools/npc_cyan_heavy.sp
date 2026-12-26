@@ -155,6 +155,7 @@ public void CyanHeavy_ClotThink(int iNPC)
 			{
 				float DurationGive = 999999.0;
 				ApplyStatusEffect(npc.index, Ally, "Healing Resolve", DurationGive);
+				ApplyStatusEffect(npc.index, Ally, "Healing Resolve Damage", DurationGive);
 			}
 		}
 	}

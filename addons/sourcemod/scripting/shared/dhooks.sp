@@ -1784,6 +1784,7 @@ public MRESReturn OnHealingBoltImpactTeamPlayer(int healingBolt, Handle hParams)
 		
 		ApplyStatusEffect(owner, owner, 	"Healing Resolve", 5.0);
 		ApplyStatusEffect(owner, target, 	"Healing Resolve", 5.0);
+		ApplyStatusEffect(owner, target, 	"Healing Resolve Damage", 5.0);
 	}
 	else
 	{
@@ -1795,6 +1796,7 @@ public MRESReturn OnHealingBoltImpactTeamPlayer(int healingBolt, Handle hParams)
 			
 		ApplyStatusEffect(owner, owner, 	"Healing Resolve", 5.0);
 		ApplyStatusEffect(owner, target, 	"Healing Resolve", 5.0);
+		ApplyStatusEffect(owner, target, 	"Healing Resolve Damage", 5.0);
 	}
 
 	
