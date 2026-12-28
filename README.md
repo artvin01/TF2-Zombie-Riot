@@ -32,9 +32,9 @@ git clone https://github.com/artvin01/TF2-Zombie-Riot --depth 1
 .venv\Scripts\pip.exe install -r requirements.txt
 ```
 ## (optional) Decompiling models for weapon icon generation
-### Linux
-Dependencies: wine, unzip
 [CrowbarDecompiler CLI](https://github.com/mrglaster/Source-models-decompiler-cmd/) is shipped in `bin/`.
+### Linux
+`wine` and `wine-mono` are needed to run the Crowbar model decompiler.
 ```bash
 ./.venv/bin/python modules/weapon-decompile.py
 ```
