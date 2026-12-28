@@ -26,14 +26,16 @@ jobs:
     
     - name: Download CrowbarDecompiler CLI
       run: | 
-        curl -O https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip
+        wget https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip
     
     - name: Unzip CrowbarDecompiler CLI
       uses: montudor/action-zip@v1
       with:
-        args: unzip -qq CrowbarDecompiler.1.1.zip -d .
+        args: unzip -qq "CrowbarDecompiler.1.1" -d .
     
-    - run: ls
+    - run: |
+        ls
+        chmod +x "CrowbarDecompiler(1.1).exe"
 
     - name: Setup venv
       run: python -m venv venv; ./venv/bin/pip install -r requirements.txt
