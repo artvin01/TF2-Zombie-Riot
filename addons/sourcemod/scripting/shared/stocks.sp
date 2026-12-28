@@ -1429,7 +1429,7 @@ stock int HealEntityGlobal(int healer,
 
 	if(!(flag_extrarules & (HEAL_ABSOLUTE)))
 	{
-		if(ZR_Get_Modifier() == NOSTALGICA)
+		if(ZR_Get_Modifier() == NOSTALGICA && ZR_IsModifierFlagActive(ModifierFlag_NerfedHealing))
 			if(GetTeam(receiver) == TFTeam_Red)
 				HealTotal *= 0.75;
 #if defined ZR
@@ -3355,7 +3355,7 @@ int inflictor = 0)
 	if(Arena_Mode())
 		spawnLoc[2] += 5.0;
 	
-	if(ZR_Get_Modifier() == NOSTALGICA)
+	if(ZR_Get_Modifier() == NOSTALGICA && ZR_IsModifierFlagActive(ModifierFlag_LoweredAOE))
 	{
 		if(GetTeam(entity) == TFTeam_Red)
 		{

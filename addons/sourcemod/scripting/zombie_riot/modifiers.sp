@@ -3,7 +3,23 @@
 
 static bool MaxMiniBoss;
 static int CurrentModifActive = 0;
+
 static int BadBalanceSeed = 0;
+
+//only tested with nostalgia.
+//results may varry on other diffs.
+//however if modifier flags is set to none. all previous logic will work
+enum ModifierFlags {
+	ModifierFlag_None = 0,
+	ModifierFlag_LessDowns 		= (1 << 1),	//removes 1 down.
+	ModifierFlag_CrippledLegs 	= (1 << 2),	//makes fall damage hurt a fuckload
+	ModifierFlag_LoweredAOE 	= (1 << 3),	//makes AOE falloff harsher for reds
+	ModifierFlag_NerfedMana 	= (1 << 4),	//lowers red mana regen
+	ModifierFlag_NerfedHealing 	= (1 << 5),	//lowers red healing.
+	ModifierFlag_NerfedArmor 	= (1 << 6),	//lowers red armor
+	ModifierFlag_NerfedBuildings= (1 << 7)	//buildings take more damage
+}
+static ModifierFlags ModifierSelectionFlags = ModifierFlag_None;
 void Modifier_MiniBossSpawn(bool &spawns)
 {
 	if(MaxMiniBoss)
@@ -42,6 +58,7 @@ public void Modifier_Remove_ChaosIntrusion_LvL3_Const2()
 public void Modifier_Remove_ChaosIntrusion()
 {
 	CurrentModifActive = 0;
+	ModifierSelectionFlags = ModifierFlag_None;
 }
 
 public void Modifier_Collect_SecondaryMercs()
@@ -60,6 +77,7 @@ public void Modifier_Collect_OneStand()
 public void Modifier_Remove_SecondaryMercs()
 {
 	CurrentModifActive = 0;
+	ModifierSelectionFlags = ModifierFlag_None;
 }
 
 public void Modifier_Collect_OldTimes()
@@ -88,6 +106,7 @@ public void Modifier_Collect_Turbolences()
 public void Modifier_Remove_OldTimes()
 {
 	CurrentModifActive = 0;
+	ModifierSelectionFlags = ModifierFlag_None;
 }
 
 public void Modifier_Collect_ParanormalActivity()
@@ -98,10 +117,26 @@ public void Modifier_Collect_ParanormalActivity()
 public void Modifier_Remove_ParanormalActivity()
 {
 	CurrentModifActive = 0;
+	ModifierSelectionFlags = ModifierFlag_None;
 }
 public int ZR_Get_Modifier()
 {
 	return CurrentModifActive;
+}
+public bool ZR_IsModifierFlagActive(ModifierFlags flag)
+{
+	if(ModifierSelectionFlags == ModifierFlag_None)
+		return true;	//assume all is active. don't override any pre existing logic.
+
+	return (ModifierSelectionFlags & flag) != ModifierFlag_None;
+}
+public ModifierFlags ZR_Get_Modifier_Flags()
+{
+	return ModifierSelectionFlags;
+}
+public void ZR_Set_Modifier_Flags(ModifierFlags flags)
+{
+	ModifierSelectionFlags = flags;
 }
 public void Modifier_RecolourAlly_SecondaryMercs(int client, StringMap map)
 {

@@ -1393,6 +1393,19 @@ void Waves_SetupWaves(KeyValues kv, bool start, int ArrayDo = Rounds_Default)
 		{
 			ExcuteRelay(buffer);
 		}
+		Function FuncOnWaveLoaded = INVALID_FUNCTION; buffer = "";
+		kv.GetString("func_on_wave_loaded", buffer, sizeof(buffer));
+		if(buffer[0])
+		{
+			FuncOnWaveLoaded = GetFunctionByName(null, buffer);
+			if(FuncOnWaveLoaded && FuncOnWaveLoaded != INVALID_FUNCTION)
+			{
+				Call_StartFunction(null, FuncOnWaveLoaded);
+				Call_PushArrayEx(round, sizeof(round), SM_PARAM_COPYBACK);
+				Call_Finish();
+				//public void <Name>_OnWavesetLoaded(Round round) {}
+			}
+		}
 		if(NoBarneySpawn)
 		{
 			//delete any rebels that exist to be sure.

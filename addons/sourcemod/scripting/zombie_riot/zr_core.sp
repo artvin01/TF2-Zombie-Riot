@@ -2818,7 +2818,7 @@ stock int MaxArmorCalculation(int ArmorLevel = -1, int client, float multiplyier
 	if((f_LivingArmorPenalty[client] > GetGameTime() || (Attributes_Get(client, Attrib_Armor_AliveMode, 0.0)) != 0.0) && Armor_Charge[client] >= 0)
 		multiplyier *= 0.75;	//Armor_Max /= 2;
 		
-	if(ZR_Get_Modifier() == NOSTALGICA)
+	if(ZR_Get_Modifier() == NOSTALGICA && ZR_IsModifierFlagActive(ModifierFlag_NerfedArmor))
 		Armor_Max = RoundToCeil(float(Armor_Max) * 0.75);
 		
 	multiplyier *= GLOBAL_ELEMENTAL_NERF_PLAYER;

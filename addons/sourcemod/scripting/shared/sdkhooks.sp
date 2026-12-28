@@ -2114,7 +2114,7 @@ public Action Player_OnTakeDamage(int victim, int &attacker, int &inflictor, flo
 		{
 			damage *= 0.9;
 		}
-		if(ZR_Get_Modifier() == NOSTALGICA)
+		if(ZR_Get_Modifier() == NOSTALGICA && ZR_IsModifierFlagActive(ModifierFlag_CrippledLegs))
 		{
 			damage *= 6.0;
 		}
@@ -3816,7 +3816,7 @@ void ManaCalculationsBefore(int client)
 	int i, entity;
 	float ManaRegen = 12.0;
 	float ManaMaxExtra = 500.0;
-	if(ZR_Get_Modifier() == NOSTALGICA)
+	if(ZR_Get_Modifier() == NOSTALGICA && ZR_IsModifierFlagActive(ModifierFlag_NerfedMana))
 		ManaRegen *= 0.75;
 	ManaRegen *= 1.10;
 	ManaMaxExtra *= 1.10;

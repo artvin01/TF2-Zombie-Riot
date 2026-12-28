@@ -170,7 +170,11 @@ static any ClotSummon(int client, float vecPos[3], float vecAng[3], int team, co
 {
 	return -1;
 }
-
+public void RuinaWaveset_OnWavesetLoaded(Round round) 
+{
+	CPrintToChatAll("Twirl waveset loaded");
+	CPrintToChatAll("ZR_Get_Modifier(): %i | ZR_Get_Modifier_Flags(): %i", ZR_Get_Modifier(), ZR_Get_Modifier_Flags());
+}
 void Ruina_Ai_Core_Mapstart()
 {
 	NPCData data1;

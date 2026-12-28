@@ -912,7 +912,8 @@ stock bool Damage_BuildingVictim(int victim, int &attacker, int &inflictor, floa
 		}
 		case NOSTALGICA:
 		{
-			damage *= 1.75;
+			if(ZR_IsModifierFlagActive(ModifierFlag_NerfedBuildings))
+				damage *= 1.75;
 		}
 	}
 #endif
