@@ -20,12 +20,6 @@ jobs:
 
     - name: Install prerequisites
       run: |
-        # https://github.com/actions/runner-images/issues/4589#issuecomment-2184171444
-        # Remove ppa:ondrej/php since it breaks i386 packages -- https://github.com/oerdnj/deb.sury.org/issues/1745
-        sudo add-apt-repository ppa:ondrej/php
-        sudo apt-get install --yes ppa-purge
-        sudo ppa-purge -y ppa:ondrej/php
-
         sudo dpkg --add-architecture i386
         sudo apt update
         sudo apt-get install wine32 libassimp-dev xvfb -y --allow-downgrades --allow-remove-essential --allow-change-held-packages
