@@ -8408,6 +8408,6 @@
     "Upgradeable Building Explain Desc"
     {
         "en"    "Upgrade your Building!\nBuy builder upgrades to get tokens.\nPress {yellow}(R)/(E) {green}on your building to open the menu.\nSome buildings have different pathing restrictions."
-		"ko" 	"당신의 구조물을 개선하세요!\n건축가 개선을 구매하여 토큰을 획득하세요.\n구조물을 보고 {yellow}(R)/(E){green}를 눌러 메뉴를 여세요.\n일부 구조물들은 각기 다른 트리 제한이 있습니다."
+		"ko" 	"당신의 구조물을 개선하세요!\n건축가 개선을 구매하여 토큰을 획득하세요.\n구조물을 보고 {yellow}(R)/(T){green}를 눌러 메뉴를 여세요.\n일부 구조물들은 각기 다른 트리 제한이 있습니다."
     }
 }

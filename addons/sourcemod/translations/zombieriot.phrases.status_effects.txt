@@ -1094,7 +1094,7 @@
 	}
 	"Healing Resolve Desc"
 	{
-		"en"	"Decreases damage taken by 5％, Increases damage dealt by 25％"
+		"en"	"Decreases damage taken by 5％, Increases damage dealt by 25％\n{crimson}You cannot give damage part of this buff to yourself."
 		"es"	"Reduce el daño recibido en un 5％.\nAumenta el daño hecho en un 25％."
 		"it"	"Diminuisce i danni subiti di 5％\nAumenta i danni inflitti di 25％"
 		"ko"	"받는 피해량이 5％ 감소합니다.\n공격 피해량이 25％ 증가합니다."

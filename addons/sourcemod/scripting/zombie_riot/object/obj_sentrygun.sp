@@ -39,21 +39,21 @@ static char g_OverheatLostSound[][] = {
 #define SENTRY_ROCKETS "models/buildables/sentry3_rockets.mdl"
 
 static float Sentry_MaxFalloff = 0.85;
-static float Sentry_BaseDamage = 10.0;
+static float Sentry_BaseDamage = 7.0;
 static float Sentry_BaseRange = 1000.0;
 static float Sentry_Firerate = 0.25;
 static int Sentry_Path1_RequiredShots = 16;
 static float Sentry_Path1_BulletExplode_Damage = 35.0;
 static float Sentry_Path1_BulletExplode_Range = 150.0;
 static int Sentry_Path1_BulletExplode_MaxEnemies = 5;
-static float Sentry_Path1_RocketCooldown = 6.0;
+static float Sentry_Path1_RocketCooldown = 7.0;
 static float Sentry_Path1_RocketSpeed = 1100.0;
-static float Sentry_Path1_RocketDamage = 120.0;
+static float Sentry_Path1_RocketDamage = 45.0;
 static float Sentry_Path1_RocketUpgradeSpeed = 1400.0;
 static float Sentry_Path1_RocketUpgradeCooldown = 4.0;
-static float Sentry_Path1_RocketUpgrade_HomingStrength = 15.0;
-static int Sentry_Shoot_MetalCost = 1;
-static int Sentry_Path1_Rocket_MetalCost = 10;
+static float Sentry_Path1_RocketUpgrade_HomingStrength = 11.0;
+static int Sentry_Shoot_MetalCost = 2;
+static int Sentry_Path1_Rocket_MetalCost = 20;
 static float Sentry_Path2_Overheat_PerHit = 1.0;
 static float Sentry_Path2_Overheat_Decay = 2.0;
 static float Sentry_Path2_Overheat_Decay_Delay = 5.0;
@@ -61,9 +61,9 @@ static float Sentry_Path2_Overheat_Max = 150.0;
 static float Sentry_Path2_Overheat_MaxDamageMult = 0.35;
 static float Sentry_Path2_ShotDamageBonus = 2.0;
 static int Sentry_Path2_RequiredShots = 12;
-static float Sentry_Path3_MinimumDistMult = 0.85;
-static float Sentry_Path3_MaximumDistMult = 1.45;
-static float Sentry_Path3_MaximumDistMultUpgrade = 1.85;
+static float Sentry_Path3_MinimumDistMult = 1.0;
+static float Sentry_Path3_MaximumDistMult = 1.20;
+static float Sentry_Path3_MaximumDistMultUpgrade = 1.5;
 static float Sentry_Path3_HighestHP[MAXENTITIES] = {0.0, ...};
 static float Sentry_Path3_DistanceInternal[MAXENTITIES] = {0.0, ...};
 static bool Sentry_Path2_OverheatDecayInternal[MAXENTITIES] = {true, ...};
@@ -192,6 +192,8 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		return;
 	}
 
+	if(IsValidClient(Owner) && TeutonType[Owner] != TEUTON_NONE)
+		return;
 	float gameTime = GetGameTime(npc.index);
 	float ReduceTime = Owner > MaxClients ? (view_as<Citizen>(Owner).m_fGunFirerate * 4.0) : Attributes_GetOnPlayer(Owner, 343, true, true);
 	npc.m_flNextDelayTime = gameTime + (0.1 * ReduceTime);
@@ -284,9 +286,11 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 						if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 						{
 							float targetdist = GetVectorDistance(vecSentry, vecTarget);
-							float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.2 : 0.25);
+							float ratio = targetdist / 400.0;
 							if(ratio > 1.0)
 								ratio = 1.0;
+							if(ratio < 0.5)
+								ratio = 0.5;
 							float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
 							totaldamage *= totalmult;
 						}
@@ -389,7 +393,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 			}
 			if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 			{
-				TotalTime *= 2.0;
+				TotalTime *= 1.75;
 			}
 		}
 		
@@ -400,7 +404,10 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
         {
             if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Middle Path") >= 1 || Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 1)
             {
-                canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
+				if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3)
+              	  canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost * 2);
+				else
+              	  canshoot = ObjShared_BuildingCostUsage(npc.index, Sentry_Shoot_MetalCost);
             }
         }
 		if(canshoot)
@@ -436,9 +443,11 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 2) // Speedy Bullets
 					{
 						float targetdist = GetVectorDistance(vecSentry, vecTarget2);
-						float ratio = targetdist / DistanceLimit * (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? 0.2 : 0.25);
+						float ratio = targetdist / 400.0;
 						if(ratio > 1.0)
 							ratio = 1.0;
+						if(ratio < 0.5)
+							ratio = 0.5;
 						float totalmult = (Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 4 ? (Sentry_Path3_MaximumDistMultUpgrade * ratio) : (Sentry_Path3_MinimumDistMult + ((Sentry_Path3_MaximumDistMult - Sentry_Path3_MinimumDistMult) * ratio)));
 						upgrade_dmg *= totalmult;
 					}
@@ -475,7 +484,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 
 					if(Store_HasNamedItem(Owner, "Sentry Middle Path") >= 3) // Minigun sentry
 					{
-						upgrade_dmg *= 0.7;
+						upgrade_dmg *= 0.5;
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 1) // High caliber
 					{
@@ -483,7 +492,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 					}
 					if(Store_HasNamedItem(Owner, "Sentry Bottom Path") >= 3) // Sniper Sentry
 					{
-						upgrade_dmg *= 3.5;
+						upgrade_dmg *= 2.0;
 					}
 
 					if(Store_HasNamedItem(Owner, "Sentry Top Path") >= 2) // Explosive Bullets
@@ -1193,14 +1202,7 @@ public Action Timer_SentryThink(Handle timer, int ref)
 
 	if(Store_HasNamedItem(owner, "Sentry Bottom Path") >= 2)
 	{
-		if(Store_HasNamedItem(owner, "Sentry Bottom Path") >= 4)
-		{
-			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.3, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
-		}
-		else
-		{
-			spawnRing(entity, (Sentry_Path3_DistanceInternal[entity] * 2.0) * 0.4, 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
-		}
+		spawnRing(entity, (400.0 * 2.0), 0.0, 0.0, 10.0, "materials/sprites/laserbeam.vmt", 255, 100, 100, 75, 10, 0.3, 4.0, 0.0, 10, _, true, owner); // ring "suck" effect
 	}
 
 	return entity == INVALID_ENT_REFERENCE ? Plugin_Stop : Plugin_Continue;

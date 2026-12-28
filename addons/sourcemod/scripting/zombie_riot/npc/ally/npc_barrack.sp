@@ -137,6 +137,8 @@ static bool b_WalkToPosition[MAXENTITIES];
 static int i_RalleyTarget[MAXENTITIES];
 float f_ConfirmSuicide[MAXPLAYERS];
 static bool SpawnProtection[MAXENTITIES];
+static float ResCheckCD[MAXPLAYERS];
+static float ResCheckCDSave[MAXPLAYERS];
 
 methodmap BarrackBody < CClotBody
 {
@@ -354,6 +356,11 @@ methodmap BarrackBody < CClotBody
 		npc.m_iStepNoiseType = STEPSOUND_NORMAL;	
 		npc.m_iNpcStepVariation = steptype;
 		f_NextHealTime[npc.index] = 0.0;
+		if(IsValidClient(client))
+		{
+			ResCheckCD[client] = 0.0;
+			ResCheckCDSave[client] = 1.0;
+		}
 
 		npc.m_iState = 0;
 		npc.m_iChanged_WalkCycle = 0;
@@ -850,6 +857,10 @@ public Action BarrackBody_OnTakeDamage(int victim, int &attacker, int &inflictor
 		damage = Barracks_UnitOnTakeDamage(npc.index, client, damage);
 	}
 	damage -= Rogue_Barracks_FlatArmor();
+
+	//dont confuse hud
+	if(!CheckInHud() && client > 0)
+		damage *= NpcBarracksDamageScaleRes(client);
 	
 	if(npc.m_flHeadshotCooldown < GetGameTime(npc.index))
 	{
@@ -1178,4 +1189,53 @@ float Barracks_UnitOnTakeDamage(int entity, int client, float damage, bool GiveF
 		damage = 0.0;
 	}
 	return damage;
+}
+
+/*
+	if theres too many npcs attacking your barracks units they start getting resistances upto a cap of 0.5
+	this exists so barracks on higher player counts arent USELESS
+	the issue is that controlling them is quite hard.
+
+*/
+static int Barracks_UnitCapUntillRes = 12;
+float NpcBarracksDamageScaleRes(int client)
+{
+	if(ResCheckCD[client] > GetGameTime())
+		return ResCheckCDSave[client];
+
+	ResCheckCD[client] = GetGameTime() + 1.0; //only check every second
+
+	int UnitsAttackingMe = 0;
+	int a, allybarracks;
+	while((allybarracks = FindEntityByNPC(a)) != -1)
+	{
+		if(BarrackOwner[allybarracks] == client)
+		{
+			int b, EnemyUnit;
+			while((EnemyUnit = FindEntityByNPC(b)) != -1)
+			{
+				if(GetTeam(allybarracks) != GetTeam(EnemyUnit))
+				{
+					CClotBody npc = view_as<CClotBody>(EnemyUnit);
+					if(npc.m_iTarget == allybarracks)
+					{
+						UnitsAttackingMe++;
+					}
+				}
+			}
+		}
+	}
+
+	if(UnitsAttackingMe < Barracks_UnitCapUntillRes)
+	{	
+		ResCheckCDSave[client] = 1.0;
+		return 1.0;
+	}
+	float DamageRes = (float(Barracks_UnitCapUntillRes * 2) / float(UnitsAttackingMe) * 0.4);
+
+	if(DamageRes <= 0.5)
+		DamageRes = 0.5;
+	ResCheckCDSave[client] = DamageRes;
+	return DamageRes;
+
 }

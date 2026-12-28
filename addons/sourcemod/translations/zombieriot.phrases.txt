@@ -6191,5 +6191,6 @@
 	"Unmount To Upgrade"
 	{
 		"en"	"Unmount your building to upgrade it."
+		"ko"	"개선하려면 구조물을 내려놓아야 합니다."
 	}
 }

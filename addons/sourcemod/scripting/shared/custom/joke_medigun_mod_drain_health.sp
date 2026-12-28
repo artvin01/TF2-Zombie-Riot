@@ -494,6 +494,7 @@ public MRESReturn OnMedigunPostFramePost(int medigun) {
 						
 						ApplyStatusEffect(owner, healTarget, "Healing Resolve", UBERCHARGE_BUFFDURATION);
 						ApplyStatusEffect(owner, owner, "Healing Resolve", UBERCHARGE_BUFFDURATION);
+						ApplyStatusEffect(owner, healTarget, "Healing Resolve Damage", UBERCHARGE_BUFFDURATION);
 
 						if(GetEntProp(medigun, Prop_Send, "m_bChargeRelease"))
 						{
