@@ -34,7 +34,7 @@ jobs:
         args: unzip -qq "CrowbarDecompiler.1.1" -d .
     
     - run: |
-        ls
+        ls -lha
 
     - name: Setup venv
       run: python -m venv venv; ./venv/bin/pip install -r requirements.txt

@@ -400,24 +400,15 @@ def log(message:str, color:str="OKGREEN"):
 def read(filename:str) -> str:
     """Read ./filename"""
     # NOTE no filecache needed, only files read more than once are templates
-    # Windows-specific fix to: https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
-    # no idea if applying encoding="utf-8" everywhere changes anything, better be safe
-    if os.name == 'nt':
-        with open(filename, 'r', encoding="utf-8") as f:
-            return f.read()
-    else:
-        with open(filename, 'r') as f:
+    # utf-8 encoding is now the default in python 3.15
+    with open(filename, 'r') as f:
             return f.read()
 
 @lru_cache
 def readlines(filename:str) -> str:
     """Read ./filename (readlines method)"""
-    if os.name == 'nt':
-        with open(filename, 'r', encoding="utf-8") as f:
-            return "".join(f.readlines())
-    else:
-        with open(filename, 'r') as f:
-            return "".join(f.readlines())
+    with open(filename, 'r') as f:
+        return "".join(f.readlines())
 
 
 def write(filename:str, val:str):
