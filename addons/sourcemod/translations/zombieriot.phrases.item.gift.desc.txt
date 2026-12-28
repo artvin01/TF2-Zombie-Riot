@@ -3467,7 +3467,7 @@
 	// Trophies goes here.
 	"Magia Wings Desc"
 	{
-		"en"		"Oh how the Stars shine upon those who rule Ruina..."
+		"en"		"Oh how the Stars shine upon those who rule Ruina...\nControl which wings are active with \"zr_magia_wings_set\""
 		"ko"		"루이나를 다스리는 자들에겐 수많은 별이 찬란하게 빛나리라..."
 	}
 	"Silvester Wings Desc"

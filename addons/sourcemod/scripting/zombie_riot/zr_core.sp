@@ -343,7 +343,7 @@ enum
 	WEAPON_BURNINGTHUMB = 166,
 	WEAPON_RED_MIST = 167,
 	WEAPON_GUNSAW = 168,
-	WEAPON_QUINCY_CROSSBOW = 169	//nice.
+	WEAPON_QUINCY_CROSSBOW = 169,	//nice.
 	WEAPON_OPERAMUTE = 170,
 	WEAPON_NAILGUN_TRAP = 171
 }
@@ -868,6 +868,7 @@ void ZR_PluginStart()
 	BetWar_PluginStart();
 	Dungeon_PluginStart();
 	IndexFather_PluginStart();
+	MagiaWingsOnPluginStart();
 	Format(WhatDifficultySetting_Internal, sizeof(WhatDifficultySetting_Internal), "%s", "No Difficulty Selected Yet");
 	Format(WhatDifficultySetting, sizeof(WhatDifficultySetting), "%s", "No Difficulty Selected Yet");
 	

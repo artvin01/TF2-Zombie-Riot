@@ -3519,6 +3519,50 @@ Names per stage:
 	Make the cfg.
 
 
+	//"NEW" NOTES:
+
+	MODELS - Reworked. Jesus this took too long.
+
+		{ 	"c_invasion_wrangler_laser"			"neon_red_solid"			"festive_lights_red"		}		//red
+		{ 	"c_invasion_wrangler_laser_blue"	"neon_blue_solid"			"festive_lights_blue"		}		//blue
+		{	"crystal_ball_glass"				"neon_green_solid"			"festive_lights_white"		}		//grn
+		{	"australium_container_glass"		"neon_yellow_solid"			"festive_lights_white"		}		//ylw
+
+		//these mats don't cause lag. yippi.
+
+	Quincy: 
+		some bug that I forgot about. something related to how it works its mana logic. 
+			when firing it somehow doesn't reset mana used correctly?
+			- Honestly, I should maybe scrap the whole "fancy mana bar" for it, and stuff? 
+				- maybe I should use a display mana system for it all.
+					- ask art if I can do that.
+
+		once bugs are fixed, I only need to then finish all the 9 other models this thing requires.
+		then its "finished", cause the extra paps are just stat bonuses basically. 
+		
+	Make a custom shield model.
+		will look a lot cooler then the base tf2 vac bubble
+		Oh also make it use a different/louder sound.
+
+	RUINA ALT WAVES.
+
+	Twirl:
+		1: alt mode:
+			Petal Shields. custom mdl, x float round her. if you damage the shield first, you don't deal dmg to twirl. if you damage twirl first, you don't deal dmg to the shield.
+		2:
+			Make Ionic Fracture have custom models for the projectiles to make it easier to see. and for alt twirl, make them connect to form beams that deal damage. slightly lower ionic fracture ion pillar damage. and give them a windup before actual dmg deal.
+	
+		Lines Add:
+			"Oh neat, your attacks now worth dodging!"
+	
+	Waves:
+		Make all npc's that called backwards walk, actually do it.
+		Make shields higher.
+		Don't touch healing.
+
+
+
+
 */
 void Lanius_Teleport_Effect(char[] type, float duration = 0.0, float start_point[3], float end_point[3])
 {
