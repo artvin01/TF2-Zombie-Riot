@@ -226,7 +226,7 @@ public void GrunwaldKnight_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 4.0;
+						damage *= 2.0;
 					}
 
 					
@@ -262,7 +262,7 @@ public void GrunwaldKnight_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 4.0;
+						damage *= 2.0;
 					}
 
 					

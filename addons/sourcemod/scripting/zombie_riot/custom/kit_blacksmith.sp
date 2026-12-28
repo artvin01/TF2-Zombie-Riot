@@ -119,6 +119,7 @@ void Blacksmith_Enable(int client, int weapon)
 {
 	if(i_CustomWeaponEquipLogic[weapon] == WEAPON_BLACKSMITH)
 	{
+		ObjShared_KitEquipDestroyUnique(client);
 		SmithLevel[client] = RoundFloat(Attributes_Get(weapon, 868, 0.0)) + 1;
 
 		if(SmithLevel[client] >= sizeof(MetalGain))

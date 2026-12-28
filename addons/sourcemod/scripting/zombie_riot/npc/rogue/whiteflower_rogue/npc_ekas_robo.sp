@@ -233,7 +233,7 @@ public void WFOuroborosEkas_ClotThink(int iNPC)
 					TR_GetEndPosition(vecHit, swingTrace);
 					float damage = 500.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damage *= 1.5;
+						damage *= 1.25;
 
 					
 					if(target > 0) 

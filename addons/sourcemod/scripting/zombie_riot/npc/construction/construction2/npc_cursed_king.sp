@@ -279,7 +279,7 @@ static void Clot_SelfDefense(CursedKing npc, float distance, float vecTarget[3],
 					float damage = 200.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 6.0;
+						damage *= 3.0;
 					}
 					npc.PlayMeleeHitSound();
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB);

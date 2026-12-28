@@ -378,7 +378,7 @@ void ApertureSentrySelfDefense(ApertureSentry npc, float gameTime, int target)
 				float damageDealt = 5.0;
 				damageDealt *= npc.m_flWaveScale;
 				if(ShouldNpcDealBonusDamage(traceTarget))
-					damageDealt *= 3.0;
+					damageDealt *= 2.0;
 				
 				SDKHooks_TakeDamage(traceTarget, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 			}
@@ -396,7 +396,7 @@ void ApertureSentrySelfDefense(ApertureSentry npc, float gameTime, int target)
 		float damageDealt = 30.0;
 		damageDealt *= npc.m_flWaveScale;
 		if (ShouldNpcDealBonusDamage(target))
-			damageDealt *= 3.0;
+			damageDealt *= 2.0;
 		
 		int rocket = npc.FireRocket(vecTargetPos, damageDealt, 450.0, "models/buildables/sentry3_rockets.mdl", .offset = 12.0, .inflictor = npc.index);
 		if (IsValidEntity(rocket))

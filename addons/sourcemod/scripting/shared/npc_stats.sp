@@ -28,11 +28,11 @@ bool b_NpcHasBeenAddedToZombiesLeft[MAXENTITIES];
 int Zombies_Currently_Still_Ongoing;
 int RaidBossActive = INVALID_ENT_REFERENCE;					//Is the raidboss alive, if yes, what entref is the raid?
 float Medival_Difficulty_Level = 0.0;
-bool b_ThisNpcIsImmuneToNuke[MAXENTITIES];
 int i_NpcOverrideAttacker[MAXENTITIES];
-bool b_thisNpcHasAnOutline[MAXENTITIES];
 
 #endif
+bool b_ThisNpcIsImmuneToNuke[MAXENTITIES];
+bool b_thisNpcHasAnOutline[MAXENTITIES];
 int i_KillsMade[MAXPLAYERS];
 int i_Backstabs[MAXPLAYERS];
 int i_Headshots[MAXPLAYERS];	
@@ -511,17 +511,6 @@ void NpcStats_OnMapEnd()
 	}
 }
 
-Handle DHookCreateEx(Handle gc, const char[] key, HookType hooktype, ReturnType returntype, ThisPointerType thistype, DHookCallback callback)
-{
-	int iOffset = GameConfGetOffset(gc, key);
-	if(iOffset == -1)
-	{
-		SetFailState("Failed to get offset of %s", key);
-		return null;
-	}
-	
-	return DHookCreate(iOffset, hooktype, returntype, thistype, callback);
-}
 #define NORMAL_NPC 0
 #define STATIONARY_NPC 1
 
@@ -714,7 +703,7 @@ methodmap CClotBody < CBaseCombatCharacter
 			locomotion.SetCallback(LocomotionCallback_IsEntityTraversable, IsEntityTraversable);
 			locomotion.SetCallback(LocomotionCallback_ClimbUpToLedge, TriesClimbingUpLedge);
 			npcstats.ZRHook_HandleAnimEvent(CBaseAnimating_HandleAnimEvent);
-			h_NpcSolidHookType[npc] = DHookRaw(g_hGetSolidMask, true, view_as<Address>(baseNPC.GetBody()));
+			SolidMaskBody_Register(npc, view_as<Address>(baseNPC.GetBody()));
 			SetEntProp(npc, Prop_Data, "m_bloodColor", -1); //Don't bleed
 		}
 		if(NpcTypeLogic == STATIONARY_NPC)
@@ -2035,6 +2024,10 @@ methodmap CClotBody < CBaseCombatCharacter
 		DwellerVanguard_SpeedBuff(this, speed_for_return);	
 #endif
 
+#if defined ZR
+		VoidedVanguard_SpeedBuff(this, speed_for_return);	
+#endif
+
 #if defined RPG
 		if(!b_thisNpcIsABoss[this.index] && !HasSpecificBuff(this.index, "Fluid Movement")) //Make sure that any slow debuffs dont affect these.
 		{
@@ -2120,14 +2113,23 @@ methodmap CClotBody < CBaseCombatCharacter
 		baseNPC.flAcceleration = (6000.0 * GetPercentageAdjust * f_NpcAdjustFriction[this.index]);
 		baseNPC.flFrictionSideways = (5.0 * GetPercentageAdjust * f_NpcAdjustFriction[this.index]);
 #endif
-		//in freeplay there should be a speed limit, otherwise they will just have infinite speed and youre screwed.
-		
+		/*
+			in freeplay there should be a speed limit,
+			mainly because enemy speed scales over time
+			(((though i doubt if this does still happen)))
+			but also because of freeplay buffs and such.
+			while the freeplay buffs fade away overtime,
+			some other enemies have speed buffs by default,
+			so by having a high enough cap, these speed buffs
+			do actually matter rather than just being
+			shadowed by the speed scaling.
+		*/
 
 #if defined ZR
 		if(Waves_InFreeplay())
 		{
-			if((this.m_flSpeed * GetPercentageAdjust) > 500.0)
-				return (500.0 * Zombie_DelayExtraSpeed());
+			if((this.m_flSpeed * GetPercentageAdjust) > 800.0)
+				return (800.0 * Zombie_DelayExtraSpeed());
 		}
 #endif
 		return (this.m_flSpeed * GetPercentageAdjust);
@@ -3896,7 +3898,7 @@ methodmap CClotBody < CBaseCombatCharacter
 
 			if(this.m_bPathing)
 			{
-				this.GetPathFollower().Update(this.GetBot());	
+				this.GetPathFollower().Update(this.GetBot());
 			}
 
 			this.GetBaseNPC().SetBodyMaxs(f3_AvoidOverrideMaxNorm[this.index]);
@@ -3991,7 +3993,9 @@ public void NPC_Base_InitGamedata()
 	PrepSDKCall_AddParameter(SDKType_Vector, SDKPass_ByRef, _, VENCODE_FLAG_COPYBACK);
 	if((g_hGetVectors = EndPrepSDKCall()) == INVALID_HANDLE) SetFailState("Failed to create Virtual Call for CBaseEntity::GetVectors!");
 
-	g_hGetSolidMask			= DHookCreateEx(gamedata, "IBody::GetSolidMask",	   HookType_Raw, ReturnType_Int,   ThisPointer_Address, IBody_GetSolidMask);
+	g_SolidMaskOffset = gamedata.GetOffset("IBody::GetSolidMask");
+	if(g_SolidMaskOffset < 0)
+		SetFailState("Missing IBody::GetSolidMask offset");
 
 
 //	g_iResolveOffset = gamedata.GetOffset("CBaseBoss::m_bResolvePlayerCollisions");
@@ -4138,6 +4142,8 @@ static void OnDestroy_Global(CClotBody body, int Type)
 			PrintToConsoleAll("Somehow Failed to unhook h_NpcSolidHookType");
 		}
 	}
+	h_NpcSolidHookType[body.index] = 0;
+	SolidMaskBody_Clear(body.index);
 	b_ThisWasAnNpc[body.index] = false;
 	b_NpcHasDied[body.index] = true;
 	b_StaticNPC[body.index] = false;
@@ -6204,10 +6210,33 @@ stock int IsSpaceOccupiedOnlyPlayers(const float pos[3], const float mins[3], co
 }
 
 bool NpcGotStuck = false;
+static int StuckCandidates[MAXPLAYERS];
+static int StuckCandidateCount;
+
 stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float mins[3], const float maxs[3],int entity=-1,int &ref=-1)
 {
 	NpcGotStuck = false;
-	TR_TraceHullFilter(pos, pos, mins, maxs, MASK_NPCSOLID, TraceRayHitPlayersOnly_Cleave, entity);
+	StuckCandidateCount = 0;
+	TR_EnumerateEntitiesHull(pos, pos, mins, maxs, PARTITION_SOLID_EDICTS, EnumeratePlayersOnly_Cleave, entity);
+	for(int i; i < StuckCandidateCount; i++)
+	{
+		int client = StuckCandidates[i];
+		if(client <= 0)
+			continue;
+		if(!IsPlayerStuckAgainstNpc(client, entity))
+			continue;
+
+		NpcGotStuck = true;
+		if(f_AntiStuckPhaseThroughFirstCheck[client] < GetGameTime() + 1.0)
+		{
+			f_AntiStuckPhaseThrough[client] = GetGameTime() + 1.0;
+			ApplyStatusEffect(client, client, "Intangible", 1.0);
+		}
+		if(f_AntiStuckPhaseThroughFirstCheck[client] < GetGameTime())
+		{
+			f_AntiStuckPhaseThroughFirstCheck[client] = GetGameTime() + 2.0;
+		}
+	}
 	//they got stuck, try to unstuck ONCE.
 	static float PosFiller[3];
 	static float MinsSave[3];
@@ -6222,30 +6251,30 @@ stock void IsSpaceOccupiedOnlyPlayers_Cleave(const float pos[3], const float min
 	}
 }
 //Should only try to collide with players.
-public bool TraceRayHitPlayersOnly_Cleave(int entity,int mask,any iExclude)
+public bool EnumeratePlayersOnly_Cleave(int entity, any iExclude)
 {
-	if(!TraceRayHitPlayersOnly(entity,mask,iExclude))
-	{
-		return false;
-	}
-	NpcGotStuck = true;
-	if(entity)
-	{
-		//first recorded instance of getting stuck after 2 seconds of nnot being stuck.
-		if(f_AntiStuckPhaseThroughFirstCheck[entity] < GetGameTime() + 1.0)
-		{
-			//if still stuck after 1 second...
-			f_AntiStuckPhaseThrough[entity] = GetGameTime() + 1.0;
-			ApplyStatusEffect(entity, entity, "Intangible", 1.0);
-			//give them 2 seconds to unstuck themselves
-		}
-		if(f_AntiStuckPhaseThroughFirstCheck[entity] < GetGameTime())
-		{
-			f_AntiStuckPhaseThroughFirstCheck[entity] = GetGameTime() + 2.0;
-		}
-	}
+	if(!IsValidEntity(entity))
+		return true;
 
-	return false;
+	if(!TraceRayHitPlayersOnly(entity, MASK_NPCSOLID, iExclude))
+		return true;
+
+	if(StuckCandidateCount < sizeof(StuckCandidates))
+		StuckCandidates[StuckCandidateCount++] = entity;
+
+	return true;
+}
+
+bool IsPlayerStuckAgainstNpc(int client, int npc)
+{
+	float pos[3], mins[3], maxs[3];
+	GetEntPropVector(client, Prop_Data, "m_vecAbsOrigin", pos);
+	GetEntPropVector(client, Prop_Data, "m_vecMins", mins);
+	GetEntPropVector(client, Prop_Data, "m_vecMaxs", maxs);
+	Handle trace = TR_ClipRayHullToEntityEx(pos, pos, mins, maxs, MASK_PLAYERSOLID, npc);
+	bool stuck = TR_StartSolid(trace) || TR_DidHit(trace);
+	delete trace;
+	return stuck;
 }
 
 public bool TraceRayHitPlayers(int entity,int mask,any data)
@@ -6533,6 +6562,7 @@ public void NpcBaseThink(int iNPC)
 			}
 			h_NpcCollissionHookType[iNPC] = 0;
 			h_NpcSolidHookType[iNPC] = 0;
+			SolidMaskBody_Clear(iNPC);
 			RemoveFromNpcPathList(npc);
 		}
 		SDKUnhook(iNPC, SDKHook_Think, NpcBaseThink);
@@ -6823,13 +6853,12 @@ public void NpcOutOfBounds(CClotBody npc, int iNPC)
 				hullcheckmaxs_Player = view_as<float>( { 24.0, 24.0, 82.0 } );
 				hullcheckmins_Player = view_as<float>( { -24.0, -24.0, 0.0 } );			
 			}
-			hullcheckmins_Player[0] += 2.0;
-			hullcheckmins_Player[1] += 2.0;
+			hullcheckmins_Player[0] -= 1.0;
+			hullcheckmins_Player[1] -= 1.0;
 
-			hullcheckmaxs_Player[0] -= 2.0;
-			hullcheckmaxs_Player[1] -= 2.0;
-			hullcheckmaxs_Player[2] -= 2.0;
-			//only if they are outright stuck inside them !!
+			hullcheckmaxs_Player[0] += 1.0;
+			hullcheckmaxs_Player[1] += 1.0;
+			hullcheckmaxs_Player[2] += 1.0;
 
 			//this unstucks all players that are inside npcs, instead of just one!
 			IsSpaceOccupiedOnlyPlayers_Cleave(flMyPos, hullcheckmins_Player, hullcheckmaxs_Player, iNPC);
@@ -7439,15 +7468,13 @@ bool Can_I_See_Enemy_Only(int attacker, int enemy, float pos_npc[3] = {0.0,0.0,0
 		WorldSpaceCenter(attacker, pos_npc);
 	if(enemy <= MaxClients)
 	{
+#if defined ZR
 		int vehicle = Vehicle_Driver(enemy);
 		if(vehicle != -1)
 		{
-#if defined ZR
 			enemy = Vehicle_Driver(enemy);
-#else
-			enemy = GetEntPropEnt(enemy, Prop_Data, "m_hPlayer");
-#endif
 		}
+#endif
 	}
 	WorldSpaceCenter(enemy, pos_enemy);
 
@@ -8114,10 +8141,93 @@ int GetSolidMask(int npc)
 	return Solidity;
 }
 
-public MRESReturn IBody_GetSolidMask(Address pThis, Handle hReturn, Handle hParams)			  
-{ 
-	int EntitySolidMask = view_as<int>(view_as<INextBotComponent>(pThis).GetBot().GetEntity());
-	DHookSetReturn(hReturn, GetSolidMask(EntitySolidMask)); 
+// One detour for CBaseNPC_Body::GetSolidMask. Per-instance virtual hooks
+// share a vtable and have proved unreliable as bodies are created/destroyed.
+// Keep the detour installed for the plugin lifetime; only ownership changes.
+static DynamicDetour g_SolidMaskDetour;
+static StringMap g_SolidMaskBodies;
+static Address g_SolidMaskBodyAddr[MAXENTITIES];
+static int g_SolidMaskBodyRef[MAXENTITIES];
+
+void SolidMaskBody_Register(int entity, Address addr)
+{
+	SolidMaskBody_Set(entity, addr);
+	if(g_SolidMaskDetour == null)
+	{
+		// ZR/CBaseNPC currently support 32-bit servers. Resolve the actual
+		// extension function through its verified IBody slot, without a
+		// platform-specific signature or modifying individual body vtables.
+		Address vtable = view_as<Address>(LoadFromAddress(addr, NumberType_Int32));
+		Address functionAddr = view_as<Address>(LoadFromAddress(vtable + view_as<Address>(g_SolidMaskOffset * 4), NumberType_Int32));
+		g_SolidMaskDetour = new DynamicDetour(functionAddr, CallConv_THISCALL, ReturnType_Int, ThisPointer_Address);
+		if(!g_SolidMaskDetour.Enable(Hook_Pre, IBody_GetSolidMask))
+			SetFailState("Failed to detour CBaseNPC_Body::GetSolidMask");
+	}
+
+	// Verify every new registration immediately, before it can move.
+	CClotBody npc = view_as<CClotBody>(entity);
+	int expected = GetSolidMask(entity);
+	int actual = npc.GetBaseNPC().GetBody().GetSolidMask();
+	if(actual != expected)
+		LogError("NPC collision mask registration failed: ent=%d ref=%d expected=%x actual=%x", entity, EntIndexToEntRef(entity), expected, actual);
+}
+
+static void SolidMaskBody_Key(Address addr, char[] key, int len)
+{
+	FormatEx(key, len, "%x", addr);
+}
+
+void SolidMaskBody_Set(int entity, Address addr)
+{
+	if(g_SolidMaskBodies == null)
+		g_SolidMaskBodies = new StringMap();
+
+	SolidMaskBody_Clear(entity);
+	char key[16];
+	SolidMaskBody_Key(addr, key, sizeof(key));
+	g_SolidMaskBodyRef[entity] = EntIndexToEntRef(entity);
+	g_SolidMaskBodies.SetValue(key, g_SolidMaskBodyRef[entity]);
+	g_SolidMaskBodyAddr[entity] = addr;
+}
+
+void SolidMaskBody_Clear(int entity)
+{
+	if(g_SolidMaskBodies == null || g_SolidMaskBodyAddr[entity] == Address_Null)
+		return;
+
+	char key[16];
+	SolidMaskBody_Key(g_SolidMaskBodyAddr[entity], key, sizeof(key));
+	int ref;
+	if(g_SolidMaskBodies.GetValue(key, ref) && ref == g_SolidMaskBodyRef[entity])
+		g_SolidMaskBodies.Remove(key);
+	g_SolidMaskBodyAddr[entity] = Address_Null;
+	g_SolidMaskBodyRef[entity] = INVALID_ENT_REFERENCE;
+}
+
+int SolidMaskBody_GetOwner(Address addr)
+{
+	if(g_SolidMaskBodies == null)
+		return -1;
+
+	char key[16];
+	SolidMaskBody_Key(addr, key, sizeof(key));
+	int ref;
+	if(!g_SolidMaskBodies.GetValue(key, ref))
+		return -1;
+
+	int entity = EntRefToEntIndex(ref);
+	if(entity <= 0 || g_SolidMaskBodyAddr[entity] != addr)
+		return -1;
+	return entity;
+}
+
+public MRESReturn IBody_GetSolidMask(Address pThis, Handle hReturn, Handle hParams)
+{
+	int entity = SolidMaskBody_GetOwner(pThis);
+	if(entity == -1)
+		return MRES_Ignored;
+
+	DHookSetReturn(hReturn, GetSolidMask(entity)); 
 	return MRES_Supercede; 
 }
 
@@ -8978,13 +9088,13 @@ public void NPCStats_SetFuncsToZero(int entity)
 public void SetDefaultValuesToZeroNPC(int entity)
 {
 	StatusEffectReset(entity, true);
+	b_ThisNpcIsImmuneToNuke[entity] = false;
 #if defined ZR
 	b_NpcHasBeenAddedToZombiesLeft[entity] = false;
 	i_SpawnProtectionEntity[entity] = -1; 
 	i_TeamGlow[entity] = -1;
 	i_NpcOverrideAttacker[entity] = 0;
 	b_thisNpcHasAnOutline[entity] = false;
-	b_ThisNpcIsImmuneToNuke[entity] = false;
 	f_AvoidObstacleNavTime[entity] = 0.0;
 	b_NameNoTranslation[entity] = false;
 #endif
@@ -10360,8 +10470,11 @@ stock void ResolvePlayerCollisions_Npc(int iNPC, float damage, bool CauseKnockba
 		hullcheckmaxs = view_as<float>( { 24.0, 24.0, 82.0 } );
 		hullcheckmins = view_as<float>( { -24.0, -24.0, 0.0 } );			
 	}
+	ScaleVector(hullcheckmaxs, 1.15);
+	ScaleVector(hullcheckmins, 1.15);
 	
-	static float flPosEnd[3];
+	
+	float flPosEnd[3];
 	flPosEnd = flMyPos;
 	ScaleVector(vel, 0.1);
 	AddVectors(flMyPos, vel, flPosEnd);
@@ -10420,8 +10533,14 @@ stock void ResolvePlayerCollisions_Npc_Internal(const float startpos[3],const fl
 
 public bool ResolvePlayerCollisionsTrace(int entity,int filterentity)
 {
+
 	if(IsValidEnemy(filterentity, entity, true, true)) //Must detect camo.
 	{
+		Handle trace = TR_ClipCurrentRayToEntityEx(MASK_ALL, entity);
+		bool didHit = TR_DidHit(trace);
+		delete trace;
+		if (!didHit)
+			return true;
 		//This will automatically take care of all the checks, very handy. force it to also target invul enemies.
 		for(int i=0; i < MAXENTITIES; i++)
 		{
@@ -10771,7 +10890,7 @@ public bool TraceEntityEnumerator_EnumerateTriggers_StairTrigger(int entity, int
 	char classname[32];
 	if(!GetEntityClassname(entity, classname, sizeof(classname)))
 		return true;
-
+		
 	if((!StrContains(classname, "trigger_multiple")))
 	{
 		char name[32];

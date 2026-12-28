@@ -128,7 +128,7 @@ methodmap GiantRegeneration < CClotBody
 	
 	public GiantRegeneration(float vecPos[3], float vecAng[3], int ally, const char[] data)
 	{
-		GiantRegeneration npc = view_as<GiantRegeneration>(CClotBody(vecPos, vecAng, "models/player/medic.mdl", "1.3", "5000", ally));
+		GiantRegeneration npc = view_as<GiantRegeneration>(CClotBody(vecPos, vecAng, "models/player/medic.mdl", "1.3", "5000", ally, .isGiant = true));
 		
 		i_NpcWeight[npc.index] = 1;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
@@ -380,7 +380,7 @@ public void GiantRegeneration_ClotThink(int iNPC)
 								{
 									float damage = 45.0;
 									if(ShouldNpcDealBonusDamage(target))
-										damage *= 5.0;
+										damage *= 2.5;
 
 									SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 

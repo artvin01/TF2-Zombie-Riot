@@ -279,7 +279,7 @@ void AlminaCombastiaSelfDefense(AlminaCombastia npc, float gameTime, int target,
 				{
 					float damageDealt = 80.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.5;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

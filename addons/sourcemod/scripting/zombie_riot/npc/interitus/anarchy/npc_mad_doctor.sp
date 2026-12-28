@@ -268,7 +268,7 @@ void AnarchyMadDoctorSelfDefense(AnarchyMadDoctor npc, float gameTime, int targe
 						}
 					}
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.5;
+						damageDealt *= 1.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

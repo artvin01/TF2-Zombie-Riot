@@ -318,7 +318,7 @@ static void ClotThink(int iNPC)
 						{
 							float damage = 1000.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damage *= 50.0;
+								damage *= 25.0;
 							
 							if(NpcStats_AlminaIsEnemyMarked(target))
 								damage *= 100.0;

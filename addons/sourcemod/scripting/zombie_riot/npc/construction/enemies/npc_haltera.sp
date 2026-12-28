@@ -307,7 +307,7 @@ void HalteraSelfDefense(Haltera npc, float gameTime, int target, float distance)
 				{
 					float damageDealt = 115.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 3.0;
 
 					if(npc.Anger)
 						damageDealt *= 0.5;

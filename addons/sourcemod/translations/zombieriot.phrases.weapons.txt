@@ -661,6 +661,12 @@
 		"ru"		"Дробовик Кэмпера"
 		"ko"		"캠퍼의 산탄총"
 	}
+	"Suction Trap"
+	{
+		"en"		"Suction Trap"
+		"es"		"Trampa de Succion"
+		"ko"		"흡입 함정"
+	}
 	"Builders Axe"
 	{
 		"en"		"Builders Axe"
@@ -1773,6 +1779,16 @@
 		"it"		"Tiratore accurato"
 		"ko"		"정확한 명사수"
 	}
+	"Skull Piercing Rounds"
+	{
+		"en"		"Skull Piercing Rounds"
+		"ko"		"두개골 관통 탄환"
+	}
+	"Skull Piercing Rounds Desc"
+	{
+		"en"		"-Headshots deal 25％ more damage\n-Snipers no longer flinch when scoping"
+		"ko"		"-헤드샷 피해량 +25％\n-저격소총 계열 무기로 조준할 때 조준선이 흔들리지 않습니다."
+	}
 	"Ammo Coat"
 	{
 		"en"		"Ammo Coat"
@@ -2037,6 +2053,11 @@
 		"chi"		"全套防暴装备"
 		"it"		"Set di equipaggiamento antisommossa"
 		"ko"		"진압 장비 세트"
+	}
+	"Grigori's Special Antidote"
+	{
+		"en"		"[SPECIAL] Grigori's Special Antidote"
+		"ko"		"[특별 상품] 그리고리의 특별한 항독제"
 	}
 	"Healthy Apple from Bob"
 	{
@@ -3649,6 +3670,11 @@
 		"ru"		"Жезл Призмы"
 		"ko"		"프리즘 완드"
 	}
+	"Dimension Ripper"
+	{
+		"en"		"Dimension Ripper"
+		"ko"		"차원 찢개"
+	}
 	"Wand of Osmosis"
 	{
 		"en"		"Wand of Osmosis"
@@ -4479,11 +4505,11 @@
 		"ru"		"Нестабильная Смесь"
 		"ko"		"불안정한 혼합물"
 	}
-	"Lead to Australium"
+	"Lead to Irlnaium"
 	{
-		"en"		"Lead to Australium"
+		"en"		"Lead to Irlnaium"
 		"ru"		"Путь к Австралию"
-		"ko"		"오스트레일륨의 손길"
+		"ko"		"에릴레나이움의 손길"
 	}
 	"Stronger Stimulant"
 	{
@@ -4497,11 +4523,11 @@
 		"ru"		"Преобразующий Тоник"
 		"ko"		"변형 강장제"
 	}
-	"Skin to Australium"
+	"Skin to Irlnaium"
 	{
-		"en"		"Skin to Australium"
+		"en"		"Skin to Irlnaium"
 		"ru"		"Кожа из Австралия"
-		"ko"		"오스트레일륨 코팅"
+		"ko"		"에릴레나이움 코팅"
 	}
 	"Permanent Brew"
 	{
@@ -5335,7 +5361,7 @@
 		"it" "Cervello incasinato di formaggio"
 		"ko" "난잡해진 치즈 뇌"
 	}
-	"Birdeye Ammo"
+	"Birdeye's Ammo"
 	{
 		"en" "Birdeye's Ammo"
 		"it" "Munizioni di Birdeye"
@@ -5546,6 +5572,7 @@
 		"en" "Zealot"
 		"ru"	"Фанатик"
 		"ko" "광전사"
+		"it"	"Zelota."
 	}
 	"Braced Pistol"
 	{
@@ -6022,7 +6049,183 @@
 		"en"    "Prescript Scythe"
 		"ko"	"낫으로... 누군가처럼 공간을 따라 베어내야 할 때는..."
 	}
-	
+	"Sentry Top Path"
+	{
+		"en"	"Sentry Top Path"
+		"ko"	"센트리 상단 트리"
+	}
+	"Sentry Middle Path"
+	{
+		"en"	"Sentry Middle Path"
+		"ko"	"센트리 중단 트리"
+	}
+	"Sentry Bottom Path"
+	{
+		"en"	"Sentry Bottom Path"
+		"ko"	"센트리 하단 트리"
+	}
+    "Mortar Top Path"
+	{
+		"en"	"Mortar Top Path"
+		"ko"	"박격포 상단 트리"
+	}
+	"Mortar Bottom Path"
+	{
+		"en"	"Mortar Bottom Path"
+		"ko"	"박격포 하단 트리"
+	}
+    "Railgun Top Path"
+	{
+		"en"	"Railgun Top Path"
+		"ko"	"레일건 상단 트리"
+	}
+	"Railgun Bottom Path"
+	{
+		"en"	"Railgun Bottom Path"
+		"ko"	"레일건 하단 트리"
+	}
+	"Path Blocked"
+	{
+		"en" "PATH BLOCKED"
+		"ko" "트리 사용 불가"
+	}
+	"Super Rockets"
+	{
+		"en" "Super Rockets"
+		"ko" "슈퍼 로켓"
+	}
+	"Rocket Shooter"
+	{
+		"en" "Rocket Shooter"
+		"ko" "로켓 사수"
+	}
+	"Explosive Bullets"
+	{
+		"en" "Explosive Bullets"
+		"ko" "폭발 탄두"
+	}
+	"High Caliber"
+	{
+		"en" "High Caliber"
+		"ko" "대구경"
+	}
+	"Overheater"
+	{
+		"en" "Overheater"
+		"ko" "과열 장치"
+	}
+	"Strong Shot"
+	{
+		"en" "Strong Shot"
+		"ko" "강격 탄환"
+	}
+	"Faster Machinery"
+	{
+		"en" "Faster Machinery"
+		"ko" "고속 기관"
+	}
+	"Mega Bullets"
+	{
+		"en" "Mega Bullets"
+		"ko" "특대 탄환"
+	}
+	"Speedy Bullets"
+	{
+		"en" "Speedy Bullets"
+		"ko" "고속 탄환"
+	}
+	"Better Sensors"
+	{
+		"en" "Better Sensors"
+		"ko" "개량형 센서"
+	}
+
+    "Bigger Bombs"
+    {
+        "en" "Bigger Bombs"
+		"ko" "대형 폭탄"
+    }
+    "Flaming Bombs"
+    {   
+        "en" "Flaming Bombs"
+		"ko" "발화성 폭탄"
+    }
+    "Napalm Bombs"
+    {
+        "en" "Napalm Bombs"
+		"ko" "네이팜 폭탄"
+    }
+    "Infernal Bombs"
+    {
+        "en" "Infernal Bombs"
+		"ko" "지옥불 폭탄"
+    }
+    "Quicker Bombs"
+    {
+        "en" "Quicker Bombs"
+		"ko" "고속 폭탄"
+    }
+    "Double Trouble"
+    {
+        "en" "Double Trouble"
+		"ko" "두 배의 골칫거리"
+    }
+    "Triple Trouble"
+    {
+        "en" "Triple Trouble"
+		"ko" "말썽꾸러기 셋"
+    }
+    "Precision Strike"
+    {
+        "en" "Precision Strike"
+		"ko" "정밀 타격"
+    }
+
+    "Wider Cannon"
+    {
+        "en" "Wider Cannon"
+		"ko" "확장형 포신"
+    }
+    "Electric Shock"
+    {
+        "en" "Electric Shock"
+		"ko" "전류 충격"
+    }
+    "Shockwave Infliction"
+    {
+        "en" "Shockwave Infliction"
+		"ko" "충격파의 고통"
+    }
+    "Electrical Rampage"
+    {
+        "en" "Electrical Rampage"
+		"ko" "전류성 광란"
+    }
+    "Extra Energy"
+    {
+        "en" "Extra Energy"
+		"ko" "추가 에너지"
+    }
+    "Concentrated Shot"
+    {
+        "en" "Concentrated Shot"
+		"ko" "집중 광선"
+    }
+    "Metal Powered Railgun"
+    {
+        "en" "Metal Powered Railgun"
+		"ko" "금속 동력 레일건"
+    }
+    "Anti-Raid Railgun"
+    {
+        "en" "Anti-Raid Railgun"
+		"ko" "대-레이드 레일건"
+    }
+    "/////////////" // believe me or not, this is necessary. don't translate it
+    {
+        "en" "/////////////"
+    }
+
 	"Bob's Sexy Gun"
 	{
 		"en"		"Bob's Sexy Gun"

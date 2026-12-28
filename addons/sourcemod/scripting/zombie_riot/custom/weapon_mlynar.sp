@@ -19,7 +19,6 @@ static bool b_MlynarResetStats[MAXPLAYERS];
 int i_MlynarMaxDamageGetFromSameEnemy[MAXENTITIES];
 static float f_MlynarHurtDuration[MAXPLAYERS];
 static float f_MlynarReflectCooldown[MAXPLAYERS][MAXENTITIES];
-static float f_AniSoundSpam[MAXPLAYERS+1]={0.0, ...};
 static int i_RefWeaponDelete[MAXPLAYERS];
 
 //This will be used to tone down damage over time/on kill
@@ -38,7 +37,6 @@ void Mlynar_Map_Precache() //Anything that needs to be precaced like sounds or s
 	Zero2(f_MlynarReflectCooldown);
 	Zero(f_MlynarAbilityActiveTime);
 	Zero(b_MlynarResetStats);
-	Zero(f_AniSoundSpam);
 	PrecacheSound("items/powerup_pickup_knockout.wav");
 	PrecacheSound("misc/ks_tier_04.wav");
 }

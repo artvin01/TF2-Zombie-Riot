@@ -291,7 +291,7 @@ void VoidHardCrustSelfDefense(VoidHardCrust npc, float gameTime, int target, flo
 				{
 					float damageDealt = 35.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.0;
+						damageDealt *= 1.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

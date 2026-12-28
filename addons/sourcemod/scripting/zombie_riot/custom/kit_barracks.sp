@@ -83,6 +83,7 @@ static int PlayerState(int client)
 }
 public void Enable_Barracks(int client, int weapon)
 {
+	ObjShared_KitEquipDestroyUnique(client);
 	DataPack pack = new DataPack();
 	if(h_Barrack_Timer[client] != null)
 	{

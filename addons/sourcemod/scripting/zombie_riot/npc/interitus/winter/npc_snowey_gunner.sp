@@ -285,7 +285,7 @@ int WinterSnoweyGunnerSelfDefense(WinterSnoweyGunner npc, float gameTime, int ta
 					{
 						float damageDealt = 20.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 2.5;
 
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

@@ -299,7 +299,7 @@ void ChildrenSelfDefense(Children npc, float gameTime, int target, float distanc
 				{
 					float damageDealt = 50.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					if(npc.b_Nightmare)

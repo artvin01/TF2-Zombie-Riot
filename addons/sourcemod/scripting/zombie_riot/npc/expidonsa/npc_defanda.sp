@@ -247,7 +247,7 @@ void DefandaSelfDefense(Defanda npc, float gameTime, int target, float distance)
 				{
 					float damageDealt = 40.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.0;
+						damageDealt *= 1.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

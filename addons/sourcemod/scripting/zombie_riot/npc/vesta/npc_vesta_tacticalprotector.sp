@@ -112,8 +112,6 @@ methodmap VestaProtector < CClotBody
 		int iActivity = npc.LookupActivity("ACT_MP_RUN_MELEE_ALLCLASS");
 		if(iActivity > 0) npc.StartActivity(iActivity);
 		
-		SetVariantInt(1);
-		AcceptEntityInput(npc.index, "SetBodyGroup");
 		npc.m_iBleedType = BLEEDTYPE_METAL;
 		npc.m_iStepNoiseType = STEPSOUND_GIANT;	
 		npc.m_iNpcStepVariation = STEPTYPE_ROBOT;
@@ -493,7 +491,7 @@ static int VestaProtectorAssaultMode(int iNPC, float gameTime, int target, float
 					{
 						float damageDealt = 85.0;
 						if(ShouldNpcDealBonusDamage(Hittarget))
-							damageDealt*=3.0;
+							damageDealt*=2.0;
 						SDKHooks_TakeDamage(Hittarget, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						
 						npc.PlayMeleeHitSound();

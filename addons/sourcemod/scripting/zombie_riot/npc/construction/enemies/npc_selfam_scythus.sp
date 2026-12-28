@@ -319,7 +319,7 @@ void SelfamScythusSelfDefense(SelfamScythus npc, float gameTime, int target, flo
 				{
 					float damageDealt = 80.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 3.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

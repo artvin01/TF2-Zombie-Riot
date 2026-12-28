@@ -61,7 +61,7 @@ public void Red_charge_ability(int client, int weapon, bool crit, int slot) // t
 		
 	//	ApplyTempAttrib(weapon, 852, 0.5, 5.0);
 		TF2_AddCondition(client, TFCond_Charging, 2.0, client);
-		f_RedBladeChargeDuration[client] = GetGameTime() + 2.0;
+		f_RedBladeChargeDuration[client] = GetGameTime() + 1.0;
 
 	}
 	else
@@ -137,24 +137,18 @@ void RedBladeHudShow(int client)
 	if(f_RedBladeChargeDuration[client] > GetGameTime())
 	{
 		/*
-		int ChargeEnemy = EntRefToEntIndex(i_RedBladeNpcToCharge[client]);
-		if(IsValidEnemy(client, ChargeEnemy, true))
-		{
-			if(TF2_IsPlayerInCondition(client, TFCond_Charging))
-			{
-				LookAtTarget(client, ChargeEnemy);
-			}
-		}
-		*/
 		if(!TF2_IsPlayerInCondition(client, TFCond_Charging))
 		{
 			f_RedBladeChargeDuration[client] = 0.0;
 		}
+		*/
 	}
 	else
 	{
-		TF2_RemoveCondition(client, TFCond_Charging);
-		f_RedBladeChargeDuration[client] = 0.0;
+		if(TF2_IsPlayerInCondition(client, TFCond_Charging))
+		{
+			f_RedBladeChargeDuration[client] = GetGameTime() + 0.2;
+		}
 	}
 	if(f_RedBladehuddelay[client] < GetGameTime())
 	{
@@ -168,13 +162,13 @@ void CheckRedBladeBelowHalfHealth(int client)
 	float flHealth = float(GetEntProp(client, Prop_Send, "m_iHealth"));
 	float flpercenthpfrommax = flHealth / SDKCall_GetMaxHealth(client);
 
-	if (flpercenthpfrommax <= 0.5 && !HALFORNO[client])
+	if (flpercenthpfrommax <= 0.66 && !HALFORNO[client])
 	{
 		EmitSoundToAll("ambient/cp_harbor/furnace_1_shot_02.wav", client, SNDCHAN_STATIC, 70, _, 0.35);
 		HALFORNO[client] = true;
 		MakeBladeBloddy(client, true);
 	}
-	if (flpercenthpfrommax <= 0.5)
+	if (flpercenthpfrommax <= 0.66)
 	{
 		PrintHintText(client,"Rage Activated");
 		
@@ -197,9 +191,13 @@ void CheckRedBladeBelowHalfHealth(int client)
 
 void WeaponRedBlade_OnTakeDamageNpc(int attacker,int victim, int damagetype,int weapon, float &damage)
 {
-	if(HALFORNO[attacker] && b_thisNpcIsARaid[victim])
+	if(HALFORNO[attacker])
 	{
-		damage *= 0.75;
+		damage *= 2.5;
+		if(b_thisNpcIsARaid[victim])
+		{
+			damage *= 0.9;
+		}
 	}
 	/*
 	if(!b_OverlordsFinalWish[attacker])

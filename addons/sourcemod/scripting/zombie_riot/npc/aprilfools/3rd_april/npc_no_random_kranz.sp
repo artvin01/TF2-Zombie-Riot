@@ -804,7 +804,7 @@ int NoRandomKranzSelfDefense(NoRandomKranz npc, float gameTime, int target, floa
 					{
 						float damageDealt = 100.0 * RaidModeScaling; //Extreme melee damage
 						if(ShouldNpcDealBonusDamage(target_hit))
-							damageDealt *= 20.0; //basically oneshots buildings or atleast deals heavy damage
+							damageDealt *= 4.0; //basically oneshots buildings or atleast deals heavy damage
 							
 							
 						SDKHooks_TakeDamage(target_hit, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);									
@@ -1119,7 +1119,7 @@ int KranzSniperSelfDefense(NoRandomKranz npc, float gameTime)
 			{
 				float damageDealt = 35.0 * RaidModeScaling;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 10.0;
+					damageDealt *= 3.0;
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 			} 

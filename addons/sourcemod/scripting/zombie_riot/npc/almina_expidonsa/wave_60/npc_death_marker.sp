@@ -261,7 +261,7 @@ void AlminaDeathMarkerSelfDefense(AlminaDeathMarker npc, float gameTime, int tar
 					float damageDealt = 75.0;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 2.5;
+						damageDealt *= 2.0;
 
 					int DamageType = DMG_CLUB;
 					if(!NpcStats_IsEnemySilenced(npc.index))

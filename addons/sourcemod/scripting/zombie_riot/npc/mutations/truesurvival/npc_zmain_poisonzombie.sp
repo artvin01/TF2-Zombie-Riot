@@ -368,7 +368,7 @@ void ZMainPoisonZombie_SelfDefense(ZMainPoisonZombie npc, float gameTime, int ta
 				{
 					float damageDealt = 50.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.5;
+						damageDealt *= 4.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

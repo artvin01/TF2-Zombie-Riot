@@ -335,8 +335,6 @@ void SphynxSelfDefense(Sphynx npc, float gameTime, int target, float distance)
 				if(IsValidEnemy(npc.index, target))
 				{
 					float damageDealt = 10.0;
-					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 1.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

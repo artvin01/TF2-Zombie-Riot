@@ -13,14 +13,12 @@ static int ShieldModel;
 static int ViewmodelRef[MAXPLAYERS] = {INVALID_ENT_REFERENCE, ...};
 static int WearableRef[MAXPLAYERS] = {INVALID_ENT_REFERENCE, ...};
 static int RIOT_EnemiesHit[MAX_TARGETS_HIT_RIOT];
-static float f_AniSoundSpam[MAXPLAYERS+1]={0.0, ...};
 static float f_AbiltiyCooldownHidden[MAXPLAYERS+1]={0.0, ...};
 
 #define SOUND_RIOTSHIELD_ACTIVATION "weapons/air_burster_explode1.wav"
 
 void Weapon_RiotShield_Map_Precache()
 {
-	Zero(f_AniSoundSpam);
 	Zero(f_AbiltiyCooldownHidden);
 	PrecacheSound(SOUND_RIOTSHIELD_ACTIVATION);
 	ShieldModel = PrecacheModel("models/player/items/sniper/knife_shield.mdl");

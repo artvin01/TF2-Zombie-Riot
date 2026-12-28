@@ -218,10 +218,10 @@ void BarbaricDealtaker_SelfDefense(BarbaricTeardown npc, float distance, float v
 					float damage = 60.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 3.0;
+						damage *= 2.0;
 						if(npc.m_iAttacksLeft > 0)
 						{
-							damage *= 6.0;
+							damage *= 4.0;
 						}
 					}
 					else

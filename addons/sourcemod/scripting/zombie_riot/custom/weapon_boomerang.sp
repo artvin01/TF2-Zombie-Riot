@@ -120,7 +120,7 @@ public void Weapon_Boomerang_Ability(int client, int weapon, bool crit, int slot
 			GlaiveLord_EraseEnemyAoe(client, weapon);
 			//artvin pls help with spinning glaives
 			EmitSoundToAll(BOOMERRANG_ABILITY_GLAIVE, client, SNDCHAN_AUTO, 80, _, 0.7, 105);
-			Ability_Apply_Cooldown(client, slot, 15.0);
+			Ability_Apply_Cooldown(client, slot, 12.0);
 		}
 		case 5: //Nightmare
 		{
@@ -198,7 +198,7 @@ public void Weapon_Boomerang_Touch(int entity, int target)
 		RemoveEntity(entity);
 		return;
 	}
-	 
+	
 			
 	//we dont want it to count allies as enemies so we temp set it to false.
 	b_NpcIsTeamkiller[entity] = false;
@@ -223,7 +223,19 @@ public void Weapon_Boomerang_Touch(int entity, int target)
 
 		float Dmg_Force[3]; CalculateDamageForce(vecForward, 10000.0, Dmg_Force);
 		
-		SDKHooks_TakeDamage(target, owner, owner, f_WandDamage[entity], DMG_BULLET, weapon, Dmg_Force, Entity_Position);	// 2048 is DMG_NOGIB?
+		float DamageDeal = f_WandDamage[entity];
+		//wierd math logic allows 0.8^0 to be 1
+		
+		DamageDeal *= Pow(0.8, float(Times_Damage_Got_Reduced[entity]));
+		if(HitsLeft[entity] == BOOMERRANG_RETURING)
+		{
+			if(!b_thisNpcIsARaid[target])
+				DamageDeal = 0.35 * f_WandDamage[entity];
+			else
+				DamageDeal = f_WandDamage[entity];
+		}
+
+		SDKHooks_TakeDamage(target, owner, owner, DamageDeal, DMG_BULLET, weapon, Dmg_Force, Entity_Position);	// 2048 is DMG_NOGIB?
 		if(HasSpecificBuff(entity, "Nightmareish Sawing"))
 		{
 			//lazy copy paste.
@@ -248,7 +260,7 @@ public void Weapon_Boomerang_Touch(int entity, int target)
 		Set_HitDetectionCooldown(entity, target, FAR_FUTURE, Boomerang);
 		if (Times_Damage_Got_Reduced[entity] < 5) //prob an ugly way to reduce damage but idk how else to do it :p
 		{
-			f_WandDamage[entity] *= 0.7;
+		//	f_WandDamage[entity] *= 0.8;
 			Times_Damage_Got_Reduced[entity] += 1;
 		}
 		if(HitsLeft[entity] != BOOMERRANG_RETURING)
@@ -379,7 +391,7 @@ static void BoomerRangThrow(int client, int weapon, char[] modelstringname = WOO
 	delay_hud[client] = 0.0;
 
 	if(extraability == 1)
-		damage *= 0.6;
+		damage *= 1.2;
 	if(extraability == 2)
 		damage *= 0.4;
 	float speed = 1600.0;
@@ -387,14 +399,14 @@ static void BoomerRangThrow(int client, int weapon, char[] modelstringname = WOO
 	speed *= Attributes_Get(weapon, 104, 1.0);
 
 	if(extraability == 1)
-		speed *= 0.4;
+		speed *= 0.65;
 	float time = 2500.0 / speed;
 	time *= 0.55;
 	time *= Attributes_Get(weapon, 101, 1.0);
 	time *= Attributes_Get(weapon, 102, 1.0);
 	float TimeReturnToplayer = time;
 	if(extraability == 1)
-		time *= 1.5;
+		time *= 2.5;
 
 	time *= 5.0;
 	float fAng[3];
@@ -498,7 +510,6 @@ public Action Timer_ReturnToOwner(Handle timer, any entid)
 		SetEntityRenderMode(Trail, RENDER_TRANSCOLOR);
 		SetEntityRenderColor(Trail, 255, 255, 255, 25);
 	}
-	f_WandDamage[entity] *= 0.35;
 	HitsLeft[entity] = BOOMERRANG_RETURING;
 	int owner = EntRefToEntIndex(i_WandOwner[entity]);
 	float ang[3];
@@ -532,7 +543,7 @@ public Action Timer_ActivateHoming(Handle timer, any entid)
 		Initiate_HomingProjectile(entity,
 		owner,
 			360.0,			// float lockonAngleMax,
-			20.0 * speed,				//float homingaSec,
+			40.0 * speed,				//float homingaSec,
 			true,				// bool LockOnlyOnce,
 			false,				// bool changeAngles,
 			fAng

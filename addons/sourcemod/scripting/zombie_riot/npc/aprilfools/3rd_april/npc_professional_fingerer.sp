@@ -374,7 +374,7 @@ int Professional_FingererSelfDefense(Professional_Fingerer npc, float gameTime)
 			{
 				float damageDealt = 500.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 10.5;
+					damageDealt *= 4.5;
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 			} 

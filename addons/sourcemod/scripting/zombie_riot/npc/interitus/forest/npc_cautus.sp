@@ -206,7 +206,7 @@ static void ClotThink(int iNPC)
 						{
 							float damage = 100.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damage *= 5.0;
+								damage *= 2.5;
 							
 							if(Rogue_Paradox_RedMoon() || (IsBehindAndFacingTarget(npc.index, target) && !NpcStats_IsEnemySilenced(npc.index)))
 							{

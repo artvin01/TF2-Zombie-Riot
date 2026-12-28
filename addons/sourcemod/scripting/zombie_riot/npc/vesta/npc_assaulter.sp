@@ -542,7 +542,7 @@ static int VestaAssaulterSelfDefense(VestaAssaulter npc, float gameTime, float d
 					{
 						float damageDealt = 5.5;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 1.85;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					}

@@ -302,7 +302,7 @@ int ApertureSpecialistSelfDefense(ApertureSpecialist npc, float gameTime, int ta
 						{
 							float damageDealt = 25.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 5.0;
+								damageDealt *= 3.0;
 
 							ApplyStatusEffect(npc.index, target, "Hypodermic Toxin Injection", 15.0);
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

@@ -400,7 +400,7 @@ methodmap TrueFusionWarrior < CClotBody
 		music.Volume = 1.6;
 		music.Custom = true;
 		strcopy(music.Name, sizeof(music.Name), "Investigation Goes Awry");
-		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 		Music_SetRaidMusic(music);
 		
 		npc.Anger = false;
@@ -980,7 +980,8 @@ public Action TrueFusionWarrior_OnTakeDamage(int victim, int &attacker, int &inf
 		{
 			b_ThisEntityIgnoredByOtherNpcsAggro[npc.index] = true; //Make allied npcs ignore him.
 
-			ReviveAll(true);
+			// never do ReviveAll within a damage hook
+			ReviveAll_Delayed(true);
 
 			b_angered_twice[npc.index] = true; //	>:(
 			RaidModeTime += 60.0;

@@ -568,8 +568,19 @@ public void OnPostThink(int client)
 			//standing ontop of raids now entirely debuffs you.
 			TF2_AddCondition(client, TFCond_LostFooting, 1.0);
 			TF2_AddCondition(client, TFCond_AirCurrent, 1.0);
-			float damageStand = 5.0;
-			NpcStuckZoneWarning(client, damageStand);
+			float damageTrigger = 5.0;
+			NpcStuckZoneWarning(client, damageTrigger, 0);	
+			if(damageTrigger > 1.0)
+			{
+				if(damageTrigger < 1000.0 && (i_CurrentEquippedPerk[client] & PERK_LOVER))
+				{
+					TeleportBackToLastSavePosition(client);
+				}
+				else
+				{
+					SDKHooks_TakeDamage(client, 0, 0, damageTrigger, DMG_OUTOFBOUNDS, -1,_,_,_,ZR_STAIR_ANTI_ABUSE_DAMAGE);
+				}
+			}
 		}
 	}
 #if defined ZR
@@ -644,7 +655,7 @@ public void OnPostThink(int client)
 				{
 					mana_regen[client] = 0.0;
 				}
-				if(HasSpecificBuff(client, "Dimensional Turbulence"))
+				if(HasSpecificBuff(client, "Dimensional Turbulence") && !OperaMute_WeaponHas(client))
 				{
 					Current_Mana[client] = 9999999;
 					mana_regen[client] = 9999999.9;
@@ -705,8 +716,19 @@ public void OnPostThink(int client)
 			//standing ontop of raids now entirely debuffs you.
 			TF2_AddCondition(client, TFCond_LostFooting, 1.0);
 			TF2_AddCondition(client, TFCond_AirCurrent, 1.0);
-			float damageStand = 5.0;
-			NpcStuckZoneWarning(client, damageStand);
+			float damageTrigger = 5.0;
+			NpcStuckZoneWarning(client, damageTrigger, 0);	
+			if(damageTrigger > 1.0)
+			{
+				if(damageTrigger < 1000.0 && (i_CurrentEquippedPerk[client] & PERK_LOVER))
+				{
+					TeleportBackToLastSavePosition(client);
+				}
+				else
+				{
+					SDKHooks_TakeDamage(client, 0, 0, damageTrigger, DMG_OUTOFBOUNDS, -1,_,_,_,ZR_STAIR_ANTI_ABUSE_DAMAGE);
+				}
+			}
 		}
 		//re using NPC value.
 		StatusEffect_TimerCallDo(client);
@@ -794,6 +816,13 @@ public void OnPostThink(int client)
 		if(weapon != -1)
 		{
 			attrib += Attributes_Get(weapon, 57, 0.0);
+			if(i_CurrentEquippedPerk[client] & PERK_ENERGY_DRINK || i_CurrentEquippedPerk[client] & PERK_ENERGY_DRINK_X)
+			{
+				if(TeutonType[client] == TEUTON_NONE)
+				{
+					Saga_ChargeReduction(client, weapon, 0.25, 5.0);
+				}
+			}
 		}
 		//Players should always have atleast 1 HP regen!
 		attrib += 1.0;
@@ -1007,28 +1036,55 @@ public void OnPostThink(int client)
 				
 				if(IsValidEntity(i_PlayerToCustomBuilding[client]))
 				{
-					cooldown_time = f_BuildingIsNotReady[client] - GameTime;
-						
-					if(had_An_ability)
+					if(i_NpcInternalId[EntRefToEntIndex(i_PlayerToCustomBuilding[client])] == IsMortarId() && Store_HasNamedItem(client, "Mortar Bottom Path") >= 2)
 					{
-						Format(buffer, sizeof(buffer), "| %s", buffer);
-					}	
-					if(cooldown_time < 0.0 || cooldown_time > 99999.9)
-					{
-						IsReady = true;
-						cooldown_time = 0.0;
-					}
-						
-					if(IsReady)
-					{
-						Format(buffer, sizeof(buffer), "[E] %s", buffer);
+						cooldown_time = Mortar_ReturnChargeCooldown(EntRefToEntIndex(i_PlayerToCustomBuilding[client])) - GameTime;
+						if(had_An_ability)
+						{
+							Format(buffer, sizeof(buffer), "| %s", buffer);
+						}
+						if((cooldown_time < 0.0 || cooldown_time > 99999.9) && Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])) >= Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])))
+						{
+							IsReady = true;
+							cooldown_time = 0.0;
+						}
+						if(IsReady)
+						{
+							Format(buffer, sizeof(buffer), "[E] (%d/%d) %s", Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), buffer);
+						}
+						else
+						{
+							Format(buffer, sizeof(buffer), "E (%d/%d) : %.1f %s", Mortar_GetCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), Mortar_GetMaxCharges(EntRefToEntIndex(i_PlayerToCustomBuilding[client])), cooldown_time, buffer);
+						}
+						IsReady = false;
+						had_An_ability = true;
 					}
 					else
 					{
-						Format(buffer, sizeof(buffer), "E : %.1f %s", cooldown_time, buffer);
+						cooldown_time = f_BuildingIsNotReady[client] - GameTime;
+						
+						if(had_An_ability)
+						{
+							Format(buffer, sizeof(buffer), "| %s", buffer);
+						}
+						if(cooldown_time < 0.0 || cooldown_time > 99999.9)
+						{
+							IsReady = true;
+							cooldown_time = 0.0;
+						}
+							
+						if(IsReady)
+						{
+							Format(buffer, sizeof(buffer), "[E] %s", buffer);
+						}
+						else
+						{
+							Format(buffer, sizeof(buffer), "E : %.1f %s", cooldown_time, buffer);
+						}
+						IsReady = false;
+						had_An_ability = true;
 					}
-					IsReady = false;
-					had_An_ability = true;
+                    
 				}
 				
 				if(Store_ActiveCanMulti(client))
@@ -1271,7 +1327,7 @@ public void OnPostThink(int client)
 						red = 0;
 						
 					if(blue < 0)
-						blue = 0;		
+						blue = 0;	
 				}
 				else
 				{
@@ -1308,11 +1364,12 @@ public void OnPostThink(int client)
 
 				}
 	#endif
-
 				bool InfMana = false;
-				if(HasSpecificBuff(client, "Dimensional Turbulence"))
+#if defined ZR
+				OperaMute_ManaHud(client,red, green, blue);
+				if(HasSpecificBuff(client, "Dimensional Turbulence") && !OperaMute_WeaponHas(client))
 					InfMana = true;
-
+#endif
 				if(!InfMana)
 				{
 					
@@ -1801,7 +1858,6 @@ public void OnPostThinkPost(int client)
 
 public void Player_OnTakeDamageAlivePost(int victim, int attacker, int inflictor, float damage, int damagetype, int weapon, const float damageForce[3], const float damagePosition[3], int damagecustom)
 {
-#if defined ZR
 	TakeDamage_EnableMVM();
 	//PrintToConsole(victim, "[ZR] THIS IS DEBUG! IGNORE! Player_OnTakeDamageAlivePost");
 	if(!(damagetype & (DMG_OUTOFBOUNDS|DMG_FALL)))
@@ -1817,6 +1873,7 @@ public void Player_OnTakeDamageAlivePost(int victim, int attacker, int inflictor
 		}
 	}
 	
+#if defined ZR
 	if((damagetype & DMG_OUTOFBOUNDS))
 	{
 		//the player has died to a stuckzone.
@@ -1825,10 +1882,11 @@ public void Player_OnTakeDamageAlivePost(int victim, int attacker, int inflictor
 			TeleportBackToLastSavePosition(victim);
 		}
 	}
+	ArmorDisplayClient(victim);
+#endif
 	RegainTf2Buffs(victim);
 
 	Player_OnTakeDamage_Equipped_Weapon_Logic_Post(victim);
-	ArmorDisplayClient(victim);
 	StatusEffect_OnTakeDamagePostVictim(victim, attacker, damage, damagetype);
 	StatusEffect_OnTakeDamagePostAttacker(victim, attacker, damage, damagetype);
 	if(inflictor > 0 && inflictor <= MaxClients)
@@ -1851,7 +1909,6 @@ public void Player_OnTakeDamageAlivePost(int victim, int attacker, int inflictor
 	i_HexCustomDamageTypes[victim] = 0;
 }
 
-#if defined ZR
 void RegainTf2Buffs(int victim)
 {
 //	if(i_WasInUber[victim])
@@ -1884,7 +1941,6 @@ void RegainTf2Buffs(int victim)
 	i_WasInJarate[victim] = 0.0;
 	i_WasInResPowerup[victim] = 0.0;
 }
-#endif
 
 static stock void Player_OnTakeDamage_Equipped_Weapon_Logic_Post(int victim)
 {
@@ -4003,8 +4059,10 @@ bool PlayersLeftAlive(int victim)
 
 bool RechargeManaPassively(int client)
 {
+#if defined ZR
 	if(b_AggreviatedSilence[client])
 		return true;
+#endif
 	
 	if(HasSpecificBuff(client, "Mana Recharge"))
 	{

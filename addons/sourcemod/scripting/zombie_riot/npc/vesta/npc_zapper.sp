@@ -257,7 +257,7 @@ static void VestaZapperSelfdefense(Vesta_Zapper npc, float gameTime, float dista
 					{
 						float damageDealt = 40.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt*=4.0;
+							damageDealt*=2.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						npc.PlayMeleeHitSound();
 						if(IsValidEnemy(npc.index, target))

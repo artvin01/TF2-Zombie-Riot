@@ -75,6 +75,7 @@ methodmap ObjectVillage < ObjectGeneric
 		npc.FuncCanBuild = ObjectGeneric_CanBuildSentry;
 		func_NPCThink[npc.index] = ClotThink;
 		func_NPCInteract[npc.index] = ClotInteract;
+		ExplainBuildingInChat(client, 3);
 
 		SetRotateByDefaultReturn(npc.index, 180.0);
 		i_PlayerToCustomBuilding[client] = EntIndexToEntRef(npc.index);
@@ -124,6 +125,8 @@ public Action Timer_VillageThink(Handle timer, int ref)
 			GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos1);
 		}
 	}
+	if(IsValidClient(owner) && TeutonType[owner] != TEUTON_NONE)
+		return entity == INVALID_ENT_REFERENCE ? Plugin_Stop : Plugin_Continue;
 
 	i_ExtraPlayerPoints[owner] += 2; //Static low point increase.
 	if(entity != INVALID_ENT_REFERENCE)
@@ -746,6 +749,17 @@ public int VillageUpgradeMenuH(Menu menu, MenuAction action, int client, int cho
 		}
 		case MenuAction_Select:
 		{
+			int SentryBuilding = EntRefToEntIndex(i_PlayerToCustomBuilding[client]);
+			if(IsValidEntity(SentryBuilding))
+			{
+				if(IsPlayerCarringOrMounted(client, SentryBuilding))
+				{
+					SPrintToChat(client, "%t", "Unmount To Upgrade");
+					ClientCommand(client, "playgamesound items/medshotno1.wav");
+					VillageUpgradeMenu(client, client);
+					return 0;
+				}
+			}
 			char num[16];
 			menu.GetItem(choice, num, sizeof(num));
 			

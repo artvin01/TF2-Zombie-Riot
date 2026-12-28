@@ -1362,7 +1362,7 @@ static void OmegaRaid_Weapon_Lines(OmegaRaid npc, int client)
 				switch(GetRandomInt(0,1))
 				{
 					case 0:
-						Format(Text_Lines, sizeof(Text_Lines), "Haven't had a foot massage in a while, thank you {gold}%N{default}.");
+						Format(Text_Lines, sizeof(Text_Lines), "Haven't had a foot massage in a while, thank you {gold}%N{default}.",client);
 					case 1:
 						Format(Text_Lines, sizeof(Text_Lines), "You ever tried Firewalking? This is nothing to me.");
 				}
@@ -1593,7 +1593,7 @@ static void OmegaRaid_Weapon_Lines(OmegaRaid npc, int client)
 					case 0:
 						Format(Text_Lines, sizeof(Text_Lines), "This is exactly what I mean. Magic is utter nonsense.");
 					case 1:
-						Format(Text_Lines, sizeof(Text_Lines), "I think I played a videogame before that allowed you to do the exact same thing, {gold}%N{default}. Forgot the name of it though.");
+						Format(Text_Lines, sizeof(Text_Lines), "I think I played a videogame before that allowed you to do the exact same thing, {gold}%N{default}. Forgot the name of it though.",client);
 				}
 			}
 			else

@@ -414,7 +414,7 @@ static int Vestan_HeadhunterSelfDefense(Vestan_Headhunter npc, float gameTime)
 				float damageDealt = 100.0;
 				int elementaldamage = 50;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.0;
+					damageDealt *= 2.5;
 				
 				if(IsValidClient(target))
 				{

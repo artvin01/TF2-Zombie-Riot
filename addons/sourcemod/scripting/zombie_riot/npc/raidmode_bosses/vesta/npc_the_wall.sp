@@ -508,7 +508,7 @@ methodmap Huscarls < CClotBody
 				music.Volume = 1.7;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Unstoppable Force");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 			}
 
@@ -1700,7 +1700,7 @@ static int Huscarls_Work(Huscarls npc, float gameTime, float VecSelfNpc[3], floa
 									PlayPOWERSound = true;
 								}
 								if(ShouldNpcDealBonusDamage(targetTrace))
-									damage *= 7.0;
+									damage *= 3.0;
 								KillFeed_SetKillIcon(npc.index, "apocofists");
 								SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);
 								bool Knocked = false;

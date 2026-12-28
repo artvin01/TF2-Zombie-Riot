@@ -830,7 +830,7 @@ static void Internal_ClotThink(int iNPC)
 								}
 								else if(ShouldNpcDealBonusDamage(target))
 								{
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 25.0*fl_kahml_main_melee_damage[npc.index] * DamageDoExtra, DMG_CLUB, -1, _, vecHit);
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 12.5*fl_kahml_main_melee_damage[npc.index] * DamageDoExtra, DMG_CLUB, -1, _, vecHit);
 								
 								}
 								else

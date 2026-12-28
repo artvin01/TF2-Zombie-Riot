@@ -642,14 +642,14 @@ public void XenoSpyMainBoss_ClotThink(int iNPC)
 								if(!ShouldNpcDealBonusDamage(target))
 									SDKHooks_TakeDamage(target, npc.index, npc.index, 180.0, DMG_CLUB, -1, _, vecHit);
 								else
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 3500.0, DMG_CLUB, -1, _, vecHit);	
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 1700.0, DMG_CLUB, -1, _, vecHit);	
 							}
 							else if(npc.Anger)
 							{
 								if(!ShouldNpcDealBonusDamage(target))
 									SDKHooks_TakeDamage(target, npc.index, npc.index, 200.0, DMG_CLUB, -1, _, vecHit);
 								else
-									SDKHooks_TakeDamage(target, npc.index, npc.index, 4750.0, DMG_CLUB, -1, _, vecHit);	
+									SDKHooks_TakeDamage(target, npc.index, npc.index, 2550.0, DMG_CLUB, -1, _, vecHit);	
 							}
 								
 							if(npc.m_iAttacksTillMegahit >= 3)

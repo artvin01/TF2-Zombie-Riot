@@ -254,7 +254,7 @@ static void ResourceCollectorSelfDefense(ResourceCollector npc, float gameTime, 
 					
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 						if(NpcStats_VestanCallToArms(npc.index))
 							damageDealt *= 2.0;
 					}

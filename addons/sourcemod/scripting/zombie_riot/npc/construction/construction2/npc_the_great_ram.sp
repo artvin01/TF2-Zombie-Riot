@@ -332,7 +332,7 @@ void TheGreatRamSelfDefense(TheGreatRam npc)
 							
 				float damage = 50.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damage *= 25.0;
+					damage *= 12.5;
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);								
 			}
 		}

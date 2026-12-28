@@ -964,6 +964,19 @@ public bool PassfilterGlobal(int ent1, int ent2, bool result)
 			}
 			return false;
 		}
+		//force collision with buildings
+		else if(i_IsABuilding[entity1] && entity2 <= MaxClients)
+		{
+			Function func = func_WandOnTouch[entity1];
+			if(func && func != INVALID_FUNCTION)
+			{
+				Call_StartFunction(null, func);
+				Call_PushCell(entity1);
+				Call_PushCell(entity2);
+				Call_Finish();
+				//todo: convert all on death and on take damage to this.
+			}
+		}
 #endif
 		if(Arena_Mode())
 		{
@@ -1085,7 +1098,7 @@ public bool PassfilterGlobal(int ent1, int ent2, bool result)
 		}
 		else if (b_Is_Player_Projectile_Through_Npc[entity1])
 		{
-			if(!b_NpcHasDied[entity2] && GetTeam(entity2) != GetTeam(entity2))
+			if(!b_NpcHasDied[entity2] && GetTeam(entity2) != GetTeam(entity1))
 			{
 				return false;
 			}
@@ -1437,7 +1450,9 @@ void DHook_HookClient(int client)
 
 	if(ForceRespawn)
 	{
+#if defined ZR
 		DHookEntity(g_DhookWantsLagCompensationOnEntity, false, client, _, Dhook_WantsLagCompensationOnEntity);
+#endif
 		ForceRespawnHook[client] = ForceRespawn.HookEntity(Hook_Pre, client, DHook_ForceRespawn);
 		
 #if defined ZR
@@ -1515,10 +1530,10 @@ public MRESReturn DHook_ForceRespawn(int client)
 	}
 #if defined ZR
 
-	if(!IsRespawning && !Arena_CanRespawn(client))
+	if(Arena_Mode() && !IsRespawning && !Arena_CanRespawn(client))
 		return MRES_Supercede;
 	
-	if(!IsRespawning && Dungeon_InRespawnTimer(client))
+	if(Dungeon_Mode() && !IsRespawning && Dungeon_InRespawnTimer(client))
 		return MRES_Supercede;
 
 	DoTutorialStep(client, false);
@@ -1769,6 +1784,7 @@ public MRESReturn OnHealingBoltImpactTeamPlayer(int healingBolt, Handle hParams)
 		
 		ApplyStatusEffect(owner, owner, 	"Healing Resolve", 5.0);
 		ApplyStatusEffect(owner, target, 	"Healing Resolve", 5.0);
+		ApplyStatusEffect(owner, target, 	"Healing Resolve Damage", 5.0);
 	}
 	else
 	{
@@ -1780,6 +1796,7 @@ public MRESReturn OnHealingBoltImpactTeamPlayer(int healingBolt, Handle hParams)
 			
 		ApplyStatusEffect(owner, owner, 	"Healing Resolve", 5.0);
 		ApplyStatusEffect(owner, target, 	"Healing Resolve", 5.0);
+		ApplyStatusEffect(owner, target, 	"Healing Resolve Damage", 5.0);
 	}
 
 	

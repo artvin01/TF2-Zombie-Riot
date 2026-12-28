@@ -271,7 +271,7 @@ void VoidedErasusSelfDefense(VoidedErasus npc, float gameTime, int target, float
 				{
 					float damageDealt = 120.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

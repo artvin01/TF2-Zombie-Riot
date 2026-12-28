@@ -273,7 +273,7 @@ public void ZombineSurvival_ClotThink(int iNPC)
 						{
 							float damageDealt = 50.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 5.5;
+								damageDealt *= 2.5;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

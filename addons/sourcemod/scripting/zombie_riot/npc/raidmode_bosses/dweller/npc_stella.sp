@@ -780,7 +780,7 @@ methodmap Stella < RuinaBaseNpc
 			music.Volume = 1.65;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Night life in Ruina");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);	
 		}
 
@@ -792,7 +792,7 @@ methodmap Stella < RuinaBaseNpc
 			music.Volume = 1.85;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Echos of the wrong war");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music);
 		}
 		

@@ -317,7 +317,7 @@ int Alminainqusitor_iidutasSelfDefense(Alminainqusitor_iidutas npc, float gameTi
 						{
 							float damageDealt = 35.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 6.5;
+								damageDealt *= 3.0;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

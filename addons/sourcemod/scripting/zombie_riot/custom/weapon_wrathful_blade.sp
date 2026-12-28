@@ -557,12 +557,7 @@ public Action Fury_Logic(Handle timelytimer, int id)
 		float pos[3];
 		WorldSpaceCenter(client, pos);
 
-		Explode_Logic_Custom(DMG, client, client, weapon, pos, Fury_BurnRadius[tier], Fury_BurnFalloff[tier], _, _, Fury_BurnMaxTargets[tier], true, 1.0, _, view_as<Function>(Fury_AOEHit));
-
-		for (int i = 0; i <= MaxClients; i++)
-		{
-			Fury_WasHitByAOE[i][client] = false;
-		}
+		Explode_Logic_Custom(DMG, client, client, weapon, pos, Fury_BurnRadius[tier], Fury_BurnFalloff[tier], _, _, Fury_BurnMaxTargets[tier], true, 1.0, view_as<Function>(Fury_AOEHitPost), view_as<Function>(Fury_AOEHit));
 
 		GetClientAbsOrigin(client, pos);
 		TE_SetupBeamRingPoint(pos, Fury_BurnRadius[tier] * 2.0, Fury_BurnRadius[tier] * 2.0 + 0.5, Beam_Laser, Beam_Glow, 0, 10, 0.11, 25.0, 2.0, {255, 120, 0, 250}, 10, 0);
@@ -636,6 +631,11 @@ public Action Wrath_Activate(Handle timer, int id)
 public void Fury_AOEHit(int attacker, int victim, float damage, int weapon)
 {
 	Fury_WasHitByAOE[victim][attacker] = true;
+}
+
+public void Fury_AOEHitPost(int attacker, int victim, float damage, int weapon)
+{
+	Fury_WasHitByAOE[victim][attacker] = false;
 }
 
 public Action Fury_HealingTimer(Handle timelytimer, int id)

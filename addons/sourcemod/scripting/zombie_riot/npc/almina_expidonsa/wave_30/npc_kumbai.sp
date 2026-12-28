@@ -310,7 +310,7 @@ int AlminaKumbaiSelfDefense(AlminaKumbai npc, float gameTime, int target, float 
 						{
 							float damageDealt = 24.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 5.0;
+								damageDealt *= 2.5;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

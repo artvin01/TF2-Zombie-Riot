@@ -264,7 +264,7 @@ void AnarchyBehemothSelfDefense(AnarchyBehemoth npc, float gameTime, int target,
 				{
 					float damageDealt = 180.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.5;
+						damageDealt *= 2.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

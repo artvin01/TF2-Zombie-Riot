@@ -244,7 +244,7 @@ static void VestanVanguardSelfDefense(VestanVanguard npc, float gameTime, float 
 					{
 						float damageDealt = 30.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt*=2.0;
+							damageDealt*= 2.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						npc.PlayMeleeHitSound();
 						if(IsValidEnemy(npc.index, target))

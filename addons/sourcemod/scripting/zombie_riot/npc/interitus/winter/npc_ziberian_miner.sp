@@ -276,7 +276,7 @@ void WinterZiberianMinerSelfDefense(WinterZiberianMiner npc, float gameTime, int
 						npc.m_iWearable6 = npc.EquipItem("head", "models/weapons/c_models/c_pickaxe/c_pickaxe_s2.mdl");
 					}
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 15.0;
+						damageDealt *= 7.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					

@@ -277,7 +277,7 @@ public void MedivalKnight_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 3.0;
+						damage *= 2.5;
 					}
 					
 					if(target > 0) 

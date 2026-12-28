@@ -302,7 +302,7 @@ void ApertureHalterSelfDefense(ApertureHalter npc, float gameTime, int target, f
 					float damageDealt = 100.0;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.5;
+						damageDealt *= 2.5;
 
 					int DamageType = DMG_CLUB;
 					

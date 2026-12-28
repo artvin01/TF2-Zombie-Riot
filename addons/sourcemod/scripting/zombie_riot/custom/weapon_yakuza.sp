@@ -722,9 +722,9 @@ public void Yakuza_M2Special(int client, int weapon, int slot)
 					}
 				}
 				
-				flMaxhealth *= 0.12;
+				flMaxhealth *= 0.1;
 				if(LastMann)
-					flMaxhealth *= 2.0;
+					flMaxhealth *= 1.25;
 					
 				HealEntityGlobal(client, client, flMaxhealth, 1.0, 0.0, HEAL_SELFHEAL);
 				FinishLagCompensation_Base_boss(.client = client);
@@ -1000,20 +1000,20 @@ void Yakuza_SelfTakeDamage(int victim, int &attacker, float &damage, int damaget
 	{
 		if(LastMann)
 		{
-			damage *= 0.75;
+			damage *= 0.9;
 		}
 		if(WeaponStyle[victim] == Style_Brawler)
-			damage *= 0.90;
+			damage *= 0.93;
 
 		if(WeaponStyle[victim] == Style_Dragon)
-			damage *= 0.8;
+			damage *= 0.85;
 
 		if(WeaponStyle[victim] == Style_Beast)
 		{
 			if(GetEntProp(weapon, Prop_Send, "m_iItemDefinitionIndex") == INDEX_BUILDINGHOLDING)
-				damage *= 0.7;
-			else
 				damage *= 0.8;
+			else
+				damage *= 0.85;
 		}
 
 		if((damagetype & DMG_TRUEDAMAGE) || attacker <= MaxClients)

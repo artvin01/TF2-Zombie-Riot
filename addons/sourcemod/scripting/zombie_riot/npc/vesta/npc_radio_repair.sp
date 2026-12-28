@@ -515,7 +515,7 @@ static int VestaRepair_Work(VestaRepair npc, float gameTime, float distance)
 						{
 							float damageDealt = 50.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt*=3.0;
+								damageDealt*=2.0;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 							npc.PlayMeleeHitSound();
 							if(!IsValidEnemy(npc.index, target))
@@ -554,6 +554,7 @@ static int VestaRepair_Work(VestaRepair npc, float gameTime, float distance)
 				
 				HealEntityGlobal(npc.index, npc.m_iTarget, 3000.0, 1.0);
 				ApplyStatusEffect(npc.index, npc.m_iTarget, "Defensive Backup", 1.1);
+				ApplyStatusEffect(npc.index, npc.m_iTarget, "Extreamly Defensive Backup", 1.1);
 				
 				float WorldSpaceVec[3]; WorldSpaceCenter(npc.m_iTarget, WorldSpaceVec);
 				

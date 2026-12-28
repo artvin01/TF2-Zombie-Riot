@@ -286,7 +286,7 @@ static void VestanIronShieldSelfdefense(VestanIronShield npc, float gameTime, fl
 						{
 							float damageDealt = 100.0;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt*=10.0;
+								damageDealt*=5.0;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						}
 						npc.PlayMeleeHitSound();
@@ -376,7 +376,7 @@ static void ThirdPunch_AoE(int entity, int victim, float damage, int weapon)
 	{
 		float damageDealt = 250.0;
 		if(ShouldNpcDealBonusDamage(victim))
-			damageDealt*=10.0;
+			damageDealt*=5.0;
 		SDKHooks_TakeDamage(victim, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 		if(!HasSpecificBuff(victim, "Solid Stance"))
 		{

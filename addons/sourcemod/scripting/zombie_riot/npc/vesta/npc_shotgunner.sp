@@ -264,7 +264,7 @@ static int VestanShotgunnerSelfDefense(VestanShotgunner npc, float gameTime, int
 					{
 						float damageDealt = 10.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 2.0;
 						if(NpcStats_VestanCallToArms(npc.index))
 							StartBleedingTimer(target, npc.index, 4.0, 4, -1, DMG_TRUEDAMAGE, 0);
 

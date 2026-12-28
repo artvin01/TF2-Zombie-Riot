@@ -196,8 +196,8 @@ methodmap MedivalEagleWarrior < CClotBody
 		npc.m_flAttackHappenswillhappen = false;
 		npc.m_fbRangedSpecialOn = false;
 		
-		npc.m_flMeleeArmor = 1.6; //They take MORE melee damage.
-		npc.m_flRangedArmor = 0.5;
+		npc.m_flMeleeArmor = 1.35; //They take MORE melee damage.
+		npc.m_flRangedArmor = 0.3;
 		
 		npc.m_iWearable1 = npc.EquipItem("weapon_bone", "models/workshop/weapons/c_models/c_xms_cold_shoulder/c_xms_cold_shoulder.mdl");
 		SetVariantString("3.0");
@@ -322,7 +322,7 @@ public void MedivalEagleWarrior_ClotThink(int iNPC)
 									if(!ShouldNpcDealBonusDamage(target))
 										SDKHooks_TakeDamage(target, npc.index, npc.index, 40.0, DMG_CLUB, -1, _, vecHit);
 									else
-										SDKHooks_TakeDamage(target, npc.index, npc.index, 65.0, DMG_CLUB, -1, _, vecHit);
+										SDKHooks_TakeDamage(target, npc.index, npc.index, 80.0, DMG_CLUB, -1, _, vecHit);
 									
 									// Hit particle
 									

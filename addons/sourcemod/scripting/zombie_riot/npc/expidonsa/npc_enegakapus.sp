@@ -267,7 +267,7 @@ void EnegaKapusSelfDefense(EnegaKapus npc, float gameTime, int target, float dis
 					{
 						float damageDealt = 7.5;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 1.5;
 
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

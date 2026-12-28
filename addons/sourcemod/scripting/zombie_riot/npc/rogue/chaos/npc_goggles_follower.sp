@@ -991,7 +991,7 @@ static void ClotFinalThink(int iNPC)
 					{
 						float damage = 5000.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damage *= 50.0;
+							damage *= 25.0;
 						
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB|DMG_PREVENT_PHYSICS_FORCE);

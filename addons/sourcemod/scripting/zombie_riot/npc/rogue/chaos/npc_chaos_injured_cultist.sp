@@ -414,7 +414,7 @@ void ChaosInjuredCultistSelfDefense(ChaosInjuredCultist npc, float gameTime, int
 				{
 					float damageDealt = 250.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 7.5;
+						damageDealt *= 3.5;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

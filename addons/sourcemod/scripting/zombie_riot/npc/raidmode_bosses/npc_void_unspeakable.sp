@@ -319,7 +319,7 @@ methodmap VoidUnspeakable < CClotBody
 				music.Volume = 1.35;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Center Of The Void");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 			}
 			
@@ -725,7 +725,9 @@ public Action VoidUnspeakable_OnTakeDamage(int victim, int &attacker, int &infli
 			npc.m_flDeathAnimation = GetGameTime(npc.index) + 45.0;
 			//emergency slay if it bricks somehow.
 			RequestFrames(KillNpc,3000, EntIndexToEntRef(npc.index));
-			ReviveAll(true);
+			
+			// never do ReviveAll within a damage hook
+			ReviveAll_Delayed(true);
 		}
 	}
 	

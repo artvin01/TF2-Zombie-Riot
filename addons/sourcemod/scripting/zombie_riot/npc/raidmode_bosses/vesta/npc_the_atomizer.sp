@@ -396,7 +396,7 @@ methodmap Atomizer < CClotBody
 			npc.m_iOverlordComboAttack = 0;
 			npc.m_flRangedSpecialDelay = GetGameTime(npc.index) + 15.0;
 			npc.m_flNextRangedSpecialAttackHappens = GetGameTime(npc.index) + 5.0;
-			npc.m_flNextRangedAttack = GetGameTime(npc.index) + 30.0;
+			npc.m_flNextRangedAttack = GetGameTime(npc.index) + 20.0;
 			npc.m_flAngerDelay = GetGameTime(npc.index) + 15.0;
 			npc.m_iMaxAmmo = 10+RoundToNearest(float(CountPlayersOnRed(2)) * 3.0);
 			if(npc.m_iMaxAmmo>45)
@@ -1715,7 +1715,7 @@ static int AtomizerSelfDefense(Atomizer npc, float gameTime, int target, float d
 								if(DrinkPOWERUP[npc.index])
 									damage*=1.25;
 								if(ShouldNpcDealBonusDamage(target))
-									damage *= 7.0;
+									damage *= 3.0;
 								KillFeed_SetKillIcon(npc.index, "atomizer");
 								SDKHooks_TakeDamage(targetTrace, npc.index, npc.index, damage * RaidModeScaling, DMG_CLUB, -1, _, vecHit);								
 								

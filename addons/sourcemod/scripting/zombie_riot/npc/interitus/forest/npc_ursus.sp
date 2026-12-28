@@ -194,7 +194,7 @@ static void ClotThink(int iNPC)
 					{
 						float damage = 75.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damage *= Rogue_Paradox_RedMoon() ? 30.0 : 1.5;
+							damage *= Rogue_Paradox_RedMoon() ? 15.0 : 1.5;
 
 						npc.PlayMeleeHitSound();
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB);

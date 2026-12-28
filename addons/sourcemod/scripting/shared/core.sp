@@ -83,6 +83,12 @@ enum
 	EDICT_RAID,
 	EDICT_EFFECT
 }
+#define FFADE_IN            0x0001        // Just here so we don't pass 0 into the function
+#define FFADE_OUT           0x0002        // Fade out (not in)
+#define FFADE_MODULATE      0x0004        // Modulate (don't blend)
+#define FFADE_STAYOUT       0x0008        // ignores the duration, stays faded out until new ScreenFade message received
+#define FFADE_PURGE         0x0010        // Purges all other fades, replacing them with this one´
+
 //maybe doing this will help lag, as there are no aim layers in zombies, they always look forwards no matter what.
 
 //edit: No, makes you miss more often.
@@ -296,7 +302,7 @@ enum
 	#define DEFAULT_UPDATE_DELAY_FLOAT 0.0151 //rpg needs a bigger delay.
 #endif
 
-#define DEFAULT_HURTDELAY 0.35 //Make it 0 for now
+#define DEFAULT_HURTDELAY 0.3 //Make it 0 for now
 
 
 
@@ -324,8 +330,8 @@ enum
 
 //I put these here so we can change them on fly if we need to, cus zombies can be really loud, or quiet.
 
-#define NORMAL_ZOMBIE_SOUNDLEVEL	 80
-#define NORMAL_ZOMBIE_VOLUME	 0.8
+#define NORMAL_ZOMBIE_SOUNDLEVEL	 85
+#define NORMAL_ZOMBIE_VOLUME	 0.95
 
 #define BOSS_ZOMBIE_SOUNDLEVEL	 90
 #define BOSS_ZOMBIE_VOLUME	 1.0
@@ -734,6 +740,7 @@ int OriginalWeapon_AmmoType[MAXENTITIES];
 #include "../standalone/nog_core.sp"
 #endif
 
+#include "vscript.sp"
 /*
 	Below Are Non-Shared Variables/Defines
 */
@@ -816,7 +823,7 @@ public void OnPluginStart()
 	100,
 	1,
 	1,
-	1,
+	600, //counts as metal too
 	1};
 #endif
 	
@@ -826,6 +833,7 @@ public void OnPluginStart()
 #endif
 	checkOS();
 	FileNetwork_PluginStart();
+	VScript_PluginStart();
 
 	RegServerCmd("zr_update_blocked_nav", OnReloadBlockNav, "Reload Nav Blocks");
 	RegAdminCmd("sm_play_viewmodel_anim", Command_PlayViewmodelAnim, ADMFLAG_ROOT, "Testing viewmodel animation manually");
@@ -926,8 +934,8 @@ public void OnLibraryAdded(const char[] name)
 #if defined ZR
 	FileNetwork_LibraryAdded(name);
 	SteamWorks_LibraryAdded(name);
-	VScript_LibraryAdded(name);
 #endif
+	VScript_LibraryAdded(name);
 }
 
 public void OnLibraryRemoved(const char[] name)
@@ -935,8 +943,8 @@ public void OnLibraryRemoved(const char[] name)
 #if defined ZR
 	FileNetwork_LibraryRemoved(name);
 	SteamWorks_LibraryRemoved(name);
-	VScript_LibraryRemoved(name);
 #endif
+	VScript_LibraryRemoved(name);
 }
 
 /*
@@ -1198,6 +1206,7 @@ public void OnMapStart()
 	Zero(f_StunExtraGametimeDuration);
 	CurrentGibCount = 0;
 	Zero(b_NetworkedCrouch);
+	Zero(f_AniSoundSpam);
 	
 #if defined VIEW_CHANGES
 	ViewChange_MapStart();
@@ -1318,6 +1327,7 @@ public void OnMapEnd()
 #if defined ZR
 	RemoveMVMLogicSafety();
 #endif
+	VScript_MapEnd();
 }
 
 public void OnConfigsExecuted()
@@ -1595,6 +1605,12 @@ public void OnClientPutInServer(int client)
 			We will abuse mvm bot spawn logic!
 			Only allow 2 bots!
 		*/	
+		// Don't let killfeed bots take the last free slot from humans.
+		if(GetClientCount(false) >= MaxClients)
+		{
+			KickClient(client);
+			return;
+		}
 		int botcount;
 		for(int clientloop = 1; clientloop <= MaxClients; clientloop++)
 		{
@@ -1800,6 +1816,7 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
 	}
 
 
+#if defined ZR
 	if(Arena_Mode() && dieingstate[client] != 0)
 	{
 		//not being able to use any abilities or attack in arena mode as its quite unfair
@@ -1813,7 +1830,6 @@ public Action OnPlayerRunCmd(int client, int &buttons, int &impulse, float vel[3
 	Instant community feedback that T is very bad.
 	using idk what other button to use.
 	*/
-#if defined ZR
 	if(impulse == 201)
 	{
 		bool BlockImpulse = false;
@@ -2313,6 +2329,9 @@ public void Update_Ammo(DataPack pack)
 		{
 			CurrentAmmo[client][i] = GetAmmo(client, i);
 		}
+		//save ammo
+		CurrentAmmo[client][3] = GetAmmo(client, 26);
+		SetAmmo(client, 3, CurrentAmmo[client][3]);
 	}
 	else
 	{
@@ -3257,6 +3276,7 @@ public void OnEntityDestroyed(int entity)
 	{
 		EntityKilled_HitDetectionCooldown(entity);
 		WeaponWeaponAdditionOnRemoved(entity);
+		func_WandOnTouch[entity] = INVALID_FUNCTION;
 		CurrentEntities--;
 
 		if(entity > MaxClients)
@@ -4005,7 +4025,7 @@ int TotalDowns()
 	if(ZR_Get_Modifier() == PREFIX_ONESTAND)
 		downsleft++;
 	
-	if(ZR_Get_Modifier() == OLD_TIMES || ZR_Get_Modifier() == NOSTALGICA)
+	if(ZR_Get_Modifier() == OLD_TIMES || ZR_Get_Modifier() == NOSTALGICA || NTReduceDowns())
 		downsleft--;
 	
 	downsleft += Dungeon_DownedBonus();

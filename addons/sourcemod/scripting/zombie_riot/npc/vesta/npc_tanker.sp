@@ -304,7 +304,7 @@ static int VestanTankerSelfDefense(VestanTanker npc, float gameTime, int target,
 					{
 						float damageDealt = 90.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 3.0;
+							damageDealt *= 2.0;
 
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 					}

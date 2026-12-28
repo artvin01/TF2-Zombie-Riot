@@ -388,7 +388,7 @@ void VoidSpeechlessSelfDefense(VoidSpeechless npc, float gameTime, int target, f
 					float damageDealt = 400.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damageDealt *= 10.0;
+						damageDealt *= 3.0;
 					}
 					float DamageDoExtra = MultiGlobalHealth;
 					if(DamageDoExtra != 1.0)

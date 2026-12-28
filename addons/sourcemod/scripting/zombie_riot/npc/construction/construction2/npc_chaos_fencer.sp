@@ -394,7 +394,7 @@ void ChaosFencerSelfDefense(ChaosFencer npc, float gameTime, int target, float d
 						damageDealt *= 2.0;
 					}
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 3.5;
+						damageDealt *= 2.3;
 					int PreviousArmor = 0;
 					if(IsValidClient(target))
 					{

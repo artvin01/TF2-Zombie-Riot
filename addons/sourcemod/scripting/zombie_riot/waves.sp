@@ -401,7 +401,12 @@ static void DoMultiScalingTest(int InPutPlayer, int InPutRebel, float OutPut[9])
 	playercount *= 0.88;
 	playercount *= GetScaledPlayerCountMulti(InPutPlayer);
 
+	if(Dungeon_Mode() || Rogue_Mode())
+		playercount *= GetScaledPlayerCountMulti(InPutPlayer, 0.125);
+
 	float multi = playercount / 4.0;
+
+	Rogue_Rift_MultiScale(multi);
 	
 	//raids or super bosses health
 	float TmpeMultiGlobalHighHealthBoss = playercount * 0.34;
@@ -997,7 +1002,8 @@ void Waves_SetupVote(KeyValues map, bool modifierOnly = false)
 
 			if(!autoSelect && !FileNetwork_Enabled())
 			{
-				for(int i; i < limit; i++)
+				// The configured cap can exceed the number of available wavesets.
+				for(int i; i < Voting.Length; i++)
 				{
 					Voting.GetArray(i, vote);
 					

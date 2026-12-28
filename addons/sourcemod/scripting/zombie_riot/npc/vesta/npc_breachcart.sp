@@ -278,7 +278,7 @@ static void VestaBreachcart_Work(VestaBreachcart npc, float gameTime, float dist
 				
 				npc.PlaSpawnBombCartSound();
 				npc.AddGesture("ACT_RIDER_CHEER");
-				float Cooldown = 5.0;
+				float Cooldown = 7.0;
 				if(NpcStats_VestanCallToArms(npc.index))
 					Cooldown *= 0.75;
 				npc.m_flBombCartSpawnTime = gameTime + Cooldown;
@@ -313,7 +313,7 @@ static void VestaBreachcart_Work(VestaBreachcart npc, float gameTime, float dist
 					{
 						float damageDealt = 20.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt*=7.5;
+							damageDealt*=3.5;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						npc.PlayMeleeHitSound();
 						ParticleEffectAt(vecHit, "drg_cow_explosion_sparkles_blue", 1.5);

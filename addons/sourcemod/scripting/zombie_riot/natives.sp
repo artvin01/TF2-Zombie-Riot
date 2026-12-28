@@ -284,9 +284,11 @@ public any Native_ZR_SetXpAndLevel(Handle plugin, int numParams)
 {
 	int client = GetNativeCell(1);
 	int XPSet = GetNativeCell(2);
-	Level[client] = 0; 
-	XP[client] = 0; 
-	//Reset!
-	GiveXP(client, XPSet, false, true);
+	if(XPSet < 0)
+		XPSet = 0;
+
+	XP[client] = XPSet;
+	Level[client] = XpToLevel(XPSet);
+	Native_ZR_OnGetXP(client, XPSet, 1);
 	return 0;
 }

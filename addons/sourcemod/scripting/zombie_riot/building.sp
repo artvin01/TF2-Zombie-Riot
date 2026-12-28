@@ -81,6 +81,17 @@ int GetCarryingObject(int client)
 {
 	return Player_BuildingBeingCarried[client] == 0 ? -1 : EntRefToEntIndex(Player_BuildingBeingCarried[client]);
 }
+
+bool IsPlayerCarringOrMounted(int client, int obj)
+{
+	if(EntRefToEntIndex(Building_Mounted[obj]) == client)
+		return true;
+	int Building = GetCarryingObject(client);
+	if(IsValidEntity(Building) && Building==obj && IsPlayerCarringObject(client))
+		return true;
+	return false;
+}
+
 bool BuildingIsBeingCarried(int buildingindx)
 {
 	if(IsValidEntity(Building_BuildingBeingCarried[buildingindx]))
@@ -918,6 +929,8 @@ void Building_ShowInteractionHud(int client, int entity)
 				}
 				else if(Object_ShowInteractHud(client, entity))
 				{
+					Mortar_SetUpgradeStatus(entity, client);
+					Railgun_SetUpgradeStatus(entity, client);
 					Hide_Hud = false;
 				}
 			}
@@ -2184,6 +2197,7 @@ void Barracks_UpdateEntityUpgrades(int entity, int client, bool firstbuild = fal
 	
 	if(!b_NpcHasDied[entity] && !i_IsABuilding[entity])
 	{
+		/*
 		int CurrentPlayerValue = RoundToNearest(Attributes_GetOnPlayer(client, Attrib_BuildingStatus_PreventAbuse));
 		int CurrentBarracksValue = RoundToNearest(Attributes_Get(entity, Attrib_BuildingStatus_PreventAbuse, 1.0));
 		if(CurrentBarracksValue > CurrentPlayerValue)
@@ -2195,6 +2209,7 @@ void Barracks_UpdateEntityUpgrades(int entity, int client, bool firstbuild = fal
 		}
 		//update value for the future
 		Attributes_Set(entity, Attrib_BuildingStatus_PreventAbuse, float(CurrentPlayerValue));
+		*/
 		float Attribute;
 		Attribute = Attributes_GetOnPlayer(client, Attrib_BarracksHealth, true, true);
 		if(f_FreeplayAlteredHealthOld_Barracks[entity] != Attribute)
@@ -2747,7 +2762,7 @@ void DeleteAndRefundBuilding(int client, int entity)
 		SetAmmo(client, Ammo_Metal, GetAmmo(client, Ammo_Metal) + MetalReturn);
 		CurrentAmmo[client][3] = GetAmmo(client, 3);
 	}
-
+	VestanAssaultVehicle_ResetObject(entity);
 	RemoveEntity(entity);
 }
 
@@ -2979,7 +2994,6 @@ public void ExplainBuildingInChat_Buy(int client)
 	ExplainBuildingInChat(client, 1);
 }
 
-
 void ExplainBuildingInChat(int client, int ExplainWhat)
 {
 	switch(ExplainWhat)
@@ -2991,6 +3005,10 @@ void ExplainBuildingInChat(int client, int ExplainWhat)
 		case 2:
 		{
 			Force_ExplainBuffToClient(client, "Barracks Building Explain", true);
+		}
+		case 3:
+		{
+			Force_ExplainBuffToClient(client, "Upgradeable Building Explain", true);
 		}
 	}
 }

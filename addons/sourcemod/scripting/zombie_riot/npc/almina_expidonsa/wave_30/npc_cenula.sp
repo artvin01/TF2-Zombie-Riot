@@ -394,7 +394,7 @@ int AlminaCenulaSelfDefense_Gun(AlminaCenula npc, float gameTime)
 			{
 				float damageDealt = 85.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.5;
+					damageDealt *= 3.5;
 				
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 			} 

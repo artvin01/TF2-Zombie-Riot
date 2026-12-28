@@ -285,7 +285,7 @@ methodmap RaidbossNemesis < CClotBody
 		music.Volume = 1.3;
 		music.Custom = true;
 		strcopy(music.Name, sizeof(music.Name), "Genesis of the void");
-		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+		strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 		Music_SetRaidMusic(music);
 
 		RaidModeScaling = 0.0;

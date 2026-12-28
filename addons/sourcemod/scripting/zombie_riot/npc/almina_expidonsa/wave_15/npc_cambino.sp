@@ -307,7 +307,7 @@ int AlminaCambinoSelfDefense(AlminaCambino npc, float gameTime, int target, floa
 						{
 							float damageDealt = 20.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 5.0;
+								damageDealt *= 2.5;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);

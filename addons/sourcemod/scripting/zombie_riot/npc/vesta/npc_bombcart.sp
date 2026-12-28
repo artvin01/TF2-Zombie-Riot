@@ -132,7 +132,7 @@ static void VestaBombcart_ClotThink(int iNPC)
 					{
 						float damageDealt = 50.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt*=6.0;
+							damageDealt*=3.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 						float startPosition[3];
 						GetEntPropVector(target, Prop_Data, "m_vecAbsOrigin", startPosition);

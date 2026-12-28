@@ -300,7 +300,7 @@ void EirasusSelfDefense(Eirasus npc, float gameTime, int target, float distance)
 				{
 					float damageDealt = 110.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 3.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

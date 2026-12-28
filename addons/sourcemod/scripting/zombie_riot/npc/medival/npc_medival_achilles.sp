@@ -285,7 +285,7 @@ public void MedivalAchilles_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 15.0;
+						damage *= 7.5;
 					}
 					npc.PlayMeleeHitSound();
 					if(target > 0)

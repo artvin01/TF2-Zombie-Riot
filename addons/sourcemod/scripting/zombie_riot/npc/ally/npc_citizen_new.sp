@@ -2055,6 +2055,9 @@ static void CitizenMenu(int client, int page = 0)
 					FormatEx(buffer, sizeof(buffer), "%t", "Set My Basepoint");
 					menu.AddItem("26", buffer, ITEMDRAW_DEFAULT);
 
+					FormatEx(buffer, sizeof(buffer), "%t", "Remove My Basepoint");
+					menu.AddItem("27", buffer, ITEMDRAW_DEFAULT);
+
 					FormatEx(buffer, sizeof(buffer), "%t (%i/%i)", "Build Barricade At Me",BuildingsSee, MaxBuildingsSee);
 					menu.AddItem("15", buffer, DontAllowBuilding ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT);
 
@@ -2199,6 +2202,13 @@ static int CitizenMenuH(Menu menu, MenuAction action, int client, int choice)
 				{
 					GetAbsOrigin(client, f3_NpcSavePos[npc.index]);
 					CPrintToChat(client, "%t","Saved Pos for Base");
+				}
+				case 27:
+				{
+					f3_NpcSavePos[npc.index][0] = 0.0;
+					f3_NpcSavePos[npc.index][1] = 0.0;
+					f3_NpcSavePos[npc.index][2] = 0.0;
+					CPrintToChat(client, "%t","Removed Basepoint");
 				}
 			}
 
@@ -3628,6 +3638,8 @@ public void Citizen_ClotThink(int iNPC)
 
 							ApplyStatusEffect(npc.index, npc.index, "Healing Resolve", 7.0);
 							ApplyStatusEffect(npc.index, ally, "Healing Resolve", 7.0);
+							ApplyStatusEffect(npc.index, npc.index, "Healing Resolve Damage", 7.0);
+							ApplyStatusEffect(npc.index, ally, "Healing Resolve Damage", 7.0);
 							
 							if(ally <= MaxClients)
 								ClientCommand(ally, "playgamesound items/smallmedkit1.wav");
@@ -5267,7 +5279,15 @@ int BuildingAmountRebel(int rebel, int buildingType, int &buildingmax)
 				ActiveLimit++;
 		} 
 		case 2:
+		{
+
 			ActiveLimit = ObjectBarricade_Buildings(rebel);
+			if(ActiveLimit > 4)
+			{
+				ActiveLimit = 4;
+			}
+		}
+			
 		case 3:
 			ActiveLimit = Object_SupportBuildings(rebel);
 	}

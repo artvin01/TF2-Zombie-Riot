@@ -356,9 +356,9 @@ void ApertureSuppressorSelfDefense(ApertureSuppressor npc, float gameTime, int t
 				{
 					float damageDealt = 75.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
-					if(npc.m_fbRangedSpecialOn)
 						damageDealt *= 2.0;
+					if(npc.m_fbRangedSpecialOn)
+						damageDealt *= 1.25;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

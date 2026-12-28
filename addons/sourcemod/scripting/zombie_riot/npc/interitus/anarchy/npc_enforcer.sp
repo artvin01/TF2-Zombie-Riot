@@ -380,7 +380,7 @@ int AnarchyEnforcerSelfDefense(AnarchyEnforcer npc, float gameTime)
 			{
 				float damageDealt = 150.0;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 5.5;
+					damageDealt *= 2.5;
 				
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 				StartBleedingTimer(target, npc.index,45.0, 5, -1, DMG_TRUEDAMAGE, 0);

@@ -44,6 +44,10 @@ void ConVar_PluginStart()
 	tf_scout_air_dash_count = ConVar_Add("tf_scout_air_dash_count", "0", false); 
 
 	ConVar_Add("tf_allow_player_use", "1"); //Allow use!
+	ConVar_Add("sv_wallbug", "1"); //Fixes that the tf2 update in late 2026 fixed pixel walking, BUT this broke npc collisions.
+	//this means you just randomly get stuck in them, this MUST be set to 1.
+	//zr will filter out wallbuggers itself anyways.
+	
 	ConVar_Add("tf_flamethrower_boxsize", "0.0", true, (FCVAR_NOTIFY | FCVAR_CHEAT)); //Flamethrower Particles are useless in ZR
 
 	ConVar_Add("sv_hudhint_sound", "0.0"); //Removes the wind sound when calling hint hunds

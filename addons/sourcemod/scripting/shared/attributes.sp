@@ -68,7 +68,8 @@ enum
 	Attrib_RegenElementalOutOfBattleScaling = 4061,
 	Attrib_MaxHpNerfForAbility = 4062,
 
-	Attrib_WeaponDedicated_1 = 4063	//I needed more then 122, 868
+	Attrib_WeaponDedicated_1 = 4063,	//I needed more then 122, 868
+	Attrib_Elemental_DmgBoost = 4064
 }
 
 StringMap WeaponAttributes[MAXENTITIES + 1];
@@ -272,7 +273,7 @@ stock void Attributes_SetMulti(int entity, int attrib, float amount)
 		if(entity <= MaxClients)
 			owner = entity;
 		else
-			owner = GetEntPropEnt(owner, Prop_Send, "m_hOwnerEntity");
+			owner = GetEntPropEnt(entity, Prop_Send, "m_hOwnerEntity");
 		if(owner > 0 && owner <= MaxClients)
 		{
 			SDKCall_SetSpeed(owner);

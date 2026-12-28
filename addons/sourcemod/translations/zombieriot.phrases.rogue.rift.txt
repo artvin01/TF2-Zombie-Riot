@@ -503,7 +503,7 @@
 	{
 		"en"	"Be a hitman of your dreams.\n{green}''Tactician'' weapons gain infinite accuracy, extra cash & speedbonus on a headshot {yellow}(up to a limit for cash gain up to a limit for cash gain) If the weapon cant headshot, same effects apply but weaker."
 		"it"	"{green}Se l'arma non può colpire alla testa, si applicano gli stessi effetti, ma più deboli."
-		"ko"	"나 자신이 히트맨이 되는거다.\n{green}''전술가'' 계열 무기의 정확도가 무한대가 되며, 헤드샷시 추가 자금, 속도 증진 획득. {yellow}(자금 획득 상한 O) 헤드샷 불가 무기라면 약화된 효과 적용."
+		"ko"	"나 자신이 히트맨이 되는거다.\n{green}''전술가'' 무기의 정확도가 무한대가 되며, 헤드샷시 추가 자금, 속도 증진 획득. {yellow}(자금 획득 상한 O) 헤드샷 불가 무기는 약화된 효과 적용."
 	}
 	"Hand of Spark"
 	{
@@ -515,7 +515,7 @@
 	{
 		"en"	"Patience is key. Plan ahead for the future.\n{green}''Hunter'' weapons gain +20％ damage every second, up to +500％ {yellow}(resets upon dealing damage, but doesnt activate till fully charged)"
 		"it"	"La pazienza è fondamentale.{green}Le armi da ''cacciatore'' guadagnano +20％ danni ogni secondo, fino a +500％ {yellow} (si ripristina quando si infliggono danni, ma non si attiva fino a quando non è completamente carica)"
-		"ko"	"인내심이 미래다. 미래를 위해 생각해라.\n{green}''헌터'' 계열 무기가 매 초마다 피해량이 +20％ 증가(최대 +500％, {yellow}피해를 입히면 초기화, 완전히 충전될 때까지는 발동되지 않음)"
+		"ko"	"인내심이 미래다. 미래를 위해 생각해라.\n{green}''헌터'' 계열 무기가 매 초마다 피해량이 +20％ 증가(최대 +500％, {yellow}피해를 입히면 초기화, 완전히 충전될 때까지는 발동 X)"
 	}
 	"Hand of Buckler"
 	{
@@ -2720,12 +2720,6 @@
 		"ko"	"수정을 공허석으로 변환하는 구조물입니다."
 	}
 
-	"Omega and Vhxis Title"
-	{
-		"en"	"You spot two people in the distance that appear to be eerily familiar to you, they seem to be fighting off a massive horde of W.F soldiers.\nThey don't seem to be having trouble, but maybe we could help them regardless?"
-		"it"	"Scorgete in lontananza due persone che vi sembrano stranamente familiari, che sembrano combattere contro un'enorme orda di soldati W.F. Non sembrano avere problemi, ma forse potremmo aiutarli comunque?"
-		"ko"	"저 멀리에서 대량의 W.F. 병사들과 싸우고 있는... 당신의 눈에 낯익은 두 인물이 보인다.\n딱히 힘들어하는 것처럼 보이진 않지만, 그래도 도와주면 좋지 않을까?"
-	}
 	"Omega's Assistance"
 	{
 		"en"	"Omega's Assistance"

@@ -148,7 +148,7 @@ public void Herald3_ClotThink(int iNPC)
 						if(target > 0)
 						{
 							if(ShouldNpcDealBonusDamage(target))
-								attack *= 15.0;
+								attack *= 7.0;
 							
 							KillFeed_SetKillIcon(npc.index, "warrior_spirit");
 							

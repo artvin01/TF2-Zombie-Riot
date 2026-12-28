@@ -430,7 +430,7 @@ void SniponeerInitiateLaserAttack_DamagePart(DataPack pack)
 
 			
 			if(ShouldNpcDealBonusDamage(victim))
-				damage *= 3.0;
+				damage *= 2.0;
 
 			SDKHooks_TakeDamage(victim, entity, entity, damage, DMG_PLASMA, -1, NULL_VECTOR, playerPos);	// 2048 is DMG_NOGIB?
 				

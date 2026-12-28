@@ -428,7 +428,7 @@ methodmap RaidbossBobTheFirst < CClotBody
 			music.Volume = 1.99;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Irln Last Stand against the Sea Intro");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music, true);
 
 		
@@ -494,7 +494,7 @@ public void RaidbossBobTheFirst_ClotThink(int iNPC)
 			music.Volume = 1.85;
 			music.Custom = true;
 			strcopy(music.Name, sizeof(music.Name), "Irln Last Stand against the Sea");
-			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+			strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 			Music_SetRaidMusic(music, false);
 		}
 	}	

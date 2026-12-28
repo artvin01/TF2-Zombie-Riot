@@ -551,7 +551,7 @@ static int GasleaderSelfDefense(Gasleader npc, float gameTime, float distance)
 							if(NpcStats_VestanCallToArms(npc.index))
 								ElementalDamage *= 2;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt*=10.0;
+								damageDealt*=5.0;
 							if(npc.m_iOverlordComboAttack <= 2)
 							{
 								npc.m_iOverlordComboAttack++;
@@ -673,7 +673,7 @@ static int GasleaderSelfDefense(Gasleader npc, float gameTime, float distance)
 					{
 						float damageDealt = 80.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 10.0;
+							damageDealt *= 5.0;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 						if(IsValidEnemy(npc.index, target))
 						{

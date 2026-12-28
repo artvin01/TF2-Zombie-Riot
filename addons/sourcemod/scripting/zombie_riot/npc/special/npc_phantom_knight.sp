@@ -335,7 +335,7 @@ public void PhantomKnight_ClotThink(int iNPC)
 						}
 						else
 						{
-							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 4.0 * npc.m_flWaveScale, DMG_CLUB);	
+							SDKHooks_TakeDamage(target, npc.index, npc.index, damage * 2.0 * npc.m_flWaveScale, DMG_CLUB);	
 						}
 					}
 				}

@@ -318,7 +318,7 @@ int AlmagestProxima_SelfDefense(AlmagestProxima npc, float distance, float vecTa
 					float damage = 400.0;
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 6.0;
+						damage *= 2.5;
 					}
 					if(StatusEffects_PikemanDebuffMaxStacks(target))
 					{

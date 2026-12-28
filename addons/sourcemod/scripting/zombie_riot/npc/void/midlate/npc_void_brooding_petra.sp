@@ -310,7 +310,7 @@ void VoidBroodingPetraSelfDefense(VoidBroodingPetra npc, float gameTime, int tar
 				{
 					float damageDealt = 250.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.0;
+						damageDealt *= 5.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);

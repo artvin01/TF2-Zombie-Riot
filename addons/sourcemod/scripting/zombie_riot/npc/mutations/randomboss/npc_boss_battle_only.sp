@@ -248,9 +248,9 @@ void BossBattleSummonRaidboss(int bosssummonbase)
 		case 8:
 		{
 			PluginName = "npc_the_messenger";	
-			Format(CharData, sizeof(CharData), "%s%s",CharData, "wave_20");
+			Format(CharData, sizeof(CharData), "%s%s",CharData, "wave_40");
 			
-			enemy.ExtraDamage *= 0.9;
+			enemy.ExtraDamage *= 0.8;
 			enemy.Health = RoundToNearest(float(enemy.Health) * 1.35); 
 		}
 		case 9:

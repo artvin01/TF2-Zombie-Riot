@@ -266,7 +266,7 @@ void AlminaRanka_SSelfDefense(AlminaRanka_S npc, float gameTime, int target, flo
 				{
 					float damageDealt = 125.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 4.0;
+						damageDealt *= 2.0;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 

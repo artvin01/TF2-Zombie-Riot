@@ -434,7 +434,7 @@ methodmap ChaosKahmlstein < CClotBody
 					music.Volume = 1.2;
 					music.Custom = true;
 					strcopy(music.Name, sizeof(music.Name), "Chaos Reigns");
-					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 					Music_SetRaidMusic(music);
 				}
 				else
@@ -668,7 +668,7 @@ public void ChaosKahmlstein_ClotThink(int iNPC)
 				music.Volume = 1.65;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Chaos Reigns");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 				for(int client=1; client<=MaxClients; client++)
 				{
@@ -686,7 +686,7 @@ public void ChaosKahmlstein_ClotThink(int iNPC)
 				music.Volume = 1.2;
 				music.Custom = true;
 				strcopy(music.Name, sizeof(music.Name), "Chaos Reigns");
-				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+				strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 				Music_SetRaidMusic(music);
 				i_khamlCutscene = 0;
 			}
@@ -706,7 +706,7 @@ public void ChaosKahmlstein_ClotThink(int iNPC)
 					music.Volume = 1.2;
 					music.Custom = true;
 					strcopy(music.Name, sizeof(music.Name), "Chaos Reigns");
-					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 					Music_SetRaidMusic(music, false);
 					i_khamlCutscene = 12;
 					NPCTalkMessage(npc.index, "{crimson}YOU{default}. Come closer and face me......{crimson}or are you too scared?");
@@ -865,7 +865,7 @@ public void ChaosKahmlstein_ClotThink(int iNPC)
 					music.Volume = 1.2;
 					music.Custom = true;
 					strcopy(music.Name, sizeof(music.Name), "Chaos Reigns");
-					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard");
+					strcopy(music.Artist, sizeof(music.Artist), "Grandpa Bard {crimson}(ZR Original)");
 					Music_SetRaidMusic(music);
 				}
 			}
@@ -1356,7 +1356,10 @@ public Action ChaosKahmlstein_OnTakeDamage(int victim, int &attacker, int &infli
 			damage = 0.0;
 			RaidModeTime += 60.0;
 			f_TalkDelayCheck = GetGameTime() + 0.0;
-			ReviveAll(true);
+			
+			// never do ReviveAll within a damage hook
+			ReviveAll_Delayed(true);
+			
 			NPCTalkMessage(npc.index, "Ughhh... My head");
 			Music_SetRaidMusicSimple("vo/null.mp3", 60, false, 0.5);
 			return Plugin_Handled;

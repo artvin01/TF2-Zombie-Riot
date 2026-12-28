@@ -393,7 +393,7 @@ public void AgentJones_ClotThink(int iNPC)
 						{
 							float damage = 70.0;
 							if(ShouldNpcDealBonusDamage(target))
-							damage *= 15.0;
+								damage *= 7.5;
 							if(target > 0) 
 							{
 								SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);

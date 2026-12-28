@@ -6,7 +6,7 @@
 
 #define SECURITY_MODEL "models/player/heavy.mdl"
 #define SECURITY_FAKE_MODEL "models/bots/heavy/bot_heavy.mdl"
-#define SECURITY_INFECTION_RANGE 300.0
+#define SECURITY_INFECTION_RANGE 350.0
 #define SECURITY_ENRAGE_THRESHOLD 0.5 
 
 static const char g_DeathSounds[][] =
@@ -58,7 +58,7 @@ void XenoLabSecurity_OnMapStart_NPC()
 	strcopy(data.Plugin, sizeof(data.Plugin), "npc_xeno_lab_security");
 	strcopy(data.Icon, sizeof(data.Icon), "heavy_champ_vac_blast");
 	data.IconCustom = true;
-	data.Flags = MVM_CLASS_FLAG_NORMAL|MVM_CLASS_FLAG_MINIBOSS;
+	data.Flags = MVM_CLASS_FLAG_MINIBOSS;
 	data.Category = Type_Xeno;  // Xeno category for super boss
 	data.Func = ClotSummon;
 	data.Precache = ClotPrecache;
@@ -138,10 +138,10 @@ methodmap XenoLabSecurity < CClotBody
 	
 	public XenoLabSecurity(float vecPos[3], float vecAng[3], int ally, const char[] data)
 	{
-		XenoLabSecurity npc = view_as<XenoLabSecurity>(CClotBody(vecPos, vecAng, SECURITY_MODEL, "1.75", "125000", ally, false, true));
+		XenoLabSecurity npc = view_as<XenoLabSecurity>(CClotBody(vecPos, vecAng, SECURITY_MODEL, "1.70", "125000", ally, false, true));
 		// 125000 HP - Super boss tier
 		
-		i_NpcWeight[npc.index] = 6; 
+		i_NpcWeight[npc.index] = 5; 
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
 		
 		int iActivity = npc.LookupActivity("ACT_MP_RUN_MELEE");
@@ -155,8 +155,27 @@ methodmap XenoLabSecurity < CClotBody
 		func_NPCDeath[npc.index] = XenoLabSecurity_NPCDeath;
 		func_NPCOnTakeDamage[npc.index] = XenoLabSecurity_OnTakeDamage;
 		func_NPCThink[npc.index] = XenoLabSecurity_ClotThink;
+		if (npc.m_bIsLabVersion && npc.Anger) 
+		{
+			fl_TotalArmor[npc.index] = 0.8;
+			npc.m_flSpeed = 290.0;
+		}
+		else if (npc.m_bIsLabVersion)
+		{
+			fl_TotalArmor[npc.index] = 0.9;
+			npc.m_flSpeed = 250.0;
+		}
+		else if (npc.Anger)
+		{
+			fl_TotalArmor[npc.index] = 0.85;
+			npc.m_flSpeed = 270.0;
+		}
+		else
+		{
+			fl_TotalArmor[npc.index] = 0.9;
+			npc.m_flSpeed = 230.0;
+		}
 		
-		npc.m_flSpeed = 220.0;
 		npc.m_flGetClosestTargetTime = 0.0;
 		npc.m_flNextMeleeAttack = 0.0;
 		npc.m_flAttackHappens = 0.0;
@@ -170,7 +189,7 @@ methodmap XenoLabSecurity < CClotBody
 		npc.m_iOverlordComboAttack = 0;
 		
 		// Infection ability timer
-		npc.m_flNextRangedSpecialAttack = GetGameTime(npc.index) + 12.0;
+		npc.m_flNextRangedSpecialAttack = GetGameTime(npc.index) + 10.0;
 		
 		if(!IsValidEntity(RaidBossActive))
 		{
@@ -227,13 +246,13 @@ static void Frame_AnnounceSpawn(int ref)
 	XenoLabSecurity npc = view_as<XenoLabSecurity>(entity);
 	if (npc.m_bIsLabVersion)
 	{
-		CPrintToChatAll("{red}[XENO LAB SECURITY PROTOCOL ACTIVATED]");
-		NPCTalkMessage(npc.index, "INTRUDERS DETECTED. INITIATING CONTAINMENT PROCEDURES.");
+		CPrintToChatAll("{green}[XENO LAB SECURITY PROTOCOL ACTIVATED]");
+		NPCTalkMessage(npc.index, "INTRUDERS DETECTED. Initiating containment procedures.");
 	}
 	else
 	{
-		CPrintToChatAll("{red}[XENO SECURITY UNIT DEPLOYED]");
-		NPCTalkMessage(npc.index, "Target acquired. Commencing elimination protocol.");
+		CPrintToChatAll("{green}[XENO SECURITY DEPLOYED]");
+		NPCTalkMessage(npc.index, "Target acquired. Commencing infection protocol.");
 	}
 }
 
@@ -244,7 +263,7 @@ static void NPCTalkMessage(int iNPC, const char[] message)
 	XenoLabSecurity npc = view_as<XenoLabSecurity>(iNPC);
 	if (npc.m_bIsLabVersion)
 	{
-		color = "crimson";
+		color = "green";
 	}
 	else
 	{
@@ -370,7 +389,7 @@ void Security_InfectionProtocol(XenoLabSecurity npc, float gameTime)
 	pack.WriteFloat(range);
 	
 	// next infection time based on lab version enrage state
-	float cooldown = (npc.m_bIsLabVersion && npc.Anger) ? 8.0 : 12.0;
+	float cooldown = (npc.m_bIsLabVersion && npc.Anger) ? 7.5 : 10.0;
 	npc.m_flNextRangedSpecialAttack = gameTime + activationDelay + cooldown;
 }
 
@@ -386,7 +405,27 @@ public Action Timer_SecurityInfectionBlast(Handle timer, DataPack pack)
 	
 	XenoLabSecurity npc = view_as<XenoLabSecurity>(entity);
 	
-	npc.m_flSpeed = (npc.m_bIsLabVersion && npc.Anger) ? 280.0 : 220.0;
+	if (npc.m_bIsLabVersion && npc.Anger) 
+	{
+		fl_TotalArmor[npc.index] = 0.75;
+		npc.m_flSpeed = 290.0;
+	}
+	else if (npc.m_bIsLabVersion)
+	{
+		fl_TotalArmor[npc.index] = 0.9;
+		npc.m_flSpeed = 250.0;
+	}
+	else if (npc.Anger)
+	{
+		fl_TotalArmor[npc.index] = 0.8;
+		npc.m_flSpeed = 270.0;
+	}
+	else
+	{
+		fl_TotalArmor[npc.index] = 0.9;
+		npc.m_flSpeed = 230.0;
+	}
+
 	npc.m_bisWalking = true;
 	int iActivity = npc.LookupActivity("ACT_MP_RUN_MELEE");
 	if(iActivity > 0) npc.StartActivity(iActivity);
@@ -396,7 +435,7 @@ public Action Timer_SecurityInfectionBlast(Handle timer, DataPack pack)
 	GetEntPropVector(entity, Prop_Data, "m_vecAbsOrigin", pos);
 	pos[2] += 10.0;
 	
-	float damage = (npc.m_bIsLabVersion && npc.Anger) ? 500.0 : 350.0;
+	float damage = (npc.m_bIsLabVersion && npc.Anger) ? 750.0 : 500.0;
 	Explode_Logic_Custom(damage, entity, entity, -1, pos, range, _, _, true, _, _, 1.0, Security_InfectionHit);
 	
 	int particle = ParticleEffectAt(pos, "green_wof_sparks", 2.0);
@@ -405,27 +444,67 @@ public Action Timer_SecurityInfectionBlast(Handle timer, DataPack pack)
 	TeleportEntity(particle, NULL_VECTOR, ang, NULL_VECTOR);
 	
 	EmitSoundToAll("weapons/cow_mangler_explode.wav", 0, SNDCHAN_AUTO, SNDLEVEL_NORMAL, SND_NOFLAGS, SNDVOL_NORMAL, SNDPITCH_NORMAL, -1, pos);
-	
+
 	if(npc.m_bIsLabVersion)
 	{
 		if(npc.Anger)
 		{
-			CPrintToChatAll("{crimson}Xeno Lab Security{default}: ENHANCED PROTOCOLS ACTIVE. MAXIMUM CONTAINMENT.");
+			switch(GetRandomInt(1, 2))
+			{
+				case 1:
+				{
+					CPrintToChatAll("{green}Xeno Lab Security{default}: Enhanced protocols actived. Maximum containment.");
+				}
+				case 2:
+				{
+					CPrintToChatAll("{green}Xeno Lab Security{default}: Infection potency maximized. Blasting non Xenos.");
+				}
+			}
 		}
 		else
 		{
-			CPrintToChatAll("{crimson}Xeno Lab Security{default}: INFECTION PROTOCOL DEPLOYED.");
+			switch(GetRandomInt(1, 2))
+			{
+				case 1:
+				{
+					CPrintToChatAll("{green}Xeno Lab Security{default}: Infection protocol deployed.");
+				}
+				case 2:
+				{
+					CPrintToChatAll("{green}Xeno Lab Security{default}: Area denial protocol deployed.");
+				}
+			}
 		}
 	}
 	else
 	{
 		if(npc.Anger)
 		{
-			CPrintToChatAll("{green}Xeno Security{default}: Enhanced combat mode engaged.");
+			switch(GetRandomInt(1, 2))
+			{
+				case 1:
+				{
+					CPrintToChatAll("{green}Xeno Security{default}: Enhanced combat mode engaged.");
+				}
+				case 2:
+				{
+					CPrintToChatAll("{green}Xeno Security{default}: Enhanced infection mode engaged.");
+				}
+			}
 		}
 		else
 		{
-			CPrintToChatAll("{green}Xeno Security{default}: Area denial protocol active.");
+			switch(GetRandomInt(1, 2))
+			{
+				case 1:
+				{
+					CPrintToChatAll("{green}Xeno Security{default}: Area denial protocol active.");
+				}
+				case 2:
+				{
+					CPrintToChatAll("{green}Xeno Security{default}: Infection protocol active.");
+				}
+			}
 		}
 	}
 	
@@ -449,13 +528,13 @@ void Security_InfectionHit(int entity, int victim, float damage, int weapon)
 		}
 		else
 		{
-			ShowHudText(victim, -1, "XENO SECURITY UNIT HAS INFECTED YOU!");
+			ShowHudText(victim, -1, "XENO SECURITY HAS INFECTED YOU!");
 		}
 		ClientCommand(victim, "playgamesound items/powerup_pickup_plague_infected.wav");
 		
 		// stronger infection in enraged mode aka lab version only
 		int tickCount = (npc.m_bIsLabVersion && npc.Anger) ? 15 : 10;
-		float tickDamage = (npc.m_bIsLabVersion && npc.Anger) ? 80.0 : 60.0;
+		float tickDamage = (npc.m_bIsLabVersion && npc.Anger) ? 115.0 : 100.0;
 		
 		StartBleedingTimer(victim, entity, tickDamage, tickCount, -1, DMG_SLASH, 0, 1);
 		
@@ -492,7 +571,7 @@ void Security_SelfDefense(XenoLabSecurity npc, float gameTime, int target, float
 						damageDealt *= 1.5;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 					
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					npc.PlayMeleeHitSound();
@@ -573,7 +652,14 @@ void Security_EnterEnrageMode(XenoLabSecurity npc)
 	SetEntityRenderColor(npc.m_iWearable3, 255, 0, 0, 255);
 	SetEntityRenderColor(npc.m_iWearable4, 255, 0, 0, 255);
 	
-	npc.m_flSpeed = 280.0;
+	if (npc.m_bIsLabVersion && npc.Anger)
+	{
+	    npc.m_flSpeed = 290.0;
+	}
+	else
+	{
+	    npc.m_flSpeed = 270.0;
+	}
 	
 	float pos[3];
 	GetEntPropVector(npc.index, Prop_Data, "m_vecAbsOrigin", pos);
@@ -585,7 +671,7 @@ void Security_EnterEnrageMode(XenoLabSecurity npc)
 	npc.PlayAngerSound();
 	
 	CPrintToChatAll("{red}[CRITICAL WARNING]");
-	CPrintToChatAll("{crimson}Xeno Lab Security{default}: DAMAGE THRESHOLD EXCEEDED. ACTIVATING EMERGENCY PROTOCOLS.");
+	CPrintToChatAll("{green}Xeno Lab Security{default}: Damage threshold exceeded. Activating emergency protocols.");
 	CPrintToChatAll("{crimson}Xeno Lab Security{default}: ALL SAFETY LIMITERS REMOVED.");
 	
 	EmitSoundToAll("weapons/physcannon/energy_bounce2.wav", npc.index, _, 90, _, 0.8);
@@ -614,12 +700,12 @@ public void XenoLabSecurity_NPCDeath(int entity)
 	
 	if(npc.m_bIsLabVersion)
 	{
-		NPCTalkMessage(npc.index, "CRITICAL SYSTEM FAILURE... CONTAINMENT... BREACH...");
-		CPrintToChatAll("{green}[CONTAINMENT BREACH - SECURITY SYSTEMS OFFLINE]");
+		NPCTalkMessage(npc.index, "CRITIcal systEM FAILUre... CONTAINment... breach...");
+		CPrintToChatAll("{green}[CONTAINMENT BREACH - SECURITY SYSTEMS DESTROYED]");
 	}
 	else
 	{
 		NPCTalkMessage(npc.index, "Termination failed.... report.. status.. {green}relay complete.");
-		CPrintToChatAll("{green}[SECURITY UNIT DESTROYED]");
+		CPrintToChatAll("{green}[SECURITY SYSTEMS OFFLINE]");
 	}
 }

@@ -958,7 +958,7 @@ static int VestaBirdeyeAssaultMode(VestaBirdeye npc, float gameTime, int target,
 					{
 						float damageDealt = 195.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 5.0;
+							damageDealt *= 2.5;
 						if(b_TheGoons)
 							damageDealt *= 0.33;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
@@ -1038,7 +1038,7 @@ static int VestaBirdeyeAssaultMode(VestaBirdeye npc, float gameTime, int target,
 					{
 						float damageDealt = 60.0;
 						if(ShouldNpcDealBonusDamage(target))
-							damageDealt *= 4.0;
+							damageDealt *= 2.5;
 						SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
 						// Killed target
 						if(!IsValidEnemy(npc.index, target))

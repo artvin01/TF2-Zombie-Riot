@@ -468,7 +468,7 @@ static void LanteanNPC_SimulateTouch(int iNPC, int target)
 	float Origin[3]; GetAbsOrigin(npc.index, Origin);
 
 	if(ShouldNpcDealBonusDamage(target))
-		damage *=0.2;
+		damage *=0.1;
 		
 	SDKHooks_TakeDamage(target, attacker, attacker, damage, DMG_PLASMA, _, _, Origin);
 }

@@ -394,7 +394,7 @@ int RefragmentedWinterSniperSelfDefense(RefragmentedWinterSniper npc, float game
 				float damageDealt = 60.0;
 				damageDealt *= RaidModeScaling;
 				if(ShouldNpcDealBonusDamage(target))
-					damageDealt *= 10.0;
+					damageDealt *= 4.0;
 
 				SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, ThrowPos[npc.index]);
 				

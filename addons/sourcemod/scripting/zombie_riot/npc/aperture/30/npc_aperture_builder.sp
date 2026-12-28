@@ -799,7 +799,7 @@ void ApertureBuilderSelfDefense(ApertureBuilder npc, float gameTime, int target,
 						// get out of my FUCKING way
 						if (ShouldNpcDealBonusDamage(target))
 						{
-							damageDealt *= 35.0;
+							damageDealt *= 12.5;
 						}
 						else
 						{

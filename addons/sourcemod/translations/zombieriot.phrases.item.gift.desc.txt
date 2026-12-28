@@ -908,12 +908,6 @@
 		"en"		"-Deals high melee damage and knockback\n-The lower hp, the more stats"
 		"ko"		"-높은 근접 피해량과 넉백 보유\n-체력이 감소할 수록 능력치 증가"
 	}
-	"Basic Bones Desc"
-	{
-		"en"		"Weakest of the spook master gang."
-		"it"		"Il più debole della banda dei maestri del terrore."
-		"ko"		"스푸크마스터 무리 중에서 가장 약해빠진 존재입니다."
-	}
 	"Mecha Engineer Desc"
 	{
 		"en"		"-Deals high Building damages"
@@ -2254,10 +2248,6 @@
 	}
 	"Xeno Ouroboros Ekas Desc"
 	{
-		"en"	"-Buffs all enemies on the field massively\n-If last alive (or any of itself left only), it gains 5x speed, 2x res.\n-On death, summons the W.F. piloteer"
-	}
-	"Xeno Ouroboros Ekas Desc"
-	{
 		"en"	"-Buffs all enemies on the field massively\n-If last alive (or any of itself left only), it gains 5x speed, 2x res."
 		"it"	"Buffs tutti i nemici sul campo in modo massiccio, se è l'ultimo in vita, guadagna 5x velocità, 2x res."
 		"ko"	"-전장 위에 있는 모든 적에게 매우 강력한 버프를 부여합니다.\n-만약 이 적이 혼자, 혹은 이 적 계열만이 남았다면, 이 적의 속도가 5배 증가하고 저항력이 2배로 증가합니다."
@@ -2423,6 +2413,16 @@
 		"en"	"Prepare for aboslute hell!\nEnemies have a chance to obtain prefixes, if they do, they gain massive buffs aswell.\nBosses and raids gain prefixes guranteed but arent extra buffed\nRaids have infinite time.\nPrefixes can stack."
 		"ko"	"완전한 지옥이로구나!\n적들이 확률적으로 접두사를 얻으며, 이 경우 큰 버프 역시 얻습니다.\n보스, 레이드는 반드시 접두사를 얻지만 추가 버프를 받지 않습니다.\n레이드 시간이 무제한이 됩니다.\n접두사는 중첩 가능합니다."
 	}
+	"Bad Balance"
+	{
+		"en"	"Bad Balance"
+		"ko"	"끔찍한 밸런싱"
+	}
+	"Bad Balance Desc"
+	{
+		"en"	"Enemies have been ''Rebalanced'' to be more ''fun'.\nThis is consistent per enemy except raids\nRaids are random on each spawn."
+		"ko"	"적들이 더 ''재미있도록'' 밸런스가 ''재조정'' 되었습니다.\n이 모디파이어는 레이드 외 각각의 적에게 지속적으로 적용됩니다.\n레이드 보스는 매 스폰마다 무작위로 적용됩니다."
+	}
 	"One Stand"
 	{
 		"en"	"One Stand"
@@ -2495,9 +2495,9 @@
 	}
 	"Z-Main Poison Zombie"
 	{
-		"en"		"AOUEGH - Poison Zombie"
-		"it"		"AOUEGH - Veleno Zombie"
-		"ko"		"꾸왜액 - 포이즌 좀비!"
+		"en"		"Z-Main Poison Zombie"
+		"it"		"Z-Main Velenoso Zombie"
+		"ko" 		"Z-Main 포이즌 좀비"
 	}
 	"3650 Desc"
 	{
@@ -2587,6 +2587,7 @@
 	{
 		"en"		"An average resident of Necropolis, who decided to join the Necropolain Armed Forces as an excuse to see the mortal realm one last time."
 		"ko"		"네크로폴리스의 평범한 주민이었던 그는, 인간 세상을 마지막으로 한 번 더 보고 싶은 마음에 네크로폴리스인 군대에 입대하기로 결심했습니다."
+		"it"		"Il più debole della banda dei maestri del terrore."
 	}
 	"Buffed Basic Bones Desc"
 	{
@@ -3035,102 +3036,57 @@
 	}
 	"Dweller Metro Raider Desc"
 	{
-		"en"		"Looks like these guys did not forget their SMG grenades."
-		"it"		"Sembra che questi ragazzi non abbiano dimenticato le loro granate SMG."
-		"ko"		"아무래도 이 특공대들이 기관단총의 유탄을 확실히 챙겨온 것 같습니다."
-	}
-	"Dweller W.F. Rifler Desc"
-	{
-		"en"		"Throws a grenade, has increased firing speed."
-		"it"		"Lancia una granata, con velocità di fuoco aumentata."
-		"ko"		"사격 공격의 속도가 증가했으며, 수류탄을 투척합니다."
-	}
-	"Dweller W.F. Elite Desc"
-	{
-		"en"		"Increased Energy Ball Fire Rate."
-		"it"		"Aumento della velocità di fuoco delle sfere di energia."
-		"ko"		"코어 에너지볼 사격 속도가 빨라졌습니다."
-	}
-	"Dweller W.F. Shotgunner Desc"
-	{
-		"en"		"Will shove you if you get too close."
-		"it"		"Ti spinge se ti avvicini troppo."
-		"ko"		"자신과 너무 가까이 근접한 대상에게 총을 휘둘러 대상을 밀쳐냅니다."
-	}
-	"Voided Metro Cop Desc"
-	{
-		"en"		"Increased ammo capacity, applies the Cripple debuff with his stunstick."
-		"it"		"Aumenta la capacità delle munizioni, applica il debuff 'Cripple' con il suo stunstick."
-		"ko"		"최대 장탄수가 증가했으며, 진압봉 적중시, 대상에게 신경 쇠약 디버프를 부여합니다."
-	}
-	"Voided Metro Raider Desc"
-	{
-		"en"		"Increased range. Inflicts Void with bullets."
-		"it"		"Aumento del raggio d'azione. Infligge il Vuoto con i proiettili."
-		"ko"		"사거리가 증가했으며, 사격 공격 적중 시 대상에게 공허 원소 피해를 부여합니다."
-	}
-	"Voided W.F. Rifler Desc"
-	{
-		"en"		"One reload, and afterwards they keep firing infinitely. Don't ask them where the ammo comes from."
-		"it"		"Una sola ricarica e poi continuano a sparare all'infinito. Non chiedete loro da dove vengono le munizioni."
-		"ko"		"한 번 재장전하면, 그 이후 장탄수가 무한이 되어 계속해서 사격합니다. 총알이 어디서 나오는지에 대해서는 묻지 마세요."
-	}
-	"Voided W.F. Elite Desc"
-	{
-		"en"		"Fires 3 Energy Balls one after another with increased damage."
-		"it"		"Spara 3 sfere di energia una dopo l'altra con un aumento dei danni."
-		"ko"		"피해량이 증가한 코어 에너지볼 3개를 연속으로 발사합니다."
-	}
-	"Voided W.F. Shotgunner Desc"
-	{
-		"it"		"Si affonda verso di voi per colmare la distanza."
-		"en"		"A Metro Cop corrupted by the sea. \n-Has a ranged attack and reloads."
-		"ko"		"공허에 침식된 시민 보호 기동대입니다.\n-원거리 공격을 사용하며 재장전함"
-	}
-	"Dweller Metro Raider Desc"
-	{
 		"en"		"A Metro Raider corrupted by the sea. \nMelee resistances will not help against this enemy.\n-Has a ranged attack. \n-Throws a gernade when close enough."
 		"ko"		"드웰러에 감염된 시민 보호 특공대입니다. \n근접 저항은 이 적을 상대로 도움이 되지 않습니다.\n-원거리 공격을 보유\n-근접시 수류탄 투척"
+		"it"		"Sembra che questi ragazzi non abbiano dimenticato le loro granate SMG."
 	}
 	"Dweller W.F. Rifler Desc"
 	{
 		"en"		"A W.F. Rifler corrupted by the sea. \n-Has a ranged attack and reloads. \n-Throws a gernade when close enough."
 		"ko"		"드웰러에 감염된 W.F. 소총수입니다. \n-원거리 공격을 사용하며 재장전함\n-근접시 수류탄 투척."
+		"it"		"Lancia una granata, con velocità di fuoco aumentata."
 	}
 	"Dweller W.F. Elite Desc"
 	{
 		"en"		"A W.F. Elite corrupted by the sea. \n-Has a ranged attack and reloads.\n-Shoots explosive projectiles."
 		"ko"		"드웰러에 감염된 W.F. 엘리트입니다. \n-원거리 공격을 사용하며 재장전함\n-폭발성 투사체를 발사."
+		"it"		"Aumento della velocità di fuoco delle sfere di energia."
 	}
 	"Dweller W.F. Shotgunner Desc"
 	{
 		"en"		"A W.F. Shotgunner corrupted by the sea. Deals Ranged damage \n-Shoves you away if your to close. \n-Very Fast"
 		"ko"		"드웰러에 감염된 W.F. 산탄총병입니다. 원거리 피해 공격을 가합니다.\n-너무 근접할 경우 대상을 밀쳐서 날려버림\n-매우 빠름"
+		"it"		"Ti spinge se ti avvicini troppo."
 	}
 	"Voided Metro Cop Desc"
 	{
 		"en"		"A Metro Cop controled by the void. \n-Has a ranged attack and reloads. \n-Stunstick applies cripple debuff"
 		"ko"		"공허에 침식된 시민 보호 기동대.\n-원거리 공격을 사용하며 재장전함\n-진압봉 적중시, 대상에게 신경 쇠약 디버프를 부여합니다."
+		"it"		"Aumenta la capacità delle munizioni, applica il debuff 'Cripple' con il suo stunstick."
 	}
 	"Voided Metro Raider Desc"
 	{
 		"en"		"A Metro Raider controled by the void. \nMelee resistances will not help against this enemy.\n-Has a ranged attack.\n-Attacks inflict void elemental damage"
 		"ko"		"공허에 침식된 시민 보호 특공대. 근접 저항은 이 적을 상대로 도움이 되지 않습니다. \n-적중 시 대상에게 공허 원소 피해를 부여합니다."
+		"it"		"Aumento del raggio d'azione. Infligge il Vuoto con i proiettili."
 	}
 	"Voided W.F. Rifler Desc"
 	{
 		"en"		"A W.F. Rifler controled by the void. \n-Has a ranged attack. \n-Once they reload once they wont have to again."
 		"ko"		"공허에 침식된 W.F. 소총수입니다.\n-원거리 공격을 보유\n-한 번 재장전하면, 그 이후 장탄수가 무한이 되어 계속해서 사격합니다."
+		"it"		"Una sola ricarica e poi continuano a sparare all'infinito. Non chiedete loro da dove vengono le munizioni."
 	}
 	"Voided W.F. Elite Desc"
 	{
 		"en"		"A W.F. Elite controled by the void.\n-Has a ranged attack and reloads. \n-Shoots 3 explosive projectiles one after another."
 		"ko"		"공허에 침식된 W.F. 엘리트입니다. \n-원거리 공격을 사용하며 재장전함\n-폭발성 투사체 3개를 연속으로 발사합니다."
+		"it"		"Spara 3 sfere di energia una dopo l'altra con un aumento dei danni."
 	}
 	"Voided W.F. Shotgunner Desc"
 	{
 		"en"		"A W.F. Shotgunner controled by the void. Deals only Ranged damage. \n-Lunges at you to close the distance. \n-Very Fast"
 		"ko"		"공허에 침식된 W.F. 산탄총병입니다. 원거리 피해만을 가합니다. \n-대상에게 돌진하여 거리를 순식간에 좁힙니다.\n-매우 빠름"
+		"it"		"Si affonda verso di voi per colmare la distanza."
 	}
 	"Hunter Desc"
 	{
@@ -3466,39 +3422,46 @@
 	}
 	"Zapmarker Desc"
 	{
-		"en"	"An elite melee unit of vesta \n-Throws Zapper's axe to apply teslar debuff to its victim\n-Then rush in with melee that applies heavy bleed"
+		"en"	"An elite melee unit of vesta \n-Throws Zapper's axe to apply teslar debuff to its victim\n-Then rush in with melee that applies heavy bleed \n-(When signalled) axe's debuff is longer and they now apply armor corrosion on melee."
 	}
 	"Resource Collector Desc"
 	{
-		"en"	"A robotic unit designed to collect nearby minerals \n-Fast and applied more damage to buildings"
+		"en"	"A robotic unit designed to collect nearby minerals \n-Fast and applied more damage to buildings \n-(When signalled) moves much faster."
 	}
 	"Vesta Gasleader Desc"
 	{
-		"en"	"Vestan Chemical Platoon leader. \n-applies armor corrosion elemental damage near while his armor is up \n-Pulls out a sword that applies more armor corrosion damage on 3rd hit when its target gets close \n-Becomes stronger as near allies die"
+		"en"	"Vestan Chemical Platoon leader. \n-applies armor corrosion elemental damage near while his armor is up \n-Pulls out a sword that applies more armor corrosion damage on 3rd hit when its target gets close \n-Becomes stronger as near allies die \n-(When signalled) deals double armor corrosion on his attacks, and now appies cripe debuff with his pistol."
+		"ko"	"베스타 화학대대의 리더.\n-아머를 충전하는 동안, 주변에 신경 손상 원소 피해를 부여합니다.\n-3번째로 검을 맞은 대상에게 더 많은 원소 피해를 부여합니다.\n-주변의 아군이 사망 시, 더 강력해집니다\n-(전령병 버프가 있는 경우) 권총에 피격 시, 신경 쇠약 상태 이상을 받습니다."
 	}
 	"Demolitionist Desc"
 	{
-		"en"	"Heavy melee unit of Vestan Chemical Platoon \n-Swings a massive hammer to create and explosion that deals MASSIVE damage to buildings"
+		"en"	"Heavy melee unit of Vestan Chemical Platoon \n-Swings a massive hammer to create and explosion that deals MASSIVE damage to buildings \n-(When signalled) the explosion deals much more damage."
+		"ko"	"베스타 화학대대에서 중장비를 운용하는 병력입니다.\n-거대한 망치를 휘둘러 구조물에 막대한 피해를 주는 폭발을 일으킵니다.\n-(전령병 버프가 있는 경우) 폭발 피해가 증가합니다."
 	}
 	"Vestan Protector Desc"
 	{
-		"en"	"Carrier unit holding a portable shield \n-spawns with an armor and when it gets closer to its target, deployys an energy shield \n-It's shield carrier will be destroyed if its armor runs out"
+		"en"	"Carrier unit holding a portable shield \n-spawns with an armor and when it gets closer to its target, deployys an energy shield \n-It's shield carrier will be destroyed if its armor runs out \n-(When signalled) energy shield last twice as long."
+		"ko"	"운반 가능한 보호막을 들고 다니는 병력입니다.\n-아머를 일정량 보유한 채로 등장하며, 적과 근접 시 에너지 보호막을 전개합니다.\n아머가 다 소진되면 보호막이 파괴됩니다.\n-(전령병 버프가 있을 경우) 보호막의 지속 시간이 2배가 됩니다."
 	}
 	"Airraider Desc"
 	{
-		"en"	"A surprise assault unit of Vestan Chemical Platoon. \n-Parachutes in when it spawns and fire its rocket while falling down. \n-continues with shotgun when on the ground"
+		"en"	"A surprise assault unit of Vestan Chemical Platoon. \n-Parachutes in when it spawns and fire its rocket while falling down. \n-continues with shotgun when on the ground \n-(When signalled)."
+		"ko"	"베스타 화학대대의 공습 병력입니다.\n-낙하산을 타고 등장하며, 내려오는 동안 로켓을 발사합니다.\n착지 후에는 산탄총을 사용합니다.\n-(전령병 버프가 있을 경우) 효과 없음."
 	}
 	"Vestan Headhunter Desc"
 	{
-		"en"	"An elite sniper of Vestan Chemical Platoon. \n-Appears quietly and deals armor corrsion damage \n-Deals more damage and elemental damage to enemies with support weapon out"
+		"en"	"An elite sniper of Vestan Chemical Platoon. \n-Appears quietly and deals armor corrsion damage \n-Deals more damage and elemental damage to enemies with support weapon out \n-(When signalled) has perfect aim."
+		"ko"	"베스타 화학대대의 엘리트 저격수입니다.\n-조용히 등장하며, 신경 손상 피해를 가합니다.\n지원 무기를 든 적에게 더 많은 피해와 원소 피해를 가합니다.\n-(전령병 버프가 있을 경우) 공격이 빗나가지 않습니다."
 	}
 	"Chemical Specialist Desc"
 	{
-		"en"	"A Chemical expert of Vestan Chemical Platoon \n-Always head all of its elemental damage taken \n-fire bullets coated with armor corrosion liquid"
+		"en"	"A Chemical expert of Vestan Chemical Platoon \n-Always head all of its elemental damage taken \n-fire bullets coated with armor corrosion liquid \n-(When signalled) applies more elemental damage."
+		"ko"	"베스타 화학대대의 화생방 전문가입니다.\n-모든 원소 피해를 무시합니다.\n신경 손상을 부여하는 특별한 탄환을 발사합니다.\n-(전령병 버프가 있을 경우) 가하는 원소 피해가 증가합니다."
 	}
 	"Giant Armored Medibot Desc"
 	{
-		"en"	"A Giant support unit of Vestan Chemical Platoon designed only for defense \n-its patient receives massive buff and never dies unless oneshot \n-It moves very slowly"
+		"en"	"A Giant support unit of Vestan Chemical Platoon designed only for defense \n-its patient receives massive buff and never dies unless oneshot \n-It moves very slowly \n-(When signalled) gives taurine buff to their heal target."
+		"ko"	"베스타 화학대대의 수비를 위해 제작된 거대한 지원 병력입니다.\n-치료 대상은 막대한 버프를 얻고, 매우 높은 피해를 받지 않는 한 죽지 않습니다.\n-이동 속도가 매우 느립니다.\n=(전령병 버프가 있을 경우) 치료 대상에게 타우린 버프를 부여합니다."
 	}
 	
 	// Trophies goes here.
@@ -3927,6 +3890,16 @@
 	}
 	
 	// Survival.
+	"Grigori's Cross"
+	{
+		"en"		"Grigori's Cross"
+		"ko"		"그리고리 신부의 십자가"
+	}
+	"Grigori's Cross Desc"
+	{
+		"en"		"Grigori gives this to us as thanks for helping him out with the zombies."
+		"ko"		"그리고리 신부가 좀비를 막아내는데 도움을 준 보답으로 건네주었습니다."
+	}
 	"Dropped Secret Letter"
 	{
 		"en"		"Dropped Secret Letter"
@@ -3934,7 +3907,7 @@
 	}
 	"Dropped Secret Letter Desc"
 	{
-		"en"		"Dropped on the floor after beating Blitz’s army. \nWritten on it is someone pleading for help from this machine? \nAnd it’s signed by someone named Karlas?"
+		"en"		"Dropped on the floor after fending off Blitz’s army. \nWritten on it is someone pleading for help from this machine? \nAnd it’s signed by someone named Karlas?"
 		"ko"		"블리츠크리그의 군단을 막아낸 후 바닥에서 발견했습니다.\n이 기계에게서 구해달라고 쓰여져있는데...\n''카를라스''란 인물의 서명이 있군요?"
 	}
 	"Xeno Virus Sample"
@@ -3944,18 +3917,18 @@
 	}
 	"Xeno Virus Sample Desc"
 	{
-		"en"		"A sample of the Xeno virus after we beat them in Xeno Survival. \nMaybe this will help us find the source of the infection."
-		"ko"		"제노 위협을 몰아낸 후 얻은 제노 바이러스의 샘플입니다.\n감염의 근원을 찾아내는데 도움이 될 수 있을 것 같습니다."
+		"en"		"A while after the Xeno army left victorious, we find the aftermath of their battle. \nCorpses of Xeno infecteds and other mercs lay across a ruined camp. \nBob the Second takes a sample of the infected's flesh."
+		"ko"		"제노 군단에게서 승리한 후, 전투의 여파를 눈에 담게 됩니다:\n폐허가 된 캠프 곳곳에 널부러진 제노 감염체들과 다른 용병들이죠.\n이후, 밥 2세가 감염체에게서 살점을 채취합니다."
 	}
-	"Son of Osiris’s Gift"
+	"Son of Osiris's Gift"
 	{
 		"en"		"Son of Osiris’s Gift"
 		"ko"		"오시리스의 아들의 선물"
 	}
-	"Son of Osiris’s Gift Desc"
+	"Son of Osiris's Gift Desc"
 	{
-		"en"		"Osiris gives us this for helping him and the rest of Alaxios’s army train. \nIt’s a book on how to become a Brawler…"
-		"ko"		"오시리스가 남은 알락시오스의 군단과 그의 훈련을 도운 보답으로 이것을 주었습니다.\n어떻게 난투꾼이 되는지에 대해 쓰여져있는 책이군요..."
+		"en"		"Osiris gives us this for helping him and the rest of Alaxios’s army train. \nIt’s a book on how to become a Brawler…… \nThanks, Osiris…"
+		"ko"		"오시리스가 남은 알락시오스의 군단과 그의 훈련을 도운 보답으로 이것을 주었습니다.\n어떻게 난투꾼이 되는지에 대해 쓰여져있는 책이군요...\n고마워요, 오시리스..."
 	}
 	"Broken Expidonsan Tech"
 	{
@@ -3964,18 +3937,18 @@
 	}
 	"Broken Expidonsan Tech Desc"
 	{
-		"en"		"Broken off one of the elite rogue expidonsans. \nIt appears to be stronger than Sensal's tech, at least by the look of it."
-		"ko"		"정예 이탈자 엑스피돈사인들 중 하나에게서 떨어져 나온 것입니다.\n보아하니 센살의 기술력보다 더욱 강력한 것 같군요. 최소한 보이는 것으로는요."
+		"en"		"As we're heading to the Expidonsan small base, one of us accidentally steps on this, breaking it. \nWe think it's Sensal's tech, so we bring it with us. \nWe are unaware of the mercs who got killed by a rogue Expidonsan group."
+		"ko"		"엑스피돈사 소형 기지로 이동하는 중, 우리 중 하나가 실수로 이것을 밟아 부수고 맙니다.\n센살의 기술로 생각이 되었기에, 함께 가져가기로 했죠.\n이탈자 엑스피돈사 무리에게 살해당한 용병들을 알아채지 못한 채로..."
 	}
 	"Almina's Last Hope..."
 	{
 		"en"		"Almina's Last Hope..."
 		"ko"		"알미나의 마지막 희망..."
 	}
-	"Almina's Last Hope Trophy Desc"
+	"Almina's Last Hope Trophy Desc"  
 	{
-		"en"		"You saved Almina from Whiteflower rule.\nBut can you save what’s left of Almina from the Dweller."
-		"ko"		"당신은 알미나를 배풍등의 지배에서 자유롭게 했습니다.\n하지만 드웰러에게서 알미나의 남은 도시를 구해낼 수 있을까요?"
+		"en"		"You previously saved Almina from Whiteflower's rule. Now you save it from the Dweller's attempt to advance further into it. \nBut can you save what’s left of Almina from the full Dweller army?"
+		"ko"		"당신은 과거에 알미나를 배풍등의 지배에서 자유롭게 했습니다.\n그리고 이번엔 알미나의 도심으로 침투하려는 드웰러의 시도를 저지했죠.\n하지만 몰아치는 드웰러의 군단에게서 알미나의 남은 도시를 구해낼 수 있을까요?"
 	}
 	"Alminan Badge of Honor"
 	{
@@ -3984,15 +3957,15 @@
 	}
 	"Alminan Badge of Honor Desc"
 	{
-		"en"		"Amphi gives you this for all you have done for Almina, \ndating back to before you were employed by Bob the Second."
-		"ko"		"암피가 당신이 알미나를 위해 행한 모든 것에 대한 감사로 이것을 주었습니다.\n당신이 밥 2세에게 고용되기 전의 날짜까지 거슬러 올라가네요."
+		"en"		"Amphi gives us these for all we've done for Almina. Dating back to before you were employed by Bob the Second. \nShe tells us to make sure to give the main mercs their badge."
+		"ko"		"암피가 우리가 알미나를 위해 행한 모든 것에 대한 감사로 이것들을 주었습니다.\n당신이 밥 2세에게 고용되기 전의 날짜까지 거슬러 올라가네요.\n그녀는 주력 용병들에게도 이 배지들을 꼭 전해달라고 당부합니다."
 	}
-	"Collector’s Backpack"
+	"Collector's Backpack"
 	{
 		"en"		"Collector’s Backpack"
 		"ko"		"수집가의 가방"
 	}
-	"Collector’s Backpack Desc"
+	"Collector's Backpack Desc"
 	{
 		"en"		"The backpack worn by the Aperture Collector. \nThe tech within looks extremely advanced."
 		"ko"		"애퍼처 수집가가 매고 있던 가방입니다.\n안에 들어있는 기술은 극도로 진보된 것 같습니다."
@@ -4007,15 +3980,15 @@
 		"en"		"A golden necklace with a gem at the end of it. \nRuliana gives it to us as a gift from Twirl."
 		"ko"		"끝부분에 보석이 달려있는 황금 목걸이입니다.\n루리아나가 트윌의 선물이라며 건네주었습니다."
 	}
-	"Major Voided’s Hat"
+	"Major Voided's Hat"
 	{
 		"en"		"Major Voided’s Hat"
 		"ko"		"공허화된 소령의 모자"
 	}
-	"Major Voided’s Hat Desc"
+	"Major Voided's Hat Desc"
 	{
-		"en"		"Somehow still intact after the explosion. A bit big but still usable."
-		"ko"		"어떻게인지 몰라도 폭발 이후에도 멀쩡하게 남아있습니다.\n좀 크긴 하지만 쓸 수는 있네요."
+		"en"		"Zeina gives us this after one of our Umbral Incursion runs. \nShe says she got it from encountering Voided Major Steams while saving a group of mercs from a void outbreak."
+		"ko"		"움브랄 인커젼 시뮬레이션을 완료한 후 제이나가 건네주었습니다.\n공허 재앙에서 용병 그룹을 구출하는 중 대치한 공허화된 증기 소령에게서 얻었다는군요."
 	}
 	"Avangard's Processing Core-B"
 	{
@@ -4024,8 +3997,8 @@
 	}
 	"Avangard's Processing Core-B Desc"
 	{
-		"en"		"After destroying the Radiomast at the Vestan outpost, along with the soldiers there, you find this on the ground. drop by one of the Avanguards we killed."
-		"ko"		"베스타 전초기지의 방송탑을 파괴한 후, 땅에 널부러진 병사들 사이에서 발견했습니다.\n쓰러뜨린 아방가르드 중 하나에게서 떨어져 나온 것 같습니다."
+		"en"		"As we head to meet up with Bob the First to deal with chaos problems. \nWe hear a large explosion at a Vestan outpost. \nFrom the sky, this drops down in front of us, and we take it with us.\nMaybe we'll have some use for it \nWill be changes soon to fit the current lore."
+		"ko"		"혼돈 사태를 해결하기 위해 밥 1세와 합류하러 이동하는 중, 베스타 전초기지에서 커다란 폭발이 일어납니다.\n하늘에서 이 무언가가 떨어졌고, 그것을 가져가기로 합니다. 어쩌면 우리가 활용할 수 있을지도요."
 	}
 	"Ancient Demon Horn"
 	{
@@ -4034,18 +4007,18 @@
 	}
 	"Ancient Demon Horn Desc"
 	{
-		"en"		"Broken off an Ancient Demon we killed. \nWe have no idea what to use it for…"
-		"ko"		"처치한 고대 악마에게서 부러져 나온 뿔입니다.\n어디에 써야할지 도통 모르겠군요..."
-	}
-	"Warped Crystal"
+		"en"		"Broken off an Ancient Demon we killed. \nWe bring it back with us to understand these demons."
+		"ko"		"처치한 고대 악마에게서 부러져 나온 뿔입니다.\n이 악마들에 대해 파악하기 위해 회수했습니다."
+	} 
+	"Crystallized Hand"
 	{
-		"en"		"Warped Crystal"
-		"ko"		"왜곡된 수정"
+		"en"		"Crystallized Hand"
+		"ko"		"결정화된 손"
 	}
-	"Warped Crystal Desc"
+	"Crystallized Hand Desc"
 	{
-		"en"		"Made from the combination of Chaos and Void. \nLet's hope none of us crystallizes so we don’t get encased in one of these."
-		"ko"		"혼돈과 공허가 융화되어 만들어진 수정입니다.\n우리 중 누군가 결정화 되어 이런 수정에 갇히지 않길 바라야겠죠."
+		"en"		"On our way to meet up with Bob and Twirl, we see a rift closing. This comes flying out of it. \nIt looks like it was blown off the person after they got crystallized. \nThe crystals partially encase a pistol the person was using."
+		"ko"		"밥과 트윌과 합류하기 위해 이동하던 중, 균열이 닫히는 것을 발견하게 되고, 이것이 안에서 튀어나옵니다.\n누군가 결정화되면서 분리된 것으로 보입니다.\n수정들이 그 사람이 사용하고 있던 권총 일부를 뒤덮고 있군요."
 	}
 	"Tiny Flower"
 	{

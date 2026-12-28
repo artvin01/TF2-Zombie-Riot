@@ -828,7 +828,7 @@ void Umbral_Automaton_Melee_Small(Umbral_Automaton npc, float gameTime, float di
 				{
 					float damageDealt = 2000.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.5;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					npc.PlayMeleeHitSound();

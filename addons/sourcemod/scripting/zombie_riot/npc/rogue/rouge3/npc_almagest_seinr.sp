@@ -353,7 +353,7 @@ void AlmagestSeinrSelfDefense(AlmagestSeinr npc, float gameTime, int target, flo
 				{
 					float damageDealt = 450.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.5;
+						damageDealt *= 2.5;
 
 					Elemental_AddWarpedDamage(target, npc.index, 800, true, true, true);
 

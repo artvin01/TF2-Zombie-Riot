@@ -1166,7 +1166,7 @@ void VoidVhxisInitiateLaserAttack_DamagePart(DataPack pack)
 
 			
 			if(ShouldNpcDealBonusDamage(victim))
-				damage *= 3.0;
+				damage *= 1.5;
 
 			SDKHooks_TakeDamage(victim, entity, entity, damage, DMG_PLASMA, -1, NULL_VECTOR, playerPos);	// 2048 is DMG_NOGIB?
 			Elemental_AddVoidDamage(victim, entity, 200, true, true);

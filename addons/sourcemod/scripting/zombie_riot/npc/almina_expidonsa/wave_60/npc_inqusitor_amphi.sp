@@ -401,7 +401,7 @@ int Alminainqusitor_amphiSelfDefense(Alminainqusitor_amphi npc, float gameTime, 
 						{
 							float damageDealt = 125.5;
 							if(ShouldNpcDealBonusDamage(target))
-								damageDealt *= 6.5;
+								damageDealt *= 4.5;
 
 
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_BULLET, -1, _, vecHit);
@@ -482,7 +482,7 @@ int Alminainqusitor_amphiSelfDefense(Alminainqusitor_amphi npc, float gameTime, 
 					float damageDealt = 400.0;
 					
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.0;
+						damageDealt *= 5.0;
 
 					int DamageType = DMG_CLUB;
 					if(!NpcStats_IsEnemySilenced(npc.index))

@@ -344,7 +344,7 @@ void VoidIxufanSelfDefense(VoidIxufan npc, float gameTime, int target, float dis
 				{
 					float damageDealt = 65.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 5.0;
+						damageDealt *= 2.5;
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 					Elemental_AddVoidDamage(target, npc.index, 100, true, true);

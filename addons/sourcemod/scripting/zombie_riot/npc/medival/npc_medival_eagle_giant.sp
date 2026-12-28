@@ -187,8 +187,8 @@ methodmap MedivalEagleGiant < CClotBody
 		npc.m_flAttackHappenswillhappen = false;
 		npc.m_fbRangedSpecialOn = false;
 		
-		npc.m_flMeleeArmor = 1.6; //They take MORE melee damage.
-		npc.m_flRangedArmor = 0.5;
+		npc.m_flMeleeArmor = 1.35; //They take MORE melee damage.
+		npc.m_flRangedArmor = 0.35;
 
 		SetEntityRenderColor(npc.index, 255, 215, 0, 255);
 		
@@ -300,7 +300,7 @@ public void MedivalEagleGiant_ClotThink(int iNPC)
 						npc.PlayMeleeSound();
 						npc.m_flAttackHappens = GetGameTime(npc.index)+0.3;
 						npc.m_flAttackHappens_bullshit = GetGameTime(npc.index)+0.44;
-						npc.m_flNextMeleeAttack = GetGameTime(npc.index) + 1.2;
+						npc.m_flNextMeleeAttack = GetGameTime(npc.index) + 0.8;
 						npc.m_flAttackHappenswillhappen = true;
 					}
 						
@@ -320,11 +320,11 @@ public void MedivalEagleGiant_ClotThink(int iNPC)
 								{
 									if(ShouldNpcDealBonusDamage(target))
 									{
-										SDKHooks_TakeDamage(target, npc.index, npc.index, 150.0, DMG_CLUB, -1, _, vecHit);
+										SDKHooks_TakeDamage(target, npc.index, npc.index, 250.0, DMG_CLUB, -1, _, vecHit);
 									}
 									else
 									{
-										SDKHooks_TakeDamage(target, npc.index, npc.index, 50.0, DMG_CLUB, -1, _, vecHit);
+										SDKHooks_TakeDamage(target, npc.index, npc.index, 150.0, DMG_CLUB, -1, _, vecHit);
 										Custom_Knockback(npc.index, target, 500.0);
 									}
 									

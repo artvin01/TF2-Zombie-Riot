@@ -328,7 +328,7 @@ void AlminanSentinelSelfDefense(AlminanSentinal npc, float gameTime, int target,
 				{
 					float damageDealt = 350.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 10.0;
+						damageDealt *= 4.0;
 
 
 					SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
@@ -392,6 +392,7 @@ void SentinelAOEBuff(AlminanSentinal npc, float gameTime)
 						ApplyStatusEffect(npc.index, entitycount, "War Cry", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Defensive Backup", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Healing Resolve", DurationGive);
+						ApplyStatusEffect(npc.index, entitycount, "Healing Resolve Damage", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Self Empowerment", DurationGive);
 						ApplyStatusEffect(npc.index, entitycount, "Ally Empowerment", DurationGive);
 					}

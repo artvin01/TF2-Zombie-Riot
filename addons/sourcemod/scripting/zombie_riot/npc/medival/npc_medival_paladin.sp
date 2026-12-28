@@ -269,7 +269,7 @@ public void MedivalPaladin_ClotThink(int iNPC)
 
 					if(ShouldNpcDealBonusDamage(target))
 					{
-						damage *= 5.0;
+						damage *= 2.5;
 					}
 					
 					if(target > 0) 

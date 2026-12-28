@@ -124,7 +124,7 @@ methodmap GiantKnockout < CClotBody
 	
 	public GiantKnockout(float vecPos[3], float vecAng[3], int ally)
 	{
-		GiantKnockout npc = view_as<GiantKnockout>(CClotBody(vecPos, vecAng, "models/player/heavy.mdl", "1.3", "5000", ally));
+		GiantKnockout npc = view_as<GiantKnockout>(CClotBody(vecPos, vecAng, "models/player/heavy.mdl", "1.3", "5000", ally, .isGiant = true));
 		
 		i_NpcWeight[npc.index] = 1;
 		FormatEx(c_HeadPlaceAttachmentGibName[npc.index], sizeof(c_HeadPlaceAttachmentGibName[]), "head");
@@ -268,7 +268,7 @@ public void GiantKnockout_ClotThink(int iNPC)
 								{
 									float damageDealt = AgentHealthDamageMulti(npc);
 									if(ShouldNpcDealBonusDamage(target))
-										damageDealt *= 7.5;
+										damageDealt *= 3.5;
 									SDKHooks_TakeDamage(target, npc.index, npc.index, damageDealt, DMG_CLUB, -1, _, vecHit);
 
 									Elemental_AddCorruptionDamage(target, npc.index, npc.index ? 9 : 7);
@@ -343,19 +343,19 @@ static float AgentHealthDamageMulti(CClotBody npc)
 	{
 		damage *= 2.0;
 		if(ShouldNpcDealBonusDamage(target))
-			damage *= 2.5;
+			damage *= 2.0;
 	}
 	if(ratio <= 0.50)
 	{
 		damage *= 2.0;
 		if(ShouldNpcDealBonusDamage(target))
-			damage *= 2.5;
+			damage *= 2.0;
 	}
 	if(ratio <= 0.25)
 	{
 		damage *= 2.0;
 		if(ShouldNpcDealBonusDamage(target))
-			damage *= 2.5;
+			damage *= 2.0;
 	}
 	return (0.0 + damage);
 }

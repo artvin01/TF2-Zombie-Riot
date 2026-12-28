@@ -259,7 +259,7 @@ void PetrisBaronSelfDefense(PetrisBaron npc, float gameTime, int target, float d
 				{
 					float damageDealt = 150.0;
 					if(ShouldNpcDealBonusDamage(target))
-						damageDealt *= 50.0;
+						damageDealt *= 25.0;
 					if(i_IsABuilding[target])
 					{
 						float maxhealth = float(ReturnEntityMaxHealth(npc.index));
