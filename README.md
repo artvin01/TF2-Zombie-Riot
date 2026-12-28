@@ -34,16 +34,12 @@ git clone https://github.com/artvin01/TF2-Zombie-Riot --depth 1
 ## (optional) Decompiling models for weapon icon generation
 ### Linux
 Dependencies: wine, unzip
+[CrowbarDecompiler CLI](https://github.com/mrglaster/Source-models-decompiler-cmd/) is shipped in `bin/`.
 ```bash
-wget https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip
-unzip CrowbarDecompiler.1.1.zip
 ./.venv/bin/python modules/weapon-decompile.py
 ```
 ### Windows
-If you *only* want to decompile on Windows, use `requirements_decompile.txt` for the above installation process.
 ```powershell
-Invoke-Webrequest https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip -OutFile CrowbarDecompiler.1.1.zip
-Expand-Archive .\CrowbarDecompiler.1.1.zip .\
 venv\Scripts\python.exe modules\weapon-decompile.py
 ```
 Expected output:
