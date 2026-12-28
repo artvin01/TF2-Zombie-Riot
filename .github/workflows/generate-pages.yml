@@ -35,7 +35,6 @@ jobs:
     
     - run: |
         ls
-        chmod +x "CrowbarDecompiler(1.1).exe"
 
     - name: Setup venv
       run: python -m venv venv; ./venv/bin/pip install -r requirements.txt
