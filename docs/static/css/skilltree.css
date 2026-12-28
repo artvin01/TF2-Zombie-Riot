@@ -81,7 +81,7 @@ canvas {
     text-align: left;
     color: var(--text-dark);
 
-    padding: 25px;
+    padding: 20px;
 }
 
 .hover:hover .tooltip, .hover:focus .tooltip {

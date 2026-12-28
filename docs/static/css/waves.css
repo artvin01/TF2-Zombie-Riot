@@ -156,7 +156,12 @@
     width: max-content;
     text-align: center;
 
-    padding: 25px;
+    padding: 20px;
+}
+
+.tooltip h2 {
+    margin-top: 5px;
+    margin-bottom: .5em;
 }
 
 .wave_npc:hover .tooltip, .wave_npc:focus .tooltip { /* focus for clicking and selecting music in npc desc */

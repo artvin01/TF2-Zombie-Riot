@@ -247,6 +247,99 @@ def abslink_to_display(abslink: str, name: str) -> str:
         return f"ZR: Special Maps|{name}"
     return name
 
+def dict_path(dict_:dict, path:str):
+    """
+    Get a value in a dict by path.
+    dict_path([dict], "a.b.c") -> ... 
+    """
+    spl = path.split(".")
+    branches=[dict_ for key in spl if (dict_ is not None) and (dict_:=dict_.get(key, None))]
+    len_ = 0
+    last = next((d for d in reversed(branches) if (d is not None) and (len_:=len_+1)), None) # Last item that is not None
+    return None if len_ != len(spl) else last # return None if path is only partially valid
+
+def waveset_json_info_to_html(waveset_data):
+    """
+    See parse_waveset in waves.js
+    """
+    waveset_info_container = ""
+    wd_template = {
+        "authors.npc": "NPCs by: %s",
+        "authors.format": "Format by: %s",
+        "authors.raid": "Raidboss by: %s",
+        "item_on_win": "Item on win: %s",
+        "character_hired_by": "Mercenaries hired by %m in lore", # Not usually shown in chat but rather in revive messages
+        "desc": "%s"
+    }
+    for key, entry in wd_template.items():
+        if (val:=dict_path(waveset_data, key)) is not None:
+            waveset_info_container += f'<div>{entry.replace("%s", val).replace("%m", apply_morecolors(val))}</div>'
+    
+    for key, entry in waveset_data["music"].items():
+        entry["musictitle"] = entry["musictitle"].replace("'","&apos;").replace(" | ","")
+        entry["musicartist"] = entry["musicartist"].replace("'","&apos;")
+        waveset_info_container += musicmodal_to_html(entry)
+
+    return waveset_info_container
+
+def freeplay_to_html(data, delay_as:str):
+    html = f'<table><tr><th class="td_1">{delay_as}</th><th class="td_2">Count</th><th>NPC</th></tr>'
+    if delay_as == "Danger Level":
+        last_d = None
+        last_is_boss = None
+        data = sorted(data, key=lambda entry: -1 if "danger_level" not in entry else int(entry["danger_level"]))
+        # Make bosses the last in the list of each danger level
+        data_new = []
+        boss_buf = []
+        for entry_ in data:
+            if entry_["type"] == "npc":
+                d = entry_["danger_level"]
+                is_boss = "Boss" in entry_["extra_info"]
+
+                if d != last_d and last_d is not None:
+                    data_new.extend(boss_buf)
+                    boss_buf = []
+                
+                if is_boss:
+                    boss_buf.append(entry_)
+                else:
+                    data_new.append(entry_)
+                
+                last_d = d
+            else:
+                data_new.append(entry_)
+        data_new.extend(boss_buf)
+        data = data_new
+        last_d = None
+    for entry in data:
+        if entry["type"] == "info":
+            html = f'<div>{entry["text"]}</div>'+html
+        if entry["type"] == "npc":
+            context = {
+                "music": "", # basic words get replaced first such that npc desc is unaffected
+                "li": "div",
+                "plugin_name": "",
+                "flags": "",
+                "npc_name": f"{entry["prefix"]} {entry["display_name"]}",
+                "npc_icon": html_img(entry["img"]),
+                "desc": entry["extra_info"]
+            }
+            npcdata = fill_template(read("templates/npc/npc_preview.html"),context)
+            d = entry["delay"]
+            if delay_as == "Danger Level":
+                d = entry["danger_level"]
+                is_boss = "Boss" in entry["extra_info"]
+                if d != last_d and last_d is not None:
+                    html += '</table><hr class="hr-decorated"><table>'
+                    last_is_boss = None
+                if is_boss != last_is_boss and last_is_boss is not None:
+                    html += '</table><h3>Bosses</h3><table class="sep">'
+                last_d = d
+                last_is_boss = is_boss
+            html += f'<tr><td class="td_1">{d}</td><td class="td_2">{entry["count"]}</td><td>{npcdata}</td></tr>'
+    html += "</table>"
+    return html
+
 # --------------------------- LOGGING ---------------------------
 bcolors = {
     "HEADER": '\033[95m',

@@ -48,7 +48,12 @@ details details details details summary { font-size: .5em }
     text-align: left;
     color: var(--text-dark);
 
-    padding: 25px;
+    padding: 20px;
+}
+
+.tooltip h2 {
+    margin-top: 5px;
+    margin-bottom: .5em;
 }
 
 .hover:hover .tooltip, .hover:focus .tooltip {

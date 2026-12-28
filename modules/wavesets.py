@@ -399,6 +399,8 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         npc_hash = util.id_from_str(json.dumps(npc_output)) # same NPC data will output same hash
         npc_output["count"] = count
         npc_output["delay"] = float(wave_entry) # Budget in betting wars
+        if "danger_level" in wave_entry_data: # Freeplay
+            npc_output["danger_level"] = wave_entry_data["danger_level"]
         if npc_hash not in output_hashes:
             output.append(
                 npc_output
@@ -518,6 +520,9 @@ def parse_waveset_list_cfg(filename: str, html_mapsets: str, html_otherset: dict
     if (WAVESETLIST_TYPE not in util.WAVESETS_TYPESCOPE) or "maps/zr_holdout.cfg" == filename or (filename.endswith("_.cfg") and filename != "maps/vsh_.cfg"): # Unsupported waveset cfg (Bunker, etc.)
         util.log(f"Unsupported waveset cfg {filename}!","WARNING")
         return html_mapsets, html_otherset
+    
+    if filename == "challenges/freeplay/vote.cfg":
+        WAVESETLIST_TYPE = "Freeplay"
 
     util.log(f"Parsing waveset list cfg: {filename}")
 
@@ -540,6 +545,8 @@ def parse_waveset_list_cfg(filename: str, html_mapsets: str, html_otherset: dict
         html_waveset, html_mapsets = parse_common(WAVESETLIST_DATA, filename, html_mapsets)
     elif WAVESETLIST_TYPE == "Betting":
         html_waveset, html_mapsets = parse_betting(filename, WAVESETLIST_RAW, html_mapsets)
+    elif WAVESETLIST_TYPE == "Freeplay":
+        html_waveset = parse_freeplay(WAVESETLIST_DATA, filename)
     else:
         if WAVESETLIST_TYPE not in html_otherset:
             html_otherset[WAVESETLIST_TYPE] = ""
@@ -568,7 +575,7 @@ def parse_waveset_list_cfg(filename: str, html_mapsets: str, html_otherset: dict
 def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
     map_mode = "maps" in filename # Is map specific config?
     waveset_list: dict[str,Any] = cfg[list(cfg.keys())[0]] # data of cfg file
-    [(waveset_list := waveset_list["Setup"]) for _ in range(2) if "Setup" in waveset_list] # map-specific configs start with custom instead of setup, requiring an extra step to get to waveset/wave< data
+    [(waveset_list := waveset_list["Setup"]) for _ in range(2) if "Setup" in waveset_list] # map-specific configs start with custom instead of setup, requiring an extra step to get to waveset/wave data
 
     wavesetlist_html = ""
     wavesets_json: dict[str,dict[str,Any]] = {}
@@ -637,35 +644,21 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw), mapper=vdf.VDFDict)
 
     # Generate a table out of data
-    bettingdata = "<table><tr><th>Budget</th><th>Count</th><th>NPC</th></tr>"
     output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False)
-    for entry in output:
-        if entry["type"] == "npc":
-            context = {
-                "music": "", # basic words get replaced first such that npc desc is unaffected
-                "li": "div",
-                "plugin_name": "",
-                "flags": "",
-                "npc_name": f"{entry["prefix"]} {entry["display_name"]}",
-                "npc_icon": util.html_img(entry["img"]),
-                "desc": entry["extra_info"]
-            }
-            npcdata = util.fill_template(util.read("templates/npc/npc_preview.html"),context)
-            bettingdata += f"<tr><td>{entry["delay"]}</td><td>{entry["count"]}</td><td>{npcdata}</td></tr>"
-    bettingdata += "</table>"
+    bettingdata = util.freeplay_to_html(output, "Budget")
 
     n = name.split("/")[-1].replace(".cfg","")
-    util.write(f"gh-pages/wavesets/{n}.json",json.dumps(output,indent=2))
+    util.write(f"gh-pages/wavesets/{n}.json",json.dumps(output)) # NOTE: unused, but will stay here as a resource if anyone needs it
     html_mapsets += f"<li><a href=\"{n}{util.FILEEND}\">{n}</a></li>"
 
     mm = util.music_modal(data["Betting"]["BetWars"]["music_background"])
     assert mm is not None
     MUSIC_BY_TITLE[mm["musictitle"]]=mm
     betting_music = util.musicmodal_to_html(mm)
-    desc_md = "Gamble for the winning NPC group. Higher budget means more powerful NPC group. Enemies are randomized."
+    desc_md = "Gamble for the winning NPC group. Higher budget means more powerful NPC group. Enemies are randomized." # could put this in bettindata.html but this is used in search indexing aswell
     desc = f'<div style="margin-bottom: 1em;margin-top:1em;">{desc_md}</div>'
     context = {
-        "wavesetlistdata": betting_music + desc + bettingdata,
+        "wavesetlist_data": betting_music + desc + bettingdata,
     }
     util.index("Waveset", "Betting Wars", f"{n}{util.FILEEND}", desc=desc_md)
     return util.fill_template(util.read("templates/betting/bettingdata.html"),context), html_mapsets
@@ -1231,6 +1224,79 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
 
     return HTML_WAVESET_LIST,html_mapsets
 
+### Freeplay ###
+def parse_freeplay(cfg: dict[str, Any], filename: str):
+    # written in such a way that more freeplay configs can be added. there probably won't be, but hardcoding this isn't the way either.
+    waveset_list: dict[str,Any] = cfg[list(cfg.keys())[0]] # data of cfg file
+    wavesetlist_html = ""
+    wavesets_json: dict[str,dict[str,Any]] = {}
+
+    if "Waves" in waveset_list: # list of wavesets
+        wavesets = waveset_list["Waves"]
+        # Outline
+        wavesetlist_html += "<ul>"
+        for waveset_name in wavesets:
+            wavesetlist_html += f'<li><a href="{util.absolute_link("freeplay", waveset_name)}{util.FILEEND}">{waveset_name}</a></li>'
+        wavesetlist_html += "</ul>"
+
+        # Modifier outline
+        if "Modifiers" in waveset_list:
+            wavesetlist_html += "<h2>Modifiers</h2>"
+            for modifier in waveset_list["Modifiers"]:
+                data = waveset_list["Modifiers"][modifier]
+                desc = util.get_key(data["desc"]).replace("\\n","\n")
+                # no idea what the levels here mean
+                lvl = round(float(data["level"])*1000) # waves.sp: vote.Level = RoundFloat(kv.GetFloat("level", 1.0) * 1000.0);
+                context = {
+                    "name": modifier,
+                    "data_modifier": f"<div>Level: {lvl}</div>{util.divfornewline(desc)}"
+                }
+                wavesetlist_html += util.fill_template(util.read("templates/waveset/modifier_preview.html"), context)
+
+        # Data
+        for waveset_name in wavesets:
+            waveset_file = wavesets[waveset_name]["file"]
+            util.log(f"    {waveset_name}{" "*(35-len(waveset_name))}| {waveset_file}")
+            wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{waveset_file}.cfg")
+
+            WAVESET_DATA: dict[str,Any] = vdf.loads(unique_enemy_delays(wave_cfg), mapper=vdf.VDFDict)["Waves"]
+
+            if "desc" in wavesets[waveset_name]:
+                waveset_desc_key = wavesets[waveset_name]["desc"]
+                desc = util.get_key(waveset_desc_key).replace("\\n","  \n")
+            else:
+                desc = ""
+            util.debug(f"[freeplay] Adding waveset {waveset_name} to {filename}","wavesets","OKCYAN")
+            mn = parse_waveset(waveset_file, WAVESET_DATA, util.absolute_link(filename,waveset_name), waveset_name, desc)
+            mn["name"] = waveset_name
+            util.index("Waveset", waveset_name, f"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}", desc=mn["desc"])
+            mn["freeplay"] = parse_wave(0, WAVESET_DATA["Freeplay"], False)
+            wavesets_json[waveset_name] = mn
+    else:
+        util.log(f"[freeplay] {filename} - No 'Waves' key found!","FAIL")
+        raise Exception
+
+    for f_waveset, f_data in wavesets_json.items():
+        absl = util.absolute_link("freeplay",f_waveset)
+        util.write(f"gh-pages/wavesets/{absl}.json", json.dumps(f_data,indent=2))
+
+        context = {
+            "wavesetlist_name": f_waveset,
+            "wavesetlist_info": util.waveset_json_info_to_html(f_data),
+            "embed_wavenum": str(len(f_data["waves"])),
+            "waveset_embed": f'<iframe src="waveset_viewer{util.FILEEND}?w={absl}&embed=1" id="waveset_embed"></iframe>',
+            "wavesetlist_data": util.freeplay_to_html(f_data["freeplay"], "Danger Level"),
+        }
+        util.write(f"gh-pages/{absl}{util.FILEEND}", util.fill_template(util.read("templates/freeplay/freeplaydata.html"), context))
+
+    context = { # startcash, wavesetlistdata
+        "startcash": waveset_list["cash"],
+        "wavesetlistdata": wavesetlist_html,
+        ".html": util.FILEEND
+    }
+    HTML_WAVESET_LIST = util.fill_template(util.read(f"templates/waveset/waveset_list.html"),context)
+    return HTML_WAVESET_LIST
+########
 
 PATH_NPC = "./TF2-Zombie-Riot/addons/sourcemod/scripting/zombie_riot/npc/"
 
@@ -1245,6 +1311,7 @@ COMPLETE_ITEM_MAP = {}
 cfg_files = {
     "classic.cfg": "gh-pages/survival.html",
     "fastmode.cfg": "gh-pages/raidrush.html",
+    "challenges/freeplay/vote.cfg": "gh-pages/freeplay.html",
 }
 for file in sorted(os.listdir("./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/maps/")):
     if ".cfg" in file:

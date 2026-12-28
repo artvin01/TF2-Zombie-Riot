@@ -243,7 +243,7 @@ li:before {
 .hr-decorated {
     overflow: visible;
     border: 0;
-    height: 2px;
+    height: 1px;
     width: 95%;
     margin-top: 1em;
     margin-bottom: 1em;
@@ -259,7 +259,7 @@ li:before {
 
     /* arrow right */
     border: solid var(--text-dark);
-    border-width: 0 2px 2px 0;
+    border-width: 0 1px 1px 0;
     display: block;
     padding: 4px;
 
@@ -274,7 +274,7 @@ li:before {
 
     /* arrow left */
     border: solid var(--text-dark);
-    border-width: 0 2px 2px 0;
+    border-width: 0 1px 1px 0;
     display: block;
     padding: 4px;
 

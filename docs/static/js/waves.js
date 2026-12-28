@@ -3,6 +3,7 @@ let max_waves = 40;
 let waveset = "";
 let waveset_file = null;
 let waveset_data = null;
+let show_waveset_info = true;
 const MUSIC_ICON = create_element("img", {"src": "static/img/music.svg"});
 
 function cycle_wave(val) {
@@ -88,7 +89,7 @@ async function parse_waveset(file) {
         waveset_info_container.appendChild(modal);
     };
 
-    if (waveset_info_container.children.length > 1) {
+    if ((waveset_info_container.children.length > 1) && show_waveset_info) {
         waveset_info_container.parentElement.classList.remove("hidden");
     }
 
@@ -257,16 +258,23 @@ function updateURLParameter(url, param, paramVal){
 
 async function check_url_params() {
     let queryString = new URLSearchParams(window.location.href.split('?')[1]);
+    if (queryString.has("embed")) {
+        show_waveset_info = !Boolean(queryString.get("embed"));
+        document.body.style.padding = 0;
+        document.querySelector(".waveset_bg").classList.remove("waveset_bg");
+        document.querySelector("#wavesetname").style.marginTop = 0;
+        document.querySelector("#wave_progress_text").querySelector("input").style.backgroundColor = "var(--bg-dark)";
+    };
     if (queryString.has("w")) {
         let file = queryString.get("w");
         if (!file.endsWith(".json")) {
             file += ".json";
         }
         await parse_waveset(file);
-    }
+    };
     if (queryString.has("wv")) {
         set_wave(queryString.get("wv"));
-    }
+    };
 }
 
 

@@ -6,15 +6,10 @@
 summary {
     margin-bottom: .5em;
     margin-top: .5em;
-    font-weight: 500;
-    font-family: "Oswald";
+    font-size: 1.5em;
+    font-weight: bold;
     display: hidden;
 }
-
-details summary { font-size: 2em }
-details details summary { font-size: 1.5em }
-details details details summary { font-size: 1em }
-details details details details summary { font-size: .5em }
 
 /* Item Previews */
 .hover {
@@ -44,7 +39,12 @@ details details details details summary { font-size: .5em }
     text-align: left;
     color: var(--text-dark);
 
-    padding: 25px;
+    padding: 20px;
+}
+
+.tooltip h2 {
+    margin-top: 5px;
+    margin-bottom: .5em;
 }
 
 li img {
@@ -100,17 +100,33 @@ audio {
     margin-top: 10px;
 }
 
-/* bettingwars (also uses this file because both directly show data instead of a simple list) */
+/* Betting Wars (also uses this file because both directly show data instead of a simple list) */
 td, th {
   border: 1px solid #35393b;
   border-radius:2px;
   padding:5px;
 }
-
 table {
     width: 100%;
 }
 
+table.sep {
+    margin-top: .5em;
+}
+
+.td_1 {
+    width: 70px
+}
+.td_2 {
+    width: 70px;
+}
+
 table img {
     width: 16px;
+}
+
+/* Freeplay */
+iframe {
+    border: 1px solid var(--text-dark);
+    width: 100%;
 }
