@@ -1269,7 +1269,7 @@ def parse_freeplay(cfg: dict[str, Any], filename: str):
             util.debug(f"[freeplay] Adding waveset {waveset_name} to {filename}","wavesets","OKCYAN")
             mn = parse_waveset(waveset_file, WAVESET_DATA, util.absolute_link(filename,waveset_name), waveset_name, desc)
             mn["name"] = waveset_name
-            util.index("Waveset", waveset_name, f"waveset_viewer{util.FILEEND}?w={util.absolute_link(filename,waveset_name)}", desc=mn["desc"])
+            util.index("Waveset", waveset_name, f"{util.absolute_link("freeplay", waveset_name)}{util.FILEEND}", desc=mn["desc"])
             mn["freeplay"] = parse_wave(0, WAVESET_DATA["Freeplay"], False)
             wavesets_json[waveset_name] = mn
     else:
