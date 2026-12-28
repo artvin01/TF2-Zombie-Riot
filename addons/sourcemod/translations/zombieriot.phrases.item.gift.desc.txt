@@ -4077,8 +4077,8 @@
 	}
 	"Monkey's Paw Desc"
 	{
-		"en"		"A Monkey's Paw holding a dart. \nYou popped SO many ballons! \nLegends say a Monkey's Paw brings you a luck, right? \n...right?"
-		"ko"		"다트를 쥐고 있는 원숭이 손입니다 \n정말 많은 풍선들을 터뜨렸군요! \n전설에 따르면 원숭이 손은 소유자에게 행운을 불러일으킨다고들 하죠, 그쵸? \n...그쵸?"
+		"en"		"A Monkey's Paw holding a dart. \nYou popped SO many ballons! \nLegends say a Monkey's Paw grants you any wishes, right? \n...right?"
+		"ko"		"다트를 쥐고 있는 원숭이 손입니다 \n정말 많은 풍선들을 터뜨렸군요! \n전설에 따르면 원숭이 손은 소유자의 소원들 들어준다고 해요, 그쵸? \n...그쵸?"
 	}
 	"Single-seater escape pod"
 	{
