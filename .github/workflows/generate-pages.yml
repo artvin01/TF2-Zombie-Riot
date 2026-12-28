@@ -9,48 +9,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  decompile:
-      name: decompile-models
-      runs-on: windows-latest
-      steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.14'
-      - name: Setup venv
-        run: python -m venv venv; venv\Scripts\pip.exe install -r requirements_decompile.txt
-
-      - name: Clone ZR repo
-        run: git clone https://github.com/artvin01/TF2-Zombie-Riot --depth 1
-
-      - name: Download CLI mdl decompiler
-        run: |
-          Invoke-Webrequest https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip -OutFile CrowbarDecompiler.1.1.zip
-          Expand-Archive .\CrowbarDecompiler.1.1.zip .\
-
-      - name: Decompile
-        run: |
-          venv\Scripts\python.exe modules\weapon-decompile.py
-
-      - name: Upload decompiled model data
-        uses: actions/cache/save@v5
-        with:
-          path: decompiled/
-          key: decompiled-${{ github.sha }}
-          enableCrossOsArchive: true
   build:
-    needs: decompile
     name: generate-pages
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-python@v7
       with:
-        python-version: '3.14'
+        python-version: '3.15.3'
 
-    - name: Install prerequisites (SMD=>OBJ conversion, icons)
+    - name: Install prerequisites
       run: |
-        sudo apt-get install libassimp-dev xvfb -y --allow-downgrades --allow-remove-essential --allow-change-held-packages
+        # https://github.com/actions/runner-images/issues/4589#issuecomment-2184171444
+        # Remove ppa:ondrej/php since it breaks i386 packages -- https://github.com/oerdnj/deb.sury.org/issues/1745
+        sudo add-apt-repository ppa:ondrej/php
+        sudo apt-get install --yes ppa-purge
+        sudo ppa-purge -y ppa:ondrej/php
+
+        sudo dpkg --add-architecture i386
+        sudo apt update
+        sudo apt-get install wine32 libassimp-dev xvfb -y --allow-downgrades --allow-remove-essential --allow-change-held-packages
+    
+    - name: Download CrowbarDecompiler CLI
+      run: | 
+        curl -O https://github.com/mrglaster/Source-models-decompiler-cmd/releases/download/Update/CrowbarDecompiler.1.1.zip
+    
+    - name: Unzip CrowbarDecompiler CLI
+      uses: montudor/action-zip@v1
+      with:
+        args: unzip -qq CrowbarDecompiler.1.1.zip -d .
+    
+    - run: ls
 
     - name: Setup venv
       run: python -m venv venv; ./venv/bin/pip install -r requirements.txt
@@ -58,11 +47,8 @@ jobs:
     - name: Clone ZR repo
       run: git clone https://github.com/artvin01/TF2-Zombie-Riot --depth 1
 
-    - name: Restore cached source
-      uses: actions/cache/restore@v5
-      with:
-        path: decompiled/
-        key: decompiled-${{ github.sha }}
+    - name: Decompile weapon models
+      run: ./venv/bin/python modules/weapon-decompile.py
 
     - name: Parse ZR repo code
       run: |
@@ -72,7 +58,7 @@ jobs:
 
     - name: Upload static files as artifact
       id: deployment
-      uses: actions/upload-pages-artifact@v4
+      uses: actions/upload-pages-artifact@v5
       with:
         path: gh-pages/
 
