@@ -4070,14 +4070,14 @@
 		"en"		"A partially torn Vesta flag that was carried by signaller. \nEven after the radiomast was sabotaged and Sensal intervened to mediate, \nCastellan and his men seem to hold a deep grudge against the mercenaries."
 		"ko"		"전령병이 들고있던 반쯤 찢어진 베스타 깃발입니다. \n라디오타워가 부서진 후에 센살의 중재에도 카스텔란과 그 부하들은 용병들에게 큰 앙심을 품고 있는거 같네요."
 	}
-	"Monky's Paw"
+	"Monkey's Paw"
 	{
-		"en"		"Monky's Paw"
+		"en"		"Monkey's Paw"
 		"ko"		"원숭이 손"
 	}
-	"Monky's Paw Desc"
+	"Monkey's Paw Desc"
 	{
-		"en"		"A Monky's Paw holding a dart. \nYou popped SO many ballons! \nLegends say a Monky's Paw brings you a luck, right? \n...right?"
+		"en"		"A Monkey's Paw holding a dart. \nYou popped SO many ballons! \nLegends say a Monkey's Paw brings you a luck, right? \n...right?"
 		"ko"		"다트를 쥐고 있는 원숭이 손입니다 \n정말 많은 풍선들을 터뜨렸군요! \n전설에 따르면 원숭이 손은 소유자에게 행운을 불러일으킨다고들 하죠, 그쵸? \n...그쵸?"
 	}
 	"Single-seater escape pod"
