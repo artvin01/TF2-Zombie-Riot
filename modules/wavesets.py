@@ -642,12 +642,13 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     for entry in output:
         if entry["type"] == "npc":
             context = {
-                "npc_name": f"{entry["prefix"]} {entry["display_name"]}",
-                "npc_icon": util.html_img(entry["img"]),
+                "music": "", # basic words get replaced first such that npc desc is unaffected
+                "li": "div",
                 "plugin_name": "",
                 "flags": "",
-                "desc": entry["extra_info"],
-                "li": "div"
+                "npc_name": f"{entry["prefix"]} {entry["display_name"]}",
+                "npc_icon": util.html_img(entry["img"]),
+                "desc": entry["extra_info"]
             }
             npcdata = util.fill_template(util.read("templates/npc/npc_preview.html"),context)
             bettingdata += f"<tr><td>{entry["delay"]}</td><td>{entry["count"]}</td><td>{npcdata}</td></tr>"
@@ -661,10 +662,12 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     assert mm is not None
     MUSIC_BY_TITLE[mm["musictitle"]]=mm
     betting_music = util.musicmodal_to_html(mm)
-    desc = '<div style="margin-bottom: 1em;margin-top:1em;">Higher budget means more powerful NPC group</div>'
+    desc_md = "Gamble for the winning NPC group. Higher budget means more powerful NPC group. Enemies are randomized."
+    desc = f'<div style="margin-bottom: 1em;margin-top:1em;">{desc_md}</div>'
     context = {
         "wavesetlistdata": betting_music + desc + bettingdata,
     }
+    util.index("Waveset", "Betting Wars", f"{n}{util.FILEEND}", desc=desc_md)
     return util.fill_template(util.read("templates/betting/bettingdata.html"),context), html_mapsets
 
 
