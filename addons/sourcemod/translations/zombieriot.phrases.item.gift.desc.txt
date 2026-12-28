@@ -4057,17 +4057,57 @@
 	}
 	"Karlas's Approval Desc"
 	{
-		"en"		"A small piece of paper with thumbs up symbol written on it \nYou somehow survived the sudden invasion of Ruianian troops just to know there were no reasonings behind it."
-		"ko"		"따봉이 그려진 작은 종이조각입니다 \n당신은 어찌저찌 급작스러운 루이나 병력들의 급습에서 살아남았으나, 애초에 그들이 침공한 이유따위는 없었다는걸 깨달았습니다."
+		"en"		"A small piece of paper with thumbs up symbol written on it \nYou somehow survived the sudden invasion of Ruianian troops just to know there were no reasonings behind it.\n:("
+		"ko"		"따봉이 그려진 작은 종이조각입니다 \n당신은 어찌저찌 급작스러운 루이나 병력들의 급습에서 살아남았으나, 애초에 그들이 침공한 이유따위는 없었다는걸 깨달았습니다.\n:("
 	}
-	"Atomizer's Drink Can"
+	"Torn Vesta Flag"
 	{
-		"en"		"Atomizer's Drink Can"
-		"ko"		"아토마이저의 음료수 캔"
+		"en"		"Torn Vesta Flag"
+		"ko"		"찢어진 베스타 깃발"
 	}
-	"Atomizer's Drink Can Desc"
+	"Torn Vesta Flag Desc"
 	{
-		"en"		"A Nitro Fuel can that the Atomizer left behind. \nLooking at the ingredients, it contains an alarmingly high amount of caffeine. \nWait a minute... why does it list an alcohol percentage, too?"
-		"ko"		"아토마이저가 남기고 간 니트로 퓨엘 캔입니다. \n성분표를 보니 심각할정도로 많은 양의 카페인이 포함되어있네요. \n잠깐, 어째서 알코올 도수까지 적혀있는거죠?"
+		"en"		"A partially torn Vesta flag that was carried by signaller. \nEven after the radiomast was sabotaged and Sensal intervened to mediate, \nCastellan and his men seem to hold a deep grudge against the mercenaries."
+		"ko"		"전령병이 들고있던 반쯤 찢어진 베스타 깃발입니다. \n라디오타워가 부서진 후에 센살의 중재에도 카스텔란과 그 부하들은 용병들에게 큰 앙심을 품고 있는거 같네요."
+	}
+	"Monky's Paw"
+	{
+		"en"		"Monky's Paw"
+		"ko"		"원숭이 손"
+	}
+	"Monky's Paw Desc"
+	{
+		"en"		"A Monky's Paw holding a dart. \nYou popped SO many ballons! \nLegends say a Monky's Paw brings you a luck, right? \n...right?"
+		"ko"		"다트를 쥐고 있는 원숭이 손입니다 \n정말 많은 풍선들을 터뜨렸군요! \n전설에 따르면 원숭이 손은 소유자에게 행운을 불러일으킨다고들 하죠, 그쵸? \n...그쵸?"
+	}
+	"Single-seater escape pod"
+	{
+		"en"		"Single-seater escape pod"
+		"ko"		"일인용 포드"
+	}
+	"Single-seater escape pod Desc"
+	{
+		"en"		"a tightly crushed escape pod. \nI wonder who was trying to use it to escape. \n''In a pod built for one person?''"
+		"ko"		"찌그러진 탈출용 포드 \n 누가 이거로 탈출할 준비를 하고 있었는지 모르겠군요 \n ''일인용 포드로 말이냐?''"
+	}
+	"Unsigned Operational Order"
+	{
+		"en"		"Unsigned Operational Order"
+		"ko"		"서명되지 않은 작전서"
+	}
+	"Unsigned Operational Order Desc"
+	{
+		"en"		"...Are we sure to proceed with this plan?"
+		"ko"		"...정말 이 계획대로 하실건가요?'"
+	}
+	"Summer Sale"
+	{
+		"en"		"Summer Sale?"
+		"ko"		"여름 세일?"
+	}
+	"Summer Sale Desc"
+	{
+		"en"		"Amazing [sale] that is not approved by valve, do you get it?????"
+		"ko"		"벨브 공식의 엄청난 [세일] 이라고요! 아시겠어요???"
 	}
 }
