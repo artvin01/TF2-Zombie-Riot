@@ -20,13 +20,9 @@ jobs:
 
     - name: Install prerequisites
       run: |
-        sudo apt update
         sudo apt-get install wine libassimp-dev xvfb -y --allow-downgrades --allow-remove-essential --allow-change-held-packages
         wget https://dl.winehq.org/wine/wine-mono/11.2.1/wine-mono-11.2.1-x86.msi -P bin/
         wine msiexec /i bin/wine-mono-11.2.1-x86.msi /qn
-    
-    - run: |
-        ls -lha bin/
 
     - name: Setup venv
       run: python -m venv .venv; .venv/bin/pip install -r requirements.txt
@@ -34,8 +30,6 @@ jobs:
     - name: Download ZR repo
       run: |
         wget https://github.com/artvin01/TF2-Zombie-Riot/archive/refs/heads/master.zip
-    
-    - run: |
         unzip master.zip
         mv TF2-Zombie-Riot-master/ TF2-Zombie-Riot/ 
 
