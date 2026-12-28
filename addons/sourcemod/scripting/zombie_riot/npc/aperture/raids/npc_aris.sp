@@ -1784,7 +1784,7 @@ static void ARIS_Weapon_Lines(ARIS npc, int client)
 
 	Text_Lines = "";
 
-	if(Store_HasNamedItem(client, "Expidonsan Research Card"))
+	if(Store_HasNamedItem(client, "Expidonsan Research Card" || "Scorched Expidonsan Research Card"))
 	{
 		switch(GetRandomInt(0,1))
 		{

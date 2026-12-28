@@ -237,7 +237,7 @@ void ViewChange_PlayerModel(int client)
 		
 		if(TeutonType[client] == TEUTON_NONE)
 		{
-			bool robot = (i_HealthBeforeSuit[client] || Store_HasNamedItem(client, "Expidonsan Research Card"));
+			bool robot = (i_HealthBeforeSuit[client] || Store_HasNamedItem(client, "Expidonsan Research Card" || "Scorched Expidonsan Research Card"));
 			
 			Gunsaw_PlayerModel(client, robot);
 			
