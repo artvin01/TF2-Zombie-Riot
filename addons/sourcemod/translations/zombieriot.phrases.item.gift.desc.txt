@@ -4037,8 +4037,8 @@
 	}
 	"Scorched Expidonsan Research Card Desc"
 	{
-		"en"		"A card left behind by an old, forgotten robot of Expidonsa. The only word discernible among the scorch marks is 'Chaos'.\nTrophy!"
-		"ko"		"오래되고 잊혀진 엑스피돈사 로봇이 남기고 간 카드입니다.\n그을린 흔적에서 알아볼 수 있는 글자는 '혼돈'밖에 없군요.\n트로피!"
+		"en"		"A card left behind by an old, forgotten robot of Expidonsa. The only word discernible among the scorch marks is 'Chaos'.\nWhen using, turns you into a robot!"
+		"ko"		"오래되고 잊혀진 엑스피돈사 로봇이 남기고 간 카드입니다.\n그을린 흔적에서 알아볼 수 있는 글자는 '혼돈'밖에 없군요.\n착용시 사용자를 로봇으로 만듬!"
 	}
 	"Flesh and Bones of the Corrupted God"
 	{
