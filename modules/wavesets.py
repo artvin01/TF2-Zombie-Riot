@@ -1286,6 +1286,7 @@ def parse_freeplay(cfg: dict[str, Any], filename: str):
             "embed_wavenum": str(len(f_data["waves"])),
             "waveset_embed": f'<iframe src="waveset_viewer{util.FILEEND}?w={absl}&embed=1" id="waveset_embed"></iframe>',
             "wavesetlist_data": util.freeplay_to_html(f_data["freeplay"], "Danger Level"),
+            ".html": util.FILEEND
         }
         util.write(f"gh-pages/{absl}.html", util.fill_template(util.read("templates/freeplay/freeplaydata.html"), context))
 
