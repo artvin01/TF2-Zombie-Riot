@@ -42,9 +42,9 @@ def decompile_model(path:str):
         else:
             return
 
-        os.environ["WINEDEBUG"] = "-all" # Cleaner logs when decompiling on linux
+        #os.environ["WINEDEBUG"] = "-all" # Cleaner logs when decompiling on linux
         print(f"Attempting decompile: {path}")
-        sp_run(["wine", "./CrowbarDecompiler(1.1).exe", path, f"{prefix}decompiled/"])
+        sp_run(["./bin/CrowbarDecompiler(1.1).exe", path, f"{prefix}decompiled/"])
 
         # Generate bodygroup mappings for model
         qcdata = read(f"{prefix}decompiled/{pure_filename}.qc")

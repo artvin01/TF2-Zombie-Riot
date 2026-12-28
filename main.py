@@ -6,7 +6,6 @@ for dir_ in [
     "gh-pages/data",
     "gh-pages/embed",
 ]: os.makedirs(dir_,exist_ok=True)
-import modules.static
 import modules.phrase
 import util, time
 if util.multithread:

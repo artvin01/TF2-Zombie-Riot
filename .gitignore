@@ -1,14 +1,15 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 
-# Local testing
-.obsidian/
 .github/workflows/act.yml
 .venv/
 TF2-Zombie-Riot/
 decompiled/
+debug/
 pyproject.toml
+.env
 notes.md
+run_local.sh
 
 # Generating thumbnails of TF2 models
 # Exclude everything but the bodygroup mappings
@@ -18,18 +19,6 @@ tf_decompiled/*.qc
 tf_decompiled/*.smd
 tf_decompiled/*/
 models/
-tf_decompiled_old/
-
-# NOTE unused premedia icons in tf2_zr_wikigen archive
-premedia_icons_unused/
 
 gh-pages/*
 !gh-pages/tf_icons/
-
-# Debug
-logs.txt
-# only ignore json in root dir
-/*.json
-*.cfg
-*.exe
-.env

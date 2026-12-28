@@ -393,7 +393,7 @@ def log(message:str, color:str="OKGREEN"):
         pre="[ERR] "
     elif "OK" in color:
         pre="[LOG] "
-    print(f"{bcolors["FAINT"]}{time}{bcolors["ENDC"]}{bcolors[color]}{pre}{message}{bcolors["ENDC"]}")
+    print(f"{bcolors["FAINT"]}{time}{bcolors["ENDC"]}{bcolors[color]}{pre}{message.replace("\n","\\n")}{bcolors["ENDC"]}")
 
 # --------------------------- CORE ---------------------------
 @lru_cache
