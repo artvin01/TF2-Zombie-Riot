@@ -4030,4 +4030,44 @@
 		"en"		"Another tiny flower from Flowering Darkness, a garden is being maintained by their army. \nAs a garden regrows, as such does their army."
 		"ko"		"어둠 개화자에게서 얻은 또 다른 작은 꽃입니다.\n정원은 그의 군단에 의해 가꾸어집니다.\n정원이 자라날 수록, 그의 군대 역시 자라납니다."
 	}
+	"Scorched Expidonsan Research Card"
+	{
+		"en"		"Scorched Expidonsan Research Card"
+		"ko"		"불타버린 엑스피돈사 연구 카드"
+	}
+	"Scorched Expidonsan Research Card Desc"
+	{
+		"en"		"A card left behind by an old, forgotten robot of Expidonsa. The only word discernible among the scorch marks is 'Chaos'.\nTrophy!"
+		"ko"		"오래되고 잊혀진 엑스피돈사 로봇이 남기고 간 카드입니다.\n그을린 흔적에서 알아볼 수 있는 글자는 '혼돈'밖에 없군요.\n트로피!"
+	}
+	"Flesh and Bones of the Corrupted God"
+	{
+		"en"		"Flesh and Bones of the Corrupted God"
+		"ko"		"잠식된 신의 살과 뼈"
+	}
+	"Flesh and Bones of the Corrupted God Desc"
+	{
+		"en"		"This aberrant body was never a part of his original body.\nIt was made by the sea. You risked your lives to tear the sea away from him.\nNow that he is free, where could he have gone?"
+		"ko"		"이 이형의 신체는 그의 원래 몸이 아니었습니다.\n바다가 만든 것이죠. 당신은 목숨을 걸고 그에게서 바다를 떼어냈습니다.\n해방된 그는 어디로 갔을까요?"
+	}
+	"Karlas's Approval"
+	{
+		"en"		"Karlas's Approval"
+		"ko"		"카를라스의 인정"
+	}
+	"Karlas's Approval Desc"
+	{
+		"en"		"A small piece of paper with thumbs up symbol written on it \nYou somehow survived the sudden invasion of Ruianian troops just to know there were no reasonings behind it."
+		"ko"		"따봉이 그려진 작은 종이조각입니다 \n당신은 어찌저찌 급작스러운 루이나 병력들의 급습에서 살아남았으나, 애초에 그들이 침공한 이유따위는 없었다는걸 깨달았습니다."
+	}
+	"Atomizer's Drink Can"
+	{
+		"en"		"Atomizer's Drink Can"
+		"ko"		"아토마이저의 음료수 캔"
+	}
+	"Atomizer's Drink Can Desc"
+	{
+		"en"		"A Nitro Fuel can that the Atomizer left behind. \nLooking at the ingredients, it contains an alarmingly high amount of caffeine. \nWait a minute... why does it list an alcohol percentage, too?"
+		"ko"		"아토마이저가 남기고 간 니트로 퓨엘 캔입니다. \n성분표를 보니 심각할정도로 많은 양의 카페인이 포함되어있네요. \n잠깐, 어째서 알코올 도수까지 적혀있는거죠?"
+	}
 }
