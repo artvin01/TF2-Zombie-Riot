@@ -1882,16 +1882,16 @@ void Freeplay_SpawnEnemy(int entity)
 		{
 			if(GetRandomInt(0, 100) < 1) // 1% chance for this to work, it NEEDS to be extra rare.
 			{
-				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(float(GetEntProp(entity, Prop_Data, "m_iHealth")) * GetRandomFloat(4.0, 10.0)));
+				SetEntProp(entity, Prop_Data, "m_iHealth", RoundToCeil(float(GetEntProp(entity, Prop_Data, "m_iHealth")) * GetRandomFloat(2.0, 8.0)));
 				if(GetEntProp(entity, Prop_Data, "m_iHealth") < 0 || GetEntProp(entity, Prop_Data, "m_iHealth") > 2000000000)
 					SetEntProp(entity, Prop_Data, "m_iHealth", 2000000000);
 				SetEntProp(entity, Prop_Data, "m_iMaxHealth", GetEntProp(entity, Prop_Data, "m_iHealth"));
 				SetEntPropFloat(entity, Prop_Send, "m_flModelScale", GetEntPropFloat(entity, Prop_Send, "m_flModelScale") * GetRandomFloat(0.1, 3.5));
 				fl_Extra_MeleeArmor[entity] *= GetRandomFloat(0.1, 2.0);
 				fl_Extra_RangedArmor[entity] *= GetRandomFloat(0.1, 2.0);
-				fl_Extra_Speed[entity] *= GetRandomFloat(0.5, 4.0);
-				fl_Extra_Damage[entity] *= GetRandomFloat(0.5, 10.0);
-				f_AttackSpeedNpcIncrease[entity] *= GetRandomFloat(0.25, 1.2);
+				fl_Extra_Speed[entity] *= GetRandomFloat(0.35, 3.0);
+				fl_Extra_Damage[entity] *= GetRandomFloat(0.4, 7.5);
+				f_AttackSpeedNpcIncrease[entity] *= GetRandomFloat(0.4, 1.25);
 
 				// this works if you want to make them stalkers!!!!!!
 				if(GetRandomInt(0, 1) == 1)

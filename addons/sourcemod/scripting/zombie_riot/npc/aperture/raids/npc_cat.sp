@@ -1235,7 +1235,7 @@ static void CAT_Weapon_Lines(CAT npc, int client)
 		Format(Text_Lines, sizeof(Text_Lines), "DESPITE YOUR VIOLENT BEHAVIOR, THE ONLY THING YOU'VE MANAGED TO BREAK SO FAR IS MY HEART",client);
 	}
 
-	if(Store_HasNamedItem(client, "Expidonsan Research Card"))
+	if((Store_HasNamedItem(client, "Expidonsan Research Card") || Store_HasNamedItem(client, "Scorched Expidonsan Research Card")))
 	{
 		valid = true;
 		switch(GetRandomInt(0,2))
