@@ -4100,14 +4100,14 @@
 		"en"		"...Are we sure to proceed with this plan?"
 		"ko"		"...정말 이 계획대로 하실건가요?'"
 	}
-	"Summer Sale"
+	"Soulbounded Gibus"
 	{
-		"en"		"Summer Sale?"
-		"ko"		"여름 세일?"
+		"en"		"Soulbounded Gibus"
+		"ko"		"영혼귀속 오페라모자"
 	}
-	"Summer Sale Desc"
+	"Soulbounded Gibus Desc"
 	{
-		"en"		"Amazing [sale] that is not approved by valve, do you get it?????"
-		"ko"		"벨브 공식의 엄청난 [세일] 이라고요! 아시겠어요???"
+		"en"		"Sharpness V \nMending \nUnbreaking III \nLoyalty X \nFortune IV"
+		"ko"		"날카로움 V \n수선 \n내구성 III \n충성 X \n행운 IV"
 	}
 }
