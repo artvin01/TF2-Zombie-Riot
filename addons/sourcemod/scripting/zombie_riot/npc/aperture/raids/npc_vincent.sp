@@ -913,8 +913,8 @@ static void Vincent_GrantItem(int entity)
 			}
 			if(npc.Anger)
 			{
-				Items_GiveNamedItem(client, "Expidonsan Research Card");
-				CPrintToChat(client,"{default}Vincent is gone...all that's left is this keycard on the floor. You have obtained: {crimson}Expidonsan Research Card.");
+				Items_GiveNamedItem(client, "Scorched Expidonsan Research Card");
+				CPrintToChat(client,"{default}Vincent is gone...all that's left is this scorched keycard on the floor. You have obtained: {crimson}Scorched Expidonsan Research Card.");
 			}
 		}
 	}
@@ -2012,7 +2012,7 @@ static void Vincent_Weapon_Lines(Vincent npc, int client)
 
 	Text_Lines = "";
 
-	if(Store_HasNamedItem(client, "Expidonsan Research Card") && !npc.Anger)
+	if((Store_HasNamedItem(client, "Expidonsan Research Card") || Store_HasNamedItem(client, "Scorched Expidonsan Research Card")) && !npc.Anger)
 	{
 		switch(GetRandomInt(0,2))
 		{

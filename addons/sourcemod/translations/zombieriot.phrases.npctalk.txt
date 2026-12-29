@@ -1053,4 +1053,20 @@
 		"en"	"If you declare yourself as {gold}Vestan{default}, help me out instead of fighting me Beep_G"
 		"ko"	"너가 너 자신을 {gold}베스타인{default} 이라고 칭한다면 나와 싸우지 말고 날 도와라, Beep_G"
 	}
+	// Vincent.
+	"Vincent_Talk_Expidonsan_Research_Card"
+	{
+		"en"		"{rare}Your {unique}Expidonsan Research Card{rare} reminds you of something, the voice you hear sounds familiar..."
+		"ko"		"{unique}엑스피돈사 연구 카드{rare}를 보자 어디선가 들려오는 낯익은 목소리의 주인이 누구인지 기억나는군요..."
+	}
+	"Vincent_Talk_Scorched_Expidonsan_Research_Card"
+	{
+		"en"		"{rare}Your {unique}Scorched Expidonsan Research Card{rare} reminds you of something. You... have you been here before?"
+		"ko"		"{unique}불타버린 엑스피돈사 연구 카드{rare}를 보자 무언가가 떠오릅니다. 당신... 전에 이 곳에 온 적이 있었나요?"
+	}
+	"Vincent_Talk_Scorched_Expidonsan_Research_Card_2"
+	{
+		"en"		"The two Research Cards react to a sound coming from somewhere. Looking at the one bearing the Expidonsa insignia, you think you know who the voice belongs to..."
+		"ko"		"2개의 연구 카드가 어디선가 들려오는 소리에 반응합니다. 엑스피돈사의 문양이 박혀있는 카드를 보니, 이 목소리의 주인이 누군지 알 것 같습니다..."
+	}
 }
