@@ -598,8 +598,6 @@ void Nothing_ThereSelfDefense(Nothing_There npc, float gameTime, float distance)
 				npc.m_flGoodbyeAttack = gameTime + 10.0;
 				NothingThere_AnimateActivity(npc, "nt_attack3");
 				npc.m_flSpeed = 75.0;
-				
-				npc.m_flSpeed *= speed;
 				npc.SetPlaybackRate(1.35);
 				npc.PlayAttackSound3();
 			}
