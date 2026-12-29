@@ -192,7 +192,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		return;
 	}
 
-	if(IsValidClient(Owner) && TeutonType[Owner] != TEUTON_NONE)
+	if(IsValidClient(Owner) && (GetTeam(Owner) < 2 || TeutonType[Owner] != TEUTON_NONE))
 		return;
 	float gameTime = GetGameTime(npc.index);
 	float ReduceTime = Owner > MaxClients ? (view_as<Citizen>(Owner).m_fGunFirerate * 4.0) : Attributes_GetOnPlayer(Owner, 343, true, true);
