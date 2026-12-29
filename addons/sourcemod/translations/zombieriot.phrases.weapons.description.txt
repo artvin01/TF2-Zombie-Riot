@@ -1714,13 +1714,13 @@
 	{
 		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 20％ (Cant go below 1)"
 		"it"	"2.0x Tasso di riparazione I danni alle strutture aumentano di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 20(non può scendere sotto 1)"
-		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
+		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-수리 금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
 	}
 	"Engineering Repair Handling book Desc"
 	{
 		"en"	"-2.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 25％ (Cant go below 1)"
 		"it"	"2.0x Tasso di riparazione I danni alle strutture sono aumentati di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 25 (non può scendere sotto 1)"
-		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 25％ 감소 (1 이하로 감소하지 않음)"
+		"ko"	"-수리 효율 +2배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-수리 금속 소모량 25％ 감소 (1 이하로 감소하지 않음)"
 	}
 	"Construction Worker Desc"
 	{
@@ -1732,7 +1732,7 @@
 	{
 		"en"	"-3.0x Repair Rate\n-Building damage increased by 1.15x (Not barracks)\n-Reduces repair cost of metal usage by 20％ (Cant go below 1)"
 		"it"	"3x Tasso di riparazione I danni alle strutture aumentano di 1,15x (non alle caserme)\nRiduce il costo dell'uso del metallo del 20％ (non può scendere sotto 1)"
-		"ko"	"-수리 효율 +3배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
+		"ko"	"-수리 효율 +3배\n-구조물의 피해량 +1.15배 증가(배럭 제외)\n-수리 금속 소모량 20％ 감소 (1 이하로 감소하지 않음)"
 	}
 	
 	"Construction Expert Desc"
@@ -6065,7 +6065,7 @@
 	"Sniper Sentry Desc 2"
 	{
 		"en" "halves its firerate and makes it target the healthiest enemy, costs 2x metal."
-		"ko" "발사 속도를 절반으로 하며 체력이 가장 높은 대상을 우선 공격"
+		"ko" "발사 속도를 절반으로 하며 체력이 가장 높은 대상을 우선 공격, 금속 소모량 2배"
 	}
 	"Speedy Bullets Desc 1"
 	{
