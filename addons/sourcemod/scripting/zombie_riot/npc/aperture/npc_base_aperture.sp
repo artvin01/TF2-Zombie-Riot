@@ -60,7 +60,7 @@ void Aperture_Shared_LastStandSequence_Starting(CClotBody npc)
 	ApplyStatusEffect(npc.index, npc.index, "Last Stand", FAR_FUTURE);
 	ApplyStatusEffect(npc.index, npc.index, "Solid Stance", FAR_FUTURE);
 	
-	ReviveAll(true);
+	ReviveAll_Delayed(true);
 	
 	if (npc.m_iState == APERTURE_BOSS_CHIMERA)
 	{
