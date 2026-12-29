@@ -260,7 +260,7 @@ void StartZombieRiotFrame(bool NothingThere = false)
 	// Spawn in 20 renamed rebels
 	int RebelCount = 20;
 	if(NothingThere)
-		RebelCount = (CountPlayersOnRed(1) * 2);
+		RebelCount = (CountPlayersOnRed(1) * 4);
 	for (int i = 0; i < RebelCount; i++)
 	{
 		int spawnNpc = Citizen_SpawnAtPoint("", client);
@@ -333,6 +333,11 @@ void StartZombieRiotFrame(bool NothingThere = false)
 			fl_Extra_RangedArmor[spawnNpc] *= 1.5;
 			fl_Extra_MeleeArmor[spawnNpc] *= 1.5;
 			fl_Extra_Damage[spawnNpc] *= 0.8;
+
+			
+			fl_Extra_RangedArmor[spawnNpc] *= 0.5;
+			fl_Extra_MeleeArmor[spawnNpc] *= 0.5;
+			fl_Extra_Damage[spawnNpc] *= 2.0;
 		}
 		else
 		{
