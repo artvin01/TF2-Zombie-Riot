@@ -180,7 +180,7 @@ public void SwagMeter(int victim, int weapon, int client) //so that parrying 2 e
 	{
 		if(dieingstate[victim] > 0)
 			return;
-
+		
 		float MaxHealth = float(SDKCall_GetMaxHealth(victim));
 		if (MaxHealth > 2000.0)
 		{
@@ -459,6 +459,9 @@ public float Player_OnTakeDamage_Board(int victim, float &damage, int attacker, 
 	}
 	if (!CheckInHud() && f_ParryDuration[victim] > GetGameTime())
 	{
+		bool DontTriggerSwag = false;
+		if(attacker <= MaxClients && Board_Ability_1[attacker])
+			DontTriggerSwag = true;
 		int client = victim;
 		if(Board_Level[victim] == 1)
 		{
@@ -469,7 +472,8 @@ public float Player_OnTakeDamage_Board(int victim, float &damage, int attacker, 
 		{
 			Board_Hits[victim] += 1;
 			HealPurgatory_timer[victim] = CreateTimer(5.0, HealPurgatory, victim);
-			SwagMeter(victim, weapon, client);
+			if(DontTriggerSwag)
+				SwagMeter(victim, weapon, client);
 		}
 		else if(Board_Level[victim] == 3)
 		{
@@ -480,13 +484,15 @@ public float Player_OnTakeDamage_Board(int victim, float &damage, int attacker, 
 		{
 			Board_Hits[victim] += 1;
 			HealPurgatory_timer[victim] = CreateTimer(10.0, HealPurgatory, victim);
-			SwagMeter(victim, weapon, client);
+			if(DontTriggerSwag)
+				SwagMeter(victim, weapon, client);
 		}
 		else if(Board_Level[victim] == 5)
 		{
 			Board_Hits[victim] += 1;
 			HealPurgatory_timer[victim] = CreateTimer(5.0, HealPurgatory, victim);
-			SwagMeter(victim, weapon, client);
+			if(DontTriggerSwag)
+				SwagMeter(victim, weapon, client);
 		}
 		else if(Board_Level[victim] == 6)
 		{
@@ -498,7 +504,8 @@ public float Player_OnTakeDamage_Board(int victim, float &damage, int attacker, 
 		{
 			Board_Hits[victim] += 1;
 			HealPurgatory_timer[victim] = CreateTimer(5.0, HealPurgatory, victim);
-			SwagMeter(victim, weapon, client);
+			if(DontTriggerSwag)
+				SwagMeter(victim, weapon, client);
 		}
 		else if(Board_Level[victim] == 8)
 		{
