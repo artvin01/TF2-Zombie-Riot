@@ -1,6 +1,7 @@
+import asyncio
+
 import modules.phrase
 import util
-import asyncio
 
 # Waveset-based modules
 async def waveset_modules():

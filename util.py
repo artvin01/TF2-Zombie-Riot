@@ -1,23 +1,27 @@
-import hashlib
-import os
+import wave
 import datetime
+import hashlib
 import json
-import vtf2img
-from collections import defaultdict
+import os
 from re import compile as re_compile
-from ruamel.yaml import YAML
-from dotenv import load_dotenv
 from functools import lru_cache
-type TypeSourceObject = list[list[int] | str | int ]
+
+
+import vtf2img
+from requests.structures import CaseInsensitiveDict
+from collections import defaultdict
+from dotenv import load_dotenv
+from ruamel.yaml import YAML
+from typing import Any
 
 # https://stackoverflow.com/questions/3768895/how-to-make-a-class-json-serializable
 # Allow classes to define __json__ to be JSON serializable
 from json import JSONEncoder
-def wrapped_default(self, obj): # type: ignore[all]
-    return getattr(obj.__class__, "__json__", wrapped_default.default)(obj) # type: ignore[all]
-wrapped_default.default = JSONEncoder().default # type: ignore[all]
-JSONEncoder.original_default = JSONEncoder.default # type: ignore[all]
-JSONEncoder.default = wrapped_default # type: ignore[all]
+def wrapped_default(self, obj):
+    return getattr(obj.__class__, "__json__", wrapped_default.default)(obj) # ty: ignore[missing-attribute]
+wrapped_default.default = JSONEncoder().default # ty: ignore[missing-attribute]
+JSONEncoder.original_default = JSONEncoder.default # ty: ignore[missing-attribute]
+JSONEncoder.default = wrapped_default # ty: ignore[invalid-assignment]
 
 # --------------------------- ENV ---------------------------
 load_dotenv()
@@ -26,8 +30,7 @@ DEBUG = [x.lower() for x in os.environ["DEBUG"].split(",")] if "DEBUG" in os.env
 WAVESETS_FILESCOPE = [x.lower() for x in os.environ["FILESCOPE"].split(",")] if "FILESCOPE" in os.environ else []
 WAVESETS_TYPESCOPE = [x.title() for x in os.environ["TYPESCOPE"].split(",")] if "TYPESCOPE" in os.environ else ["Setup", "Custom", "Rogue", "Betting", "Construction"]
 FILEEND = ".html" if "LOCAL" in os.environ else ""
-#assert "HOSTNAME" in os.environ
-HOSTNAME = "https://artvin01.github.io/TF2-Zombie-Riot/" if "HOSTNAME" not in os.environ else os.environ["HOSTNAME"] # temp default, this should not be hardcoded here!
+HOSTNAME = os.environ.get("HOSTNAME", "https://artvin01.github.io/TF2-Zombie-Riot/") # temp default, this should not be hardcoded here!
 assert HOSTNAME.endswith("/")
 
 REPO_URL = "https://github.com/artvin01/TF2-Zombie-Riot"
@@ -43,7 +46,7 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
     """
     Turn config data into music modal data.
     """
-    if type(wave_entry_data) is str:
+    if isinstance(wave_entry_data, str):
         music_filename = wave_entry_data.replace("#","")
         title = music_filename
         artist = "?"
@@ -52,18 +55,10 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
             return None # skip if not actual music entry e.g. "music_outro_duration"	"65"
         except ValueError:
             pass
-    else:
-        wave_entry_data = defaultdict(str,wave_entry_data)
-
-        title = wave_entry_data["file"].replace("#","")
-        if wave_entry_data["name"] != "":
-            title = wave_entry_data["name"]
-
-        artist = ""
-        if wave_entry_data["author"] != "":
-            artist = wave_entry_data["author"]
-
+    elif isinstance(wave_entry_data, dict):
         music_filename = wave_entry_data["file"].replace("#","")
+        title = wave_entry_data.get("name", music_filename)
+        artist = wave_entry_data.get("author","")
 
     file = f"https://raw.githubusercontent.com/artvin01/TF2-Zombie-Riot/refs/heads/master/sound/{music_filename}"
     filepath = f"./TF2-Zombie-Riot/sound/{music_filename}"
@@ -78,7 +73,7 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
         "file_exists": file_exists,
     }
 
-def musicmodal_to_html(modal: dict[str,str]) -> str:
+def musicmodal_to_html(modal: dict[str, str | bool]) -> str:
     """
     Turn music modal data into HTML.
     """
@@ -87,36 +82,7 @@ def musicmodal_to_html(modal: dict[str,str]) -> str:
     # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
     context["d_title"] = apply_morecolors(context["musictitle"])
     context["d_artist"] = apply_morecolors(context["musicartist"])
-    return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"),context)
-
-def cfgtoint(val: str, default: int=0) -> int:
-    """
-    Turn a config value into an int, returns default on fail.
-    ```
-    npc_hp = cfgtoint(defaultdict(str, entry_data)["hp"])
-    ' ' -> [default]
-    '200' -> 200
-    ```
-    """
-    try:
-        return int(val)
-    except ValueError:
-        return default
-
-
-def cfgtofloat(val: str, default: float=0.0) -> float:
-    """
-    Turn a config value into an float, returns default on fail.
-    ```
-    npc_delay = cfgtoint(entry)
-    'music_setup' -> [default]
-    '1.0' -> 1.0
-    ```
-    """
-    try:
-        return float(val)
-    except ValueError:
-        return default
+    return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"), context) # ty: ignore[invalid-argument-type] (the bool value is removed still)
 
 
 def id_from_str(string: str, hexdigest: int=2) -> str:
@@ -127,7 +93,7 @@ def id_from_str(string: str, hexdigest: int=2) -> str:
     return hashlib.shake_256(string.encode("utf-8")).hexdigest(hexdigest)
 
 
-def html_img(url: str, src: TypeSourceObject = ("?",-1)) -> str:
+def html_img(url: str) -> str:
     """
     -> <img src="{url}"/>
     """
@@ -140,7 +106,7 @@ def vtftoimg(vtf_path: str, png_path: str) -> str:
     -> <img src="{url}" alt="{alt}"/>
     """
     if not os.path.isfile((savepath:=f"gh-pages/{png_path}")): # if file already made
-        vtf2img.Parser(vtf_path).get_image().save(savepath) 
+        vtf2img.Parser(vtf_path).get_image().save(savepath)
     return f"./{png_path}"
 
 
@@ -248,7 +214,7 @@ def abslink_to_display(abslink: str, name: str) -> str:
 def dict_path(dict_:dict, path:str):
     """
     Get a value in a dict by path.
-    dict_path([dict], "a.b.c") -> ... 
+    dict_path([dict], "a.b.c") -> ...
     """
     spl = path.split(".")
     branches=[dict_ for key in spl if (dict_ is not None) and (dict_:=dict_.get(key, None))]
@@ -272,7 +238,7 @@ def waveset_json_info_to_html(waveset_data):
     for key, entry in wd_template.items():
         if (val:=dict_path(waveset_data, key)) is not None:
             waveset_info_container += f'<div>{entry.replace("%s", val).replace("%m", apply_morecolors(val))}</div>'
-    
+
     for key, entry in waveset_data["music"].items():
         entry["musictitle"] = entry["musictitle"].replace("'","&apos;").replace(" | ","")
         entry["musicartist"] = entry["musicartist"].replace("'","&apos;")
@@ -297,12 +263,12 @@ def freeplay_to_html(data, delay_as:str):
                 if d != last_d and last_d is not None:
                     data_new.extend(boss_buf)
                     boss_buf = []
-                
+
                 if is_boss:
                     boss_buf.append(entry_)
                 else:
                     data_new.append(entry_)
-                
+
                 last_d = d
             else:
                 data_new.append(entry_)
@@ -402,27 +368,23 @@ def read(filename:str) -> str:
     with open(filename, 'r') as f:
             return f.read()
 
-@lru_cache
-def readlines(filename:str) -> str:
-    """Read ./filename (readlines method)"""
-    with open(filename, 'r') as f:
-        return "".join(f.readlines())
-
 
 def write(filename:str, val:str):
     """Write val to ./filename"""
     with open(filename, 'w+') as f:
         f.write(val)
-    
+
+
 yaml=YAML(typ='safe')
-def load_yaml(filename: str) -> dict[Any] | list[Any]:
+@lru_cache
+def load_yaml(filename: str):
     with open(filename, 'r') as file:
         return yaml.load(file)
 
 # --------------------------- PHRASES ---------------------------
 
-RAW_PHRASE: dict[str,str] = {}
-PHRASES: list[dict[str,str]] = []
+RAW_PHRASE: dict[str,list[str]] = {}
+PHRASES: list[CaseInsensitiveDict[dict[str,str]]] = []
 
 PHRASES_FILES = load_yaml("./config/phrases.yml")
 
@@ -431,7 +393,7 @@ def get_key(key:str,silent:bool=False,empty_on_fail:bool=False) -> str:
     """
     Find specified key in any loaded phrase file. (phrase.py)
     silent: warn of missing keys
-    empty_on_fail: return empty string if key not found, else return key itself 
+    empty_on_fail: return empty string if key not found, else return key itself
     """
     silent = silent or "decompile" in DEBUG
     for phrase in PHRASES:
@@ -498,7 +460,6 @@ def _save_search_index():
 
 def index(type_:str, name:str, url:str, content:str|None=None, desc:str="", icon:str|None=None):
     content = content or f"{name}{desc}"
-    global SEARCH_INDEX
     SEARCH_INDEX[content.replace(" ","").lower()] = {
         "name": name,
         "url": url,

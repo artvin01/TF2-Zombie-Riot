@@ -2,7 +2,7 @@ import util
 import json
 import os
 
-FLAG_MAPPINGS = {
+FLAG_MAPPINGS: dict[str, str] = {
     "MVM_CLASS_FLAG_NONE": "", #// Show Nothing
     "MVM_CLASS_FLAG_NORMAL": "", #// Normal
     "MVM_CLASS_FLAG_SUPPORT": "", #// Support
@@ -11,7 +11,7 @@ FLAG_MAPPINGS = {
     "MVM_CLASS_FLAG_ALWAYSCRIT": "Crits", #// Add Blue Borders
     "MVM_CLASS_FLAG_SUPPORT_LIMITED": "Limited Support" #// Only Visible When Active (waveset viewer is static so no way to simulate this) (also this may be completely unused in zr code)
 }
-FLAG_CSS = {
+FLAG_CSS: dict[str, str] = {
     "MVM_CLASS_FLAG_NONE": "", #// Show Nothing
     "MVM_CLASS_FLAG_NORMAL": "", #// Normal
     "MVM_CLASS_FLAG_SUPPORT": "flag_support", #// Support
@@ -48,8 +48,6 @@ class BaseNPC:
                 util.read(self.PATH)
             ).replace("\t"," ")
         )
-        self.FILE_DATA_RAW: str = util.readlines(self.PATH)
-        self.FILE_DATA_SPLIT: list[str] = self.FILE_DATA_RAW.splitlines()
         self.HIDDEN: bool = not ("npc_donoteveruse" not in self.FILE_DATA and "NPC_Add" in self.FILE_DATA)
         if not self.HIDDEN:
             # Get NPC name
@@ -188,8 +186,8 @@ class BaseNPC:
             k,v = "default", c
         v=v.replace(")","")
         return k,v
-    
-    
+
+
     def _set_npc_entry_data_single(self):
         PLUGIN_STR = f'strcopy({self.main_prefix}.Plugin, sizeof({self.main_prefix}.Plugin), \"'
         self.plugin = self.FILE_DATA.split(PLUGIN_STR)[1].split("\");")[0]
@@ -219,7 +217,7 @@ class BaseNPC:
         FLAGS_STR = f"{self.main_prefix}.Flags = "
         self.flags = self.FILE_DATA.split(FLAGS_STR)
         self.flags = [item.split(";")[0].split("|") for i,item in enumerate(self.flags) if i > 0]
-    
+
     def _set_npc_cclot_data_single(self):
         try:
             HEALTH_STR = "CClotBody(vecPos, vecAng, "
@@ -246,7 +244,7 @@ class BaseNPC:
                 self.health = self._parse_health_number(self.health) + "HP"
         except IndexError:
             self.health = "?"
-    
+
     def _set_npc_cclot_data_multiple(self):
         if self.name != "Herald of the Abyss": raise NotImplementedError("Parser only supports npc_herald_!")
         base_path = self.PATH.replace(self.PATH.split("/")[-1],"") # remove deepest item
@@ -258,7 +256,7 @@ class BaseNPC:
                 # other case removed as it does not get used
                 if h == "health": # small bit of hardcoding
                     if idx == 1:
-                        # IntToString(view_as<Herald>(0).m_iBaseHealth * 3, health, sizeof(health));                  
+                        # IntToString(view_as<Herald>(0).m_iBaseHealth * 3, health, sizeof(health));
                         h = str(int(self.health[0]) * 3)
                     elif idx == 2:
                         # IntToString(view_as<Herald>(0).m_iBaseHealth * 4, health, sizeof(health));

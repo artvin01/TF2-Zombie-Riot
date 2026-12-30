@@ -21,3 +21,7 @@ models/
 
 gh-pages/*
 !gh-pages/tf_icons/
+
+node_modules/
+package.json
+pnpm-lock.yaml

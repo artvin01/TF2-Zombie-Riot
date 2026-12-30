@@ -11,11 +11,15 @@ bcolors = {
     "ENDC": '\033[0m',
     "FAINT": '\033[2m',
 }
+
+
 def log(message:str, color:str="OKGREEN"):
     time = f"[{datetime.datetime.now().strftime('%H:%M:%S')}] "
     pre = "[LOG] " if "OK" in color else ("[WARN] " if color=="WARNING" else ("[ERR] " if color == "FAIL" else "[INFO] "))
     print(f"{bcolors["FAINT"]}{time}{bcolors["ENDC"]}{bcolors[color]}{pre}{message}{bcolors["ENDC"]}")
-def read(filename:str)->str:
+
+
+def read(filename: str | pathlib.Path) -> str:
     with open(filename, 'r') as f:
         return f.read()
 

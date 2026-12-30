@@ -18,7 +18,7 @@ def modwep_item_block(block_item_list, parent_data):
     for category, data in parent_data.items():
         if category[0].isupper():
             block_item_list = modwep_item_block(block_item_list, data)
-        
+
         if category == "$items":
             for item in data:
                 if "subweapons" in item: # Trophies have no subweapons key
@@ -27,7 +27,7 @@ def modwep_item_block(block_item_list, parent_data):
                     del item["subweapons"]
                 item["embed_path"] = item["wid"]
                 block_item_list.append(item)
-    
+
     return block_item_list
 
 def modwep_swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flattens subweapon list
@@ -38,7 +38,7 @@ def modwep_swexplore(item_data, swpath, sw_flat, cumulative_cost, iskit): # flat
             sw_flat = modwep_swexplore(subwep["subweapons"]["items"], new_path, sw_flat, new_cumulative_cost, iskit)
         del subwep["subweapons"]
         subwep["embed_path"] = new_path
-        subwep["cost_total"] = cumulative_cost # will be shown as: Additional enhancement path cost: 
+        subwep["cost_total"] = cumulative_cost # will be shown as: Additional enhancement path cost:
         if iskit: subwep["type"] += "_sub"
         sw_flat.append(subwep)
     return sw_flat
@@ -68,7 +68,7 @@ for item in ITEM_LIST:
     item_url = f"items{util.FILEEND}?wid={embed_parts[0]}"
     if len(embed_parts)>1:
         item_url += f"&swid={embed_parts[1]}"
-    
+
     # General weapon info
     # TODO add "part of the "..." kit"
 
@@ -93,13 +93,13 @@ for item in ITEM_LIST:
     extra_info = extra_info.strip(" |")
 
     desc_md = re.sub(r"\-(?=[A-z])", "- ", item["description"]) # "-Does thing" -> "- Does thing"
-    
+
     item_actions = []
     if item["type"] == "weapon_sub" or item["type"] == "weaponpap_sub":
         item_actions.append(util.embed_url(item_url.split("&")[0], "Weapon Kit"))
     if item["type"] == "weaponpap":
         item_actions.append(util.embed_url(item_url.split("&")[0], "Base Weapon"))
-    
+
     # Trophy obtain info
     trophy_obtain_components = []
     if "to_obtain" in item:
@@ -110,7 +110,7 @@ for item in ITEM_LIST:
             obtain_str = f"beating the waveset [{obtain_parts[1]}]({util.HOSTNAME}waveset_viewer?w={item["to_obtain"]["file"]}). *[{obtain_parts[0]}]*"
         elif len(obtain_parts) == 1:
             obtain_str = f"beating ${item["to_obtain"]["name"]}."
-        else: 
+        else:
             print(item["to_obtain"]["name"])
             raise NotImplementedError("obtain_parts should always be of length 1-3")
 
@@ -119,7 +119,7 @@ for item in ITEM_LIST:
             "type": 10,
             "content": f"Obtained by ||{obtain_str}||"
         })
-    
+
     if ("icon" not in item) or ("icon" in item and not item["icon"]):
         match item["type"]:
             case "trophy":
@@ -156,7 +156,7 @@ for item in ITEM_LIST:
                 "type": 11,
                 "media": {"url": f"{util.HOSTNAME}{icon_path}"},
             }
-          }, 
+          },
           {
             "type": 10,
             "content": f"{typemap[item["type"]]}{" | " if extra_info else ""}{extra_info}\n{desc_md}"
@@ -181,4 +181,4 @@ for item in ITEM_LIST:
         "SRCURL": f"{util.HOSTNAME}{item_url}",
     }
     util.index(typemap[item["type"]], item["name"], item_url, desc=desc_md, icon=icon_path)
-    util.write(f"gh-pages/embed/{filename}", util.fill_template(util.read("templates/embed/item.html"), context))    
+    util.write(f"gh-pages/embed/{filename}", util.fill_template(util.read("templates/embed/item.html"), context))

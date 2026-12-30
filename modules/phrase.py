@@ -7,8 +7,8 @@ if "decompile" not in util.DEBUG:
     util.log("Parsing phrases...")
     for p in PHRASES:
         util.log(f"> {p}")
-        util.RAW_PHRASE[p] = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/translations/{p}")
-        util.PHRASES.append(CaseInsensitiveDict(vdf.loads(util.RAW_PHRASE[p])["Phrases"]))
-        util.RAW_PHRASE[p] = util.RAW_PHRASE[p].splitlines()
+        raw_phrase = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/translations/{p}")
+        util.PHRASES.append(CaseInsensitiveDict(vdf.loads(raw_phrase)["Phrases"]))
+        util.RAW_PHRASE[p] = raw_phrase.splitlines()
 else:
     util.log("DEBUG=decompile; Skipping phrase parsing!")

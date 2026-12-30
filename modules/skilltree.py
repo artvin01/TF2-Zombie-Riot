@@ -2,11 +2,11 @@
 import util
 import json
 import vdf
-from collections import defaultdict
 from typing import Any
+type SkillPath = dict[str, str | int | list[SkillPath] | tuple[int, int]]
 
 SKILLTREE_CFG: dict[str,Any] = vdf.loads(util.read("./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/skilltree.cfg"))
-PARSECFG = util.load_yaml("./config/skilltree.yml")
+PARSECFG: dict[str, int] = util.load_yaml("./config/skilltree.yml")
 
 """
    	"name"		"Luck Up 1"	            // Name
@@ -17,17 +17,17 @@ PARSECFG = util.load_yaml("./config/skilltree.yml")
 //	"min"	"-1"	                    // Charge Required from Parent
 //	"key"	""	                        // Inventory Item Required
 """
-def skill_block(x:int, y:int, skill: dict[str,Any], skill_json:list[dict[str,str]], depth:int) -> list[dict[str,str]]:
+def skill_block(x: int, y: int, skill: dict[str, Any], skill_json: list[SkillPath], depth: int) -> list[SkillPath]:
     depth += 1
     for subskill in skill.keys():
         if subskill.startswith("a"): # detect if key is an actual skill
-            data = defaultdict(str,skill[subskill])
+            data = skill[subskill]
 
-            min_pts = int(data["min"]) if "min" in data else 0
+            min_pts = int(data.get("min", 0))
 
-            required_item = util.get_key(data["key"],empty_on_fail=True,silent=True)
+            required_item = util.get_key(data.get("key",""),empty_on_fail=True,silent=True)
 
-            cost = 1 if data["cost"] == "" else max(int(data["cost"]),1)
+            cost = max(int(data.get("cost",1)), 1)
 
             desc = util.get_key(data["name"] + " Desc")
 

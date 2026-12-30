@@ -47,6 +47,7 @@ def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[
     npc_by_category: dict[str,list[modules.shared.BaseNPC]] = {}
 
     def map_to_dummy(key, dummy, npc_obj):
+        # ty doesn't play well with this
         ref = getattr(npc_obj, key)
         setattr(dummy,key,ref[min(len(ref)-1,i)])
 
@@ -55,20 +56,13 @@ def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[
             npc_obj = modules.shared.BaseNPC(str(file.absolute()))
             if not npc_obj.HIDDEN:
                 plugin_name = npc_obj.plugin
-                if type(plugin_name) is list:
+                if isinstance(plugin_name, list):
                     # Unpack filetype: multi / shared
                     for i,pn in enumerate(plugin_name):
                         dummy = deepcopy(npc_obj)
 
-                        dummy.plugin: str | list[str] = []
-                        dummy.category: str | list[str] = []
-                        dummy.flags: str | list[str] | list[list[str]] = []
-                        dummy.health: str | list[str] | dict[str,str] = []
-
                         if npc_obj.filetype == "shared":
-                            dummy.health = npc_obj.health[min(len(npc_obj.health)-1,i)]
-                        else:
-                            dummy.health = npc_obj.health
+                            map_to_dummy("health", dummy, npc_obj)
 
                         [map_to_dummy(k, dummy, npc_obj) for k in [
                             "plugin",
@@ -78,15 +72,15 @@ def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[
 
                         npc_by_file[pn] = dummy
                         if dummy.category not in npc_by_category:
-                            npc_by_category[dummy.category] = []
+                            npc_by_category[dummy.category] = [] # ty: ignore
 
-                        npc_by_category[dummy.category].append(dummy)
+                        npc_by_category[dummy.category].append(dummy) # ty: ignore
                 else:
                     # filetype: single
                     npc_by_file[plugin_name] = npc_obj
                     if npc_obj.category not in npc_by_category:
-                        npc_by_category[npc_obj.category]=[]
-                    npc_by_category[npc_obj.category].append(npc_obj)
+                        npc_by_category[npc_obj.category]=[] # ty: ignore
+                    npc_by_category[npc_obj.category].append(npc_obj) # ty: ignore
 
     if "npcs" in util.DEBUG:
         util.write("npc_data.json",json.dumps(npc_by_file,indent=2))
@@ -110,7 +104,7 @@ def unique_enemy_delays(w: str) -> str:
         n_w = n_w.replace("{","{{").replace("}","}}") # double curly brackets get ignored by .format
         n_w = n_w.replace(f'{space}"{n_dstr}"', space+'"{}"')
         return n_w.format(*(" "*i + n_dstr for i in range(n_dstr_ct)))
-        
+
 
     for d in range(0,31): # most delays start with 0-5, with exceptions like 20,23,30 (see: classic_blitz.cfg)
         if f"{d}." in w:
@@ -119,15 +113,15 @@ def unique_enemy_delays(w: str) -> str:
                     w = bl(w,dstr)
                     for d3 in range(0,10):
                         if (dstr2:=f"{d}.{d2}{d3}") in w: w = bl(w,dstr2)
-    
+
     return w
 
 def get_npc(plugin: str) -> dict[str, str]:
     npc_data = NPCS_BY_FILENAME[plugin]
-    assert type(npc_data.flags) is list
+    assert all(isinstance(flag, str) for flag in npc_data.flags) # list[str]
     if "0" not in npc_data.flags and "-1" not in npc_data.flags:
         npc_flags = "Flags: "
-        dflags = ", ".join([modules.shared.FLAG_MAPPINGS[item] for item in npc_data.flags])
+        dflags = ", ".join([modules.shared.FLAG_MAPPINGS[item] for item in npc_data.flags]) # ty: ignore[invalid-argument-type]
         npc_flags += dflags + "  \n"
     else:
         npc_flags = ""
@@ -171,7 +165,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
                     "text": f"Setup time: {util.as_duration(int(wave_entry_data))}"
                 })
             continue
-        
+
         """
         ? - use unknown
         // comment from TF2-Zombie-Riot code
@@ -254,8 +248,8 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         if "health" in wave_entry_data:
             extra_info += f" {util.format_num(wave_entry_data["health"])}HP"
         elif npc_data:
-            if type(npc_data.health) is dict:
-                if len(dd["data"])>0 and npc_data.has_prefix_logic:
+            if isinstance(npc_data.health, dict):
+                if len(wave_entry_data.get("data",""))>0 and npc_data.has_prefix_logic:
                     """
                     prefix logic:
                         bool carrier = data[0] == 'R';
@@ -311,15 +305,22 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         npc_css_class = ""
         npc_extra_flags: list[str] = []
 
+        c_is_boss = float(wave_entry_data.get("is_boss",0)) # int
+        c_is_outlined = float(wave_entry_data.get("is_outlined" ,0)) # int
+        c_extra_melee_res = float(wave_entry_data.get("extra_melee_res", 1.0))
+        c_extra_ranged_res = float(wave_entry_data.get("extra_ranged_res", 1.0))
+        c_extra_speed = float(wave_entry_data.get("extra_speed", 1.0))
+        c_extra_damage = float(wave_entry_data.get("extra_damage", 1.0))
+        c_extra_thinkspeed = float(wave_entry_data.get("extra_thinkspeed", 1.0))
         cases = {
-            "MVM_CLASS_FLAG_SUPPORT": util.cfgtoint(dd["is_boss"]) < 2 and (dd["ignore_max_cap"]=="1" or dd["team_npc"]=="2" or dd["is_static"]=="1"),
-            "MVM_CLASS_FLAG_MINIBOSS": (util.cfgtoint(dd["is_boss"]) or util.cfgtoint(dd["is_outlined"])),
-            "MVM_CLASS_FLAG_ALWAYSCRIT": util.cfgtofloat(dd["extra_melee_res"],1.0)<1.0 or \
-                        util.cfgtofloat(dd["extra_ranged_res"],1.0)<1.0 or \
-                        util.cfgtofloat(dd["extra_speed"],1.0)>1.0 or \
-                        util.cfgtofloat(dd["extra_damage"],1.0)>1.0 or \
-                        util.cfgtofloat(dd["extra_thinkspeed"],1.0)>1.0 or \
-                        util.cfgtoint(dd["is_boss"])>1
+            "MVM_CLASS_FLAG_SUPPORT": c_is_boss < 2 and (wave_entry_data.get("ignore_max_cap")=="1" or wave_entry_data.get("team_npc")=="2" or wave_entry_data.get("is_static")=="1"),
+            "MVM_CLASS_FLAG_MINIBOSS": (c_is_boss or c_is_outlined),
+            "MVM_CLASS_FLAG_ALWAYSCRIT": c_extra_melee_res<1.0 or \
+                        c_extra_ranged_res<1.0 or \
+                        c_extra_speed>1.0 or \
+                        c_extra_damage>1.0 or \
+                        c_extra_thinkspeed>1.0 or \
+                        c_is_boss>1
         }
         if npc_data:
             for flag,case_ in cases.items():
@@ -338,7 +339,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         desc = ""
         if npc_data:
             for flag in npc_data.flags:
-                if flag != "0" and flag != "-1":
+                if isinstance(flag, str) and flag != "0" and flag != "-1":
                     extra_info += f" {modules.shared.FLAG_MAPPINGS[flag]}"
                     npc_css_class += f" {modules.shared.FLAG_CSS[flag]}"
                     npc_extra_flags.append(flag)
@@ -354,7 +355,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
 
         for property_, val in PROPERTY_MAPPINGS.items():
             if property_ in wave_entry_data:
-                if type(val) is dict:
+                if isinstance(val, dict):
                     extra_info += f" {val[wave_entry_data[property_]]}"
                 else:
                     if wave_entry_data[property_] == "1":
@@ -370,14 +371,14 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
                     percent_text = int(percent)
 
                 extra_info += f" {char} {percent_text}％"
-        
+
         if "extra_thinkspeed" in wave_entry_data:
             percent = (1.0 / float(wave_entry_data["extra_thinkspeed"])) * 100.0 # use extra_thinkspeed since attackspeed=1.0 is assumed
             percent_text = f"{percent:.2f}"
             if float(percent_text).is_integer():
                 percent_text = int(percent)
             extra_info += f" ≫≈{percent_text}％" # rough estimate!!
-            
+
 
         # Turn NPC music entries into simple text.
         music = ""
@@ -478,7 +479,7 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
         if len(wave_data)==0 or sum([int(util.is_float(entry)) for entry in wave_data]) == 0: # second condition checks for npc amount
             continue
         wave_idx += 1
-        output["waves"][wave_idx], obtainables = parse_wave(wave_idx, wave_data, bool(util.cfgtoint(wd["auto_wave_cash"])), return_obtainables=True)
+        output["waves"][wave_idx], obtainables = parse_wave(wave_idx, wave_data, bool(data.get("auto_wave_cash",False)), return_obtainables=True)
         if not (abslink.startswith("zr_bossrush") or abslink.startswith("zr_summercamp")): # TODO does bossrush give items for bosses?
             for obt in obtainables:
                 if obt["item"] not in COMPLETE_ITEM_MAP:
@@ -520,7 +521,7 @@ def parse_waveset_list_cfg(filename: str, html_mapsets: str, html_otherset: dict
     if (WAVESETLIST_TYPE not in util.WAVESETS_TYPESCOPE) or "maps/zr_holdout.cfg" == filename or (filename.endswith("_.cfg") and filename != "maps/vsh_.cfg"): # Unsupported waveset cfg (Bunker, etc.)
         util.log(f"Unsupported waveset cfg {filename}!","WARNING")
         return html_mapsets, html_otherset
-    
+
     if filename == "challenges/freeplay/vote.cfg":
         WAVESETLIST_TYPE = "Freeplay"
 
@@ -562,8 +563,7 @@ def parse_waveset_list_cfg(filename: str, html_mapsets: str, html_otherset: dict
         if "maps" in filename:
             filename_md = f"gh-pages/{filename.split("/")[-1].replace(".cfg","")}.html"
         else:
-            raise NotImplemented("UNTESTED")
-            filename_md = f"gh-pages/wavesets_{filename}.html".replace("/","_")
+            raise NotImplementedError("UNTESTED")
     name = filename_md.split("/")[-1].replace(".html","")
     if "maps" not in filename:
         name=name.title()
@@ -738,7 +738,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 
 
     context = { # startcash, wavesetlistdata
-        "startcash": wd["Setup"]["cash"],
+        "startcash": data["Setup"]["cash"],
         "wavesetlistname": f"Rogue {rogue_num}",
         "wavesetlistdata": info_html,
         "character_hired_by": f"{util.apply_morecolors(DEFAULT_MISSION_CLIENT) if rogue_num == 1 else util.apply_morecolors("{black}Izan")}"
@@ -750,16 +750,19 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 
 def rogue_item_modal(name: str, obj: dict[str, str] | str | None = None):
     desc = util.divfornewline(util.apply_morecolors(util.get_key(f"{name} Desc")))
-    if type(obj) is str: # keyonwin in const
+    if isinstance(obj, str): # keyonwin in const
         desc += f"\n<div>{obj}</div>"
     elif obj is None:
         obj = {}
     context = {
-        "shopcost": f"△ {obj["shopcost"]}" if "shopcost" in obj else "",
-        "dropchance": f"dropchance {obj["dropchance"]}" if "dropchance" in obj else "",
+        "shopcost": "",
+        "dropchance": "",
         "name": util.get_key(name),
         "desc": desc
     }
+    if isinstance(obj, dict):
+        if "shopcost" in obj: context["shopcost"] = f"△ {obj["shopcost"]}"
+        if "dropchance" in obj: context["dropchance"] = f"dropchance {obj["dropchance"]}"
     return util.fill_template(util.read("templates/rogue/rogue_item.html"),context)
 
 def add_artifact(name: str, obj: dict[str,str], a_from: str):
@@ -768,13 +771,13 @@ def add_artifact(name: str, obj: dict[str,str], a_from: str):
         ARTIFACTS[a_id]["from"] += f", {a_from}"
     else:
         ARTIFACTS[a_id] = obj | {
-            "name": util.get_key(name), 
-            "description": util.get_key(f"{name} Desc"), 
+            "name": util.get_key(name),
+            "description": util.get_key(f"{name} Desc"),
             "from": a_from,
             "id": a_id
         }
 
-def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name: str, floor_name: str, rogue_num: str) -> str:
+def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name: str, floor_name: str, rogue_num: int) -> str:
     sdesc=util.get_key(snameraw + " Desc",empty_on_fail=True,silent=True)
     if len(sdesc)>0:
         sdesc=f"<div>{sdesc}</div>"
@@ -873,6 +876,7 @@ def parse_random_music(obj: dict[str, Any]):
             objc=obj.copy()
             objc["file"] = file
             modal = util.music_modal(objc)
+            assert modal
             out += f'<div style="margin:1em;"><span class="secondary">{case.split("_")[1]}:</span> {util.musicmodal_to_html(modal)}</div>'
 
     return out
@@ -1005,9 +1009,8 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
         html_mapsets = html_link + html_mapsets
 
 
-    wd = defaultdict(str,data)
     context = { # startcash, wavesetlistdata
-        "startcash": wd["Setup"]["cash"],
+        "startcash": data["Setup"]["cash"],
         "wavesetlistname": "Construction 1",
         "wavesetlistdata": info_html,
         "character_hired_by": util.apply_morecolors(DEFAULT_MISSION_CLIENT)
@@ -1213,9 +1216,8 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     else:
         html_mapsets = html_link + html_mapsets
 
-    wd = defaultdict(str,data)
     context = {
-        "startcash": wd["Setup"]["cash"],
+        "startcash": data["Setup"]["cash"],
         "wavesetlistname": "Construction 2",
         "wavesetlistdata": info_html,
         "character_hired_by": util.apply_morecolors("{white}Bob the First") # Hardcoding :D

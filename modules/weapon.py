@@ -47,7 +47,7 @@ opt["render.effect.antialiasing.mode"] = "fxaa"
 opt["render.effect.ambient_occlusion"] = True
 
 BODYGROUP_MAPPINGS={} # file cache to prevent multiple reads
-def generate_weapon_icon(weapon_data: WeaponData, weapon_name:str, pure_filename:str, prefix:str="", bodygroup_prefix:str="")->str:
+def generate_weapon_icon(weapon_data: WeaponData, weapon_name: str, pure_filename: str, prefix: str="", bodygroup_prefix: str="") -> str:
     util.debug(f"[weaponicon] {weapon_name}, {pure_filename}, {prefix if prefix else "noprefix"}","weaponicon","OKBLUE")
 
     # Get SMD file
@@ -151,14 +151,14 @@ CFG_WEAPONS: dict[str,Any] = vdf.loads(util.read("./TF2-Zombie-Riot/addons/sourc
 COMPLETE_ITEM_MAP: dict[str,dict[str,str]] = json.loads(util.read("gh-pages/data/complete_item_map.json"))
 # Item blacklist for hidden items that aren't indicated as hidden
 ITEM_BLACKLIST = util.load_yaml("./config/item_blacklist.yml")
-FACTION_MAPPINGS = {
+FACTION_MAPPINGS: dict[str, str] = {
     "1": "Expidonsa",
     "2": "Grunwald",
     "3": "Vesta",
     "4": "Psychic Warlord",
     "5": "Dweller"
 }
-ARCHETYPE_MAPPINGS = defaultdict(int, {
+ARCHETYPE_MAPPINGS: dict[str, str] = defaultdict(str, {
     "0": "",
 
     "1": "Artillery",       # 1 Explosives, Heavy AOE Focus
@@ -196,6 +196,7 @@ class Weapon:
         self._WEAPON_DATA:WeaponData=weapon_data
         self.WEAPON_ID:str = util.id_from_str(weapon_name, 3) # override hexdigest because Ancestor Launcher and The Ritualist had same ids
         self.IS_HIDDEN:bool = weapon_data["hidden"]=="1" if "hidden" in weapon_data else False
+        self.type:str = "weapon"
 
         self.taglist:list[str] = [] if "tags" not in weapon_data else weapon_data["tags"].split(",") if "," in weapon_data["tags"] else weapon_data["tags"].split(";")
         self.tags:str = " ".join(f"{tag}" for tag in self.taglist if len(tag)>2)
@@ -209,9 +210,9 @@ class Weapon:
 
         self.lvl:str = weapon_data["level"] if "level" in weapon_data else ""
 
-        self.faction:str = FACTION_MAPPINGS[weapon_data["weapon_faction"]] if "weapon_faction" in weapon_data else ""
+        self.faction:str = FACTION_MAPPINGS.get(weapon_data.get("weapon_faction", ""), "")
 
-        self.archetype:str = ARCHETYPE_MAPPINGS[weapon_data["weapon_archetype"]] if "weapon_archetype" in weapon_data else ""
+        self.archetype:str = ARCHETYPE_MAPPINGS.get(weapon_data.get("weapon_archetype", ""), "")
 
         self.attributes: WeaponAttributes = shared_parse_weapon_attrs(weapon_data)
 
@@ -237,11 +238,12 @@ class Weapon:
                 if pd.valid:
                     if pd.pappaths!="0":
                         pd.subweapons = item_block(pd, idx+int(pd.papskip), defaultdict(list))
-                    output["items"].append(pd)
+                    output["items"].append(pd) # ty: ignore[missing-union-attribute]
             return output
 
+        #init_pap_paths: str = self._WEAPON_DATA.get("pappaths", "1")
         init_pap_paths = defaultdict(int,self._WEAPON_DATA)["pappaths"] or 1
-        self.subweapons["items"] = item_block(WeaponPap_Dummy(init_pap_paths), pap_idx, defaultdict(list))["items"]
+        self.subweapons["items"] = item_block(WeaponPap_Dummy(init_pap_paths), pap_idx, defaultdict(list))["items"] # ty: ignore[invalid-argument-type] TODO adapt type
         if len(self.subweapons["items"])==0:
             self.subweapons = {}
 
@@ -252,7 +254,7 @@ class Weapon:
 
     def __json__(self) -> dict[str, Any]:
         return {
-            "type": getattr(self,"type","weapon"),
+            "type": self.type,
             "tags": self.tags.split(),
             "name": self.NAME,
             "wid": self.WEAPON_ID,
@@ -272,34 +274,31 @@ class Weapon:
 class WeaponPap:
     def __init__(self, weapon_name:str, weapon_data: WeaponData, idx: int):
         self._WEAPON_DATA:WeaponData=weapon_data
-        self._WEAPON_DATA_DF:WeaponData=defaultdict(str,weapon_data)
 
         pap_key = f"pap_{idx}_"
         key_desc = pap_key+"desc"
         util.debug(f"Parsing {weapon_name} {pap_key}","weaponpap")
         if key_desc in weapon_data:
-            self.tags:str = "" if pap_key+"tags" not in weapon_data else " ".join(f"#{tag}" for tag in weapon_data[pap_key+"tags"].split(";") if tag != "")
-            self.cost:str = f"${weapon_data[f"{pap_key}cost"]}"
+            self.tags:str = " ".join(f"#{tag}" for tag in weapon_data.get(f"{pap_key}tags", "").split(";") if tag != "")
             self.rawcost:str = weapon_data[f"{pap_key}cost"]
+            self.cost:str = f"${self.rawcost}"
 
-            self.NAME:str = weapon_name if pap_key + "custom_name" not in weapon_data else weapon_data[pap_key + "custom_name"]
+            self.NAME:str = weapon_data.get(f"{pap_key}custom_name", weapon_name)
 
             self.description:str = util.get_key(weapon_data[key_desc]).replace("\\n","\n")
 
             self.attributes: WeaponAttributes = shared_parse_weapon_attrs(weapon_data, pap_key)
 
-            self.faction:str = FACTION_MAPPINGS[weapon_data[f"{pap_key}weapon_faction"]] if f"{pap_key}weapon_faction" in weapon_data else ""
-            
-            self.archetype:str = ARCHETYPE_MAPPINGS[weapon_data[f"{pap_key}weapon_archetype"]] if f"{pap_key}weapon_archetype" in weapon_data else ""
-            if self.archetype == 0:
-                util.log(f"{weapon_name} has malformed key {f"{pap_key}weapon_archetype"}: {weapon_data[f"{pap_key}weapon_archetype"]}","FAIL")
-                self.archetype=""
+            self.faction:str = FACTION_MAPPINGS.get(weapon_data.get(f"{pap_key}weapon_faction", ""), "")
+
+            self.archetype:str = ARCHETYPE_MAPPINGS.get(archetype_key, "") if (archetype_badkey:= (((archetype_key:=weapon_data.get(f"{pap_key}weapon_archetype","")) in ARCHETYPE_MAPPINGS) and not archetype_key)) else ""
+            if archetype_badkey: util.log(f"{weapon_name} has malformed key {f"{pap_key}weapon_archetype"}: {weapon_data[f"{pap_key}weapon_archetype"]}","FAIL") # TODO can remove
 
             self.icon:str = shared_parse_weapon_icon(weapon_data, weapon_name, pap_key)
 
-            self.papskip:str = self._WEAPON_DATA_DF[f"{pap_key}papskip"] or "0"
-            self.pappaths:str = self._WEAPON_DATA_DF[f"{pap_key}pappaths"] or "1"
-            self.extra_desc:str = self._WEAPON_DATA_DF[f"{pap_key}extra_desc"].replace("\\n","\n")
+            self.papskip:str = weapon_data.get(f"{pap_key}papskip", "0")
+            self.pappaths:str = weapon_data.get(f"{pap_key}pappaths", "1")
+            self.extra_desc:str = weapon_data.get(f"{pap_key}extra_desc", "").replace("\\n","\n")
 
             self.subweapons: SubweaponList = {}
 
@@ -323,9 +322,9 @@ class WeaponPap:
         }
 
 class WeaponPap_Dummy:
-    def __init__(self, init_pap_paths:int):
+    def __init__(self, init_pap_paths: str):
         self.papskip:str = "0"
-        self.pappaths:int = init_pap_paths
+        self.pappaths:str = init_pap_paths
 
 class GenericItem:
     def __init__(self, item_data: dict[str,Any]):
