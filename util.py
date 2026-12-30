@@ -12,7 +12,7 @@ type TypeSourceObject = list[list[int] | str | int ]
 
 # https://stackoverflow.com/questions/3768895/how-to-make-a-class-json-serializable
 # Allow classes to define __json__ to be JSON serializable
-from json import JSONEncoder # noqa: E402
+from json import JSONEncoder
 def wrapped_default(self, obj): # type: ignore[all]
     return getattr(obj.__class__, "__json__", wrapped_default.default)(obj) # type: ignore[all]
 wrapped_default.default = JSONEncoder().default # type: ignore[all]
@@ -32,8 +32,6 @@ assert HOSTNAME.endswith("/")
 
 REPO_URL = "https://github.com/artvin01/TF2-Zombie-Riot"
 PROJECT_URL = "https://github.com/artvin01/TF2-Zombie-Riot/tree/wiki_gen"
-
-multithread = False # Experimental, doesn't work in Github Actions!
 
 print("DEBUG",DEBUG)
 print("wavesets:FILESCOPE",WAVESETS_FILESCOPE)

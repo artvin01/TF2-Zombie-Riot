@@ -9,7 +9,6 @@ debug/
 pyproject.toml
 .env
 notes.md
-run_local.sh
 
 # Generating thumbnails of TF2 models
 # Exclude everything but the bodygroup mappings
