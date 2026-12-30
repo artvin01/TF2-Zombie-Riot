@@ -9,7 +9,6 @@ from functools import lru_cache
 
 import vtf2img
 from requests.structures import CaseInsensitiveDict
-from collections import defaultdict
 from dotenv import load_dotenv
 from ruamel.yaml import YAML
 from typing import Any
