@@ -579,7 +579,11 @@ public void Bloonarius_NPCDeath(int entity)
 	{
 		for (int client = 1; client <= MaxClients; client++)
 		{
-			Items_GiveNamedItem(client, "Monkey's Paw");
+			if(IsValidClient(client) && GetClientTeam(client) == 2 && TeutonType[client] != TEUTON_WAITING && PlayerPoints[client] > 500)
+			{
+				Items_GiveNamedItem(client, "Monkey's Paw");
+				CPrintToChat(client,"{default}Monkies thank you for helping them pop balloons and gave: {unique}''Monkey's Paw''{default}!");
+			}
 		}
 		ForcePlayerWin();
 	}
