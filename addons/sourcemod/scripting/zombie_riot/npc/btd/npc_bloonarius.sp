@@ -577,6 +577,10 @@ public void Bloonarius_NPCDeath(int entity)
 
 	if(npc.m_bnew_target)
 	{
+		for (int client = 1; client <= MaxClients; client++)
+		{
+			Items_GiveNamedItem(client, "Monkey's Paw");
+		}
 		ForcePlayerWin();
 	}
 	
