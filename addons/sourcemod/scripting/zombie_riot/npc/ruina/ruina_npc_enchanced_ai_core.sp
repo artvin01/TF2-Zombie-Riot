@@ -361,6 +361,78 @@ methodmap RuinaBaseNpc < CClotBody
 		return Angles;
 	}
 
+
+	//overrides
+
+	public void Update()
+	{
+		this.UpdateAnimator();
+
+		CClotBody baseNpc = view_as<CClotBody>(this);
+
+		baseNpc.Update();
+	}
+
+	//new logic
+	public void UpdateAnimator()
+	{
+		if(this.m_bManualAnimator)
+			return;
+
+		if(this.m_iTotalFrames == 0)
+			return;
+
+		if(this.GetPlaybackRate() == 0.0)
+			return;
+
+		float GameTime = GetGameTime(this.index);
+
+		if(this.m_fAnimationDuration <= GameTime)
+		{
+			float CycleRatio = float(this.m_iCurrentFrame) / float(this.m_iTotalFrames);
+
+			this.SetPlaybackRate(0.0);
+			this.SetCycle(CycleRatio);
+			return;
+		}
+		float Ratio = 1.0 - ((this.m_fAnimationDuration - GameTime) / this.m_fAnimationDuration_Base);
+		this.m_iCurrentFrame = this.m_iStartFrame + RoundToFloor((this.m_iWantedFrame - this.m_iStartFrame) * Ratio);
+		float CycleRatio = float(this.m_iCurrentFrame) / float(this.m_iTotalFrames);
+		this.SetCycle(CycleRatio);
+		this.m_fPreviousFrameCycle = this.GetCycle();
+		this.RecalculatePlaybackSpeed();		
+	}
+
+	//utils
+	public void PrepareAnim(int startFrame, int wantedFrame, int totalFrames) 
+	{
+		this.m_iStartFrame = startFrame; 
+		this.m_iWantedFrame	= wantedFrame;
+		this.m_iCurrentFrame = startFrame; 
+		this.m_iTotalFrames = totalFrames;
+		this.SetCycle(float(startFrame) / float(totalFrames));
+		this.RecalculatePlaybackSpeed();
+	}
+	public float CalculatePlaybackSpeed()
+	{
+		float SpecialAnimFrames = (float(this.m_iWantedFrame - this.m_iStartFrame) / float(this.m_iTotalFrames)) * (float(this.m_iTotalFrames) / 30.0);
+		float rate = (SpecialAnimFrames / this.m_fAnimationDuration_Base);
+		return rate;
+	}
+	public int GetCurrentFrameViaCycle()
+	{
+		float cycle = this.GetCycle();
+		return RoundFloat(cycle * this.m_iTotalFrames);
+	}
+	public void RecalculatePlaybackSpeed()
+	{
+		float rate = this.CalculatePlaybackSpeed();
+		this.SetPlaybackRate(rate);
+	}
+
+	//this isn't on npcstats?
+	public float GetCycle()	   					{ return GetEntPropFloat(this.index, Prop_Send, "m_flCycle");  }
+
 	//properties
 	property int m_nSkin
 	{
@@ -382,77 +454,60 @@ methodmap RuinaBaseNpc < CClotBody
 		public get()			{ return i_damage_taken[this.index]; }
 		public set(int value) 	{ i_damage_taken[this.index] = value; }
 	}
+	property int m_iCurrentFrame
+	{
+		public get(){ return view_as<int>(this.GetProp(Prop_Data, "m_iCurrentFrame"));}
+		public set(int frame) {this.SetProp(Prop_Data, "m_iCurrentFrame", frame); }
+	}
+	property int m_iTotalFrames
+	{
+		public get(){ return view_as<int>(this.GetProp(Prop_Data, "m_iTotalFrames"));}
+		public set(int frame) {this.SetProp(Prop_Data, "m_iTotalFrames", frame); }
+	}
+	property int m_iWantedFrame
+	{
+		public get(){ return view_as<int>(this.GetProp(Prop_Data, "m_iWantedFrame"));}
+		public set(int frame) {this.SetProp(Prop_Data, "m_iWantedFrame", frame); }
+	}
+	property int m_iStartFrame
+	{
+		public get(){ return view_as<int>(this.GetProp(Prop_Data, "m_iStartFrame"));}
+		public set(int frame) {this.SetProp(Prop_Data, "m_iStartFrame", frame); }
+	}
+	property float m_fAnimationDuration
+	{
+		public get(){ return (this.GetPropFloat(Prop_Data, "m_fAnimationDuration"));}
+		public set(float speed) {this.SetPropFloat(Prop_Data, "m_fAnimationDuration", speed); }
+	}
+	property float m_fAnimationDuration_Base
+	{
+		public get(){ return (this.GetPropFloat(Prop_Data, "m_fAnimationDuration_Base"));}
+		public set(float speed) {this.SetPropFloat(Prop_Data, "m_fAnimationDuration_Base", speed); }
+	}
+	property float m_fPreviousFrameCycle
+	{
+		public get(){ return (this.GetPropFloat(Prop_Data, "m_fPreviousFrameCycle"));}
+		public set(float speed) {this.SetPropFloat(Prop_Data, "m_fPreviousFrameCycle", speed); }
+	}
+	property bool m_bManualAnimator
+	{
+		public get(){ return (view_as<bool>(this.GetProp(Prop_Data, "m_bManualAnimator")));}
+		public set(bool state) {this.SetProp(Prop_Data, "m_bManualAnimator", state); }
+	}
 	property int m_iWingSlot
 	{
-		public get()		 
-		{ 
-			int returnint = EntRefToEntIndex(i_wingslot[this.index]);
-			if(returnint == -1)
-			{
-				return 0;
-			}
-
-			return returnint;
-		}
-		public set(int iInt) 
-		{
-			if(iInt == 0 || iInt == -1 || iInt == INVALID_ENT_REFERENCE)
-			{
-				i_wingslot[this.index] = INVALID_ENT_REFERENCE;
-			}
-			else
-			{
-				i_wingslot[this.index] = EntIndexToEntRef(iInt);
-			}
-		}
+		public get()			{ return PropertyRefConvert_Out(i_wingslot[this.index]);}
+		public set(int iInt) 	{PropertyRefConvert_In(i_wingslot[this.index], iInt);}
 	}
 	property int m_iWeapon
 	{
-		public get()		 
-		{ 
-			int returnint = EntRefToEntIndex(iWeaponRef[this.index]);
-			if(returnint == -1)
-			{
-				return 0;
-			}
-
-			return returnint;
-		}
-		public set(int iInt) 
-		{
-			if(iInt == 0 || iInt == -1 || iInt == INVALID_ENT_REFERENCE)
-			{
-				iWeaponRef[this.index] = INVALID_ENT_REFERENCE;
-			}
-			else
-			{
-				iWeaponRef[this.index] = EntIndexToEntRef(iInt);
-			}
-		}
+		public get()			{ return PropertyRefConvert_Out(iWeaponRef[this.index]);}
+		public set(int iInt) 	{PropertyRefConvert_In(iWeaponRef[this.index], iInt);}
 	}
 	property int m_iShield
 	{
-		public get()		 
-		{ 
-			int returnint = EntRefToEntIndex(i_shield_effect[this.index]);
-			if(returnint == -1)
-			{
-				return 0;
-			}
-
-			return returnint;
-		}
-		public set(int iInt) 
-		{
-			if(iInt == 0 || iInt == -1 || iInt == INVALID_ENT_REFERENCE)
-			{
-				i_shield_effect[this.index] = INVALID_ENT_REFERENCE;
-			}
-			else
-			{
-				i_shield_effect[this.index] = EntIndexToEntRef(iInt);
-			}
-		}
+		public get()			{ return PropertyRefConvert_Out(i_shield_effect[this.index]);}
+		public set(int iInt) 	{PropertyRefConvert_In(i_shield_effect[this.index], iInt);}
 	}
 }
 static void OffsetGive_BatteryChargeStatus(int ref)
@@ -488,6 +543,11 @@ void Ruina_Set_Heirarchy(int client, int type)
 	npc.m_iTarget=-1;	//set its target as invalid on spawn
 	npc.m_flNextRangedAttack = GetRandomFloat(0.5, 2.5) + GetGameTime();
 	npc.m_flNextMeleeAttack = GetRandomFloat(0.5, 2.5) + GetGameTime();
+
+	npc.m_iWantedFrame	= 0;
+	npc.m_iTotalFrames	= 0;
+	npc.m_iCurrentFrame	= 0;
+	npc.m_iStartFrame	= 0;
 	
 }
 void Ruina_Set_Battery_Buffer(int client, bool state)
@@ -3592,7 +3652,27 @@ void Lanius_Teleport_Effect(char[] type, float duration = 0.0, float start_point
 		pack.WriteCell(duration);
 	}
 }
+stock int PropertyRefConvert_Out(int &storage)
+{
+	int returnint = EntRefToEntIndex(storage);
+	if(returnint == -1)
+	{
+		return 0;
+	}
 
+	return returnint;
+}
+stock void PropertyRefConvert_In(int &storage, int iInt)
+{
+	if(iInt == 0 || iInt == -1 || iInt == INVALID_ENT_REFERENCE)
+	{
+		storage = INVALID_ENT_REFERENCE;
+	}
+	else
+	{
+		storage = EntIndexToEntRef(iInt);
+	}
+}
 /*
 //stage1:
 npc_ruina_magia

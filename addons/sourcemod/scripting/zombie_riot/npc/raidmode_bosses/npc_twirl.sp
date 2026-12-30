@@ -1797,7 +1797,6 @@ static void lunar_Radiance(Twirl npc)
 				RemoveEntity(ent2);
 		}
 	}
-	
 
 	npc.m_flLunarThrottle = GameTime + 0.5;
 	fl_ruina_battery_timeout[npc.index] = GameTime + 2.5;

@@ -4025,6 +4025,18 @@ public void NPC_Base_InitGamedata()
 		.DefineBoolField("b_BlockDropChances")
 #if defined ZR
 		.DefineFloatField("m_flElementRes", Element_MAX)
+
+		//special animator.
+		.DefineIntField("m_iCurrentFrame")
+		.DefineIntField("m_iTotalFrames")
+		.DefineIntField("m_iWantedFrame")
+		.DefineIntField("m_iStartFrame")
+
+		.DefineFloatField("m_fAnimationDuration")
+		.DefineFloatField("m_fAnimationDuration_Base")
+		.DefineFloatField("m_fPreviousFrameCycle")
+
+		.DefineBoolField("m_bManualAnimator")
 #endif
 	.EndDataMapDesc();
 	EntityFactory.Install();
