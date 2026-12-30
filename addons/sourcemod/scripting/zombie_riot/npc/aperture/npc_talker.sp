@@ -82,7 +82,18 @@ methodmap Talker < CClotBody
 				if (!IsClientInGame(client) || IsFakeClient(client) || !b_DoNotHideName[client])
 					continue;
 				
-				CPrintToChat(client, "{rare}Your {unique}Expidonsan Research Card{rare} reminds you of something, the voice you hear sounds familiar...");
+				if (Items_HasNamedItem(client, "Scorched Expidonsan Research Card"))
+				{
+					CPrintToChat(client, "%T", "Vincent_Talk_Scorched_Expidonsan_Research_Card", client);
+					if (b_DoNotHideName[client])
+						CPrintToChat(client, "%T", "Vincent_Talk_Scorched_Expidonsan_Research_Card_2", client);
+				}
+				else if (b_DoNotHideName[client])
+				{
+					CPrintToChat(client, "%T", "Vincent_Talk_Expidonsan_Research_Card", client);
+				}
+				
+				//CPrintToChat(client, "{rare}Your {unique}Expidonsan Research Card{rare} reminds you of something, the voice you hear sounds familiar...");
 			}
 		}
 		npc.m_iTalkWaveAt = WaveAmAt;

@@ -192,7 +192,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 		return;
 	}
 
-	if(IsValidClient(Owner) && TeutonType[Owner] != TEUTON_NONE)
+	if(IsValidClient(Owner) && (GetTeam(Owner) < 2 || TeutonType[Owner] != TEUTON_NONE))
 		return;
 	float gameTime = GetGameTime(npc.index);
 	float ReduceTime = Owner > MaxClients ? (view_as<Citizen>(Owner).m_fGunFirerate * 4.0) : Attributes_GetOnPlayer(Owner, 343, true, true);
@@ -508,7 +508,7 @@ void ObjectSentrygun_ClotThink(ObjectSentrygun npc)
 							bulletdmg *= upgrade_dmg;
 							
 							EmitSoundToAll(g_ExplodeSound[0], npc.index, _, _, _, _, _, _, vecTarget2);
-							Explode_Logic_Custom(bulletdmg, Owner, npc.index, -1, vecTarget2, Sentry_Path1_BulletExplode_Range, _, _, _, Sentry_Path1_BulletExplode_MaxEnemies);
+							Explode_Logic_Custom(bulletdmg, Owner, npc.index, -1, vecTarget2, Sentry_Path1_BulletExplode_Range, _, _, _, Sentry_Path1_BulletExplode_MaxEnemies, .inflictor = npc.index);
 							SpawnSmallExplosion(vecTarget2);
 							Sentry_Path1_CurrentShots[npc.index] = Sentry_Path1_RequiredShots;
 						}

@@ -4048,7 +4048,9 @@ bool PlayersLeftAlive(int victim)
 		{
 			if(victim != client && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && dieingstate[client] == 0)
 			{
-				Any_Left = true;
+				//undead alive again.
+				if(!HasSpecificBuff(client, "Call of the Heartbroken"))
+					Any_Left = true;
 			}
 		}
 	}

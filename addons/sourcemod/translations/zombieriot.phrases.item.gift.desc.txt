@@ -4030,4 +4030,84 @@
 		"en"		"Another tiny flower from Flowering Darkness, a garden is being maintained by their army. \nAs a garden regrows, as such does their army."
 		"ko"		"어둠 개화자에게서 얻은 또 다른 작은 꽃입니다.\n정원은 그의 군단에 의해 가꾸어집니다.\n정원이 자라날 수록, 그의 군대 역시 자라납니다."
 	}
+	"Scorched Expidonsan Research Card"
+	{
+		"en"		"Scorched Expidonsan Research Card"
+		"ko"		"불타버린 엑스피돈사 연구 카드"
+	}
+	"Scorched Expidonsan Research Card Desc"
+	{
+		"en"		"A card left behind by an old, forgotten robot of Expidonsa. The only word discernible among the scorch marks is 'Chaos'.\nWhen using, turns you into a robot!"
+		"ko"		"오래되고 잊혀진 엑스피돈사 로봇이 남기고 간 카드입니다.\n그을린 흔적에서 알아볼 수 있는 글자는 '혼돈'밖에 없군요.\n착용시 사용자를 로봇으로 만듬!"
+	}
+	"Flesh and Bones of the Corrupted God"
+	{
+		"en"		"Flesh and Bones of the Corrupted God"
+		"ko"		"잠식된 신의 살과 뼈"
+	}
+	"Flesh and Bones of the Corrupted God Desc"
+	{
+		"en"		"This aberrant body was never a part of his original body.\nIt was made by the sea. You risked your lives to tear the sea away from him.\nNow that he is free, where could he have gone?"
+		"ko"		"이 이형의 신체는 그의 원래 몸이 아니었습니다.\n바다가 만든 것이죠. 당신은 목숨을 걸고 그에게서 바다를 떼어냈습니다.\n해방된 그는 어디로 갔을까요?"
+	}
+	"Karlas's Approval"
+	{
+		"en"		"Karlas's Approval"
+		"ko"		"카를라스의 인정"
+	}
+	"Karlas's Approval Desc"
+	{
+		"en"		"A small piece of paper with thumbs up symbol written on it \nYou somehow survived the sudden invasion of Ruianian troops just to know there were no reasonings behind it.\n:("
+		"ko"		"따봉이 그려진 작은 종이조각입니다 \n당신은 어찌저찌 급작스러운 루이나 병력들의 급습에서 살아남았으나, 애초에 그들이 침공한 이유따위는 없었다는걸 깨달았습니다.\n:("
+	}
+	"Torn Vesta Flag"
+	{
+		"en"		"Torn Vesta Flag"
+		"ko"		"찢어진 베스타 깃발"
+	}
+	"Torn Vesta Flag Desc"
+	{
+		"en"		"A partially torn Vesta flag that was carried by signaller. \nEven after the radiomast was sabotaged and Sensal intervened to mediate, \nCastellan and his men seem to hold a deep grudge against the mercenaries."
+		"ko"		"전령병이 들고있던 반쯤 찢어진 베스타 깃발입니다. \n라디오타워가 부서진 후에 센살의 중재에도 카스텔란과 그 부하들은 용병들에게 큰 앙심을 품고 있는거 같네요."
+	}
+	"Monkey's Paw"
+	{
+		"en"		"Monkey's Paw"
+		"ko"		"원숭이 손"
+	}
+	"Monkey's Paw Desc"
+	{
+		"en"		"A Monkey's Paw holding a dart. \nYou popped SO many balloons! \nLegends say a Monkey's Paw grants you any wishes, right? \n...right?"
+		"ko"		"다트를 쥐고 있는 원숭이 손입니다 \n정말 많은 풍선들을 터뜨렸군요! \n전설에 따르면 원숭이 손은 소유자의 소원들 들어준다고 해요, 그쵸? \n...그쵸?"
+	}
+	"Single-seater escape pod"
+	{
+		"en"		"Single-seater escape pod"
+		"ko"		"일인용 포드"
+	}
+	"Single-seater escape pod Desc"
+	{
+		"en"		"a tightly crushed escape pod. \nI wonder who was trying to use it to escape. \n''In a pod built for one person?''"
+		"ko"		"찌그러진 탈출용 포드 \n 누가 이거로 탈출할 준비를 하고 있었는지 모르겠군요 \n ''일인용 포드로 말이냐?''"
+	}
+	"Unsigned Operational Order"
+	{
+		"en"		"Unsigned Operational Order"
+		"ko"		"서명되지 않은 작전서"
+	}
+	"Unsigned Operational Order Desc"
+	{
+		"en"		"...Are we sure to proceed with this plan?"
+		"ko"		"...정말 이 계획대로 하실건가요?'"
+	}
+	"Soulbounded Gibus"
+	{
+		"en"		"Soulbounded Gibus"
+		"ko"		"영혼귀속 오페라모자"
+	}
+	"Soulbounded Gibus Desc"
+	{
+		"en"		"Sharpness V \nMending \nUnbreaking III \nLoyalty X \nFortune IV"
+		"ko"		"날카로움 V \n수선 \n내구성 III \n충성 X \n행운 IV"
+	}
 }

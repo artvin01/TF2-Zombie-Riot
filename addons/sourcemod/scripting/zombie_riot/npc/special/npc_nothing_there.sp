@@ -298,6 +298,18 @@ public void Nothing_There_ClotThink(int iNPC)
 		{
 			npc.StartPathing();
 			npc.m_flSpeed = 370.0;
+
+			//speed scaling
+			float Health = float(GetEntProp(npc.index, Prop_Data, "m_iHealth"));
+			float MaxHealth = float(ReturnEntityMaxHealth(npc.index));
+			float speed = (Health / MaxHealth);
+			speed = ((speed - 1.0) * -1.0);
+			speed *= 1.75;
+			if(speed > 1.1)
+				speed = 1.1;
+			if(speed <= 1.0)
+				speed = 1.0;
+			npc.m_flSpeed *= speed;
 			npc.m_bisWalking = false;
 			npc.m_flDoingAnimation = 0.0;
 			npc.AddActivityViaSequence("nt_walk4");
@@ -355,6 +367,8 @@ public Action Nothing_There_OnTakeDamage(int victim, int &attacker, int &inflict
 	if(attacker <= 0)
 		return Plugin_Continue;
 	
+	if(Citizen_IsIt(victim))
+		damage *= 0.5;
 	return Plugin_Changed;
 }
 
@@ -416,7 +430,8 @@ void Nothing_ThereSelfDefense(Nothing_There npc, float gameTime, float distance)
 							{
 								damage *= 50.0;
 							}
-							
+							if(Citizen_IsIt(target))
+								damage *= 2.0;
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);							
 
 							Custom_Knockback(npc.index, target, 400.0, true);
@@ -445,11 +460,18 @@ void Nothing_ThereSelfDefense(Nothing_There npc, float gameTime, float distance)
 			if(IsValidEnemy(npc.index, Enemy_I_See))
 			{
 				npc.m_iTarget = Enemy_I_See;
+				float Health = float(GetEntProp(npc.index, Prop_Data, "m_iHealth"));
+				float MaxHealth = float(ReturnEntityMaxHealth(npc.index));
+				float speed = (Health / MaxHealth);
+				speed *= 1.2;
+				if(speed <= 0.75)
+					speed = 0.75;
 						
-				npc.m_flAttackHappens = gameTime + 0.35;
-				npc.m_flDoingAnimation = gameTime + 0.4;
-				npc.m_flNextMeleeAttack = gameTime + 0.75;
-				NothingThere_AnimateActivity(npc, "nt_attack2");
+				npc.m_flAttackHappens = gameTime + (0.35 * speed);
+				npc.m_flDoingAnimation = gameTime + (0.4 * speed);
+				npc.m_flNextMeleeAttack = gameTime + (0.75 * speed);
+				
+				NothingThere_AnimateActivity(npc, "nt_attack2", 1.0 / speed);
 			}
 		}
 	}
@@ -525,6 +547,8 @@ void Nothing_ThereSelfDefense(Nothing_There npc, float gameTime, float distance)
 							{
 								damage *= 50.0;
 							}
+							if(Citizen_IsIt(target))
+								damage *= 2.0;
 							
 							SDKHooks_TakeDamage(target, npc.index, npc.index, damage, DMG_CLUB, -1, _, vecHit);							
 
@@ -583,11 +607,24 @@ void Nothing_ThereSelfDefense(Nothing_There npc, float gameTime, float distance)
 
 
 
-void NothingThere_AnimateActivity(Nothing_There npc, const char[] WalkAnimDo)
+void NothingThere_AnimateActivity(Nothing_There npc, const char[] WalkAnimDo, float activitySpeedup = 1.0)
 {
 	npc.AddActivityViaSequence(WalkAnimDo);
 //	npc.StopPathing();
 	npc.m_flSpeed = 150.0;
+
+	//speed scaling
+	float Health = float(GetEntProp(npc.index, Prop_Data, "m_iHealth"));
+	float MaxHealth = float(ReturnEntityMaxHealth(npc.index));
+	float speed = (Health / MaxHealth);
+	speed = ((speed - 1.0) * -1.0);
+	speed *= 1.5;
+	if(speed > 1.1)
+		speed = 1.1;
+	if(speed <= 1.0)
+		speed = 1.0;
+	npc.m_flSpeed *= speed;
+	
 	npc.m_bisWalking = false;
-	npc.SetPlaybackRate(2.5);
+	npc.SetPlaybackRate(2.5 * activitySpeedup);
 }

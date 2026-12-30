@@ -925,7 +925,7 @@ public void ChaosKahmlstein_ClotThink(int iNPC)
 		if(i_RaidGrantExtra[npc.index] < 2)
 			NPCTalkMessage(npc.index, "{crimson}THERE'S NO STOPPING KAHMLSTEIN.");
 	}
-	else if(RaidModeTimeLeft < 0.0 && i_SpeedUpTime[npc.index] == 3)
+	else if(RaidModeTime < GetGameTime() && i_SpeedUpTime[npc.index] == 3)
 	{
 		i_SpeedUpTime[npc.index] = 4; 
 		f_MessengerSpeedUp[npc.index] *= 3.0;

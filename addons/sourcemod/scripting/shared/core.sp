@@ -2867,8 +2867,10 @@ public void OnEntityCreated(int entity, const char[] classname)
 			//make a func_brush and use it to detect collisions!
 			RemoveEntity(entity);
 		}
-#endif
-		else if(!StrContains(classname, "func_brush"))
+#endif	
+//any entities that are from the world that act as normal brushes go here.
+		else if(!StrContains(classname, "func_brush") ||
+		!StrContains(classname, "func_rotating"))
 		{
 			b_is_a_brush[entity] = true;
 		}

@@ -2411,6 +2411,8 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 		{
 			if(!b_AntiLateSpawn_Allow[client])
 				continue;
+			if(HasSpecificBuff(client, "Call of the Heartbroken"))
+				continue;
 			if((killed != client || Hurtviasdkhook != client) && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && dieingstate[client] > 0)
 			{
 				Died[client] = true;
@@ -2452,6 +2454,8 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 		{
 			if(IsPlayerAlive(client) && !applied_lastmann_buffs_once && !Died[client])
 			{
+				if(HasSpecificBuff(client, "Call of the Heartbroken"))
+					continue;
 				f_OneShotProtectionTimer[client] = 0.0; // 60 second cooldown
 				if(dieingstate[client] > 0)
 				{
