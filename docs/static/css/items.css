@@ -143,7 +143,7 @@ body {
     .block {
         border-width: 1px;
     }
-    
+
     .block .block {
         margin: 5px;
     }
@@ -250,6 +250,7 @@ body {
     left: 105% !important;
     opacity: 0 !important;
 }
+
 /* Leftbound tooltip */
 .item_tooltip_toleft {
     top: -50%;
@@ -266,24 +267,10 @@ body {
     right: 105% !important;
     opacity: 0 !important;
 }
+
 /* Tooltip styling */
 .item_tooltip h2 {
     margin: 0;
-}
-
-/* Attributes ------------------------------------- */
-.attribute_container {
-    background-color: #26292b;
-    padding: 5px;
-    margin-top: 5px;
-}
-
-.attribute_container .positive {
-    color: #99CCFF;
-}
-
-.attribute_container .negative {
-    color: #FF4040;
 }
 
 /* Item misc ------------------------------------- */

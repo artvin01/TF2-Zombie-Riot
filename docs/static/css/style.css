@@ -233,7 +233,7 @@ li:before {
     }
 }
 
-.text_center { 
+.text_center {
     display: flex;
     justify-content: center;
     text-align: center;

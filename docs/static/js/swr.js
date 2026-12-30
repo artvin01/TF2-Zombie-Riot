@@ -171,7 +171,7 @@ function parse_main(data,px,py,angle,sw_id) {
         if (Object.keys(data.tags).length !== 0) {
           secondary_text.push(data.tags.map(tag => `#${tag}`).join(" ")); // TODO don't map each frame for performance reasons
         };
-        if (data.author!==undefined) { 
+        if (data.author!==undefined) {
           data.author.split("\n").forEach(line => {
             line=remove_morecolors(line); // TODO morecolors renderer
             secondary_text.push(line);
@@ -211,35 +211,6 @@ function parse_main(data,px,py,angle,sw_id) {
           maxWidth = Math.max(maxWidth, size.width)
         });
 
-        // Draw weapon attributes
-        // holy nesting hell
-        let attr_box_height = 0;
-        let attr_box_y;
-        if (Object.keys(data["attributes"]).length>0) {
-          totalHeight += 10;
-          attr_box_y = totalHeight-16;
-          totalHeight += 5;
-          ATTRIBUTE_TYPES.forEach(attr_type => {
-              if (attr_type in data["attributes"]) {
-                  data["attributes"][attr_type].forEach(attribute => {
-                      attribute.split("\n").forEach(line => {
-                        element_queue.push({
-                          "type": "text",
-                          "fillStyle": attr_type==="positive" ? "#99CCFF" : (attr_type==="negative" ? "#FF4040" : "#ccc8c1"),
-                          "textAlign": "center",
-                          "text": line,
-                          "pos": [mousepos[0], mousepos[1]+totalHeight+tooltip_yoff],
-                          "font": "16px Noto Sans"
-                        });
-                        size = calc_text_size("16px Noto Sans", line);
-                        totalHeight += size.height + 5;
-                        attr_box_height += size.height + 5;
-                        maxWidth = Math.max(maxWidth, size.width)
-                      });
-                  });
-              };
-          });
-        };
         // push bg first, then content
         postrun.push({
           "type": "rect",
@@ -249,14 +220,6 @@ function parse_main(data,px,py,angle,sw_id) {
           "size": [maxWidth+50,16+50+(totalHeight-70)],
           "pos": [mousepos[0]-(maxWidth/2)-25, mousepos[1]+15+tooltip_yoff]
         });
-        if (Object.keys(data["attributes"]).length>0) {
-          postrun.push({
-            "type": "rect",
-            "fillStyle": "#26292b",
-            "size": [maxWidth+50-32,attr_box_height+10],
-            "pos": [mousepos[0]-(maxWidth/2)-25+16, mousepos[1]+attr_box_y+tooltip_yoff]
-          });
-        };
         postrun = postrun.concat(element_queue);
       },
     },

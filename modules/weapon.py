@@ -9,7 +9,6 @@ from modules.gamedata import items_game, modelmapping, strings_english
 from collections import defaultdict
 from re import sub
 from typing import Any
-type WeaponAttributes = dict[str,list[str]]
 type WeaponData = dict[str,str]
 type SubweaponList = dict[str,str | list[Weapon | WeaponPap]]
 
@@ -85,45 +84,6 @@ def generate_weapon_icon(weapon_data: WeaponData, weapon_name: str, pure_filenam
     eng.window.render_to_image(no_background=True).save(f"./gh-pages/{prefix}icons/{pure_filename}_{mdl_bodygroup}.png")
     return f"{prefix}icons/{pure_filename}_{mdl_bodygroup}.png"
 
-# Will not be implenenting custom attributes since attributes are already inaccurate. Won't bother adding more info to such a thing.
-def shared_parse_weapon_attrs(weapon_data: WeaponData, pap_key:str="") -> WeaponAttributes:
-    attributes: WeaponAttributes = defaultdict(list)
-    if f"{pap_key}attributes" in weapon_data:
-        _attrs=weapon_data[f"{pap_key}attributes"].split(";")
-        for index, value in zip(_attrs[0::2],_attrs[1::2],strict=True):
-            if index.strip() in items_game["attributes"]:
-                attribute_data = items_game["attributes"][index.strip()]
-                if "hidden" in attribute_data and attribute_data["hidden"]=="1":
-                    continue
-                if "description_string" in attribute_data:
-                    desc_str = attribute_data["description_string"].strip("#")
-                    attr_type = attribute_data["effect_type"]
-                    # some of these calculations may be incorrect
-                    val_str = ""
-                    if attribute_data["description_format"] == "value_is_percentage":
-                        val_str = str(int((float(value)*100)-100))
-                    elif attribute_data["description_format"] == "value_is_inverted_percentage":
-                        val_str = str(-int((float(value)*100)-100))
-                    elif attribute_data["description_format"] == "value_is_additive_percentage":
-                        val_str = str(int(float(value)*100))
-                    elif attribute_data["description_format"] == "value_is_additive":
-                        val_str = value
-                    val_str=val_str.strip()
-
-                    if val_str != "0":
-                        if desc_str in strings_english:
-                            desc_pre = strings_english[desc_str]
-                            # tf2 itself shows +- sometimes, so this is disabled for consistency
-                            """
-                            if val_str.startswith("-"):
-                                if desc_pre.startswith("+") or desc_pre.startswith("-"):
-                                    desc_pre=desc_pre[1:] # Prevent attributes showing up as "+-200% [attribute desc]"
-                            """
-                            desc = desc_pre.replace("%s1", val_str)
-                        else:
-                            desc = f"{val_str} {desc_str}"
-                        attributes[attr_type].append(desc)
-    return attributes
 
 def shared_parse_weapon_icon(weapon_data: WeaponData, weapon_name:str, pap_key:str="")->str:
     icon = ""
@@ -214,8 +174,6 @@ class Weapon:
 
         self.archetype:str = ARCHETYPE_MAPPINGS.get(weapon_data.get("weapon_archetype", ""), "")
 
-        self.attributes: WeaponAttributes = shared_parse_weapon_attrs(weapon_data)
-
         self.icon:str = shared_parse_weapon_icon(weapon_data, weapon_name)
 
         self.parse_enhancements()
@@ -267,7 +225,6 @@ class Weapon:
             "icon": self.icon,
             "faction": self.faction,
             "archetype": self.archetype,
-            "attributes": self.attributes,
             "subweapons": getattr(self, "subweapons", {}) # kit weps, enhancements
         }
 
@@ -286,8 +243,6 @@ class WeaponPap:
             self.NAME:str = weapon_data.get(f"{pap_key}custom_name", weapon_name)
 
             self.description:str = util.get_key(weapon_data[key_desc]).replace("\\n","\n")
-
-            self.attributes: WeaponAttributes = shared_parse_weapon_attrs(weapon_data, pap_key)
 
             self.faction:str = FACTION_MAPPINGS.get(weapon_data.get(f"{pap_key}weapon_faction", ""), "")
 
@@ -317,7 +272,6 @@ class WeaponPap:
             "icon": self.icon,
             "faction": self.faction,
             "archetype": self.archetype,
-            "attributes": self.attributes,
             "subweapons": self.subweapons
         }
 

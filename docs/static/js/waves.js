@@ -38,7 +38,7 @@ async function parse_waveset(file) {
 
     max_waves = Number(Object.keys(waveset_data["waves"]).reduce((a, b) => Number(a) > Number(b) ? a : b));
 
-    
+
     // wait until morecolors.js loads
     let iters = 0;
     while(!MORECOLORS_LOADED) {
@@ -218,7 +218,7 @@ function update_wave_display() {
         support_npc_sep.appendChild(support_npc_container);
 
         // SUPPORT text
-        let center = create_element("div", {"class": "text_center"})  
+        let center = create_element("div", {"class": "text_center"})
         center.appendChild(create_element("h2",{"innerHTML": "SUPPORT"}));
         support_npc_sep.appendChild(center);
 

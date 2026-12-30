@@ -96,7 +96,7 @@ async function search(event) {
             // further reduced the initial idxs based on prefix/suffix rules
             let idx = info.idx[element];
             let result_data = SEARCH_INDEX[haystack[idx]];
-            
+
             const result_el = create_element("div", "u_search_result", "");
             result_el.tabIndex = 0;
             result_el.dataset.url = result_data.url;
@@ -117,7 +117,7 @@ async function search(event) {
             result_el.appendChild(create_element("b", "", result_data.name));
             result_el.appendChild(create_element("span", "ex_mobile_hidden", result_data.desc));
             result_el.appendChild(create_element("i", "secondary ex_mobile_hidden", result_data.type));
-            
+
             // onclick
             result_el.style["cursor"] = "pointer";
             result_el.addEventListener("click", (_) => {

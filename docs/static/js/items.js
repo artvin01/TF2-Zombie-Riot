@@ -23,7 +23,6 @@ let weaponArchetypes = [];
 let weaponArchetypeFilter = "";
 let weaponFactions = [];
 let weaponFactionFilter = "";
-const ATTRIBUTE_TYPES = ["positive", "negative", "neutral"] // order important
 
 // Mobile UI
 // usage: mobile_state.matches
@@ -206,22 +205,6 @@ function iter_item(parent_element, item, sw_opt) {
         item["description"].split("\n").forEach(line => {
             item_tooltip.appendChild(create_element("div", "", line));
         });
-
-        /* Add attributes */
-        if ("attributes" in item && item["type"] !== "perk") {
-            if (Object.keys(item["attributes"]).length>0) {
-                attribute_container = item_tooltip.appendChild(create_element("div", "attribute_container"));
-                ATTRIBUTE_TYPES.forEach(attr_type => {
-                    if (attr_type in item["attributes"]) {
-                        item["attributes"][attr_type].forEach(attribute => {
-                            attribute.split("\n").forEach(line => {
-                                attribute_container.appendChild(create_element("div",`attribute_line ${attr_type}`,line));
-                            });
-                        });
-                    };
-                });
-            };
-        };
     }
 
     /* Subweapon viewing functionality */
@@ -240,10 +223,10 @@ function iter_item(parent_element, item, sw_opt) {
         }
         if (!weaponArchetypes.includes(item.archetype) && Boolean(item.archetype)) {
             weaponArchetypes.push(item.archetype);
-        } 
+        }
         if (!weaponFactions.includes(item.faction) && Boolean(item.faction)) {
             weaponFactions.push(item.faction);
-        } 
+        }
         item_by_contents[contents.join(" ")] = item
         if ("subweapons" in item) {
             if ("items" in item["subweapons"]) {
@@ -282,7 +265,7 @@ function iter_item(parent_element, item, sw_opt) {
         /* Item selector clipboard shortcut (disable if in search modal) */
         item_el.addEventListener("contextmenu", (event) => {
             event.preventDefault();
-            
+
             let source_url = window.location.origin + "/" + window.location.pathname.split("/")[1];
             navigator.clipboard.writeText(`${source_url}/embed/${event.target.dataset.id}${(location.protocol !== "https:" ? ".html" : "")}`);
 
@@ -528,7 +511,7 @@ async function open_item_modal(wid, swid, hide_cost) {
     let item = item_by_id[item_url];
     if (!item) {console.log("[open_item_modal] Bad data!"); return};
     hide_cost = hide_cost || false;
-    
+
     document.getElementById("modal_item_title").innerHTML = item["name"];
 
     // query item in main page and yoink its icon (doesnt work with weapon enhancements (unless you render its subweaon view once))
@@ -605,7 +588,7 @@ async function open_item_modal(wid, swid, hide_cost) {
         item_modal_desc.appendChild(parent_list);
         parent_list = undefined;
     };
-    
+
     // links
     const item_modal_links = document.getElementById("modal_item_links");
     empty_element(item_modal_links)
@@ -632,7 +615,7 @@ async function open_item_modal(wid, swid, hide_cost) {
         })
         item_modal_links.appendChild(sw_btn);
     }
-    
+
     if ((("subweapons" in item) && ("items" in item["subweapons"])) || (item["type"]==="weaponpap")) {
         let swv_btn = create_element("div", "modal_item_btn", "View Weapon Enhancements");
         swv_btn.addEventListener("click", ()=>{
@@ -767,7 +750,7 @@ async function search(event) {
 
             const item_el = iter_item(results_container, item, false); // NOTE[for future]: this cannot grab from the main page because it includes subweapons
             item_el.classList.add("search_result");
-            
+
             if (item.type==="weaponpap" || item.parent_is_kit) {
                 item_el.dataset.id=item.id;
                 item_el.dataset.swid=item.swid;
