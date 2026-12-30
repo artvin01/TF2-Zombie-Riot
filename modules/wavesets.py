@@ -7,7 +7,6 @@ import time
 import modules.shared
 import vdf
 from subprocess import check_output
-from collections import defaultdict
 from datetime import datetime
 from typing import Any
 from copy import deepcopy
@@ -237,7 +236,6 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
                 "npc_name": npc_name,
             })
 
-        dd = defaultdict(str, wave_entry_data)
         npc_name_prefix = ""
         # Health data
         """
@@ -428,42 +426,25 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
         util.debug(f"    -> Returning cache for {file}", "wavesets", "OKCYAN")
         return waveset_cache[file]
 
-    wd = defaultdict(str,data)
     output: dict[str,Any] = {
         "waves": {},
         "music": {}, # base waveset music, not the per wave one
         "authors": {
-            "npc": wd["author_npcs"],
-            "format": wd["author_format"],
-            "raid": wd["author_raid"]
+            "npc": data.get("author_npcs", ""),
+            "format": data.get("author_format",""),
+            "raid": data.get("author_raid","")
         },
         "desc": desc,
-        "item_on_win": wd["complete_item"],
-        "fakemaxwaves": wd["fakemaxwaves"],
-        "character_hired_by": wd["character_hired_by"] or DEFAULT_MISSION_CLIENT
+        "item_on_win": data.get("complete_item", ""),
+        "fakemaxwaves": data.get("fakemaxwaves", ""),
+        "character_hired_by": data.get("character_hired_by", DEFAULT_MISSION_CLIENT)
     }
 
-    if wd["complete_item"]:
-        COMPLETE_ITEM_MAP[wd["complete_item"]] = {
+    if output["item_on_win"]:
+        COMPLETE_ITEM_MAP[output["item_on_win"]] = {
             "name": util.abslink_to_display(abslink,name),
             "file": f"{abslink}.json"
         }
-
-
-    """
-    max_waves = 0 # Unused (except for assertion)
-    max_waves_idx = 0
-    for wave, wave_data in data.items():
-        try:
-            int(wave)
-        except ValueError:
-            continue
-        max_waves=max(int(wave),max_waves)
-        if len(wave_data)==0 or sum([int(util.is_float(entry)) for entry in wave_data]) == 0: # second condition checks for npc amount
-            continue
-        max_waves_idx += 1
-    assert max_waves!=0
-    """
 
     wave_idx = 0
     for wave, wave_data in data.items():
@@ -667,7 +648,6 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
 #### ZR: Rogue ####
 def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str, str]:
     data=data["Rogue"]
-    wd = defaultdict(str,data)
     """
     if(RogueTheme == BlueParadox || RogueTheme == ReilaRift)
 	    s_MissionClient = "{black}Izan";
@@ -695,7 +675,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
     rogue_num = int(data["Rogue"]["roguestyle"])+1
     info_html += "<h2>Artifacts</h2>"
     for artifact, a_data in data["Rogue"]["Artifacts"].items():
-        if defaultdict(str, a_data)["hidden"]=="1":
+        if a_data.get("hidden","")=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
         add_artifact(artifact, a_data, f"Rogue {rogue_num}")
@@ -709,8 +689,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
     info_html += "<h2>Floors</h2>"
     for idx, (floor_name, floor_data) in enumerate(data["Rogue"]["Floors"].items()):
         rooms = floor_data["rooms"]
-        dd = defaultdict(str, floor_data)
-        key_text = f"<div>Only with{"out"*int(dd["keyinverse"]=="1")} key: {dd["key"]}</div>" if "key" in floor_data else ""
+        key_text = f"<div>Only with{"out"*int(floor_data.get("keyinverse","")=="1")} key: {floor_data["key"]}</div>" if "key" in floor_data else ""
         info_html += f"<h3>{idx+1}. {floor_name}</h3>{key_text}<div>{rooms} room{"s"*int(int(rooms)>1)}</div>"
 
         for entry, val in floor_data.items():
@@ -782,9 +761,8 @@ def parse_rogue_stage(info_html: str, snameraw: str, sdata: dict[str, Any], name
     if len(sdesc)>0:
         sdesc=f"<div>{sdesc}</div>"
     sname=util.get_key(snameraw)
-    sd = defaultdict(str, sdata)
-    util.log(f"    {sname}{" "*(35-len(sname))}| {sd["wave"] if "wave" in sdata else "-"}")
-    key_text = f"<div>Only with{"out"*int(sd["keyinverse"]=="1")} key: {sd["key"]}</div>" if "key" in sdata else ""
+    util.log(f"    {sname}{" "*(35-len(sname))}| {sdata["wave"] if "wave" in sdata else "-"}")
+    key_text = f"<div>Only with{"out"*int(sdata.get("keyinverse","")=="1")} key: {sdata["key"]}</div>" if "key" in sdata else ""
     if "wave" in sdata:
         # waveset viewer link
         wave_cfg = util.read(f"./TF2-Zombie-Riot/addons/sourcemod/configs/zombie_riot/{sdata["wave"]}.cfg")
@@ -954,7 +932,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html += "<h2>Artifacts</h2>"
     info_html += "<ul>"
     for artifact, a_data in data["Construction"]["Artifacts"].items():
-        if defaultdict(str, a_data)["hidden"]=="1":
+        if a_data.get("hidden","")=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
         add_artifact(artifact, a_data, "Construction 1")
@@ -963,10 +941,10 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     # All Research
     info_html += "<h2>Research</h2>"
     info_html += "<ul>"
-    for research in data["Construction"]["Research"]:
-        if defaultdict(str, data["Construction"]["Research"][research])["hidden"]=="1":
+    for research, r_data in data["Construction"]["Research"].items():
+        if r_data.get("hidden", "")=="1":
             continue
-        info_html += parse_const_research(research,data["Construction"]["Research"][research])
+        info_html += parse_const_research(research,r_data)
     info_html += "</ul>"
 
     # All Resources
@@ -1021,8 +999,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     return HTML_WAVESET_LIST, html_mapsets
 
 def parse_const_research(name: str, obj: dict[str, Any]):
-    dd=defaultdict(str,obj)
-    key_text = f"<div>Required research: {dd["key"]}</div>" if dd["key"]!="" else ""
+    key_text = f"<div>Required research: {obj["key"]}</div>" if "key" in obj else ""
     fulldesc = key_text + util.get_key(f"{name} Desc")
 
     cost_text = ""
@@ -1175,7 +1152,7 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html += "<h2>Artifacts</h2>"
     info_html += "<ul>"
     for artifact, a_data in data["Dungeon"]["Artifacts"].items():
-        if defaultdict(str, a_data)["hidden"]=="1":
+        if a_data.get("hidden", "")=="1":
             continue
         info_html += rogue_item_modal(artifact,a_data)
         add_artifact(artifact, a_data, "Construction 2")
