@@ -4044,7 +4044,7 @@ bool PlayersLeftAlive(int victim)
 	{
 		if(IsClientInGame(client) && GetTeam(client)==2 && !IsFakeClient(client) && TeutonType[client] != TEUTON_WAITING)
 		{
-			if(victim != client && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && dieingstate[client] == 0)
+			if(victim != client && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && (dieingstate[client] == 0 || b_LeftForDead[client]))
 			{
 				//undead alive again.
 				if(!HasSpecificBuff(client, "Call of the Heartbroken"))

@@ -232,7 +232,10 @@ public void Weapon_Boomerang_Touch(int entity, int target)
 			if(!b_thisNpcIsARaid[target])
 				DamageDeal = 0.35 * f_WandDamage[entity];
 			else
-				DamageDeal = f_WandDamage[entity];
+				DamageDeal = 0.5 * f_WandDamage[entity];
+
+
+			f_WandDamage[entity] *= 0.8;
 		}
 
 		SDKHooks_TakeDamage(target, owner, owner, DamageDeal, DMG_BULLET, weapon, Dmg_Force, Entity_Position);	// 2048 is DMG_NOGIB?

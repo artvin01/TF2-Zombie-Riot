@@ -354,6 +354,8 @@ public void Weapon_SpecterSurvive(int client, int weapon, bool &result, int slot
 
 bool SpecterCheckIfAutoRevive(int client)
 {
+	if(HasSpecificBuff(client, "Call of the Heartbroken"))
+		return false;
 	if(SpecterCharge[client] >= SpecterMaxCharge(client))
 	{
 		if(f_SpecterDeadDamage[client] == 0.0)

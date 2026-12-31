@@ -368,7 +368,7 @@ public Action Nothing_There_OnTakeDamage(int victim, int &attacker, int &inflict
 		return Plugin_Continue;
 	
 	if(Citizen_IsIt(victim))
-		damage *= 0.5;
+		damage *= 0.35;
 	return Plugin_Changed;
 }
 

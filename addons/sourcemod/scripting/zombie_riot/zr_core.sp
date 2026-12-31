@@ -2303,7 +2303,7 @@ void CheckAlivePlayers(int killed=0, int Hurtviasdkhook = 0, bool TestLastman = 
 				
 		if(!b_IsAloneOnServer)
 		{
-			if(dieingstate[client] == 0)
+			if(dieingstate[client] == 0 || b_LeftForDead[client])
 				PlayersLeftNotDowned++;
 			//normal server rules
 			PlayersLeftAliveHere++;
@@ -2327,6 +2327,8 @@ void CheckAlivePlayers(int killed=0, int Hurtviasdkhook = 0, bool TestLastman = 
 		}
 	}
 	
+	PrintToChatAll("PlayersLeftNotDowned %i", PlayersLeftNotDowned);
+	PrintToChatAll("PlayersLeftAliveHere %i", PlayersLeftAliveHere);
 
 	if(!applied_lastmann_buffs_once)
 	{
@@ -2411,7 +2413,9 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 				continue;
 			if(HasSpecificBuff(client, "Call of the Heartbroken"))
 				continue;
-			if((killed != client || Hurtviasdkhook != client) && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && dieingstate[client] > 0)
+			if(b_LeftForDead[client])
+				continue;
+			if((killed != client || Hurtviasdkhook != client) && IsPlayerAlive(client) && TeutonType[client] == TEUTON_NONE && (dieingstate[client] > 0))
 			{
 				Died[client] = true;
 				SDKHooks_TakeDamage(client, client, client, 99999.0, DMG_TRUEDAMAGE, _, _, _, true);
@@ -2457,21 +2461,7 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 				f_OneShotProtectionTimer[client] = 0.0; // 60 second cooldown
 				if(dieingstate[client] > 0)
 				{
-					dieingstate[client] = 0;
-					Store_ApplyAttribs(client);
-					SDKCall_SetSpeed(client);
-					int entity, i;
-					while(TF2U_GetWearable(client, entity, i))
-					{
-						if(i_WeaponVMTExtraSetting[entity] != -1)
-							continue;
-
-						SetEntityRenderMode(entity, RENDER_NORMAL);
-						SetEntityRenderColor(entity, 255, 255, 255, 255);
-					}
-					SetEntityRenderMode(client, RENDER_NORMAL);
-					SetEntityRenderColor(client, 255, 255, 255, 255);
-					SetEntityCollisionGroup(client, 5);
+					FullyReviveClient(client, client, false, true);
 				}
 
 				if(Yakuza_IsNotInJoint(client))

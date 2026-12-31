@@ -1161,6 +1161,7 @@ public Action Timer_SentryThink(Handle timer, int ref)
 			SDKHooks_TakeDamage(entity, entity, entity, 999999.9);
 			entity = INVALID_ENT_REFERENCE;
 			owner = 0;
+			return Plugin_Stop;
 		}
 		else if(Building_Mounted[owner] == ref)
 		{

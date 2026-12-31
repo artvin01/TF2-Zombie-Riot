@@ -530,7 +530,7 @@ int HasSpecificBuff(int victim, const char[] name, int IndexID = -1, int attacke
 
 	if(index == -1)
 	{
-		CPrintToChatAll("{crimson} A DEV FUCKED UP!!!!!!!!! Name %s GET AN ADMIN RIGHT NOWWWWWWWWWWWWWW!^!!!!!!!!!!!!!!!!!!one111 (more then 0)",name);
+		CPrintToChatAll("{crimson} a buff didnt work, please report this to admins."); //rip sovl
 		LogError("ApplyStatusEffect A DEV FUCKED UP!!!!!!!!! Name %s",name);
 		return 0;
 	}
@@ -1137,7 +1137,7 @@ stock bool WasAlreadyExplainedToClient(int client, const char[] name)
 void ExplainBuffToClient(int client, StatusEffect Apply_MasterStatusEffect, bool AppliedOntoOthers = false, int index = -1, bool IgnoreCooldown = false)
 {
 	//Bad client
-	if(client <= 0 && client > MaxClients)
+	if(client <= 0 || client > MaxClients)
 		return;
 	//Debuff has no icon, so we dont care.
 	if(!Apply_MasterStatusEffect.HudDisplay[0])
