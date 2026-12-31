@@ -64,3 +64,37 @@ audio {
 .music_playing {
     background-color: rgba(255,255,255,0.1);
 }
+
+
+.context-menu {
+    position: absolute;
+    text-align: left;
+    background: var(--bg-dark);
+    border: 1px solid var(--text-dark);
+}
+
+.context-menu ul {
+    padding: 0px;
+    margin: 0px;
+    list-style: none;
+}
+
+.context-menu ul li {
+    padding-bottom: 7px;
+    padding-top: 7px;
+    border: 1px solid var(--text-dark);
+    padding: 5px;
+}
+
+.context-menu ul li::before {
+    content: none;
+}
+
+.context-menu ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.context-menu ul li:hover {
+    filter: brightness(80%);
+}

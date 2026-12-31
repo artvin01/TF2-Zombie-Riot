@@ -61,15 +61,65 @@ function randint(min, max) { //inclusive min/max
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+function hide_context_menu() {
+    const menu = document.getElementById("src_context_menu");
+    if (menu !== null) {
+        menu.style.display = "none";
+    }
+}
+
 function get_song_count() {
-    const validIds = Array.from(document.getElementsByClassName('audio')).map(element => {
+    const audio_els = document.querySelectorAll(".audio");
+    const validIds = Array.from(audio_els).map(element => {
         const numMatch = element.id.match(/\d+/);
         return numMatch ? parseInt(numMatch[0], 10) : NaN;
     }).filter(id => !isNaN(id));
     if (validIds.length > 0) {
         max_songs = Math.max(...validIds);
+        document.addEventListener("click", hide_context_menu);
+        audio_els.forEach((el) => {
+            el.addEventListener("contextmenu", (e) => {
+                e.preventDefault();
+                const context_menu = document.getElementById("src_context_menu");
+                const list_el = document.getElementById("src_context_menu_list");
+                empty_element(list_el);
+                el.dataset.src.split(";").forEach((src) => {
+                    let itm = create_element_adv("li", {});
+                    itm.appendChild(create_element_adv("a", { "href": src, "innerHTML": src }));
+                    list_el.appendChild(itm);
+                })
+
+                console.log("set bnlock")
+                context_menu.style.display = 'block';
+                context_menu.style.left = e.pageX + "px";
+                context_menu.style.top = e.pageY + "px";
+            })
+        })
     }
 }
 
-
 window.onload = get_song_count;
+
+
+// LIB ===================================================
+function create_element_adv(tag, attributes) {
+    let element = document.createElement(tag);
+    for (let val in attributes) {
+        if (element.setAttribute) {
+            if (val==="class") {
+                element.classList.add(...attributes[val].split(" ").filter(i => i));
+            } else if (element[val] in element) {
+               element.setAttribute(val, attributes[val]);
+            } else {
+                element[val] = attributes[val];
+            }
+        } else {
+            element[val] = attributes[val];
+        }
+    }
+    return element;
+}
+
+function empty_element(el) {
+    while (el.firstChild) { el.removeChild(el.firstChild) };
+}

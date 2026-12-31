@@ -79,12 +79,20 @@ def musicmodal_to_html(modal: dict[str, str | bool | list[str]]) -> str:
     context=modal.copy()
     file_exists = context.pop("file_exists")
     if "src" in context:
-        context.pop("src")
-    #else: # TODO
-        #print("tf?",modal)
+        assert isinstance(context["src"], list)
+        context["music_src"]= ";".join(context["src"])
+        del context["src"]
+    else:
+        context["music_src"]="" # ??
+
     # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
     context["d_title"] = apply_morecolors(context["musictitle"]) # ty: ignore
     context["d_artist"] = apply_morecolors(context["musicartist"]) # ty: ignore
+
+    if not context["musictitle"] and not context["musicartist"]: # Ambient music: show filename
+        context["- d_artist"] = ""
+        del context["d_artist"]
+        context["d_title"] = modal["filename"]
     return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"), context) # ty: ignore[invalid-argument-type] (the bool value is removed still)
 
 

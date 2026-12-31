@@ -44,27 +44,5 @@ function create_element(tag, classes, content = "") {
     el.innerHTML = content;
     return el
 }
-function create_element_adv(tag, attributes) {
-    let element = document.createElement(tag);
-    for (let val in attributes) {
-        if (element.setAttribute) {
-            if (val==="class") {
-                element.classList.add(...attributes[val].split(" ").filter(i => i));
-            } else if (element[val] in element) {
-               element.setAttribute(val, attributes[val]);
-            } else {
-                element[val] = attributes[val];
-            }
-        } else {
-            element[val] = attributes[val];
-        }
-    }
-    return element;
-}
-
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
 
 interface_goto(new URLSearchParams(window.location.href.split('?')[1]).get("id"));
