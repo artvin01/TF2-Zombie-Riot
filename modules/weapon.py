@@ -6,6 +6,7 @@ import json
 import f3d
 util.log("Loading gamedata...")
 from modules.gamedata import items_game, modelmapping, strings_english
+from collections import defaultdict
 from re import sub
 from typing import Any
 type WeaponData = dict[str,str]
@@ -117,7 +118,7 @@ FACTION_MAPPINGS: dict[str, str] = {
     "4": "Psychic Warlord",
     "5": "Dweller"
 }
-ARCHETYPE_MAPPINGS: dict[str, str] = {
+ARCHETYPE_MAPPINGS: dict[str, str] = defaultdict(str, {
     "0": "",
 
     "1": "Artillery",       # 1 Explosives, Heavy AOE Focus
@@ -145,7 +146,7 @@ ARCHETYPE_MAPPINGS: dict[str, str] = {
     "20": "Debuffer",	    # 20 Debuff focus
 
     "21": "Fallen Warrior"  # 21 Special
-}
+})
 
 # MAIN ========================================================================
 g_tags:list[str] = []
@@ -194,13 +195,15 @@ class Weapon:
                 pd = WeaponPap(self.NAME,self._WEAPON_DATA,idx)
                 if pd.valid:
                     if pd.pappaths!="0":
-                        pd.subweapons = item_block(pd, idx+int(pd.papskip), {})
-                    if "items" not in output: output["items"]=[]
+                        pd.subweapons = item_block(pd, idx+int(pd.papskip), defaultdict(list))
                     output["items"].append(pd) # ty: ignore[missing-union-attribute]
             return output
 
-        init_pap_paths: str = self._WEAPON_DATA.get("pappaths", "1")
-        self.subweapons["items"] = item_block(WeaponPap_Dummy(init_pap_paths), pap_idx, {}).get("items", {})
+        #init_pap_paths: str = self._WEAPON_DATA.get("pappaths", "1")
+        init_pap_paths = defaultdict(int,self._WEAPON_DATA)["pappaths"] or 1
+        self.subweapons["items"] = item_block(WeaponPap_Dummy(init_pap_paths), pap_idx, defaultdict(list))["items"] # ty: ignore[invalid-argument-type] TODO adapt type
+        if len(self.subweapons["items"])==0:
+            self.subweapons = {}
 
     def add_global_tags(self):
         for tag in self.taglist:
@@ -262,8 +265,10 @@ class WeaponPap:
             "tags": self.tags.split(),
             "name": self.NAME,
             "description": self.description,
+            #"lvl": self.lvl,
             "cost": self.cost,
             "rawcost": self.rawcost,
+            #"is_hidden": defaultdict(str,self._weapon_data)["hidden"]=="1",
             "icon": self.icon,
             "faction": self.faction,
             "archetype": self.archetype,
@@ -297,8 +302,6 @@ def item_block(key:str, data:dict[str,Any], output:dict[str,Any], type_override:
             itm = GenericItem(item_data)
             if item in ITEM_BLACKLIST:
                 continue
-            if itm.is_trophy or itm.is_weapon or itm.is_weapon_kit:
-                output["$items"]=[]
             if itm.is_trophy:
                 """
                 "Magia Wings [???]"
@@ -358,12 +361,11 @@ def item_block(key:str, data:dict[str,Any], output:dict[str,Any], type_override:
                     type_override = "weaponkit"
                 elif key == "Koshi's Goods":
                     type_override = "upgrade,nohide"
-                output[item] = item_block(item, item_data, {}, type_override)
+                output[item] = item_block(item, item_data, defaultdict(list),type_override)
                 type_override = prev_override
             elif "Trophies" == item:
-                output[item] = item_block(item, item_data, {}, "")
+                output[item] = item_block(item, item_data, defaultdict(list), "")
             elif itm.is_text: # Text shown in menu
-                if "$description" not in output: output["$description"]=[]
                 output["$description"].append(item)
     return output
 
@@ -373,7 +375,7 @@ for item_category in CFG_WEAPONS.keys():
     if GenericItem(CFG_WEAPONS[item_category]).is_item_category:
         if item_category == "Upgrades":
             type_override = "upgrade"
-        output = item_block(item_category, CFG_WEAPONS[item_category], {}, type_override)
+        output = item_block(item_category, CFG_WEAPONS[item_category], defaultdict(list), type_override)
         type_override = ""
         if output: # no empty categories
             WEAPONSDATA[item_category] = output
