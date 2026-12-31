@@ -62,7 +62,7 @@ class BaseNPC:
                 if self.name is None:
                     self.main_prefix:str = prefix
                     self._get_name()
-            assert self.name is not None
+            assert isinstance(self.name, str)
             # Get NPC constants
             self.npc_vars_dict: dict[str,str] = {}
             self.get_npc_constants()
@@ -90,7 +90,7 @@ class BaseNPC:
             # Get music
             # get all music as cutouts, starting at MusicEnum music; and ending at Music_SetRaidMusic( {parameters can vary}
             music_cutouts = [item.split("Music_SetRaidMusic(")[0] for i,item in enumerate(self.FILE_DATA.split("MusicEnum music;")) if i > 0]
-            self.music_entries: list[dict[str,str | bool]] = []
+            self.music_entries: list[dict[str,str | bool | list[str]]] = []
             if music_cutouts:
                 music_hashes: list[str] = []
                 util.debug(f"NPC:__init__:music_cutouts\n{json.dumps(music_cutouts,indent=2)}","npcs", "OKBLUE")
@@ -98,7 +98,7 @@ class BaseNPC:
                     mfilename = self._get_music_val(code,"Path").replace("#","")
                     filepath = f"https://raw.githubusercontent.com/artvin01/TF2-Zombie-Riot/refs/heads/master/sound/{mfilename}"
                     file_exists = os.path.isfile(f"./TF2-Zombie-Riot/sound/{mfilename}")
-                    music_entry = {
+                    music_entry: dict[str,str|bool|list[str]] = {
                         "musicpre": "",
                         "musictitle": self._get_music_val(code,"Name"),
                         "musicartist": self._get_music_val(code,"Artist"),
@@ -124,6 +124,9 @@ class BaseNPC:
                     self.obtain_item = p1[1].split('")')[0]
                 else:
                     self.obtain_item = self.FILE_DATA.split('Items_GiveNamedItem(client_repat, "')[1].split('");')[0] # Corrupted Barney's Chainsaw
+
+            # NOTE: join works even with basic strings, no check needed for list[str]
+            self.id: str = util.id_from_str("".join(self.plugin) + self.name + self.description + path)
 
 
     def _get_name(self):
@@ -306,4 +309,5 @@ class BaseNPC:
             "has_prefix_logic": self.has_prefix_logic,
             "music_entries": self.music_entries,
             "obtain_item": self.obtain_item,
+            "id": self.id
         }

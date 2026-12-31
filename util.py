@@ -41,7 +41,7 @@ print("wavesets:TYPESCOPE",WAVESETS_TYPESCOPE)
 
 # --------------------------- UTILITY ---------------------------
 
-def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | None:
+def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool|list[str]] | None:
     """
     Turn config data into music modal data.
     """
@@ -72,22 +72,26 @@ def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool] | No
         "file_exists": file_exists,
     }
 
-def musicmodal_to_html(modal: dict[str, str | bool]) -> str:
+def musicmodal_to_html(modal: dict[str, str | bool | list[str]]) -> str:
     """
     Turn music modal data into HTML.
     """
     context=modal.copy()
     file_exists = context.pop("file_exists")
+    if "src" in context:
+        context.pop("src")
+    else:
+        print("tf?",modal)
     # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
-    context["d_title"] = apply_morecolors(context["musictitle"])
-    context["d_artist"] = apply_morecolors(context["musicartist"])
+    context["d_title"] = apply_morecolors(context["musictitle"]) # ty: ignore
+    context["d_artist"] = apply_morecolors(context["musicartist"]) # ty: ignore
     return fill_template(read(f"templates/music/music_modal{"_missing"*int(not file_exists)}.html"), context) # ty: ignore[invalid-argument-type] (the bool value is removed still)
 
 
 def id_from_str(string: str, hexdigest: int=2) -> str:
     # https://stackoverflow.com/questions/49808639/generate-a-variable-length-hash
     """
-    Generate a length 4 hash given a string.
+    Generate a length 4 (default hexdigest=2) hash given a string.
     """
     return hashlib.shake_256(string.encode("utf-8")).hexdigest(hexdigest)
 

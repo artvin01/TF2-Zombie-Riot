@@ -69,6 +69,10 @@ def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[
                             "flags"
                         ]]
 
+                        assert isinstance(dummy.plugin, str)
+                        assert isinstance(dummy.name, str)
+                        dummy.id = util.id_from_str(dummy.plugin + dummy.name + dummy.description + dummy.PATH)
+
                         npc_by_file[pn] = dummy
                         if dummy.category not in npc_by_category:
                             npc_by_category[dummy.category] = [] # ty: ignore
@@ -130,7 +134,17 @@ def get_npc(plugin: str) -> dict[str, str]:
         "description": npc_data.description
     }
 
-def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, return_obtainables=False):
+def add_music(title, modal: dict[str,str | bool | list[str]], src: str):
+    if "html" not in src and src != "npc?":
+        print("???",src)
+    if title not in MUSIC_BY_TITLE:
+        modal["src"] = [src]
+        MUSIC_BY_TITLE[title] = modal
+    else:
+        if src not in MUSIC_BY_TITLE[title]["src"]:
+            MUSIC_BY_TITLE[title]["src"].append(src)
+
+def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, context: dict[str,str], return_obtainables=False):
     output:list[dict[str,Any]] = []
     output_hashes: dict[str,int] = {}
     has_cash_entry = False
@@ -142,7 +156,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         except ValueError:
             if wave_entry.startswith("music_"):
                 if (modal := util.music_modal(wave_entry_data)):
-                    MUSIC_BY_TITLE[modal["musictitle"]] = modal
+                    add_music(modal["musictitle"], modal, src=f"waveset_viewer{util.FILEEND}?w={context["waveset"]}&wv={wave_idx}")
                     output.append(modal)
 
             if wave_entry == "xp":
@@ -263,10 +277,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
                     carrier = data_key[0] == "R"
                     elite = (not carrier) and data_key[0] # If first char isn't R but data exists
 
-                    data_key = "carrier" if carrier else ("elite" if elite else "default" if (npc_name_prefix:="!c") else None)
-                    if data_key is None:
-                        util.log("NPC data_key is somehow None!","FAIL")
-                        raise Exception
+                    data_key = "carrier" if carrier else ("elite" if elite else ("default" if (npc_name_prefix:="!c") else None))
 
                     if data_key not in npc_data.health and "any" in npc_data.health:
                         data_key = "any"
@@ -381,7 +392,7 @@ def parse_wave(wave_idx: int, wave_data: dict[str, Any], auto_wave_cash: bool, r
         # Turn NPC music entries into simple text.
         music = ""
         for entry in npc_data.music_entries:
-            MUSIC_BY_TITLE[entry["musictitle"]] = entry
+            add_music(entry["musictitle"], entry, f"npcs{util.FILEEND}?id={npc_data.id}")
             music += util.musicmodal_to_html(entry)
 
         # Add npc to wave data output for waves.js to be parsed
@@ -447,20 +458,23 @@ def parse_waveset(file: str, data: dict[str, Any], abslink: str, name: str, desc
         }
 
     wave_idx = 0
+    pw_context = { # hi rust port
+        "waveset": abslink
+    }
     for wave, wave_data in data.items():
         try:
             int(wave)
         except ValueError:
             if wave.startswith("music_"):
                 if (modal := util.music_modal(wave_data)):
-                    MUSIC_BY_TITLE[modal["musictitle"]] = modal
+                    add_music(modal["musictitle"], modal, f"waveset_viewer{util.FILEEND}?w={abslink}")
                     output["music"][wave] = modal
             continue
 
         if len(wave_data)==0 or sum([int(util.is_float(entry)) for entry in wave_data]) == 0: # second condition checks for npc amount
             continue
         wave_idx += 1
-        output["waves"][wave_idx], obtainables = parse_wave(wave_idx, wave_data, bool(data.get("auto_wave_cash",False)), return_obtainables=True)
+        output["waves"][wave_idx], obtainables = parse_wave(wave_idx, wave_data, bool(data.get("auto_wave_cash",False)), pw_context, return_obtainables=True)
         if not (abslink.startswith("zr_bossrush") or abslink.startswith("zr_summercamp")): # TODO does bossrush give items for bosses?
             for obt in obtainables:
                 if obt["item"] not in COMPLETE_ITEM_MAP:
@@ -625,7 +639,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
     data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw), mapper=vdf.VDFDict)
 
     # Generate a table out of data
-    output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False)
+    output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False, {})
     bettingdata = util.freeplay_to_html(output, "Budget")
 
     n = name.split("/")[-1].replace(".cfg","")
@@ -634,7 +648,7 @@ def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]
 
     mm = util.music_modal(data["Betting"]["BetWars"]["music_background"])
     assert mm is not None
-    MUSIC_BY_TITLE[mm["musictitle"]]=mm
+    add_music(mm["musictitle"], mm, "zr_bettingwars")
     betting_music = util.musicmodal_to_html(mm)
     desc_md = "Gamble for the winning NPC group. Higher budget means more powerful NPC group. Enemies are randomized." # could put this in bettindata.html but this is used in search indexing aswell
     desc = f'<div style="margin-bottom: 1em;margin-top:1em;">{desc_md}</div>'
@@ -666,6 +680,8 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
 
     """
     info_html: str = ""
+    h_filename: str = name.split("/")[-1].replace(".cfg","")
+    src: str = f"{h_filename}{util.FILEEND}"
 
     info_html += "<h2>Starting artifacts</h2>"
     for artifact in data["Setup"]["Starting"].keys():
@@ -696,7 +712,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
             if "music" in entry:
                 modal = util.music_modal(val)
                 assert modal is not None
-                MUSIC_BY_TITLE[modal["musictitle"]] = modal
+                add_music(modal["musictitle"], modal, src)
                 info_html += f"{entry.split("_")[0].title()}: {util.musicmodal_to_html(modal)}"
 
         info_html += "<ul>"
@@ -708,8 +724,7 @@ def parse_rogue(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[str
         info_html += "</ul>"
 
     # List in rogue.html
-    n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Rogue {rogue_num}</a></li>"
+    html_link = f"<li><a href=\"{src}\">{h_filename} - Rogue {rogue_num}</a></li>"
     if rogue_num == 1:
         html_mapsets = html_link + html_mapsets
     else:
@@ -821,7 +836,7 @@ def parse_const_stage(info_html: str, cfgfile: str, keyonwin: str, attacknum: st
 
     return info_html
 
-def parse_random_music(obj: dict[str, Any]):
+def parse_random_music(obj: dict[str, Any], src: str):
     """
     "0"
     {
@@ -846,7 +861,7 @@ def parse_random_music(obj: dict[str, Any]):
     # Base music [1]
     modal = util.music_modal(obj)
     assert modal is not None
-    MUSIC_BY_TITLE[modal["musictitle"]] = modal
+    add_music(modal["musictitle"], modal, src)
     out += util.musicmodal_to_html(modal)
 
     if "interactive" in obj:
@@ -922,6 +937,8 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
                 }
     """
     info_html = ""
+    h_filename = name.split("/")[-1].replace(".cfg","")
+    src = f"{h_filename}{util.FILEEND}"
 
     # Starting Artifacts
     info_html += "<h2>Starting Artifacts</h2>"
@@ -958,7 +975,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html += "<h2>Music</h2><div>Different cases have different parts of a song.</div>"
     info_html += "<ul>"
     for music in data["Construction"]["RandomMusic"]:
-        info_html += parse_random_music(data["Construction"]["RandomMusic"][music])
+        info_html += parse_random_music(data["Construction"]["RandomMusic"][music], src)
     info_html += "</ul>"
 
     # Attacks
@@ -979,8 +996,7 @@ def parse_const1(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     info_html += "</ul>"
 
     # List in construction.html
-    n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Construction 1</a></li>"
+    html_link = f"<li><a href=\"{src}\">{h_filename} - Construction 1</a></li>"
     if "Construction 2" not in html_mapsets:
         html_mapsets += html_link
     else:
@@ -1141,7 +1157,8 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
             RandomMusic w/o interactive ✓
     """
     info_html = ""
-
+    h_filename = name.split("/")[-1].replace(".cfg","")
+    src = f"{h_filename}{util.FILEEND}"
 
     # Starting Artifacts
     info_html += "<h2>Starting Artifacts</h2>"
@@ -1164,10 +1181,10 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
     # Setup Music
     modal = util.music_modal(data["Dungeon"]["music_setup"])
     assert modal is not None
-    MUSIC_BY_TITLE[modal["musictitle"]] = modal
+    add_music(modal["musictitle"], modal, src)
     info_html += f"Setup: {util.musicmodal_to_html(modal)}"
     for music in data["Dungeon"]["RandomMusic"]:
-        info_html += parse_random_music(data["Dungeon"]["RandomMusic"][music])
+        info_html += parse_random_music(data["Dungeon"]["RandomMusic"][music], src)
     info_html += "</ul>"
 
     # Raids
@@ -1186,9 +1203,8 @@ def parse_const2(name: str, data: dict[str, Any], html_mapsets: str) -> tuple[st
         info_html += "</ul>"
 
     # List in construction.html
-    n = name.split("/")[-1].replace(".cfg","")
-    html_link = f"<li><a href=\"{n}{util.FILEEND}\">{n} - Construction 2</a></li>"
-    if "Construction 1" in html_mapsets:
+    html_link = f"<li><a href=\"{src}\">{h_filename} - Construction 2</a></li>"
+    if "Construction 1" in html_mapsets: # Ordering
         html_mapsets += html_link
     else:
         html_mapsets = html_link + html_mapsets
@@ -1246,10 +1262,14 @@ def parse_freeplay(cfg: dict[str, Any], filename: str):
             else:
                 desc = ""
             util.debug(f"[freeplay] Adding waveset {waveset_name} to {filename}","wavesets","OKCYAN")
-            mn = parse_waveset(waveset_file, WAVESET_DATA, util.absolute_link(filename,waveset_name), waveset_name, desc)
+            abslink = util.absolute_link(filename,waveset_name)
+            mn = parse_waveset(waveset_file, WAVESET_DATA, abslink, waveset_name, desc)
             mn["name"] = waveset_name
             util.index("Waveset", waveset_name, f"{util.absolute_link("freeplay", waveset_name)}{util.FILEEND}", desc=mn["desc"])
-            mn["freeplay"] = parse_wave(0, WAVESET_DATA["Freeplay"], False)
+            pw_context = { # hi rust port
+                "waveset": abslink
+            }
+            mn["freeplay"] = parse_wave(0, WAVESET_DATA["Freeplay"], False, pw_context)
             wavesets_json[waveset_name] = mn
     else:
         util.log(f"[freeplay] {filename} - No 'Waves' key found!","FAIL")
