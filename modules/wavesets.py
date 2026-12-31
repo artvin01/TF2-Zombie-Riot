@@ -41,9 +41,10 @@ MULTIPLIER_MAPPINGS = {
 }
 
 waveset_cache: dict[str,dict[str,Any]] = {}
-def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[modules.shared.BaseNPC]]]:
+def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[modules.shared.BaseNPC]]]:#, dict[str,modules.shared.BaseNPC]]:
     npc_by_file: dict[str,modules.shared.BaseNPC] = {}
     npc_by_category: dict[str,list[modules.shared.BaseNPC]] = {}
+    #npc_by_id: dict[str,modules.shared.BaseNPC] = {}
 
     def map_to_dummy(key, dummy, npc_obj):
         # ty doesn't play well with this
@@ -71,24 +72,36 @@ def parse_all_npcs() -> tuple[dict[str, modules.shared.BaseNPC], dict[str, list[
 
                         assert isinstance(dummy.plugin, str)
                         assert isinstance(dummy.name, str)
-                        dummy.id = util.id_from_str(dummy.plugin + dummy.name + dummy.description + dummy.PATH)
+                        dummy.id = util.id_from_str(dummy.plugin + dummy.name + dummy.description + dummy.PATH, 3)
 
                         npc_by_file[pn] = dummy
                         if dummy.category not in npc_by_category:
                             npc_by_category[dummy.category] = [] # ty: ignore
 
                         npc_by_category[dummy.category].append(dummy) # ty: ignore
+                        """
+                        if dummy.id in npc_by_id:
+                            print("[parse_all_npcs] filetype:multi/shared - Oops! id",dummy.id,"already exists")
+                            exit()
+                        npc_by_id[dummy.id] = dummy
+                        """
                 else:
                     # filetype: single
                     npc_by_file[plugin_name] = npc_obj
                     if npc_obj.category not in npc_by_category:
                         npc_by_category[npc_obj.category]=[] # ty: ignore
                     npc_by_category[npc_obj.category].append(npc_obj) # ty: ignore
+                    """
+                    if npc_obj.id in npc_by_id:
+                        print("[parse_all_npcs] filetype:single - Oops! id",npc_obj.id,"already exists")
+                        exit()
+                    npc_by_id[npc_obj.id] = npc_obj
+                    """
 
     if "npcs" in util.DEBUG:
         util.write("npc_data.json",json.dumps(npc_by_file,indent=2))
 
-    return npc_by_file, npc_by_category
+    return npc_by_file, npc_by_category #, npc_by_id
 
 def parse_default_cash():
     return util.normalize_whitespace(util.read("TF2-Zombie-Riot/addons/sourcemod/scripting/zombie_riot/zr_core.sp").split("public const int DefaultWaveCash[] =\n{\n")[1].split("\n};")[0]).split(", ")

@@ -80,8 +80,8 @@ def musicmodal_to_html(modal: dict[str, str | bool | list[str]]) -> str:
     file_exists = context.pop("file_exists")
     if "src" in context:
         context.pop("src")
-    else:
-        print("tf?",modal)
+    #else: # TODO
+        #print("tf?",modal)
     # only display morecolors in frontend. audioplayer.js removes morecolors formatting so it should be fine to leave it in element data components
     context["d_title"] = apply_morecolors(context["musictitle"]) # ty: ignore
     context["d_artist"] = apply_morecolors(context["musicartist"]) # ty: ignore

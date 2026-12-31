@@ -126,7 +126,7 @@ class BaseNPC:
                     self.obtain_item = self.FILE_DATA.split('Items_GiveNamedItem(client_repat, "')[1].split('");')[0] # Corrupted Barney's Chainsaw
 
             # NOTE: join works even with basic strings, no check needed for list[str]
-            self.id: str = util.id_from_str("".join(self.plugin) + self.name + self.description + path)
+            self.id: str = util.id_from_str("".join(self.plugin) + self.name + self.description + path, 3)
 
 
     def _get_name(self):

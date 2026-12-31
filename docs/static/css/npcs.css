@@ -94,3 +94,20 @@ details details details details summary { font-size: .5em }
 audio {
     margin-top: 10px;
 }
+
+.highlight_bg {
+    animation: highlight_bg 1s infinite ease-in-out;
+    z-index: 1;
+    outline-offset:2px;
+}
+@keyframes highlight_bg {
+    0% {
+        outline: 2px solid rgba(255,255,255,0%);
+    }
+    50% {
+        outline: 2px solid rgba(255,255,255,100%);
+    }
+    100% {
+        outline: 2px solid rgba(255,255,255,0%);
+    }
+}

@@ -36,11 +36,11 @@ for category, npc_list in sorted(NPCS_BY_CATEGORY.items()):
             context = {}
             music = ""
             for entry in npc["music_entries"]:
-                pass
-                #music += util.musicmodal_to_html(entry)
+                music += util.musicmodal_to_html(entry)
 
             context["npc_icon"] = util.html_img(modules.shared.get_npc_icon(npc["icon"]))
             context["npc_name"] = npc["name"]
+            context["npc_id"] = npc["id"]
             context["plugin_name"] = npc["plugin"]
             context["flags"] = map_flags(npc["flags"])
             context["desc"] = f"{npc["description"].replace("\n","<br>")}"
