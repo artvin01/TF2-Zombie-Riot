@@ -148,8 +148,6 @@ def get_npc(plugin: str) -> dict[str, str]:
     }
 
 def add_music(title, modal: dict[str,str | bool | list[str]], src: str):
-    if "html" not in src and src != "npc?":
-        print("???",src)
     if not title:
         title = modal["filename"]
     if title not in MUSIC_BY_TITLE:
