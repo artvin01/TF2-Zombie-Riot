@@ -265,7 +265,7 @@
 	{
 		"en"	"{orange}Oh how cheesed you are...\n{green}Increases damage and resistance by +15％\nIncreases npc speed by +25％.\nIncreases attack/reload speed & healrate by +15％."
 		"it"		"{orange}Quanto sei formaggioso...\n{green}Aumenta i danni e la resistenza di +15％, aumenta la velocità degli npc di +25％, aumenta la velocità di attacco/ricarica e la velocità di guarigione di +15％."
-		"ko"	"{orange}이렇게 치즈스러울 수가...\n{green}공격 피해량과 피해 저항력이 +15％ 증가합니다.\nNPC의 이동 속도가 +25％ 증가합니다.\n공격, 재장전, 치유 속도가 +15％ 증가합니다."
+		"ko"	"{orange}이렇게 치즈스러울 수가...\n{green}공격 피해량, 피해 저항력이 +15％ 증가합니다.\nNPC의 이동 속도가 +25％ 증가합니다.\n공격, 재장전, 치유 속도가 +15％ 증가합니다."
 	}
 	"Freeplay Eloquence I"
 	{
