@@ -4110,8 +4110,8 @@
 	}
 	"Sizzling Wound Desc"
 	{
-		"en"	"Increases damage by 10.0％ multiplicatively, Randomly take burn and bleed damage at the same time."
-		"ko"	"공격 피해량이 곱연산으로 10.0％ 증가합니다. 무작위로 화상과 출혈 피해를 받습니다."
+		"en"	"Increases damage by 10.0％ multiplicatively, {red}Randomly take burn and bleed damage at the same time."
+		"ko"	"공격 피해량이 곱연산으로 10.0％ 증가합니다. {red}무작위로 화상과 출혈 피해를 받습니다."
 	}
 	"Indulgence in Prescripts"
 	{
