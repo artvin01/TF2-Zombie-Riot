@@ -4644,7 +4644,7 @@
 		"en"	"Current Upgrade Path:"
 		"fr"	"Trajet d'améliorations :"
 		"it"	"Percorso di aggiornamento attuale:"
-		"ko"	"현재 개선 경로 :"
+		"ko"	"현재 개선 경로:"
 	}
 	"Neuvellete pap0"
 	{
