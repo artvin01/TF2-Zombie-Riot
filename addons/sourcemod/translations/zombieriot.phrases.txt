@@ -2099,7 +2099,7 @@
 	"Pap Auto Enhancement Denied Multiple"
 	{
 		"en"		"Automatic enhancements for this weapon have been paused as it has multiple enhancement paths, you must choose one."
-		"ko"		"다수의 강화 경로로 인해 이 무기의 자동 강화가 중단되었습니다: 하나를 선택해야 합니다."
+		"ko"		"다수의 강화 트리로 인해 이 무기의 자동 강화가 중단되었습니다: 하나를 선택해야 합니다."
 	}
 	"Pap Auto Enhancement Notice"
 	{
@@ -4644,7 +4644,7 @@
 		"en"	"Current Upgrade Path:"
 		"fr"	"Trajet d'améliorations :"
 		"it"	"Percorso di aggiornamento attuale:"
-		"ko"	"현재 개선 경로:"
+		"ko"	"현재 개선 :"
 	}
 	"Neuvellete pap0"
 	{
