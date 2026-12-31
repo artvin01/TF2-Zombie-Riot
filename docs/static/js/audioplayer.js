@@ -89,7 +89,6 @@ function get_song_count() {
                     list_el.appendChild(itm);
                 })
 
-                console.log("set bnlock")
                 context_menu.style.display = 'block';
                 context_menu.style.left = e.pageX + "px";
                 context_menu.style.top = e.pageY + "px";
