@@ -2327,8 +2327,6 @@ void CheckAlivePlayers(int killed=0, int Hurtviasdkhook = 0, bool TestLastman = 
 		}
 	}
 	
-	PrintToChatAll("PlayersLeftNotDowned %i", PlayersLeftNotDowned);
-	PrintToChatAll("PlayersLeftAliveHere %i", PlayersLeftAliveHere);
 
 	if(!applied_lastmann_buffs_once)
 	{
