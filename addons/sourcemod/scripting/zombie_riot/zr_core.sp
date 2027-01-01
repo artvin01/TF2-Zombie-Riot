@@ -2456,7 +2456,7 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 			{
 				if(HasSpecificBuff(client, "Call of the Heartbroken"))
 					continue;
-				f_OneShotProtectionTimer[client] = 0.0; // 60 second cooldown
+				f_OneShotProtectionTimer[client] = 0.0;
 				if(dieingstate[client] > 0)
 				{
 					FullyReviveClient(client, client, false, true);
@@ -3065,6 +3065,10 @@ void ReviveAll(bool raidspawned = false,
 	applied_lastmann_buffs_once = false;
 	for(int client=1; client<=MaxClients; client++)
 	{
+		//set to 0 on revive
+		f_OneShotProtectionTimer[client] = 0.0;
+
+
 		CheckClientLateJoin(client, false);
 		bool ClientWasInWave = false;
 		if(WasHereSinceStartOfWave(client))
