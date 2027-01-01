@@ -650,14 +650,15 @@ def parse_common(cfg: dict[str, Any], filename: str, html_mapsets: str):
 #### ZR: Special Maps ####
 def parse_betting(name: str, data_raw: str, html_mapsets:str) -> tuple[str, str]: # zr_bettingwars
     data: dict[str,Any] = vdf.loads(unique_enemy_delays(data_raw), mapper=vdf.VDFDict)
+    h_filename:str = name.split("/")[-1].replace(".cfg","")
+    src = f"{h_filename}{util.FILEEND}"
 
     # Generate a table out of data
-    output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False, {})
+    output = parse_wave(0, data["Betting"]["Waves"]["Freeplay"], False, {"waveset": src})
     bettingdata = util.freeplay_to_html(output, "Budget")
 
-    n = name.split("/")[-1].replace(".cfg","")
-    util.write(f"gh-pages/wavesets/{n}.json",json.dumps(output)) # NOTE: unused, but will stay here as a resource if anyone needs it
-    html_mapsets += f"<li><a href=\"{n}{util.FILEEND}\">{n}</a></li>"
+    util.write(f"gh-pages/wavesets/{h_filename}.json",json.dumps(output)) # NOTE: unused, but will stay here as a resource if anyone needs it
+    html_mapsets += f"<li><a href=\"{src}\">{h_filename}</a></li>"
 
     mm = util.music_modal(data["Betting"]["BetWars"]["music_background"])
     assert mm is not None
