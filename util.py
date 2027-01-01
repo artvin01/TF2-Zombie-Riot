@@ -23,7 +23,7 @@ wrapped_default.default = JSONEncoder().default # ty: ignore[missing-attribute]
 JSONEncoder.original_default = JSONEncoder.default # ty: ignore[missing-attribute]
 JSONEncoder.default = wrapped_default # ty: ignore[invalid-assignment]
 
-# --------------------------- ENV ---------------------------
+# =========================== ENV ===========================
 load_dotenv()
 
 DEBUG = [x.lower() for x in os.environ["DEBUG"].split(",")] if "DEBUG" in os.environ else []
@@ -40,7 +40,7 @@ print("DEBUG",DEBUG)
 print("wavesets:FILESCOPE",WAVESETS_FILESCOPE)
 print("wavesets:TYPESCOPE",WAVESETS_TYPESCOPE)
 
-# --------------------------- UTILITY ---------------------------
+# =========================== UTILITY ===========================
 
 def music_modal(wave_entry_data: str | dict[str,str]) -> dict[str,str|bool|list[str]] | None:
     """
