@@ -3616,6 +3616,7 @@ static void Rogue_FreeplayVote(const Vote vote, int index)
 	{
 		case 0:
 		{
+			ForcePlayerWin(false, true);
 			Rogue_GiveNamedArtifact("Ascension Stack");
 			/*
 			Artifact artifact;
