@@ -5,6 +5,7 @@ import json
 import os
 from re import compile as re_compile
 from functools import lru_cache
+from pathlib import Path
 
 
 import vtf2img
@@ -463,6 +464,9 @@ def embed_url(url:str, label:str=""):
         "label": label
     }
 
+# =========================== MISC ===========================
+# stuff that could be a separate a module but is too small for that
+
 # --------------------------- GLOBAL SEARCH ---------------------------
 
 SEARCH_INDEX = {}
@@ -478,3 +482,14 @@ def index(type_:str, name:str, url:str, content:str|None=None, desc:str="", icon
         "icon": icon,
         "type": type_
     }
+
+# --------------------------- ASSET LIST ---------------------------
+
+def _make_asset_list():
+    assetlist = ""
+    for file in Path("gh-pages/data/").glob("*"):
+        sfile = str(file)
+        toplevel = sfile.split("/")[-1]
+        rel_path = "/".join(sfile.split("/")[1:])
+        assetlist += f'<li><a href="{rel_path}">{toplevel}</a></li>'
+    write("gh-pages/asset_list.html", fill_template(read("templates/asset_list.html"), {"assetlist":assetlist}))
