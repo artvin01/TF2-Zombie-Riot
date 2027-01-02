@@ -3388,7 +3388,7 @@
 		"ru"       "СОВЕТ: Только один путь может иметь улучшение уровня 3"
 		"chi"       "提示:只有一条路径可以拥有三级升级"
 		"it"		"SUGGERIMENTO: solo un percorso può avere un potenziamento di livello 3"
-		"ko"	   "팁 : 단 하나의 경로만이 3티어 개선이 가능합니다."
+		"ko"	   "팁 : 단 하나의 트리만이 3티어 개선이 가능합니다."
 	}
 	"Bigger Radius"
 	{

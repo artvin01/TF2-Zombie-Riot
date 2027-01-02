@@ -8413,13 +8413,16 @@
 	"Voided Obuch"
 	{
 		"en"		"Voided Obuch"
+		"ko" 		"공허화된 오부치"
 	}
 	"Voided Khazaan"
 	{
 		"en"		"Voided Khazaan"
+		"ko" 		"공허화된 카잔"
 	}
 	"SIGMALLER"
 	{
 		"en"		"SIGMALLER"
+		"ko" 		"시그마 전령병"
 	}
 }

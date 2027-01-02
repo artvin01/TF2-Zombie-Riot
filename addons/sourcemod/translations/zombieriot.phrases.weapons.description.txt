@@ -3850,14 +3850,14 @@
 		"fr"	"+70％ dégats magiques, 2x Mana maximum, +15％ cadence des attaques magiques"
 		"chi"	"+70％法伤，*2蓝上限，+15％魔法武器攻速。"
 		"it"	"70％ Più danni magici, 2 volte il mana massimo e 15％ velocità d'attacco più veloce per le armi da mago."
-		"ko"	"-마법 무기 피해량 +70％\n-최대 마나가 2배로 증가\n-마법 공격 속도가 +15％"
+		"ko"	"-마법 무기 피해량 +70％\n-최대 마나가 2배로 증가\n-마법 공격 속도 +15％"
 	}
 	"Expidonsan's Black hole Storage Unit Desc"
 	{
 		"en"	"-Gain 70％ More ranged damage\n-Gain 15％ faster attackspeed\n-Gain 15％ faster reload\n-Gain 25％ more clipsize."
 		"fr"	"+50％ dégats, +15％ cadence de tir et vitesse de rechargement, +25％ capacité chargeur"
 		"it"	"70％ più danni a distanza, 15％ più velocità d'attacco, 15％ più velocità di ricarica e 25％ più dimensione dei caricatori."
-		"ko"	"-원거리 무기 피해량 +70％\n-공격 속도, 재장전 속도가 +15％\n-장탄수 +25％"
+		"ko"	"-원거리 무기 피해량 +70％\n-공격 속도, 재장전 속도 +15％\n-장탄수 +25％"
 	}
 	"Wildingen's Elite Building Components Desc"
 	{
