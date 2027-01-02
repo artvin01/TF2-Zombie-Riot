@@ -28,6 +28,7 @@ paths = {
     "./": "**/*.cfg",
 }
 exclude = [
+    "venv",
     ".venv",
     "LICENSE",
     "Developer Commentary - Laboratories.txt",
