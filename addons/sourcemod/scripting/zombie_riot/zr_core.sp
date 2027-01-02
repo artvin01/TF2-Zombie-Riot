@@ -2456,7 +2456,7 @@ void TriggerLastmanLogic(int killed, int Hurtviasdkhook)
 			{
 				if(HasSpecificBuff(client, "Call of the Heartbroken"))
 					continue;
-				f_OneShotProtectionTimer[client] = 0.0; // 60 second cooldown
+				f_OneShotProtectionTimer[client] = 0.0;
 				if(dieingstate[client] > 0)
 				{
 					FullyReviveClient(client, client, false, true);
@@ -3065,6 +3065,10 @@ void ReviveAll(bool raidspawned = false,
 	applied_lastmann_buffs_once = false;
 	for(int client=1; client<=MaxClients; client++)
 	{
+		//set to 0 on revive
+		f_OneShotProtectionTimer[client] = 0.0;
+
+
 		CheckClientLateJoin(client, false);
 		bool ClientWasInWave = false;
 		if(WasHereSinceStartOfWave(client))
@@ -3572,32 +3576,34 @@ bool PlayerIsInNpcBattle(int client, float ExtradelayTime = 0.0)
 }
 
 
-void ForcePlayerWin(bool fakeout = false)
+void ForcePlayerWin(bool fakeout = false, bool notifonly = false)
 {
-	bool PlayNormalMusic = true;
-	for(int client = 1; client <= MaxClients; client++)
+	if(!notifonly)
 	{
-		if(!b_IsPlayerABot[client] && IsClientInGame(client) && !IsFakeClient(client))
+		bool PlayNormalMusic = true;
+		for(int client = 1; client <= MaxClients; client++)
 		{
-			SetMusicTimer(client, GetTime() + 33);
-			Music_Stop_All(client);
-			
-			if(MusicWin.PlayMusic(client))
-				PlayNormalMusic = false;
-			
-			SendConVarValue(client, sv_cheats, "1");
-			Convars_FixClientsideIssues(client);
+			if(!b_IsPlayerABot[client] && IsClientInGame(client) && !IsFakeClient(client))
+			{
+				SetMusicTimer(client, GetTime() + 33);
+				Music_Stop_All(client);
+				
+				if(MusicWin.PlayMusic(client))
+					PlayNormalMusic = false;
+				
+				SendConVarValue(client, sv_cheats, "1");
+				Convars_FixClientsideIssues(client);
+			}
 		}
+		
+		if(!fakeout)
+			ResetReplications();
+		
+		cvarTimeScale.SetFloat(0.1);
+		CreateTimer(0.5, SetTimeBack);
+		if(PlayNormalMusic)
+			EmitCustomToAll("#zombiesurvival/music_win_1.mp3", _, SNDCHAN_STATIC, SNDLEVEL_NONE, _, 2.0);
 	}
-	
-	if(!fakeout)
-		ResetReplications();
-	
-	cvarTimeScale.SetFloat(0.1);
-	CreateTimer(0.5, SetTimeBack);
-	if(PlayNormalMusic)
-		EmitCustomToAll("#zombiesurvival/music_win_1.mp3", _, SNDCHAN_STATIC, SNDLEVEL_NONE, _, 2.0);
-	
 	if(!fakeout)
 	{
 		// Send info through a forward
@@ -3636,27 +3642,29 @@ void ForcePlayerWin(bool fakeout = false)
 		strcopy(modifier, sizeof(modifier), WhatModifierSetting);
 		int TimeTookToBeat = GetTime() - TimeWhenStartedWaveset;
 		Native_ZR_OnWinInfo(playerList, waveset, modifier, TimeTookToBeat, CurrentRound[0], RogueitemNames);
-		
-		delete playerList;
-		delete RogueitemNames;
+		if(!notifonly)
+		{
+			delete playerList;
+			delete RogueitemNames;
 
-		MusicString1.Clear();
-		MusicString2.Clear();
-		MusicSetup1.Clear();
-		MusicLastmann.Clear();
-		MusicWin.Clear();
-		MusicLoss.Clear();
-		RaidMusicSpecial1.Clear();
-		MVMHud_Disable();
-		int entity = CreateEntityByName("game_round_win"); 
-		DispatchKeyValue(entity, "force_map_reset", "1");
-		SetEntProp(entity, Prop_Data, "m_iTeamNum", TFTeam_Red);
-		DispatchSpawn(entity);
-		AcceptEntityInput(entity, "RoundWin");
-		RemoveAllCustomMusic();
-		Native_ZR_OnWinTeam(TFTeam_Red);
+			MusicString1.Clear();
+			MusicString2.Clear();
+			MusicSetup1.Clear();
+			MusicLastmann.Clear();
+			MusicWin.Clear();
+			MusicLoss.Clear();
+			RaidMusicSpecial1.Clear();
+			MVMHud_Disable();
+			int entity = CreateEntityByName("game_round_win"); 
+			DispatchKeyValue(entity, "force_map_reset", "1");
+			SetEntProp(entity, Prop_Data, "m_iTeamNum", TFTeam_Red);
+			DispatchSpawn(entity);
+			AcceptEntityInput(entity, "RoundWin");
+			RemoveAllCustomMusic();
+			Native_ZR_OnWinTeam(TFTeam_Red);
 
-		WeaponUpdateDo();
+			WeaponUpdateDo();
+		}
 	}
 }
 
